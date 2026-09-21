@@ -221,7 +221,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val command = commandParser.parse(text, language = currentLang)
         
         // Audit logging: strictly sanitized action + target, ZERO raw audio/speech transcripts
-        val actionName = command.javaClass.simpleName
+        val actionName = command::class.java.simpleName
         val details = when (command) {
             is com.jaswanth.panda.command.ParsedCommand.OpenApp -> "app=${command.appName}"
             is com.jaswanth.panda.command.ParsedCommand.ClearCache -> "app=${command.appName}"

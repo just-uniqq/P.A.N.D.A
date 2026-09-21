@@ -8,10 +8,12 @@ class CommandParser {
     private val languagePackManager: LanguagePackManager?
     private val commandConfig: CommandConfig
     private val loadedPackCommands = mutableMapOf<String, List<CommandDefinition>>()
+    val classifier: com.jaswanth.panda.classifier.IntentClassifier
 
     constructor(context: Context) {
         val lpm = LanguagePackManager(context)
         this.languagePackManager = lpm
+        this.classifier = com.jaswanth.panda.classifier.IntentClassifier(context)
         this.commandConfig = try {
             val jsonString = context.assets.open("commands.json").bufferedReader().use { it.readText() }
             parseConfigJson(jsonString)
@@ -23,11 +25,14 @@ class CommandParser {
         for (lang in lpm.getAvailableLanguages()) {
             loadedPackCommands[lang.id] = lpm.loadCommands(lang.id)
         }
+        retrainClassifier()
     }
 
     constructor(jsonContent: String) {
         this.languagePackManager = null
+        this.classifier = com.jaswanth.panda.classifier.IntentClassifier()
         this.commandConfig = parseConfigJson(jsonContent)
+        retrainClassifier()
     }
 
     private fun parseConfigJson(jsonString: String): CommandConfig {
@@ -75,6 +80,7 @@ class CommandParser {
     }
 
     var userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList()
+    var enableClassifierFallback: Boolean = true
 
     fun parse(text: String, language: String = "en"): ParsedCommand {
         // Step 1: Strip politeness / filler words ("please", "garu", "anna", "amma", "ji", "chesi", "cheyyi", "cheyandi")
@@ -196,7 +202,87 @@ class CommandParser {
             }
         }
 
+        // Step 4: Small On-Device ML Intent Classifier Fallback
+        // Triggered only when fuzzy/exact confidence is low
+        if (enableClassifierFallback) {
+            val classification = classifier.classify(clean)
+            if (classification.confidence >= 0.35) {
+                if (classification.intentId.startsWith("MACRO:")) {
+                    val mId = classification.intentId.removePrefix("MACRO:")
+                    val macro = userMacros.find { it.id == mId }
+                    if (macro != null) return ParsedCommand.ReplayMacro(macro)
+                }
+                when (classification.intentId) {
+                    "FLASHLIGHT_ON" -> return ParsedCommand.FlashlightOn
+                    "FLASHLIGHT_OFF" -> return ParsedCommand.FlashlightOff
+                    "VOLUME_UP" -> return ParsedCommand.VolumeUp
+                    "VOLUME_DOWN" -> return ParsedCommand.VolumeDown
+                    "SET_TIMER" -> {
+                        val s = parseTimerSeconds(clean)
+                        return ParsedCommand.SetTimer(if (s > 0) s else 300)
+                    }
+                    "OPEN_APP" -> {
+                        val words = clean.split("\\s+".toRegex()).filter { it !in listOf("open", "launch", "chey", "cheyyi", "kholo", "karo", "start", "app") }
+                        val target = words.joinToString(" ").trim()
+                        if (target.isNotBlank()) return ParsedCommand.OpenApp(target)
+                    }
+                    "CLEAR_CACHE" -> {
+                        val words = clean.split("\\s+".toRegex()).filter { it !in listOf("clear", "cache", "clean", "saaf", "chey", "karo", "of") }
+                        val target = words.joinToString(" ").trim()
+                        if (target.isNotBlank()) return ParsedCommand.ClearCache(target)
+                    }
+                }
+            }
+        }
+
         return ParsedCommand.Unknown(text)
+    }
+
+    fun retrainClassifier() {
+        val trainingData = mutableMapOf<String, MutableList<String>>()
+
+        // 1. From loaded language packs
+        for ((_, commands) in loadedPackCommands) {
+            for (cmd in commands) {
+                val list = trainingData.getOrPut(cmd.action) { mutableListOf() }
+                for ((_, phrases) in cmd.phrases) {
+                    for (p in phrases) {
+                        list.add(p.replace("{arg}", "app").trim())
+                    }
+                }
+            }
+        }
+
+        // 2. From default config commands
+        for (cmd in commandConfig.commands) {
+            val list = trainingData.getOrPut(cmd.action) { mutableListOf() }
+            for ((_, phrases) in cmd.phrases) {
+                for (p in phrases) {
+                    list.add(p.replace("{arg}", "app").trim())
+                }
+            }
+        }
+
+        // 3. Common variants and acoustic mishearings
+        trainingData.getOrPut("FLASHLIGHT_ON") { mutableListOf() }.addAll(
+            listOf("torch on", "light on", "flash light on", "torchon", "torch on chey", "torch jalao", "turn on flashlight")
+        )
+        trainingData.getOrPut("FLASHLIGHT_OFF") { mutableListOf() }.addAll(
+            listOf("torch off", "light off", "flash light off", "torchoff", "torch off chey", "torch band karo", "turn off torch")
+        )
+        trainingData.getOrPut("VOLUME_UP") { mutableListOf() }.addAll(
+            listOf("volume up", "increase volume", "volume penchu", "sound penchu", "volume badhao", "valume up", "bolume up")
+        )
+        trainingData.getOrPut("VOLUME_DOWN") { mutableListOf() }.addAll(
+            listOf("volume down", "decrease volume", "volume tagginchu", "volume kam karo", "volum down", "bolume down")
+        )
+
+        // 4. From user taught macros
+        for (macro in userMacros) {
+            trainingData.getOrPut("MACRO:${macro.id}") { mutableListOf() }.add(macro.triggerPhrase)
+        }
+
+        classifier.train(trainingData)
     }
 
     private fun mapAction(action: String, arg: String?, raw: String): ParsedCommand {
