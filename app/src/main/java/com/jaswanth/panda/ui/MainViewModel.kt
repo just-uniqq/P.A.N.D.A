@@ -1,6 +1,7 @@
 package com.jaswanth.panda.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jaswanth.panda.R
@@ -23,22 +24,28 @@ data class MainUiState(
     val statusArgs: List<Any> = emptyList(),
     val isListening: Boolean = false,
     val isReady: Boolean = false,
-    val isAccessibilityEnabled: Boolean = false
+    val isAccessibilityEnabled: Boolean = false,
+    val currentModel: String = "model-en-us",
+    val isGrammarEnabled: Boolean = true,
+    val droppedWords: List<String> = emptyList()
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val speechEngine: SpeechEngine = VoskSpeechEngine(application)
+    private val prefs = application.getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
+    private val initialModel = prefs.getString("speech_model", "model-en-us") ?: "model-en-us"
+    private val speechEngine: SpeechEngine = VoskSpeechEngine(application, initialModel)
     private val commandParser = CommandParser(application)
     private val feedbackManager = FeedbackManager(application)
     private val commandExecutor = CommandExecutor(application, feedbackManager)
 
-    private val _uiState = MutableStateFlow(MainUiState())
+    private val _uiState = MutableStateFlow(MainUiState(currentModel = initialModel))
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
     init {
         initializeEngine()
         observeSpeechState()
+        observeEngineProperties()
         refreshAccessibilityStatus()
     }
 
@@ -83,6 +90,55 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    private fun observeEngineProperties() {
+        viewModelScope.launch {
+            speechEngine.droppedWords.collect { words ->
+                _uiState.value = _uiState.value.copy(droppedWords = words)
+            }
+        }
+        viewModelScope.launch {
+            speechEngine.currentModelPath.collect { model ->
+                _uiState.value = _uiState.value.copy(currentModel = model)
+            }
+        }
+        viewModelScope.launch {
+            speechEngine.isGrammarEnabled.collect { enabled ->
+                _uiState.value = _uiState.value.copy(isGrammarEnabled = enabled)
+            }
+        }
+    }
+
+    fun switchModel(modelAssetPath: String) {
+        if (modelAssetPath == _uiState.value.currentModel) return
+        prefs.edit().putString("speech_model", modelAssetPath).apply()
+        _uiState.value = _uiState.value.copy(
+            speechState = SpeechState.Initializing,
+            statusResId = R.string.mic_initializing
+        )
+        speechEngine.switchModel(
+            modelAssetPath,
+            onReady = {
+                _uiState.value = _uiState.value.copy(
+                    isReady = true,
+                    speechState = SpeechState.Ready,
+                    statusResId = R.string.mic_ready
+                )
+            },
+            onError = { err ->
+                _uiState.value = _uiState.value.copy(
+                    isReady = false,
+                    speechState = SpeechState.Error(err),
+                    statusResId = R.string.mic_error,
+                    statusArgs = listOf(err)
+                )
+            }
+        )
+    }
+
+    fun setGrammarEnabled(enabled: Boolean) {
+        speechEngine.setGrammarEnabled(enabled)
     }
 
     fun onMicToggled() {

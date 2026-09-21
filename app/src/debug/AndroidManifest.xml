@@ -8,5 +8,15 @@
                 <action android:name="com.jaswanth.panda.ACTION_EXECUTE_COMMAND" />
             </intent-filter>
         </receiver>
+
+        <activity
+            android:name=".debug.SpeechLabActivity"
+            android:label="Speech Lab"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jaswanth.panda.ACTION_SPEECH_LAB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

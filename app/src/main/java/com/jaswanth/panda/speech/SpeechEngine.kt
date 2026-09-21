@@ -14,7 +14,13 @@ sealed interface SpeechState {
 
 interface SpeechEngine {
     val state: StateFlow<SpeechState>
+    val droppedWords: StateFlow<List<String>>
+    val currentModelPath: StateFlow<String>
+    val isGrammarEnabled: StateFlow<Boolean>
+
     fun init(onReady: () -> Unit, onError: (String) -> Unit)
+    fun setGrammarEnabled(enabled: Boolean)
+    fun switchModel(modelAssetPath: String, onReady: () -> Unit, onError: (String) -> Unit)
     fun startListening(onResult: (String) -> Unit)
     fun stopListening()
     fun destroy()

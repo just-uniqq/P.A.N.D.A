@@ -12,6 +12,9 @@ import com.jaswanth.panda.R
 import com.jaswanth.panda.accessibility.PandaAccessibilityService
 import com.jaswanth.panda.accessibility.RecipeLoader
 import com.jaswanth.panda.feedback.FeedbackManager
+import com.jaswanth.panda.matcher.AppMatcher
+import com.jaswanth.panda.matcher.AppMatchResult
+import com.jaswanth.panda.matcher.InstalledApp
 
 sealed class ExecutionResult(
     val isSuccess: Boolean,
@@ -29,6 +32,7 @@ sealed class ExecutionResult(
     data class CacheClearing(val appName: String) : ExecutionResult(true, R.string.status_clearing_cache, listOf(appName))
     data class CacheCleared(val appName: String) : ExecutionResult(true, R.string.status_cache_cleared, listOf(appName))
     data class CacheClearFailed(val appName: String) : ExecutionResult(false, R.string.status_cache_clear_failed, listOf(appName))
+    data class AppAmbiguous(val appName: String) : ExecutionResult(false, R.string.status_app_ambiguous, listOf(appName))
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
 }
 
@@ -38,6 +42,22 @@ class CommandExecutor(
 ) {
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    private val appMatcher = AppMatcher.fromAssets(context)
+
+    private fun getInstalledApps(): List<com.jaswanth.panda.matcher.InstalledApp> {
+        val pm = context.packageManager
+        val queryIntent = Intent(Intent.ACTION_MAIN, null).apply {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+        }
+        val resolveInfos = pm.queryIntentActivities(queryIntent, PackageManager.MATCH_ALL)
+        val list = mutableListOf<com.jaswanth.panda.matcher.InstalledApp>()
+        for (ri in resolveInfos) {
+            val label = ri.loadLabel(pm).toString()
+            val pkg = ri.activityInfo.packageName
+            list.add(com.jaswanth.panda.matcher.InstalledApp(label, pkg))
+        }
+        return list
+    }
 
     fun execute(
         command: ParsedCommand,
@@ -88,28 +108,28 @@ class CommandExecutor(
     }
 
     private fun openApp(appName: String): ExecutionResult {
-        val pm = context.packageManager
-        val queryIntent = Intent(Intent.ACTION_MAIN, null).apply {
-            addCategory(Intent.CATEGORY_LAUNCHER)
-        }
-        val resolveInfos = pm.queryIntentActivities(queryIntent, PackageManager.MATCH_ALL)
-
-        val targetName = appName.lowercase().trim()
-        val matchedApp = resolveInfos.firstOrNull {
-            it.loadLabel(pm).toString().lowercase().contains(targetName)
-        } ?: resolveInfos.firstOrNull {
-            it.activityInfo.packageName.lowercase().contains(targetName)
-        }
-
-        if (matchedApp != null) {
-            val launchIntent = pm.getLaunchIntentForPackage(matchedApp.activityInfo.packageName)
-            if (launchIntent != null) {
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(launchIntent)
-                return ExecutionResult.AppOpened(matchedApp.loadLabel(pm).toString())
+        val installed = getInstalledApps()
+        return when (val matchRes = appMatcher.match(appName, installed)) {
+            is AppMatchResult.Success -> {
+                val launchIntent = context.packageManager.getLaunchIntentForPackage(matchRes.app.packageName)
+                if (launchIntent != null) {
+                    launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(launchIntent)
+                    ExecutionResult.AppOpened(matchRes.app.label)
+                } else {
+                    ExecutionResult.AppNotFound(appName)
+                }
+            }
+            is AppMatchResult.Ambiguous -> {
+                ExecutionResult.AppAmbiguous(appName)
+            }
+            is AppMatchResult.NoMatch -> {
+                ExecutionResult.AppNotFound(appName)
+            }
+            else -> {
+                ExecutionResult.AppNotFound(appName)
             }
         }
-        return ExecutionResult.AppNotFound(appName)
     }
 
     private fun setTimer(seconds: Int): ExecutionResult {
@@ -133,35 +153,33 @@ class CommandExecutor(
 
     private fun clearCache(
         appName: String,
-        onAsyncResult: ((ExecutionResult) -> Unit)?
+        onAsyncResult: ((ExecutionResult) -> Unit)? = null
     ): ExecutionResult {
-        val pm = context.packageManager
-        val queryIntent = Intent(Intent.ACTION_MAIN, null).apply {
-            addCategory(Intent.CATEGORY_LAUNCHER)
-        }
-        val resolveInfos = pm.queryIntentActivities(queryIntent, PackageManager.MATCH_ALL)
-        val targetName = appName.lowercase().trim()
+        val installed = getInstalledApps()
+        val matchRes = appMatcher.match(appName, installed)
 
-        val matchedApp = resolveInfos.firstOrNull {
-            it.loadLabel(pm).toString().lowercase().contains(targetName)
-        } ?: resolveInfos.firstOrNull {
-            it.activityInfo.packageName.lowercase().contains(targetName)
-        }
+        var targetPackage: String? = null
+        var appLabel: String? = null
 
-        val targetPackage: String?
-        val appLabel: String?
-
-        if (matchedApp != null) {
-            targetPackage = matchedApp.activityInfo.packageName
-            appLabel = matchedApp.loadLabel(pm).toString()
-        } else {
-            val installed = pm.getInstalledPackages(PackageManager.MATCH_ALL)
-            val pkg = installed.firstOrNull {
-                it.packageName.lowercase().contains(targetName) ||
-                it.applicationInfo.loadLabel(pm).toString().lowercase().contains(targetName)
+        when (matchRes) {
+            is AppMatchResult.Success -> {
+                targetPackage = matchRes.app.packageName
+                appLabel = matchRes.app.label
             }
-            targetPackage = pkg?.packageName
-            appLabel = pkg?.applicationInfo?.loadLabel(pm)?.toString()
+            is AppMatchResult.Ambiguous -> {
+                feedbackManager.playFailure()
+                return ExecutionResult.AppAmbiguous(appName)
+            }
+            is AppMatchResult.NoMatch -> {
+                val pm = context.packageManager
+                val targetName = appName.lowercase().trim()
+                val pkg = pm.getInstalledPackages(PackageManager.MATCH_ALL).firstOrNull {
+                    it.packageName.lowercase().contains(targetName) ||
+                    it.applicationInfo.loadLabel(pm).toString().lowercase().contains(targetName)
+                }
+                targetPackage = pkg?.packageName
+                appLabel = pkg?.applicationInfo?.loadLabel(pm)?.toString()
+            }
         }
 
         if (targetPackage == null || appLabel == null) {

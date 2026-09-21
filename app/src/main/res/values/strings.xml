@@ -43,4 +43,25 @@
     <string name="status_accessibility_not_enabled">Enable Accessibility Service in Settings first</string>
     <string name="status_cache_timeout">Timed out navigating settings for %1$s</string>
     <string name="status_cache_blocked_by_safety">Blocked by safety deny-list</string>
+    <string name="status_app_ambiguous">Multiple matching apps found for %1$s; please specify</string>
+
+    <!-- Stage A: Settings, Speech Lab, Grammar & Model Strings -->
+    <string name="settings_title">P.A.N.D.A Settings</string>
+    <string name="settings_speech_model">Speech Model</string>
+    <string name="model_us_english">US English (small-en-us)</string>
+    <string name="model_indian_english">Indian English (small-en-in)</string>
+    <string name="settings_grammar_toggle">Restricted Command Grammar</string>
+    <string name="settings_grammar_desc">Limits recognition vocabulary to valid commands and installed apps for higher accuracy</string>
+    <string name="debug_dropped_words_title">Dropped Vocabulary</string>
+    <string name="debug_dropped_words_summary">Words in apps/commands not in model dictionary (%1$d words):</string>
+    <string name="debug_speech_lab_title">Speech Lab (Debug)</string>
+    <string name="debug_speech_lab_desc">Records a 4s clip and evaluates Model (US vs Indian) × Grammar (On vs Off)</string>
+    <string name="speech_lab_record_button">Record 4s Audio Clip</string>
+    <string name="speech_lab_recording_status">Recording 4s test clip...</string>
+    <string name="speech_lab_evaluating_status">Evaluating 4 variants offline...</string>
+    <string name="speech_lab_col_us_grm_on">US Model (Grammar ON)</string>
+    <string name="speech_lab_col_us_grm_off">US Model (Grammar OFF)</string>
+    <string name="speech_lab_col_in_grm_on">IN Model (Grammar ON)</string>
+    <string name="speech_lab_col_in_grm_off">IN Model (Grammar OFF)</string>
+    <string name="close">Close</string>
 </resources>

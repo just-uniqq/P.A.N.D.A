@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -36,6 +37,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -88,6 +90,15 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsState()
     val scrollState = rememberScrollState()
 
+    var showDroppedWords by remember { mutableStateOf(false) }
+
+    val hasSpeechLab = remember {
+        val intent = Intent("com.jaswanth.panda.ACTION_SPEECH_LAB").apply {
+            setPackage(context.packageName)
+        }
+        context.packageManager.resolveActivity(intent, 0) != null
+    }
+
     var hasAudioPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
@@ -117,9 +128,8 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Header
         Column(
@@ -151,50 +161,45 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                 ) {
                     Text(
                         text = stringResource(R.string.offline_badge),
-                        color = Color(0xFF2E7D32),
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF2E7D32)
                     )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
-                val a11yActive = uiState.isAccessibilityEnabled
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (a11yActive) Color(0xFFE8F5E9) else Color(0xFFFFF3E0))
+                        .background(if (uiState.isAccessibilityEnabled) Color(0xFFE3F2FD) else Color(0xFFFFEBEE))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = stringResource(
-                            if (a11yActive) R.string.accessibility_status_enabled
+                            if (uiState.isAccessibilityEnabled) R.string.accessibility_status_enabled
                             else R.string.accessibility_status_disabled
                         ),
-                        color = if (a11yActive) Color(0xFF2E7D32) else Color(0xFFE65100),
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (uiState.isAccessibilityEnabled) Color(0xFF1565C0) else Color(0xFFC62828)
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        // Center Mic Button Area
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+        // Big Mic Button & Listening State
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            if (!hasAudioPermission) {
-                Text(
-                    text = stringResource(R.string.permission_mic_required),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(16.dp)
-                )
-                Button(onClick = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) }) {
-                    Text(text = stringResource(R.string.grant_permission))
-                }
-            } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 val isListening = uiState.isListening
                 val buttonColor by animateColorAsState(
                     targetValue = if (isListening) Color(0xFFE53935) else MaterialTheme.colorScheme.primary,
@@ -210,7 +215,7 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(150.dp)
+                        .size(130.dp)
                         .scale(buttonScale)
                         .clip(CircleShape)
                         .background(buttonColor)
@@ -220,12 +225,12 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                 ) {
                     Text(
                         text = if (isListening) "■" else "🎤",
-                        fontSize = 50.sp,
+                        fontSize = 44.sp,
                         color = Color.White
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 val statusText = if (uiState.statusArgs.isNotEmpty()) {
                     stringResource(uiState.statusResId, *uiState.statusArgs.toTypedArray())
@@ -242,98 +247,215 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Bottom Results, Accessibility Onboarding & Info Cards
-        Column(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            // Heard speech card
-            if (uiState.heardText.isNotBlank()) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = stringResource(R.string.label_heard),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = uiState.heardText,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
-            // Accessibility Onboarding Card if not enabled
-            if (!uiState.isAccessibilityEnabled) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E1))
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = stringResource(R.string.onboarding_accessibility_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFB78103)
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.onboarding_accessibility_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF5D4037)
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = stringResource(R.string.onboarding_hyperos_restricted_title),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFFB78103)
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = stringResource(R.string.onboarding_hyperos_restricted_steps),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF5D4037)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        OutlinedButton(
-                            onClick = {
-                                context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                })
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(text = stringResource(R.string.open_accessibility_settings))
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
-            // Idle hints
+        // Heard speech card
+        if (uiState.heardText.isNotBlank()) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
-                Text(
-                    text = stringResource(R.string.label_idle_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(14.dp)
-                )
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        text = stringResource(R.string.label_heard),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = uiState.heardText,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        // Settings Card: Model Switch & Grammar Toggle
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Model selection
+                Text(
+                    text = stringResource(R.string.settings_speech_model),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val isUs = uiState.currentModel == "model-en-us"
+                    OutlinedButton(
+                        onClick = { viewModel.switchModel("model-en-us") },
+                        modifier = Modifier.weight(1f),
+                        colors = if (isUs) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.model_us_english),
+                            fontSize = 11.sp,
+                            fontWeight = if (isUs) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                    val isIn = uiState.currentModel == "model-en-in"
+                    OutlinedButton(
+                        onClick = { viewModel.switchModel("model-en-in") },
+                        modifier = Modifier.weight(1f),
+                        colors = if (isIn) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.model_indian_english),
+                            fontSize = 11.sp,
+                            fontWeight = if (isIn) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Grammar Toggle
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_grammar_toggle),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_grammar_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = uiState.isGrammarEnabled,
+                        onCheckedChange = { viewModel.setGrammarEnabled(it) }
+                    )
+                }
+
+                // Dropped words expandable info
+                if (uiState.droppedWords.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = stringResource(R.string.debug_dropped_words_summary, uiState.droppedWords.size) +
+                                if (showDroppedWords) " (tap to hide)" else " (tap to view)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable { showDroppedWords = !showDroppedWords }
+                    )
+                    AnimatedVisibility(visible = showDroppedWords) {
+                        Text(
+                            text = uiState.droppedWords.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .padding(top = 6.dp)
+                                .fillMaxWidth()
+                        )
+                    }
+                }
+
+                // Speech Lab Launcher (debug builds only)
+                if (hasSpeechLab) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Button(
+                        onClick = {
+                            context.startActivity(
+                                Intent("com.jaswanth.panda.ACTION_SPEECH_LAB").apply {
+                                    setPackage(context.packageName)
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = "Open Speech Lab (Debug 4s Benchmark)")
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Accessibility Onboarding Card if not enabled
+        if (!uiState.isAccessibilityEnabled) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E1))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.onboarding_accessibility_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFB78103)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_accessibility_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF5D4037)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_hyperos_restricted_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFB78103)
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_hyperos_restricted_steps),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF5D4037)
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    OutlinedButton(
+                        onClick = {
+                            context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            })
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.open_accessibility_settings))
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        // Idle hints
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+        ) {
+            Text(
+                text = stringResource(R.string.label_idle_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(14.dp)
+            )
         }
     }
 }
