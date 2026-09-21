@@ -21,5 +21,6 @@ sealed interface ParsedCommand {
     data object VolumeDown : ParsedCommand
     data class OpenApp(val appName: String) : ParsedCommand
     data class SetTimer(val seconds: Int) : ParsedCommand
+    data class ClearCache(val appName: String) : ParsedCommand
     data class Unknown(val rawText: String) : ParsedCommand
 }

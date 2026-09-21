@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "oem": "hyperos",
+  "recipes": {
+    "clear_cache": {
+      "package_name": "com.miui.securitycenter",
+      "timeout_ms": 20000,
+      "steps": [
+        {
+          "step_name": "open_storage",
+          "action": "CLICK",
+          "target_labels": ["Storage"],
+          "target_view_ids": ["android:id/title"],
+          "is_menu_trigger": false,
+          "timeout_ms": 6000,
+          "wait_after_ms": 1000
+        },
+        {
+          "step_name": "click_clear_data_menu",
+          "action": "CLICK",
+          "target_labels": ["Clear data"],
+          "target_view_ids": [
+            "com.miui.securitycenter:id/action_menu_item_child_text",
+            "com.miui.securitycenter:id/split_action_bar"
+          ],
+          "is_menu_trigger": true,
+          "timeout_ms": 6000,
+          "wait_after_ms": 1000
+        },
+        {
+          "step_name": "select_clear_cache",
+          "action": "CLICK",
+          "target_labels": ["Clear cache"],
+          "target_view_ids": ["android:id/text1"],
+          "is_menu_trigger": false,
+          "timeout_ms": 6000,
+          "wait_after_ms": 1000
+        },
+        {
+          "step_name": "confirm_clear_cache",
+          "action": "CLICK",
+          "target_labels": ["OK", "Confirm", "Clear"],
+          "target_view_ids": ["android:id/button1"],
+          "is_menu_trigger": false,
+          "timeout_ms": 6000,
+          "wait_after_ms": 800
+        }
+      ]
+    }
+  }
+}

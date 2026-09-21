@@ -81,6 +81,22 @@
           "start timer for {arg}"
         ]
       }
+    },
+    {
+      "id": "clear_cache",
+      "action": "CLEAR_CACHE",
+      "has_argument": true,
+      "argument_prefix": "clear cache",
+      "phrases": {
+        "en": [
+          "clear cache {arg}",
+          "clear {arg} cache",
+          "clear cache of {arg}",
+          "clear the cache of {arg}",
+          "clean cache {arg}",
+          "empty cache {arg}"
+        ]
+      }
     }
   ]
 }

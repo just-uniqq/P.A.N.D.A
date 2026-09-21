@@ -9,7 +9,7 @@
     <string name="mic_error">Engine Error: %1$s</string>
     <string name="label_heard">Heard:</string>
     <string name="label_action">Status:</string>
-    <string name="label_idle_hint">Try saying:\n• \"flashlight on\" or \"torch off\"\n• \"volume up\" or \"volume down\"\n• \"open youtube\" or \"open camera\"\n• \"set timer for 5 minutes\"</string>
+    <string name="label_idle_hint">Try saying:\n• \"clear cache chrome\" or \"clear cache youtube\"\n• \"flashlight on\" or \"torch off\"\n• \"volume up\" or \"volume down\"\n• \"open youtube\" or \"set timer for 5 minutes\"</string>
     <string name="status_flashlight_on">Flashlight turned ON</string>
     <string name="status_flashlight_off">Flashlight turned OFF</string>
     <string name="status_volume_up">Volume increased</string>
@@ -22,4 +22,25 @@
     <string name="permission_mic_required">Microphone permission is required for offline speech recognition</string>
     <string name="grant_permission">Grant Permission</string>
     <string name="offline_badge">100% Offline • Zero Network</string>
+
+    <!-- Accessibility Service Strings -->
+    <string name="accessibility_service_label">P.A.N.D.A Automation Service</string>
+    <string name="accessibility_service_description">Enables P.A.N.D.A to navigate offline system settings and automate repetitive actions such as clearing application cache completely on-device without internet access.</string>
+
+    <!-- Onboarding & Permissions UI -->
+    <string name="onboarding_accessibility_title">Accessibility Permission Needed</string>
+    <string name="onboarding_accessibility_desc">P.A.N.D.A needs accessibility access to navigate to App Info and tap \"Clear cache\" for you. No screen content is ever saved or sent anywhere.</string>
+    <string name="onboarding_hyperos_restricted_title">HyperOS Restricted Setting</string>
+    <string name="onboarding_hyperos_restricted_steps">HyperOS blocks sideloaded apps from enabling accessibility by default. To unlock:\n1. Long press P.A.N.D.A app icon -> App info\n2. Tap the 3 dots (⋮) in the top-right corner\n3. Tap \"Allow restricted settings\" and enter PIN\n4. Come back here and tap \"Open Accessibility Settings\"</string>
+    <string name="open_accessibility_settings">Open Accessibility Settings</string>
+    <string name="accessibility_status_enabled">Accessibility Service: Active</string>
+    <string name="accessibility_status_disabled">Accessibility Service: Disabled</string>
+
+    <!-- Cache Clearing Status Strings -->
+    <string name="status_clearing_cache">Clearing cache for %1$s...</string>
+    <string name="status_cache_cleared">Cache cleared for %1$s</string>
+    <string name="status_cache_clear_failed">Failed to clear cache for %1$s</string>
+    <string name="status_accessibility_not_enabled">Enable Accessibility Service in Settings first</string>
+    <string name="status_cache_timeout">Timed out navigating settings for %1$s</string>
+    <string name="status_cache_blocked_by_safety">Blocked by safety deny-list</string>
 </resources>

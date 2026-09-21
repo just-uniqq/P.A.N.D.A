@@ -22,7 +22,8 @@ data class MainUiState(
     val statusResId: Int = R.string.mic_tap_to_listen,
     val statusArgs: List<Any> = emptyList(),
     val isListening: Boolean = false,
-    val isReady: Boolean = false
+    val isReady: Boolean = false,
+    val isAccessibilityEnabled: Boolean = false
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -38,6 +39,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         initializeEngine()
         observeSpeechState()
+        refreshAccessibilityStatus()
     }
 
     fun initializeEngine() {
@@ -102,12 +104,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun refreshAccessibilityStatus() {
+        val enabled = com.jaswanth.panda.accessibility.PandaAccessibilityService.isEnabled(getApplication())
+        _uiState.value = _uiState.value.copy(isAccessibilityEnabled = enabled)
+    }
+
     private fun handleHeardSpeech(text: String) {
+        executeCommandText(text)
+    }
+
+    fun executeCommandText(text: String) {
         if (text.isBlank()) return
         val command = commandParser.parse(text)
-        val result = commandExecutor.execute(command)
+        val result = commandExecutor.execute(command) { asyncResult ->
+            _uiState.value = _uiState.value.copy(
+                statusResId = asyncResult.messageResId,
+                statusArgs = asyncResult.formatArgs
+            )
+        }
 
         _uiState.value = _uiState.value.copy(
+            heardText = text,
             statusResId = result.messageResId,
             statusArgs = result.formatArgs,
             isListening = false

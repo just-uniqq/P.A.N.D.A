@@ -59,6 +59,14 @@ class CommandParserTest {
               "phrases": {
                 "en": ["set timer for {arg}", "timer {arg}"]
               }
+            },
+            {
+              "id": "clear_cache",
+              "action": "CLEAR_CACHE",
+              "has_argument": true,
+              "phrases": {
+                "en": ["clear cache {arg}", "clear {arg} cache", "clear cache of {arg}"]
+              }
             }
           ]
         }
@@ -103,6 +111,21 @@ class CommandParserTest {
         val resultSec = parser.parse("timer 45 seconds")
         assertTrue(resultSec is ParsedCommand.SetTimer)
         assertEquals(45, (resultSec as ParsedCommand.SetTimer).seconds)
+    }
+
+    @Test
+    fun testClearCacheCommand() {
+        val result1 = parser.parse("clear cache chrome")
+        assertTrue(result1 is ParsedCommand.ClearCache)
+        assertEquals("chrome", (result1 as ParsedCommand.ClearCache).appName)
+
+        val result2 = parser.parse("clear youtube cache")
+        assertTrue(result2 is ParsedCommand.ClearCache)
+        assertEquals("youtube", (result2 as ParsedCommand.ClearCache).appName)
+
+        val result3 = parser.parse("clear cache of instagram")
+        assertTrue(result3 is ParsedCommand.ClearCache)
+        assertEquals("instagram", (result3 as ParsedCommand.ClearCache).appName)
     }
 
     @Test

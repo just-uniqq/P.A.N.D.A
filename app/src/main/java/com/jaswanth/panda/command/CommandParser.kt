@@ -99,6 +99,13 @@ class CommandParser {
             val seconds = parseTimerSeconds(clean)
             if (seconds > 0) return ParsedCommand.SetTimer(seconds)
         }
+        if (clean.startsWith("clear cache ")) {
+            val app = clean.removePrefix("clear cache ").removePrefix("of ").trim()
+            if (app.isNotBlank()) return ParsedCommand.ClearCache(app)
+        } else if (clean.startsWith("clear ") && clean.endsWith(" cache")) {
+            val app = clean.removePrefix("clear ").removeSuffix(" cache").trim()
+            if (app.isNotBlank()) return ParsedCommand.ClearCache(app)
+        }
 
         return ParsedCommand.Unknown(text)
     }
@@ -110,6 +117,7 @@ class CommandParser {
             "VOLUME_UP" -> ParsedCommand.VolumeUp
             "VOLUME_DOWN" -> ParsedCommand.VolumeDown
             "OPEN_APP" -> if (!arg.isNullOrBlank()) ParsedCommand.OpenApp(arg) else ParsedCommand.Unknown(raw)
+            "CLEAR_CACHE" -> if (!arg.isNullOrBlank()) ParsedCommand.ClearCache(arg) else ParsedCommand.Unknown(raw)
             "SET_TIMER" -> {
                 val seconds = arg?.let { parseTimerSeconds(it) } ?: parseTimerSeconds(raw)
                 if (seconds > 0) ParsedCommand.SetTimer(seconds) else ParsedCommand.Unknown(raw)

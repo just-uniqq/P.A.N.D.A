@@ -5,8 +5,12 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.net.Uri
 import android.provider.AlarmClock
+import android.provider.Settings
 import com.jaswanth.panda.R
+import com.jaswanth.panda.accessibility.PandaAccessibilityService
+import com.jaswanth.panda.accessibility.RecipeLoader
 import com.jaswanth.panda.feedback.FeedbackManager
 
 sealed class ExecutionResult(
@@ -22,6 +26,9 @@ sealed class ExecutionResult(
     data class AppNotFound(val appName: String) : ExecutionResult(false, R.string.status_app_not_found, listOf(appName))
     data class TimerSet(val seconds: Int) : ExecutionResult(true, R.string.status_timer_set, listOf(seconds))
     data object TimerInvalid : ExecutionResult(false, R.string.status_timer_invalid)
+    data class CacheClearing(val appName: String) : ExecutionResult(true, R.string.status_clearing_cache, listOf(appName))
+    data class CacheCleared(val appName: String) : ExecutionResult(true, R.string.status_cache_cleared, listOf(appName))
+    data class CacheClearFailed(val appName: String) : ExecutionResult(false, R.string.status_cache_clear_failed, listOf(appName))
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
 }
 
@@ -32,7 +39,10 @@ class CommandExecutor(
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
-    fun execute(command: ParsedCommand): ExecutionResult {
+    fun execute(
+        command: ParsedCommand,
+        onAsyncResult: ((ExecutionResult) -> Unit)? = null
+    ): ExecutionResult {
         val result = when (command) {
             is ParsedCommand.FlashlightOn -> setTorch(true)
             is ParsedCommand.FlashlightOff -> setTorch(false)
@@ -40,13 +50,16 @@ class CommandExecutor(
             is ParsedCommand.VolumeDown -> adjustVolume(AudioManager.ADJUST_LOWER)
             is ParsedCommand.OpenApp -> openApp(command.appName)
             is ParsedCommand.SetTimer -> setTimer(command.seconds)
+            is ParsedCommand.ClearCache -> clearCache(command.appName, onAsyncResult)
             is ParsedCommand.Unknown -> ExecutionResult.Failure(R.string.status_unknown_command)
         }
 
-        if (result.isSuccess) {
-            feedbackManager.playSuccess()
-        } else {
-            feedbackManager.playFailure()
+        if (command !is ParsedCommand.ClearCache) {
+            if (result.isSuccess) {
+                feedbackManager.playSuccess()
+            } else {
+                feedbackManager.playFailure()
+            }
         }
         return result
     }
@@ -116,5 +129,75 @@ class CommandExecutor(
         } catch (_: Exception) {
             ExecutionResult.Failure(R.string.status_timer_invalid)
         }
+    }
+
+    private fun clearCache(
+        appName: String,
+        onAsyncResult: ((ExecutionResult) -> Unit)?
+    ): ExecutionResult {
+        val pm = context.packageManager
+        val queryIntent = Intent(Intent.ACTION_MAIN, null).apply {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+        }
+        val resolveInfos = pm.queryIntentActivities(queryIntent, PackageManager.MATCH_ALL)
+        val targetName = appName.lowercase().trim()
+
+        val matchedApp = resolveInfos.firstOrNull {
+            it.loadLabel(pm).toString().lowercase().contains(targetName)
+        } ?: resolveInfos.firstOrNull {
+            it.activityInfo.packageName.lowercase().contains(targetName)
+        }
+
+        val targetPackage: String?
+        val appLabel: String?
+
+        if (matchedApp != null) {
+            targetPackage = matchedApp.activityInfo.packageName
+            appLabel = matchedApp.loadLabel(pm).toString()
+        } else {
+            val installed = pm.getInstalledPackages(PackageManager.MATCH_ALL)
+            val pkg = installed.firstOrNull {
+                it.packageName.lowercase().contains(targetName) ||
+                it.applicationInfo.loadLabel(pm).toString().lowercase().contains(targetName)
+            }
+            targetPackage = pkg?.packageName
+            appLabel = pkg?.applicationInfo?.loadLabel(pm)?.toString()
+        }
+
+        if (targetPackage == null || appLabel == null) {
+            feedbackManager.playFailure()
+            return ExecutionResult.AppNotFound(appName)
+        }
+
+        if (!PandaAccessibilityService.isEnabled(context)) {
+            feedbackManager.playFailure()
+            return ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+        }
+
+        val recipe = RecipeLoader.loadRecipe(context, "clear_cache", "hyperos")
+        if (recipe == null) {
+            feedbackManager.playFailure()
+            return ExecutionResult.Failure(R.string.status_cache_clear_failed)
+        }
+
+        // Open target app details in Settings
+        val settingsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.parse("package:$targetPackage")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(settingsIntent)
+
+        // Dispatch to accessibility service
+        PandaAccessibilityService.executeRecipe(recipe) { success, _ ->
+            if (success) {
+                feedbackManager.playSuccess()
+                onAsyncResult?.invoke(ExecutionResult.CacheCleared(appLabel))
+            } else {
+                feedbackManager.playFailure()
+                onAsyncResult?.invoke(ExecutionResult.CacheClearFailed(appLabel))
+            }
+        }
+
+        return ExecutionResult.CacheClearing(appLabel)
     }
 }
