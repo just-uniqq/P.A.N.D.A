@@ -81,4 +81,17 @@
     <string name="lang_te">तेलुगु (Tenglish)</string>
     <string name="lang_hi">हिंदी (Hindi)</string>
     <string name="model_hindi">हिंदी (small-hi-0.22)</string>
+
+    <string name="privacy_title">गोपनीयता और पारदर्शिता</string>
+    <string name="privacy_desc">100% ऑफ़लाइन, शून्य नेटवर्क अनुमतियाँ, शून्य टेलीमेट्री</string>
+    <string name="privacy_btn_open">गोपनीयता ऑडिट और डेटा स्टोरेज देखें</string>
+    <string name="privacy_perms_title">उपयोग की जा रही अनुमतियाँ और उद्देश्य</string>
+    <string name="privacy_storage_title">डिवाइस पर क्या संग्रहीत है</string>
+    <string name="privacy_audit_title">कमांड निष्पादन ऑडिट लॉग</string>
+    <string name="privacy_audit_empty">अभी तक कोई कमांड निष्पादित नहीं की गई।</string>
+    <string name="privacy_audit_hint">लॉग में केवल टाइमस्टैम्प और एक्शन होता है। ऑडियो या आवाज़ कभी रिकॉर्ड नहीं होती।</string>
+    <string name="privacy_pause_logging">ऑडिट लॉगिंग रोकें</string>
+    <string name="privacy_pause_desc">स्थानीय स्टोरेज में निष्पादन घटनाओं को रिकॉर्ड करना अक्षम करता है</string>
+    <string name="privacy_clear_all">सभी ऑडिट लॉग हटाएं</string>
+    <string name="privacy_cleared_toast">सभी स्थानीय ऑडिट लॉग हटा दिए गए।</string>
 </resources>

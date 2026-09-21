@@ -29,7 +29,9 @@ data class MainUiState(
     val isGrammarEnabled: Boolean = true,
     val droppedWords: List<String> = emptyList(),
     val isWakeWordEnabled: Boolean = false,
-    val selectedLanguage: String = "en"
+    val selectedLanguage: String = "en",
+    val isLoggingPaused: Boolean = false,
+    val activityLogs: List<com.jaswanth.panda.privacy.ActivityLogEntry> = emptyList()
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -42,12 +44,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val commandParser = CommandParser(application)
     private val feedbackManager = FeedbackManager(application)
     private val commandExecutor = CommandExecutor(application, feedbackManager)
+    val privacyManager = com.jaswanth.panda.privacy.PrivacyManager(application)
 
     private val _uiState = MutableStateFlow(
         MainUiState(
             currentModel = initialModel,
             selectedLanguage = initialLang,
-            isWakeWordEnabled = savedWakeWord
+            isWakeWordEnabled = savedWakeWord,
+            isLoggingPaused = privacyManager.isPaused,
+            activityLogs = privacyManager.getActivityLogs()
         )
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
@@ -58,6 +63,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         observeEngineProperties()
         observeWakeWordService()
         refreshAccessibilityStatus()
+        refreshPrivacyLogs()
     }
 
     fun initializeEngine() {
@@ -207,6 +213,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (text.isBlank()) return
         val currentLang = _uiState.value.selectedLanguage
         val command = commandParser.parse(text, language = currentLang)
+        
+        // Audit logging: strictly sanitized action + target, ZERO raw audio/speech transcripts
+        val actionName = command.javaClass.simpleName
+        val details = when (command) {
+            is com.jaswanth.panda.command.ParsedCommand.OpenApp -> "app=${command.appName}"
+            is com.jaswanth.panda.command.ParsedCommand.ClearCache -> "app=${command.appName}"
+            is com.jaswanth.panda.command.ParsedCommand.SetTimer -> "seconds=${command.seconds}"
+            is com.jaswanth.panda.command.ParsedCommand.FlashlightOn -> "state=ON"
+            is com.jaswanth.panda.command.ParsedCommand.FlashlightOff -> "state=OFF"
+            is com.jaswanth.panda.command.ParsedCommand.VolumeUp -> "delta=+1"
+            is com.jaswanth.panda.command.ParsedCommand.VolumeDown -> "delta=-1"
+            is com.jaswanth.panda.command.ParsedCommand.Unknown -> "unrecognized"
+        }
+        privacyManager.logCommandExecution(actionName, details)
+        refreshPrivacyLogs()
+
         val result = commandExecutor.execute(command) { asyncResult ->
             _uiState.value = _uiState.value.copy(
                 statusResId = asyncResult.messageResId,
@@ -219,6 +241,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             statusResId = result.messageResId,
             statusArgs = result.formatArgs,
             isListening = false
+        )
+    }
+
+    fun toggleLoggingPaused(paused: Boolean) {
+        privacyManager.isPaused = paused
+        _uiState.value = _uiState.value.copy(isLoggingPaused = paused)
+    }
+
+    fun clearAllLogs() {
+        privacyManager.clearAllLogs()
+        refreshPrivacyLogs()
+    }
+
+    fun refreshPrivacyLogs() {
+        _uiState.value = _uiState.value.copy(
+            isLoggingPaused = privacyManager.isPaused,
+            activityLogs = privacyManager.getActivityLogs()
         )
     }
 

@@ -572,6 +572,162 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // Stage D: Privacy & Transparency Screen Card
+        var showPrivacyAudit by remember { mutableStateOf(false) }
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9))
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.privacy_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2E7D32)
+                        )
+                        Text(
+                            text = stringResource(R.string.privacy_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF1B5E20)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = { showPrivacyAudit = !showPrivacyAudit },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (showPrivacyAudit) stringResource(R.string.close) else stringResource(R.string.privacy_btn_open),
+                        fontSize = 11.sp
+                    )
+                }
+
+                AnimatedVisibility(visible = showPrivacyAudit) {
+                    Column(modifier = Modifier.padding(top = 12.dp)) {
+                        // Permissions in use
+                        Text(
+                            text = stringResource(R.string.privacy_perms_title),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2E7D32)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        for (perm in viewModel.privacyManager.getDeclaredPermissions()) {
+                            Text(
+                                text = "• ${perm.title}: ${perm.purpose}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 2.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        // What is stored
+                        Text(
+                            text = stringResource(R.string.privacy_storage_title),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2E7D32)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        for (storage in viewModel.privacyManager.getStoredDataDescription()) {
+                            Text(
+                                text = "• ${storage.first}: ${storage.second}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 2.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        // Audit log controls
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.privacy_pause_logging),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = stringResource(R.string.privacy_pause_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = uiState.isLoggingPaused,
+                                onCheckedChange = { viewModel.toggleLoggingPaused(it) }
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        // Activity Log Entries
+                        Text(
+                            text = stringResource(R.string.privacy_audit_title) + " (${uiState.activityLogs.size})",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2E7D32)
+                        )
+                        Text(
+                            text = stringResource(R.string.privacy_audit_hint),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFF558B2F)
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        if (uiState.activityLogs.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.privacy_audit_empty),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(Color.White.copy(alpha = 0.7f), RoundedCornerShape(8.dp))
+                                    .padding(8.dp)
+                            ) {
+                                for (entry in uiState.activityLogs.take(15)) {
+                                    Text(
+                                        text = "${entry.timestamp} | ${entry.actionName} (${entry.details})",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Button(
+                                onClick = { viewModel.clearAllLogs() },
+                                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(text = stringResource(R.string.privacy_clear_all))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         // Accessibility Onboarding Card if not enabled
         if (!uiState.isAccessibilityEnabled) {
             Card(

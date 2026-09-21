@@ -81,4 +81,17 @@
     <string name="lang_te">తెలుగు (Tenglish)</string>
     <string name="lang_hi">హిందీ (Hindi)</string>
     <string name="model_hindi">హిందీ (small-hi-0.22)</string>
+
+    <string name="privacy_title">గోప్యత మరియు పారదర్శకత</string>
+    <string name="privacy_desc">100% ఆఫ్‌లైన్, ఇంటర్నెట్ అనుమతులు లేవు, ఎటువంటి ట్రాకింగ్ లేదు</string>
+    <string name="privacy_btn_open">గోప్యతా ఆడిట్ మరియు డేటా నిల్వ చూడండి</string>
+    <string name="privacy_perms_title">ఉపయోగిస్తున్న అనుమతులు &amp; కారణాలు</string>
+    <string name="privacy_storage_title">డివైస్‌లో భద్రపరిచే సమాచారం</string>
+    <string name="privacy_audit_title">కమాండ్ ఆడిట్ లాగ్</string>
+    <string name="privacy_audit_empty">ఇంతవరకు ఏ కమాండ్‌లు అమలు చేయబడలేదు.</string>
+    <string name="privacy_audit_hint">లాగ్‌లలో సమయం మరియు చర్య మాత్రమే ఉంటాయి. ఆడియో లేదా వాయిస్ రికార్డ్ చేయబడవు.</string>
+    <string name="privacy_pause_logging">ఆడిట్ లాగింగ్ తాత్కాలికంగా ఆపు</string>
+    <string name="privacy_pause_desc">చర్యలను లోకల్ స్టోరేజ్‌లో రికార్డ్ చేయడం నిలిపివేస్తుంది</string>
+    <string name="privacy_clear_all">అన్ని ఆడిట్ లాగ్‌లను తొలగించు</string>
+    <string name="privacy_cleared_toast">అన్ని ఆడిట్ లాగ్‌లు తొలగించబడ్డాయి.</string>
 </resources>

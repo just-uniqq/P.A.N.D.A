@@ -87,4 +87,18 @@
     <string name="lang_te">Telugu (Tenglish)</string>
     <string name="lang_hi">Hindi</string>
     <string name="model_hindi">Hindi (small-hi-0.22)</string>
+
+    <!-- Stage D: Privacy Screen & Transparency Strings -->
+    <string name="privacy_title">Privacy &amp; Transparency</string>
+    <string name="privacy_desc">100% offline, zero network permissions, zero telemetry</string>
+    <string name="privacy_btn_open">View Privacy Audit &amp; Data Storage</string>
+    <string name="privacy_perms_title">Permissions In Use &amp; Purpose</string>
+    <string name="privacy_storage_title">What Is Stored On-Device</string>
+    <string name="privacy_audit_title">Command Execution Audit Log</string>
+    <string name="privacy_audit_empty">No commands executed yet.</string>
+    <string name="privacy_audit_hint">Logs contain timestamp and action ID only. Audio and speech text are NEVER recorded.</string>
+    <string name="privacy_pause_logging">Pause Audit Logging</string>
+    <string name="privacy_pause_desc">Disables recording execution events to local storage</string>
+    <string name="privacy_clear_all">Delete All Audit Logs</string>
+    <string name="privacy_cleared_toast">All local audit logs deleted.</string>
 </resources>
