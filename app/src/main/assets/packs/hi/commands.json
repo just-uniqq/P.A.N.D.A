@@ -1,0 +1,89 @@
+{
+  "language": "hi",
+  "name": "Hindi",
+  "commands": [
+    {
+      "id": "flashlight_on",
+      "action": "FLASHLIGHT_ON",
+      "phrases": [
+        "torch on karo",
+        "flashlight on karo",
+        "torch jalao",
+        "light jalao",
+        "torch on",
+        "flashlight on"
+      ]
+    },
+    {
+      "id": "flashlight_off",
+      "action": "FLASHLIGHT_OFF",
+      "phrases": [
+        "torch band karo",
+        "flashlight band karo",
+        "torch bujhao",
+        "light band karo",
+        "torch off",
+        "flashlight off"
+      ]
+    },
+    {
+      "id": "volume_up",
+      "action": "VOLUME_UP",
+      "phrases": [
+        "volume badhao",
+        "sound badhao",
+        "aawaz badhao",
+        "awaz badhao",
+        "volume up karo"
+      ]
+    },
+    {
+      "id": "volume_down",
+      "action": "VOLUME_DOWN",
+      "phrases": [
+        "volume kam karo",
+        "sound kam karo",
+        "aawaz kam karo",
+        "awaz kam karo",
+        "volume down karo"
+      ]
+    },
+    {
+      "id": "open_app",
+      "action": "OPEN_APP",
+      "has_argument": true,
+      "argument_prefix": "open",
+      "phrases": [
+        "{arg} kholo",
+        "{arg} open karo",
+        "{arg} chalao",
+        "kholo {arg}",
+        "open {arg}"
+      ]
+    },
+    {
+      "id": "set_timer",
+      "action": "SET_TIMER",
+      "has_argument": true,
+      "argument_prefix": "timer",
+      "phrases": [
+        "{arg} timer lagao",
+        "timer lagao {arg}",
+        "{arg} alarm lagao",
+        "alarm lagao {arg}"
+      ]
+    },
+    {
+      "id": "clear_cache",
+      "action": "CLEAR_CACHE",
+      "has_argument": true,
+      "argument_prefix": "clear cache",
+      "phrases": [
+        "{arg} cache clear karo",
+        "{arg} cache saaf karo",
+        "cache clear karo {arg}",
+        "clear cache {arg}"
+      ]
+    }
+  ]
+}

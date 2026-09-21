@@ -297,6 +297,57 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
+                // Language selection
+                Text(
+                    text = stringResource(R.string.language_selection_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    val isEn = uiState.selectedLanguage == "en"
+                    OutlinedButton(
+                        onClick = { viewModel.setLanguage("en") },
+                        modifier = Modifier.weight(1f),
+                        colors = if (isEn) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.lang_en),
+                            fontSize = 10.sp,
+                            fontWeight = if (isEn) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                    val isTe = uiState.selectedLanguage == "te-tenglish"
+                    OutlinedButton(
+                        onClick = { viewModel.setLanguage("te-tenglish") },
+                        modifier = Modifier.weight(1.2f),
+                        colors = if (isTe) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.lang_te),
+                            fontSize = 10.sp,
+                            fontWeight = if (isTe) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                    val isHi = uiState.selectedLanguage == "hi"
+                    OutlinedButton(
+                        onClick = { viewModel.setLanguage("hi") },
+                        modifier = Modifier.weight(1f),
+                        colors = if (isHi) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.lang_hi),
+                            fontSize = 10.sp,
+                            fontWeight = if (isHi) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
                 // Model selection
                 Text(
                     text = stringResource(R.string.settings_speech_model),
@@ -306,7 +357,7 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     val isUs = uiState.currentModel == "model-en-us"
                     OutlinedButton(
@@ -316,7 +367,7 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                     ) {
                         Text(
                             text = stringResource(R.string.model_us_english),
-                            fontSize = 11.sp,
+                            fontSize = 10.sp,
                             fontWeight = if (isUs) FontWeight.Bold else FontWeight.Normal
                         )
                     }
@@ -328,8 +379,20 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                     ) {
                         Text(
                             text = stringResource(R.string.model_indian_english),
-                            fontSize = 11.sp,
+                            fontSize = 10.sp,
                             fontWeight = if (isIn) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                    val isHiMod = uiState.currentModel == "model-hi"
+                    OutlinedButton(
+                        onClick = { viewModel.switchModel("model-hi") },
+                        modifier = Modifier.weight(1f),
+                        colors = if (isHiMod) androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.model_hindi),
+                            fontSize = 10.sp,
+                            fontWeight = if (isHiMod) FontWeight.Bold else FontWeight.Normal
                         )
                     }
                 }

@@ -28,13 +28,15 @@ data class MainUiState(
     val currentModel: String = "model-en-us",
     val isGrammarEnabled: Boolean = true,
     val droppedWords: List<String> = emptyList(),
-    val isWakeWordEnabled: Boolean = false
+    val isWakeWordEnabled: Boolean = false,
+    val selectedLanguage: String = "en"
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs = application.getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
     private val initialModel = prefs.getString("speech_model", "model-en-us") ?: "model-en-us"
+    private val initialLang = prefs.getString("command_language", "en") ?: "en"
     private val savedWakeWord = prefs.getBoolean("wake_word_enabled", false)
     private val speechEngine: SpeechEngine = VoskSpeechEngine(application, initialModel)
     private val commandParser = CommandParser(application)
@@ -44,6 +46,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(
         MainUiState(
             currentModel = initialModel,
+            selectedLanguage = initialLang,
             isWakeWordEnabled = savedWakeWord
         )
     )
@@ -195,9 +198,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         executeCommandText(text)
     }
 
+    fun setLanguage(languageId: String) {
+        prefs.edit().putString("command_language", languageId).apply()
+        _uiState.value = _uiState.value.copy(selectedLanguage = languageId)
+    }
+
     fun executeCommandText(text: String) {
         if (text.isBlank()) return
-        val command = commandParser.parse(text)
+        val currentLang = _uiState.value.selectedLanguage
+        val command = commandParser.parse(text, language = currentLang)
         val result = commandExecutor.execute(command) { asyncResult ->
             _uiState.value = _uiState.value.copy(
                 statusResId = asyncResult.messageResId,

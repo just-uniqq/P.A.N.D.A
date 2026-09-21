@@ -80,4 +80,11 @@
     <string name="btn_open_autostart">Open Autostart Settings</string>
     <string name="btn_open_battery_saver">Open Battery Saver Settings</string>
     <string name="permission_notification_required">Notification permission is required for the foreground wake word listener</string>
+
+    <!-- Stage C: Language & Cultural Pack Strings -->
+    <string name="language_selection_title">Command Language Pack</string>
+    <string name="lang_en">English</string>
+    <string name="lang_te">Telugu (Tenglish)</string>
+    <string name="lang_hi">Hindi</string>
+    <string name="model_hindi">Hindi (small-hi-0.22)</string>
 </resources>

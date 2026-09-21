@@ -1,0 +1,88 @@
+{
+  "language": "en",
+  "name": "English",
+  "commands": [
+    {
+      "id": "flashlight_on",
+      "action": "FLASHLIGHT_ON",
+      "phrases": [
+        "flashlight on",
+        "turn on flashlight",
+        "turn on torch",
+        "torch on",
+        "enable flashlight",
+        "switch on flashlight"
+      ]
+    },
+    {
+      "id": "flashlight_off",
+      "action": "FLASHLIGHT_OFF",
+      "phrases": [
+        "flashlight off",
+        "turn off flashlight",
+        "turn off torch",
+        "torch off",
+        "disable flashlight",
+        "switch off flashlight"
+      ]
+    },
+    {
+      "id": "volume_up",
+      "action": "VOLUME_UP",
+      "phrases": [
+        "volume up",
+        "increase volume",
+        "turn up volume",
+        "louder",
+        "raise volume"
+      ]
+    },
+    {
+      "id": "volume_down",
+      "action": "VOLUME_DOWN",
+      "phrases": [
+        "volume down",
+        "decrease volume",
+        "turn down volume",
+        "quieter",
+        "lower volume"
+      ]
+    },
+    {
+      "id": "open_app",
+      "action": "OPEN_APP",
+      "has_argument": true,
+      "argument_prefix": "open",
+      "phrases": [
+        "open {arg}",
+        "launch {arg}",
+        "start {arg}"
+      ]
+    },
+    {
+      "id": "set_timer",
+      "action": "SET_TIMER",
+      "has_argument": true,
+      "argument_prefix": "timer",
+      "phrases": [
+        "set timer for {arg}",
+        "timer {arg}",
+        "start timer for {arg}"
+      ]
+    },
+    {
+      "id": "clear_cache",
+      "action": "CLEAR_CACHE",
+      "has_argument": true,
+      "argument_prefix": "clear cache",
+      "phrases": [
+        "clear cache {arg}",
+        "clear {arg} cache",
+        "clear cache of {arg}",
+        "clear the cache of {arg}",
+        "clean cache {arg}",
+        "empty cache {arg}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "language": "te-tenglish",
+  "name": "Telugu (Tenglish)",
+  "commands": [
+    {
+      "id": "flashlight_on",
+      "action": "FLASHLIGHT_ON",
+      "phrases": [
+        "torch on chey",
+        "torch on cheyyi",
+        "flashlight on chey",
+        "light on chey",
+        "torch on",
+        "light pettu",
+        "torch pettu"
+      ]
+    },
+    {
+      "id": "flashlight_off",
+      "action": "FLASHLIGHT_OFF",
+      "phrases": [
+        "torch off chey",
+        "torch off cheyyi",
+        "flashlight off chey",
+        "light aapey",
+        "torch aapey",
+        "light bundh chey",
+        "torch bandh chey"
+      ]
+    },
+    {
+      "id": "volume_up",
+      "action": "VOLUME_UP",
+      "phrases": [
+        "volume penchu",
+        "sound penchu",
+        "volume ekkuva chey",
+        "sound ekkuva chey",
+        "volume raise chey"
+      ]
+    },
+    {
+      "id": "volume_down",
+      "action": "VOLUME_DOWN",
+      "phrases": [
+        "volume tagginchu",
+        "sound tagginchu",
+        "volume thakkuva chey",
+        "sound thakkuva chey",
+        "volume thagginchu"
+      ]
+    },
+    {
+      "id": "open_app",
+      "action": "OPEN_APP",
+      "has_argument": true,
+      "argument_prefix": "open",
+      "phrases": [
+        "{arg} open chey",
+        "{arg} open cheyyi",
+        "{arg} start chey",
+        "open chey {arg}",
+        "open {arg}"
+      ]
+    },
+    {
+      "id": "set_timer",
+      "action": "SET_TIMER",
+      "has_argument": true,
+      "argument_prefix": "timer",
+      "phrases": [
+        "{arg} timer pettu",
+        "timer pettu {arg}",
+        "alarm pettu {arg}",
+        "{arg} alarm pettu",
+        "timer {arg}"
+      ]
+    },
+    {
+      "id": "clear_cache",
+      "action": "CLEAR_CACHE",
+      "has_argument": true,
+      "argument_prefix": "clear cache",
+      "phrases": [
+        "{arg} cache clear chey",
+        "cache clear chey {arg}",
+        "{arg} cache clean chey",
+        "clear cache {arg}"
+      ]
+    }
+  ]
+}

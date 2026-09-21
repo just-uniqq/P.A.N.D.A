@@ -1,7 +1,14 @@
 # Limitations
 
-## Offline Speech Recognition
-- **Model Language**: Currently bundled with `vosk-model-small-en-us-0.15` (English only, ~40MB). Telugu offline Vosk model availability and real-time factor on Dimensity 8400-Ultra is unverified and pending evaluation.
+## Offline Speech Recognition & Multilingual Scope
+- **Bundled Speech Models**: 
+  - `vosk-model-small-en-us-0.15` (US English, ~40MB)
+  - `vosk-model-small-en-in-0.4` (Indian English, ~36MB)
+  - `vosk-model-small-hi-0.22` (Hindi, ~42MB)
+- **Telugu Speech Model & Tenglish Scope**:
+  - `vosk-model-small-te-0.42` exists on AlphaCephei (58MB). However, P.A.N.D.A does **NOT** claim native Telugu speech recognition because an on-device native script acoustic pipeline has not been comprehensively evaluated on this hardware target.
+  - Instead, **Tenglish** (Telugu spoken in Romanized phrases, e.g. "torch on chey", "volume penchu", "youtube open chey", "alarm pettu") is handled using the English acoustic models combined with dynamic vocabulary grammar and Double Metaphone phonetic key matching.
+  - Limitation: Words with retroflex consonants or nuanced regional inflections may occasionally misrecognize under heavy background noise if acoustic distance to nearest English phoneme is too wide.
 - **Latency & Audio Performance**: Vosk initialization and inference latency numbers on physical POCO X7 Pro hardware under battery saver / thermal throttling conditions are unverified estimates.
 
 ## Platform & OEM Behavior (Xiaomi HyperOS / Android 14+)

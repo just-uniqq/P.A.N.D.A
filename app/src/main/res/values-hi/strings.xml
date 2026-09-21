@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">P.A.N.D.A</string>
+    <string name="app_subtitle">पर्सनल असिस्टेंट और डिजिटल ऑटोमेशन</string>
+    <string name="mic_tap_to_listen">बोलने के लिए टैप करें</string>
+    <string name="mic_listening">सुन रहा हूँ...</string>
+    <string name="mic_initializing">वॉइस इंजन शुरू हो रहा है...</string>
+    <string name="mic_ready">ऑफ़लाइन वॉइस तैयार है</string>
+    <string name="mic_error">इंजन त्रुटि: %1$s</string>
+    <string name="label_heard">सुना:</string>
+    <string name="label_action">स्थिति:</string>
+    <string name="label_idle_hint">बोलकर प्रयास करें:\n• \"youtube open karo\" या \"torch on karo\"\n• \"volume badhao\" या \"volume kam karo\"\n• \"clear cache chrome\" या \"5 minute timer lagao\"</string>
+    <string name="status_flashlight_on">फ़्लैशलाइट चालू की गई</string>
+    <string name="status_flashlight_off">फ़्लैशलाइट बंद की गई</string>
+    <string name="status_volume_up">आवाज़ बढ़ाई गई</string>
+    <string name="status_volume_down">आवाज़ कम की गई</string>
+    <string name="status_app_opened">%1$s खोल रहे हैं</string>
+    <string name="status_app_not_found">ऐप नहीं मिला: %1$s</string>
+    <string name="status_timer_set">%1$d सेकंड का टाइमर सेट किया गया</string>
+    <string name="status_timer_invalid">टाइमर का समय अमान्य है</string>
+    <string name="status_unknown_command">अज्ञात कमांड</string>
+    <string name="permission_mic_required">ऑफ़लाइन वॉइस पहचान के लिए माइक्रोफ़ोन की अनुमति आवश्यक है</string>
+    <string name="grant_permission">अनुमति दें</string>
+    <string name="offline_badge">100% ऑफ़लाइन • इंटरनेट की आवश्यकता नहीं</string>
+
+    <string name="accessibility_service_label">P.A.N.D.A ऑटोमेशन सेवा</string>
+    <string name="accessibility_service_description">P.A.N.D.A को बिना इंटरनेट के सिस्टम सेटिंग्स नेविगेट करने और ऐप कैश साफ़ करने में सक्षम बनाता है।</string>
+
+    <string name="onboarding_accessibility_title">एक्सेसिबिलिटी अनुमति आवश्यक है</string>
+    <string name="onboarding_accessibility_desc">P.A.N.D.A को ऐप इंफ़ो पर जाकर कैश साफ़ करने के लिए एक्सेसिबिलिटी की आवश्यकता होती है। कोई भी स्क्रीन डेटा कभी भी सहेजा या भेजा नहीं जाता है।</string>
+    <string name="onboarding_hyperos_restricted_title">HyperOS प्रतिबंधित सेटिंग</string>
+    <string name="onboarding_hyperos_restricted_steps">HyperOS में एक्सेसिबिलिटी चालू करने के लिए:\n1. P.A.N.D.A ऐप आइकन को देर तक दबाएं -> App info\n2. ऊपर दाएं कोने में 3 डॉट्स (⋮) पर टैप करें\n3. \"Allow restricted settings\" पर टैप करके पिन दर्ज करें\n4. यहाँ वापस आएं और \"एक्सेसिबिलिटी सेटिंग्स खोलें\" पर टैप करें</string>
+    <string name="open_accessibility_settings">एक्सेसिबिलिटी सेटिंग्स खोलें</string>
+    <string name="accessibility_status_enabled">एक्सेसिबिलिटी सेवा: सक्रिय</string>
+    <string name="accessibility_status_disabled">एक्सेसिबिलिटी सेवा: अक्षम</string>
+
+    <string name="status_clearing_cache">%1$s का कैश साफ़ किया जा रहा है...</string>
+    <string name="status_cache_cleared">%1$s का कैश साफ़ कर दिया गया</string>
+    <string name="status_cache_clear_failed">%1$s का कैश साफ़ करने में विफल</string>
+    <string name="status_accessibility_not_enabled">पहले सेटिंग्स में एक्सेसिबिलिटी सेवा चालू करें</string>
+    <string name="status_cache_timeout">%1$s सेटिंग्स नेविगेट करने का समय समाप्त हुआ</string>
+    <string name="status_cache_blocked_by_safety">सुरक्षा सूची द्वारा अवरोधित</string>
+    <string name="status_app_ambiguous">%1$s के लिए कई ऐप मिले; कृपया स्पष्ट करें</string>
+
+    <string name="settings_title">P.A.N.D.A सेटिंग्स</string>
+    <string name="settings_speech_model">वॉइस मॉडल</string>
+    <string name="model_us_english">US अंग्रेज़ी (small-en-us)</string>
+    <string name="model_indian_english">भारतीय अंग्रेज़ी (small-en-in)</string>
+    <string name="settings_grammar_toggle">सीमित व्याकरण (Grammar)</string>
+    <string name="settings_grammar_desc">सटीक पहचान के लिए केवल मान्य कमांड और इंस्टॉल किए गए ऐप्स तक सीमित करता है</string>
+    <string name="debug_dropped_words_title">छूटे हुए शब्द</string>
+    <string name="debug_dropped_words_summary">शब्दकोश में अनुपस्थित शब्द (%1$d शब्द):</string>
+    <string name="debug_speech_lab_title">स्पीच लैब (डीबग)</string>
+    <string name="debug_speech_lab_desc">4 सेकंड का ऑडियो रिकॉर्ड करके परीक्षण करता है</string>
+    <string name="speech_lab_record_button">4 सेकंड का ऑडियो रिकॉर्ड करें</string>
+    <string name="speech_lab_recording_status">रिकॉर्डिंग जारी है...</string>
+    <string name="speech_lab_evaluating_status">ऑफ़लाइन मूल्यांकन हो रहा है...</string>
+    <string name="speech_lab_col_us_grm_on">US मॉडल (व्याकरण चालू)</string>
+    <string name="speech_lab_col_us_grm_off">US मॉडल (व्याकरण बंद)</string>
+    <string name="speech_lab_col_in_grm_on">IN मॉडल (व्याकरण चालू)</string>
+    <string name="speech_lab_col_in_grm_off">IN मॉडल (व्याकरण बंद)</string>
+    <string name="close">बंद करें</string>
+
+    <string name="notification_channel_name">P.A.N.D.A वेक वर्ड</string>
+    <string name="notification_channel_desc">हैंड्स-फ्री ऑटोमेशन के लिए ऑफ़लाइन वेक वर्ड सेवा</string>
+    <string name="notification_listening_wake">\"पांडा\" के लिए सुन रहा हूँ (ऑफ़लाइन)</string>
+    <string name="notification_listening_command">कमांड की प्रतीक्षा है...</string>
+    <string name="notification_stop">रोकें</string>
+    <string name="wake_word_toggle">वेक वर्ड (\"पांडा\")</string>
+    <string name="wake_word_desc">\"पांडा\" या \"हे पांडा\" बोलने पर सक्रिय होता है</string>
+    <string name="wake_word_status_active">वेक वर्ड: चालू है</string>
+    <string name="wake_word_status_inactive">वेक वर्ड: बंद है</string>
+    <string name="onboarding_hyperos_bg_title">HyperOS बैकग्राउंड अनुकूलन</string>
+    <string name="onboarding_hyperos_bg_desc">बैकग्राउंड में सुचारू रूप से चलने के लिए:\n1. P.A.N.D.A के लिए \"Autostart\" चालू करें\n2. बैटरी सेवर को \"No restrictions\" पर सेट करें</string>
+    <string name="btn_open_autostart">ऑटोस्टार्ट सेटिंग्स खोलें</string>
+    <string name="btn_open_battery_saver">बैटरी सेवर सेटिंग्स खोलें</string>
+    <string name="permission_notification_required">वेक वर्ड सेवा के लिए सूचना अनुमति आवश्यक है</string>
+
+    <string name="language_selection_title">भाषा / सांस्कृतिक पैक</string>
+    <string name="lang_en">अंग्रेज़ी (English)</string>
+    <string name="lang_te">तेलुगु (Tenglish)</string>
+    <string name="lang_hi">हिंदी (Hindi)</string>
+    <string name="model_hindi">हिंदी (small-hi-0.22)</string>
+</resources>
