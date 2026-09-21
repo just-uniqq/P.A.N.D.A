@@ -36,6 +36,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -719,6 +720,205 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(text = stringResource(R.string.privacy_clear_all))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Stage E: Teach Mode Card
+        var macroNameInput by remember { mutableStateOf("") }
+        var triggerPhraseInput by remember { mutableStateOf("") }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF3E0))
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = stringResource(R.string.teach_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFE65100)
+                )
+                Text(
+                    text = stringResource(R.string.teach_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFBF360C)
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (!uiState.isTeaching) {
+                        Button(
+                            onClick = { viewModel.startTeaching() },
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFFE65100)),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(text = stringResource(R.string.teach_start), fontSize = 11.sp)
+                        }
+                    } else {
+                        Button(
+                            onClick = { viewModel.stopTeaching() },
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(text = stringResource(R.string.teach_stop), fontSize = 11.sp)
+                        }
+                        OutlinedButton(
+                            onClick = { viewModel.cancelTeaching() },
+                            modifier = Modifier.weight(0.8f)
+                        ) {
+                            Text(text = stringResource(R.string.teach_cancel), fontSize = 11.sp)
+                        }
+                    }
+                }
+
+                // Show recorded steps for editing before saving
+                if (uiState.recordedSteps.isNotEmpty() && !uiState.isTeaching) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = stringResource(R.string.teach_steps_count, uiState.recordedSteps.size),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFE65100)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+                            .padding(8.dp)
+                    ) {
+                        uiState.recordedSteps.forEachIndexed { index, step ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "${index + 1}. [${step.actionType}] ${step.text ?: step.contentDescription ?: step.viewId ?: step.className}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                    Text(
+                                        text = "${step.packageName} | bounds: (${step.boundsLeft}, ${step.boundsTop})",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Row {
+                                    Text(
+                                        text = "▲",
+                                        modifier = Modifier
+                                            .clickable { viewModel.moveRecordedStepUp(index) }
+                                            .padding(horizontal = 4.dp)
+                                    )
+                                    Text(
+                                        text = "▼",
+                                        modifier = Modifier
+                                            .clickable { viewModel.moveRecordedStepDown(index) }
+                                            .padding(horizontal = 4.dp)
+                                    )
+                                    Text(
+                                        text = "✕",
+                                        color = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier
+                                            .clickable { viewModel.deleteRecordedStep(index) }
+                                            .padding(start = 6.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = macroNameInput,
+                        onValueChange = { macroNameInput = it },
+                        label = { Text(stringResource(R.string.teach_prompt_name)) },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = triggerPhraseInput,
+                        onValueChange = { triggerPhraseInput = it },
+                        label = { Text(stringResource(R.string.teach_prompt_trigger)) },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            if (triggerPhraseInput.isNotBlank()) {
+                                viewModel.saveMacro(macroNameInput, triggerPhraseInput)
+                                macroNameInput = ""
+                                triggerPhraseInput = ""
+                            }
+                        },
+                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFFE65100)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.teach_save))
+                    }
+                }
+
+                // Show list of saved macros
+                if (uiState.userMacros.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "Saved Macros (${uiState.userMacros.size})",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFE65100)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    for (macro in uiState.userMacros) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                                .background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+                                .padding(8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = macro.name,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = "Say: \"${macro.triggerPhrase}\" (${macro.steps.size} steps)",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                OutlinedButton(
+                                    onClick = { viewModel.replayMacro(macro) },
+                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                ) {
+                                    Text(text = "Replay", fontSize = 10.sp)
+                                }
+                                OutlinedButton(
+                                    onClick = { viewModel.deleteSavedMacro(macro.id) },
+                                    colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                ) {
+                                    Text(text = "✕", fontSize = 10.sp)
+                                }
                             }
                         }
                     }

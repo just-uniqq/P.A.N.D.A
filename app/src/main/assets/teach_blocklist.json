@@ -1,0 +1,21 @@
+{
+  "blocked_packages": [
+    "com.google.android.apps.nbu.paisa.user",
+    "net.one97.paytm",
+    "com.phonepe.app",
+    "in.org.npci.upiapp",
+    "com.sbi.upi",
+    "com.sbi.lotusintouch",
+    "com.hdfcbank.android",
+    "com.icicibank.mobile",
+    "com.axis.mobile",
+    "com.kotak.omni",
+    "com.bankofbaroda.mconnect",
+    "com.paypal.android.p2pmobile",
+    "com.bitwarden.mobile",
+    "com.lastpass.lpandroid",
+    "com.onepassword.android",
+    "com.dashlane.android",
+    "keepass2android.keepass2android"
+  ]
+}

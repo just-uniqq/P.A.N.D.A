@@ -37,21 +37,44 @@ class PandaAccessibilityService : AccessibilityService() {
             }
             service.startRecipe(recipe, onResult)
         }
+
+        fun executeMacro(
+            macro: com.jaswanth.panda.teach.UserMacro,
+            onResult: (Boolean, String) -> Unit
+        ) {
+            val service = instance
+            if (service == null) {
+                onResult(false, "Accessibility service is not running")
+                return
+            }
+            service.startMacro(macro, onResult)
+        }
+
+        fun getTeachModeManager(): com.jaswanth.panda.teach.TeachModeManager? = instance?.teachModeManager
     }
 
     private val safetyFilter = SafetyFilter()
     private val mainHandler = Handler(Looper.getMainLooper())
+    var teachModeManager: com.jaswanth.panda.teach.TeachModeManager? = null
+        private set
 
     private var activeRecipe: UiRecipe? = null
+    private var activeMacro: com.jaswanth.panda.teach.UserMacro? = null
     private var currentStepIndex = 0
     private var callback: ((Boolean, String) -> Unit)? = null
     private val isExecuting = AtomicBoolean(false)
     private var stepStartTime = 0L
+    private var lastScreenHash = 0
+    private var waitingForScreenChange = false
 
     private val stepCheckRunnable = object : Runnable {
         override fun run() {
             if (isExecuting.get()) {
-                evaluateCurrentStep()
+                if (activeRecipe != null) {
+                    evaluateCurrentStep()
+                } else if (activeMacro != null) {
+                    evaluateCurrentMacroStep()
+                }
                 mainHandler.postDelayed(this, 300)
             }
         }
@@ -60,11 +83,15 @@ class PandaAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        teachModeManager = com.jaswanth.panda.teach.TeachModeManager(applicationContext)
         try {
             val info = serviceInfo ?: android.accessibilityservice.AccessibilityServiceInfo()
             info.eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or
                     AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or
-                    AccessibilityEvent.TYPE_WINDOWS_CHANGED
+                    AccessibilityEvent.TYPE_WINDOWS_CHANGED or
+                    AccessibilityEvent.TYPE_VIEW_CLICKED or
+                    AccessibilityEvent.TYPE_VIEW_SCROLLED or
+                    AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
             info.feedbackType = android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_GENERIC
             info.flags = android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS or
                     android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or
@@ -84,8 +111,15 @@ class PandaAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event != null && teachModeManager?.isRecording?.value == true) {
+            teachModeManager?.processAccessibilityEvent(event)
+        }
         if (!isExecuting.get()) return
-        evaluateCurrentStep()
+        if (activeRecipe != null) {
+            evaluateCurrentStep()
+        } else if (activeMacro != null) {
+            evaluateCurrentMacroStep()
+        }
     }
 
     override fun onInterrupt() {
@@ -100,6 +134,7 @@ class PandaAccessibilityService : AccessibilityService() {
         }
 
         activeRecipe = recipe
+        activeMacro = null
         currentStepIndex = 0
         callback = onResult
         isExecuting.set(true)
@@ -113,6 +148,49 @@ class PandaAccessibilityService : AccessibilityService() {
                 stopExecution(false, "Recipe timed out")
             }
         }, recipe.timeoutMs)
+    }
+
+    @Synchronized
+    fun startMacro(macro: com.jaswanth.panda.teach.UserMacro, onResult: (Boolean, String) -> Unit) {
+        if (isExecuting.get()) {
+            onResult(false, "Another automation task is currently in progress")
+            return
+        }
+
+        if (macro.steps.isEmpty()) {
+            onResult(false, "Macro has no steps")
+            return
+        }
+
+        activeMacro = macro
+        activeRecipe = null
+        currentStepIndex = 0
+        callback = onResult
+        isExecuting.set(true)
+        stepStartTime = System.currentTimeMillis()
+        waitingForScreenChange = false
+        lastScreenHash = 0
+
+        // Launch the initial package if needed
+        val firstPackage = macro.steps.first().packageName
+        if (firstPackage.isNotBlank() && firstPackage != packageName) {
+            try {
+                val launchIntent = packageManager.getLaunchIntentForPackage(firstPackage)
+                if (launchIntent != null) {
+                    launchIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(launchIntent)
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        mainHandler.post(stepCheckRunnable)
+
+        mainHandler.postDelayed({
+            if (isExecuting.get()) {
+                stopExecution(false, "stopped at step ${currentStepIndex + 1}")
+            }
+        }, 20000)
     }
 
     private var isPausedForTransition = false
@@ -305,13 +383,148 @@ class PandaAccessibilityService : AccessibilityService() {
     }
 
     @Synchronized
+    private fun evaluateCurrentMacroStep() {
+        if (isPausedForTransition) return
+        val macro = activeMacro ?: return
+        if (!isExecuting.get()) return
+
+        if (currentStepIndex >= macro.steps.size) {
+            stopExecution(true, "Macro '${macro.name}' executed successfully")
+            return
+        }
+
+        val step = macro.steps[currentStepIndex]
+        val roots = getActiveRoots()
+        if (roots.isEmpty()) return
+
+        val currentHash = computeScreenHash(roots)
+
+        if (waitingForScreenChange) {
+            // Verify screen changed
+            if (currentHash != lastScreenHash) {
+                waitingForScreenChange = false
+                currentStepIndex++
+                stepStartTime = System.currentTimeMillis()
+                if (currentStepIndex >= macro.steps.size) {
+                    stopExecution(true, "Macro '${macro.name}' executed successfully")
+                }
+            } else if (System.currentTimeMillis() - stepStartTime > 3000) {
+                stopExecution(false, "stopped at step ${currentStepIndex + 1}")
+            }
+            return
+        }
+
+        var targetNode: AccessibilityNodeInfo? = null
+        for (root in roots) {
+            targetNode = findMacroTargetNode(root, step)
+            if (targetNode != null) break
+        }
+
+        if (targetNode == null) {
+            if (System.currentTimeMillis() - stepStartTime > 4000) {
+                stopExecution(false, "stopped at step ${currentStepIndex + 1}")
+            }
+            return
+        }
+
+        // Safety verify on replay
+        val isSafe = safetyFilter.isSafeToTap(targetNode.text, targetNode.contentDescription)
+        if (!isSafe) {
+            stopExecution(false, "Safety block: forbidden node label encountered at step ${currentStepIndex + 1}")
+            return
+        }
+
+        lastScreenHash = currentHash
+        val executed = when (step.actionType) {
+            "CLICK" -> performClick(targetNode)
+            "SCROLL" -> targetNode.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+            "SET_TEXT" -> {
+                if (step.inputText != null) {
+                    val args = android.os.Bundle().apply {
+                        putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, step.inputText)
+                    }
+                    targetNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+                } else {
+                    performClick(targetNode)
+                }
+            }
+            else -> performClick(targetNode)
+        }
+
+        if (executed) {
+            waitingForScreenChange = true
+            stepStartTime = System.currentTimeMillis()
+        }
+    }
+
+    private fun computeScreenHash(roots: List<AccessibilityNodeInfo>): Int {
+        var hash = 0
+        for (root in roots) {
+            hash = 31 * hash + (root.packageName?.hashCode() ?: 0)
+            hash = 31 * hash + (root.text?.hashCode() ?: 0)
+            hash = 31 * hash + (root.contentDescription?.hashCode() ?: 0)
+            hash = 31 * hash + root.childCount
+        }
+        return hash
+    }
+
+    private fun findMacroTargetNode(root: AccessibilityNodeInfo, step: com.jaswanth.panda.teach.MacroStep): AccessibilityNodeInfo? {
+        if (!step.viewId.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByViewId(step.viewId)
+            for (node in nodes) {
+                if (nodeMatchesMacroStep(node, step)) return node
+            }
+        }
+        if (!step.text.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByText(step.text)
+            for (node in nodes) {
+                if (nodeMatchesMacroStep(node, step)) return node
+            }
+        }
+        if (!step.contentDescription.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByText(step.contentDescription)
+            for (node in nodes) {
+                if (nodeMatchesMacroStep(node, step)) return node
+            }
+        }
+        return searchRecursiveBounds(root, step)
+    }
+
+    private fun nodeMatchesMacroStep(node: AccessibilityNodeInfo, step: com.jaswanth.panda.teach.MacroStep): Boolean {
+        if (!step.text.isNullOrBlank() && node.text?.toString()?.equals(step.text, ignoreCase = true) == true) return true
+        if (!step.contentDescription.isNullOrBlank() && node.contentDescription?.toString()?.equals(step.contentDescription, ignoreCase = true) == true) return true
+        if (!step.viewId.isNullOrBlank() && node.viewIdResourceName?.equals(step.viewId, ignoreCase = true) == true) return true
+        return false
+    }
+
+    private fun searchRecursiveBounds(node: AccessibilityNodeInfo, step: com.jaswanth.panda.teach.MacroStep): AccessibilityNodeInfo? {
+        val rect = android.graphics.Rect()
+        node.getBoundsInScreen(rect)
+        if (!rect.isEmpty && step.boundsRight > step.boundsLeft && step.boundsBottom > step.boundsTop) {
+            val recordedCenterX = (step.boundsLeft + step.boundsRight) / 2
+            val recordedCenterY = (step.boundsTop + step.boundsBottom) / 2
+            if (rect.contains(recordedCenterX, recordedCenterY) && (node.isClickable || node.isScrollable)) {
+                return node
+            }
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            val found = searchRecursiveBounds(child, step)
+            if (found != null) return found
+        }
+        return null
+    }
+
+    @Synchronized
     private fun stopExecution(success: Boolean, message: String) {
         if (!isExecuting.getAndSet(false)) return
 
         mainHandler.removeCallbacks(stepCheckRunnable)
         activeRecipe = null
+        activeMacro = null
         currentStepIndex = 0
         isPausedForTransition = false
+        waitingForScreenChange = false
 
         val cb = callback
         callback = null

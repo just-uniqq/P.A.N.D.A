@@ -94,4 +94,18 @@
     <string name="privacy_pause_desc">स्थानीय स्टोरेज में निष्पादन घटनाओं को रिकॉर्ड करना अक्षम करता है</string>
     <string name="privacy_clear_all">सभी ऑडिट लॉग हटाएं</string>
     <string name="privacy_cleared_toast">सभी स्थानीय ऑडिट लॉग हटा दिए गए।</string>
+
+    <string name="status_macro_replaying">%1$s मैक्रो चल रहा है...</string>
+    <string name="status_macro_success">%1$s मैक्रो पूरा हुआ</string>
+    <string name="status_macro_failed">%1$s मैक्रो: %2$s</string>
+    <string name="teach_title">टीच मोड</string>
+    <string name="teach_desc">टच क्रियाओं को रिकॉर्ड करें और उन्हें वॉइस मैक्रो के रूप में सहेजें</string>
+    <string name="teach_start">रिकॉर्डिंग शुरू करें</string>
+    <string name="teach_stop">पूर्ण / मैक्रो सहेजें</string>
+    <string name="teach_cancel">रद्द करें</string>
+    <string name="teach_steps_count">रिकॉर्ड किए गए चरण (%1$d)</string>
+    <string name="teach_prompt_trigger">ट्रिगर वॉइस वाक्यांश:</string>
+    <string name="teach_prompt_name">मैक्रो नाम:</string>
+    <string name="teach_save">एन्क्रिप्टेड मैक्रो सहेजें</string>
+    <string name="teach_saved_toast">मैक्रो KeyStore के साथ एन्क्रिप्ट होकर सहेज लिया गया।</string>
 </resources>

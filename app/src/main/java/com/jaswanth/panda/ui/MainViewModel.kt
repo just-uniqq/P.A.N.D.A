@@ -31,7 +31,10 @@ data class MainUiState(
     val isWakeWordEnabled: Boolean = false,
     val selectedLanguage: String = "en",
     val isLoggingPaused: Boolean = false,
-    val activityLogs: List<com.jaswanth.panda.privacy.ActivityLogEntry> = emptyList()
+    val activityLogs: List<com.jaswanth.panda.privacy.ActivityLogEntry> = emptyList(),
+    val isTeaching: Boolean = false,
+    val recordedSteps: List<com.jaswanth.panda.teach.MacroStep> = emptyList(),
+    val userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList()
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -45,6 +48,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val feedbackManager = FeedbackManager(application)
     private val commandExecutor = CommandExecutor(application, feedbackManager)
     val privacyManager = com.jaswanth.panda.privacy.PrivacyManager(application)
+    val macroStorage = com.jaswanth.panda.teach.MacroStorage(application)
 
     private val _uiState = MutableStateFlow(
         MainUiState(
@@ -64,6 +68,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         observeWakeWordService()
         refreshAccessibilityStatus()
         refreshPrivacyLogs()
+        loadSavedMacros()
+        observeTeachRecording()
     }
 
     fun initializeEngine() {
@@ -224,6 +230,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             is com.jaswanth.panda.command.ParsedCommand.FlashlightOff -> "state=OFF"
             is com.jaswanth.panda.command.ParsedCommand.VolumeUp -> "delta=+1"
             is com.jaswanth.panda.command.ParsedCommand.VolumeDown -> "delta=-1"
+            is com.jaswanth.panda.command.ParsedCommand.ReplayMacro -> "macro=${command.macro.name}"
+            is com.jaswanth.panda.command.ParsedCommand.StartTeach -> "teach=start"
+            is com.jaswanth.panda.command.ParsedCommand.StopTeach -> "teach=stop"
             is com.jaswanth.panda.command.ParsedCommand.Unknown -> "unrecognized"
         }
         privacyManager.logCommandExecution(actionName, details)
@@ -259,6 +268,85 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isLoggingPaused = privacyManager.isPaused,
             activityLogs = privacyManager.getActivityLogs()
         )
+    }
+
+    fun loadSavedMacros() {
+        val macros = macroStorage.loadMacros()
+        commandParser.userMacros = macros
+        _uiState.value = _uiState.value.copy(userMacros = macros)
+    }
+
+    private fun observeTeachRecording() {
+        viewModelScope.launch {
+            // Polling accessibility service teach manager state
+            while (true) {
+                kotlinx.coroutines.delay(500)
+                val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+                if (manager != null) {
+                    val recording = manager.isRecording.value
+                    val steps = manager.currentRecordedSteps.value
+                    if (_uiState.value.isTeaching != recording || _uiState.value.recordedSteps != steps) {
+                        _uiState.value = _uiState.value.copy(
+                            isTeaching = recording,
+                            recordedSteps = steps
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun startTeaching() {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        manager?.startRecording()
+        _uiState.value = _uiState.value.copy(isTeaching = true, recordedSteps = emptyList())
+    }
+
+    fun stopTeaching() {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        val steps = manager?.stopRecording() ?: emptyList()
+        _uiState.value = _uiState.value.copy(isTeaching = false, recordedSteps = steps)
+    }
+
+    fun cancelTeaching() {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        manager?.cancelRecording()
+        _uiState.value = _uiState.value.copy(isTeaching = false, recordedSteps = emptyList())
+    }
+
+    fun deleteRecordedStep(index: Int) {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        manager?.deleteStep(index)
+        _uiState.value = _uiState.value.copy(recordedSteps = manager?.currentRecordedSteps?.value ?: emptyList())
+    }
+
+    fun moveRecordedStepUp(index: Int) {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        manager?.moveStepUp(index)
+        _uiState.value = _uiState.value.copy(recordedSteps = manager?.currentRecordedSteps?.value ?: emptyList())
+    }
+
+    fun moveRecordedStepDown(index: Int) {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        manager?.moveStepDown(index)
+        _uiState.value = _uiState.value.copy(recordedSteps = manager?.currentRecordedSteps?.value ?: emptyList())
+    }
+
+    fun saveMacro(name: String, triggerPhrase: String) {
+        val manager = com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()
+        val macro = manager?.saveMacro(name, triggerPhrase)
+        if (macro != null) {
+            loadSavedMacros()
+        }
+    }
+
+    fun deleteSavedMacro(id: String) {
+        macroStorage.deleteMacro(id)
+        loadSavedMacros()
+    }
+
+    fun replayMacro(macro: com.jaswanth.panda.teach.UserMacro) {
+        executeCommandText(macro.triggerPhrase)
     }
 
     override fun onCleared() {

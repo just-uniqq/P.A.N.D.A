@@ -33,6 +33,11 @@ sealed class ExecutionResult(
     data class CacheCleared(val appName: String) : ExecutionResult(true, R.string.status_cache_cleared, listOf(appName))
     data class CacheClearFailed(val appName: String) : ExecutionResult(false, R.string.status_cache_clear_failed, listOf(appName))
     data class AppAmbiguous(val appName: String) : ExecutionResult(false, R.string.status_app_ambiguous, listOf(appName))
+    data class MacroReplaying(val macroName: String) : ExecutionResult(true, R.string.status_macro_replaying, listOf(macroName))
+    data class MacroSuccess(val macroName: String) : ExecutionResult(true, R.string.status_macro_success, listOf(macroName))
+    data class MacroFailed(val macroName: String, val reason: String) : ExecutionResult(false, R.string.status_macro_failed, listOf(macroName, reason))
+    data object TeachStarted : ExecutionResult(true, R.string.teach_start)
+    data object TeachStopped : ExecutionResult(true, R.string.teach_stop)
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
 }
 
@@ -71,10 +76,21 @@ class CommandExecutor(
             is ParsedCommand.OpenApp -> openApp(command.appName)
             is ParsedCommand.SetTimer -> setTimer(command.seconds)
             is ParsedCommand.ClearCache -> clearCache(command.appName, onAsyncResult)
+            is ParsedCommand.ReplayMacro -> replayMacro(command.macro, onAsyncResult)
+            is ParsedCommand.StartTeach -> {
+                val manager = PandaAccessibilityService.getTeachModeManager()
+                manager?.startRecording()
+                ExecutionResult.TeachStarted
+            }
+            is ParsedCommand.StopTeach -> {
+                val manager = PandaAccessibilityService.getTeachModeManager()
+                manager?.stopRecording()
+                ExecutionResult.TeachStopped
+            }
             is ParsedCommand.Unknown -> ExecutionResult.Failure(R.string.status_unknown_command)
         }
 
-        if (command !is ParsedCommand.ClearCache) {
+        if (command !is ParsedCommand.ClearCache && command !is ParsedCommand.ReplayMacro) {
             if (result.isSuccess) {
                 feedbackManager.playSuccess()
             } else {
@@ -82,6 +98,25 @@ class CommandExecutor(
             }
         }
         return result
+    }
+
+    private fun replayMacro(
+        macro: com.jaswanth.panda.teach.UserMacro,
+        onAsyncResult: ((ExecutionResult) -> Unit)?
+    ): ExecutionResult {
+        if (!PandaAccessibilityService.isRunning()) {
+            return ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+        }
+        PandaAccessibilityService.executeMacro(macro) { success, reason ->
+            if (success) {
+                feedbackManager.playSuccess()
+                onAsyncResult?.invoke(ExecutionResult.MacroSuccess(macro.name))
+            } else {
+                feedbackManager.playFailure()
+                onAsyncResult?.invoke(ExecutionResult.MacroFailed(macro.name, reason))
+            }
+        }
+        return ExecutionResult.MacroReplaying(macro.name)
     }
 
     private fun setTorch(enabled: Boolean): ExecutionResult {

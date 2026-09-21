@@ -94,4 +94,18 @@
     <string name="privacy_pause_desc">చర్యలను లోకల్ స్టోరేజ్‌లో రికార్డ్ చేయడం నిలిపివేస్తుంది</string>
     <string name="privacy_clear_all">అన్ని ఆడిట్ లాగ్‌లను తొలగించు</string>
     <string name="privacy_cleared_toast">అన్ని ఆడిట్ లాగ్‌లు తొలగించబడ్డాయి.</string>
+
+    <string name="status_macro_replaying">%1$s మాక్రో నడుస్తోంది...</string>
+    <string name="status_macro_success">%1$s మాక్రో పూర్తయింది</string>
+    <string name="status_macro_failed">%1$s మాక్రో: %2$s</string>
+    <string name="teach_title">టీచ్ మోడ్</string>
+    <string name="teach_desc">టచ్ చర్యలను రికార్డ్ చేసి వాయిస్ మాక్రోలుగా సేవ్ చేయండి</string>
+    <string name="teach_start">రికార్డింగ్ ప్రారంభించండి</string>
+    <string name="teach_stop">పూర్తయింది / సేవ్ చేయండి</string>
+    <string name="teach_cancel">రద్దు చేయండి</string>
+    <string name="teach_steps_count">రికార్డ్ చేయబడిన దశలు (%1$d)</string>
+    <string name="teach_prompt_trigger">వాయిస్ ట్రిగ్గర్ పదం:</string>
+    <string name="teach_prompt_name">మాక్రో పేరు:</string>
+    <string name="teach_save">ఎన్‌క్రిప్టెడ్ మాక్రోని సేవ్ చేయండి</string>
+    <string name="teach_saved_toast">మాక్రో KeyStore తో ఎన్‌క్రిప్ట్ చేసి సేవ్ చేయబడింది.</string>
 </resources>

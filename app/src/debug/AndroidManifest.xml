@@ -9,6 +9,9 @@
                 <action android:name="com.jaswanth.panda.ACTION_SIMULATE_WAKE_WORD" />
                 <action android:name="com.jaswanth.panda.ACTION_START_WAKE_WORD" />
                 <action android:name="com.jaswanth.panda.ACTION_STOP_WAKE_WORD" />
+                <action android:name="com.jaswanth.panda.ACTION_REPLAY_MACRO" />
+                <action android:name="com.jaswanth.panda.ACTION_START_TEACH" />
+                <action android:name="com.jaswanth.panda.ACTION_STOP_TEACH" />
             </intent-filter>
         </receiver>
 

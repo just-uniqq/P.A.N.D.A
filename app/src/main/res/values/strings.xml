@@ -101,4 +101,19 @@
     <string name="privacy_pause_desc">Disables recording execution events to local storage</string>
     <string name="privacy_clear_all">Delete All Audit Logs</string>
     <string name="privacy_cleared_toast">All local audit logs deleted.</string>
+
+    <!-- Stage E: Macro Execution Strings -->
+    <string name="status_macro_replaying">Running macro %1$s...</string>
+    <string name="status_macro_success">Macro %1$s completed</string>
+    <string name="status_macro_failed">Macro %1$s: %2$s</string>
+    <string name="teach_title">Teach Mode</string>
+    <string name="teach_desc">Record touch actions and save them as voice macros</string>
+    <string name="teach_start">Start Recording</string>
+    <string name="teach_stop">Done / Save Macro</string>
+    <string name="teach_cancel">Cancel</string>
+    <string name="teach_steps_count">Recorded Steps (%1$d)</string>
+    <string name="teach_prompt_trigger">Trigger voice phrase:</string>
+    <string name="teach_prompt_name">Macro name:</string>
+    <string name="teach_save">Save Encrypted Macro</string>
+    <string name="teach_saved_toast">Macro saved and encrypted with KeyStore.</string>
 </resources>

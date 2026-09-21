@@ -29,6 +29,35 @@ class DebugCommandReceiver : BroadcastReceiver() {
             return
         }
 
+        if (action == "com.jaswanth.panda.ACTION_START_TEACH") {
+            android.util.Log.d("PandaDebug", "Starting Teach recording via broadcast")
+            com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()?.startRecording()
+            return
+        }
+
+        if (action == "com.jaswanth.panda.ACTION_STOP_TEACH") {
+            android.util.Log.d("PandaDebug", "Stopping Teach recording via broadcast")
+            com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()?.stopRecording()
+            return
+        }
+
+        if (action == "com.jaswanth.panda.ACTION_REPLAY_MACRO") {
+            val macroName = intent.getStringExtra("macro_name") ?: intent.getStringExtra("trigger_phrase") ?: "test"
+            android.util.Log.d("PandaDebug", "Replaying macro '$macroName' via debug broadcast")
+            val storage = com.jaswanth.panda.teach.MacroStorage(context)
+            val macro = storage.loadMacros().find {
+                it.name.equals(macroName, ignoreCase = true) || it.triggerPhrase.equals(macroName, ignoreCase = true)
+            }
+            if (macro != null) {
+                com.jaswanth.panda.accessibility.PandaAccessibilityService.executeMacro(macro) { success, msg ->
+                    android.util.Log.d("PandaDebug", "Macro replay completed: success=$success, msg=$msg")
+                }
+            } else {
+                android.util.Log.w("PandaDebug", "Macro '$macroName' not found in KeyStore storage")
+            }
+            return
+        }
+
         if (action != "com.jaswanth.panda.ACTION_EXECUTE_COMMAND") return
 
         val commandText = intent.getStringExtra("command") ?: return

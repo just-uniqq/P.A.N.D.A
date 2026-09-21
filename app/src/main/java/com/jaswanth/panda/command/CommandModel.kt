@@ -22,5 +22,8 @@ sealed interface ParsedCommand {
     data class OpenApp(val appName: String) : ParsedCommand
     data class SetTimer(val seconds: Int) : ParsedCommand
     data class ClearCache(val appName: String) : ParsedCommand
+    data class ReplayMacro(val macro: com.jaswanth.panda.teach.UserMacro) : ParsedCommand
+    data object StartTeach : ParsedCommand
+    data object StopTeach : ParsedCommand
     data class Unknown(val rawText: String) : ParsedCommand
 }

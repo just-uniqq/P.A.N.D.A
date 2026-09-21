@@ -74,11 +74,29 @@ class CommandParser {
         }
     }
 
+    var userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList()
+
     fun parse(text: String, language: String = "en"): ParsedCommand {
         // Step 1: Strip politeness / filler words ("please", "garu", "anna", "amma", "ji", "chesi", "cheyyi", "cheyandi")
         val stripped = languagePackManager?.stripPoliteness(text) ?: text.lowercase().trim()
         val clean = stripped.ifBlank { text.lowercase().trim() }
         if (clean.isBlank()) return ParsedCommand.Unknown(text)
+
+        // Step 1.2: Check Teach Mode voice commands ("teach", "done")
+        if (clean == "teach" || clean == "start teach") {
+            return ParsedCommand.StartTeach
+        }
+        if (clean == "done" || clean == "stop teach") {
+            return ParsedCommand.StopTeach
+        }
+
+        // Step 1.5: Check User Taught Macros
+        for (macro in userMacros) {
+            val trigger = macro.triggerPhrase.lowercase().trim()
+            if (clean == trigger || clean.contains(trigger)) {
+                return ParsedCommand.ReplayMacro(macro)
+            }
+        }
 
         // Step 2: Check language pack commands first
         val packCommands = loadedPackCommands[language] ?: commandConfig.commands
