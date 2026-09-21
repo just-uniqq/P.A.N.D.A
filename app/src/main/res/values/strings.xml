@@ -116,4 +116,19 @@
     <string name="teach_prompt_name">Macro name:</string>
     <string name="teach_save">Save Encrypted Macro</string>
     <string name="teach_saved_toast">Macro saved and encrypted with KeyStore.</string>
+
+    <!-- Stage G: Benchmark Screen Strings -->
+    <string name="benchmark_title">System Benchmarks</string>
+    <string name="benchmark_desc">Offline latency, memory usage, APK footprint, and classifier metrics</string>
+    <string name="benchmark_btn_open">Open System Benchmarks</string>
+    <string name="benchmark_latency_title">End-to-End Latency</string>
+    <string name="benchmark_latency_desc">End of speech audio to action execution dispatch</string>
+    <string name="benchmark_ram_title">RAM Utilization</string>
+    <string name="benchmark_ram_desc">Active heap, native memory, and process footprint</string>
+    <string name="benchmark_apk_title">APK Size &amp; Bundled Assets</string>
+    <string name="benchmark_apk_desc">Base APK and bundled Vosk acoustic model sizes</string>
+    <string name="benchmark_classifier_title">On-Device Intent Classifier</string>
+    <string name="benchmark_classifier_desc">Retrain duration and average inference latency</string>
+    <string name="benchmark_run_test">Run Live Latency Test</string>
+    <string name="benchmark_refresh">Refresh Metrics</string>
 </resources>

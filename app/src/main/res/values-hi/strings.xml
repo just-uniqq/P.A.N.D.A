@@ -108,4 +108,18 @@
     <string name="teach_prompt_name">मैक्रो नाम:</string>
     <string name="teach_save">एन्क्रिप्टेड मैक्रो सहेजें</string>
     <string name="teach_saved_toast">मैक्रो KeyStore के साथ एन्क्रिप्ट होकर सहेज लिया गया।</string>
+
+    <string name="benchmark_title">सिस्टम बेंचमार्क</string>
+    <string name="benchmark_desc">ऑफ़लाइन लेटेंसी, मेमोरी उपयोग, APK आकार और क्लासिफायर मेट्रिक्स</string>
+    <string name="benchmark_btn_open">सिस्टम बेंचमार्क खोलें</string>
+    <string name="benchmark_latency_title">एंड-टू-एंड लेटेंसी</string>
+    <string name="benchmark_latency_desc">भाषण ऑडियो की समाप्ति से लेकर क्रिया निष्पादन प्रेषण तक</string>
+    <string name="benchmark_ram_title">RAM उपयोग</string>
+    <string name="benchmark_ram_desc">सक्रिय हीप, नेटिव मेमोरी और प्रक्रिया पदचिह्न</string>
+    <string name="benchmark_apk_title">APK आकार और बंडल मॉडल</string>
+    <string name="benchmark_apk_desc">इंस्टॉल किए गए APK और Vosk ध्वनिक मॉडल का आकार</string>
+    <string name="benchmark_classifier_title">ऑन-डिवाइस इंटेंट क्लासिफायर</string>
+    <string name="benchmark_classifier_desc">पुनः प्रशिक्षण अवधि और औसत अनुमान विलंबता</string>
+    <string name="benchmark_run_test">लाइव लेटेंसी परीक्षण चलाएं</string>
+    <string name="benchmark_refresh">मेट्रिक्स रीफ़्रेश करें</string>
 </resources>

@@ -108,4 +108,18 @@
     <string name="teach_prompt_name">మాక్రో పేరు:</string>
     <string name="teach_save">ఎన్‌క్రిప్టెడ్ మాక్రోని సేవ్ చేయండి</string>
     <string name="teach_saved_toast">మాక్రో KeyStore తో ఎన్‌క్రిప్ట్ చేసి సేవ్ చేయబడింది.</string>
+
+    <string name="benchmark_title">సిస్టమ్ కొలతలు (బెంచ్‌మార్క్స్)</string>
+    <string name="benchmark_desc">ఆఫ్‌లైన్ లేటెన్సీ, మెమరీ వాడకం, APK సైజు మరియు క్లాసిఫైయర్ వివరాలు</string>
+    <string name="benchmark_btn_open">సిస్టమ్ బెంచ్‌మార్క్‌లను చూడండి</string>
+    <string name="benchmark_latency_title">ఎండ్-టు-ఎండ్ లేటెన్సీ</string>
+    <string name="benchmark_latency_desc">వాయిస్ ముగిసినప్పటి నుండి చర్య అమలు అయ్యే సమయం</string>
+    <string name="benchmark_ram_title">RAM వినియోగం</string>
+    <string name="benchmark_ram_desc">యాక్టివ్ హీప్, నేటివ్ మెమరీ మరియు ప్రాసెస్ వివరాలు</string>
+    <string name="benchmark_apk_title">APK సైజు &amp; మోడల్స్</string>
+    <string name="benchmark_apk_desc">ఇన్‌స్టాల్ చేసిన APK మరియు Vosk మోడల్స్ పరిమాణం</string>
+    <string name="benchmark_classifier_title">ఆన్-డివైస్ ఇంటెంట్ క్లాసిఫైయర్</string>
+    <string name="benchmark_classifier_desc">రీ-ట్రైనింగ్ సమయం మరియు యావరేజ్ అనుమాన లేటెన్సీ</string>
+    <string name="benchmark_run_test">లైవ్ లేటెన్సీ టెస్ట్ చేయండి</string>
+    <string name="benchmark_refresh">మెట్రిక్స్ రీఫ్రెష్ చేయండి</string>
 </resources>

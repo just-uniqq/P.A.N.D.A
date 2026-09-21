@@ -487,7 +487,22 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(text = "Open Speech Lab (Debug 4s Benchmark)")
+                        Text(text = stringResource(R.string.debug_speech_lab_title))
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            context.startActivity(
+                                Intent("com.jaswanth.panda.ACTION_BENCHMARK").apply {
+                                    setPackage(context.packageName)
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.benchmark_btn_open))
                     }
                 }
             }
