@@ -27,25 +27,33 @@ data class MainUiState(
     val isAccessibilityEnabled: Boolean = false,
     val currentModel: String = "model-en-us",
     val isGrammarEnabled: Boolean = true,
-    val droppedWords: List<String> = emptyList()
+    val droppedWords: List<String> = emptyList(),
+    val isWakeWordEnabled: Boolean = false
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs = application.getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
     private val initialModel = prefs.getString("speech_model", "model-en-us") ?: "model-en-us"
+    private val savedWakeWord = prefs.getBoolean("wake_word_enabled", false)
     private val speechEngine: SpeechEngine = VoskSpeechEngine(application, initialModel)
     private val commandParser = CommandParser(application)
     private val feedbackManager = FeedbackManager(application)
     private val commandExecutor = CommandExecutor(application, feedbackManager)
 
-    private val _uiState = MutableStateFlow(MainUiState(currentModel = initialModel))
+    private val _uiState = MutableStateFlow(
+        MainUiState(
+            currentModel = initialModel,
+            isWakeWordEnabled = savedWakeWord
+        )
+    )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
     init {
         initializeEngine()
         observeSpeechState()
         observeEngineProperties()
+        observeWakeWordService()
         refreshAccessibilityStatus()
     }
 
@@ -139,6 +147,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setGrammarEnabled(enabled: Boolean) {
         speechEngine.setGrammarEnabled(enabled)
+    }
+
+    private fun observeWakeWordService() {
+        viewModelScope.launch {
+            com.jaswanth.panda.service.WakeWordService.isRunning.collect { running ->
+                _uiState.value = _uiState.value.copy(isWakeWordEnabled = running)
+            }
+        }
+    }
+
+    fun toggleWakeWord(enabled: Boolean) {
+        prefs.edit().putBoolean("wake_word_enabled", enabled).apply()
+        _uiState.value = _uiState.value.copy(isWakeWordEnabled = enabled)
+        if (enabled) {
+            com.jaswanth.panda.service.WakeWordService.start(getApplication())
+        } else {
+            com.jaswanth.panda.service.WakeWordService.stop(getApplication())
+        }
     }
 
     fun onMicToggled() {

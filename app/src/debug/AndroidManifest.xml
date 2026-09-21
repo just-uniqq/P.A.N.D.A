@@ -6,6 +6,9 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.jaswanth.panda.ACTION_EXECUTE_COMMAND" />
+                <action android:name="com.jaswanth.panda.ACTION_SIMULATE_WAKE_WORD" />
+                <action android:name="com.jaswanth.panda.ACTION_START_WAKE_WORD" />
+                <action android:name="com.jaswanth.panda.ACTION_STOP_WAKE_WORD" />
             </intent-filter>
         </receiver>
 

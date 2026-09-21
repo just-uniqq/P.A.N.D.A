@@ -1,0 +1,13 @@
+{
+  "wake_phrases": [
+    "panda",
+    "hey panda"
+  ],
+  "grammar": [
+    "panda",
+    "hey",
+    "[unk]"
+  ],
+  "cooldown_ms": 2000,
+  "command_listen_timeout_ms": 6000
+}

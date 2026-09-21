@@ -10,7 +10,26 @@ import com.jaswanth.panda.feedback.FeedbackManager
 class DebugCommandReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        if (intent?.action != "com.jaswanth.panda.ACTION_EXECUTE_COMMAND") return
+        val action = intent?.action ?: return
+        if (action == "com.jaswanth.panda.ACTION_SIMULATE_WAKE_WORD") {
+            android.util.Log.d("PandaDebug", "Simulating wake word trigger via broadcast")
+            com.jaswanth.panda.service.WakeWordService.simulateWake(context)
+            return
+        }
+
+        if (action == "com.jaswanth.panda.ACTION_START_WAKE_WORD") {
+            android.util.Log.d("PandaDebug", "Starting WakeWordService via debug broadcast")
+            com.jaswanth.panda.service.WakeWordService.start(context)
+            return
+        }
+
+        if (action == "com.jaswanth.panda.ACTION_STOP_WAKE_WORD") {
+            android.util.Log.d("PandaDebug", "Stopping WakeWordService via debug broadcast")
+            com.jaswanth.panda.service.WakeWordService.stop(context)
+            return
+        }
+
+        if (action != "com.jaswanth.panda.ACTION_EXECUTE_COMMAND") return
 
         val commandText = intent.getStringExtra("command") ?: return
         if (commandText.isBlank()) return

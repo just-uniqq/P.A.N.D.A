@@ -48,4 +48,14 @@ class SafetyFilter {
         }
         return true
     }
+
+    /**
+     * Requirement: Confirm tap ("OK") may ONLY run when the dialog title contains "Clear cache";
+     * otherwise abort.
+     */
+    fun isConfirmationSafe(dialogTitle: CharSequence?): Boolean {
+        if (dialogTitle.isNullOrBlank()) return false
+        val clean = dialogTitle.toString().lowercase().trim()
+        return clean.contains("clear cache")
+    }
 }

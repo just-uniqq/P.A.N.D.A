@@ -34,6 +34,11 @@ class FeedbackManager(private val context: Context) {
         playTone(ToneGenerator.TONE_PROP_NACK, 180)
     }
 
+    fun playWakeAlert() {
+        vibrate(80)
+        playTone(ToneGenerator.TONE_PROP_BEEP2, 100)
+    }
+
     private fun vibrate(durationMs: Long) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

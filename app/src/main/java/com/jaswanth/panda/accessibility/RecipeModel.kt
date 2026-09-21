@@ -9,6 +9,7 @@ data class RecipeStep(
     val targetLabels: List<String>,
     val targetViewIds: List<String>,
     val isMenuTrigger: Boolean = false,
+    val requiresDialogTitle: String? = null,
     val timeoutMs: Long = 5000,
     val waitAfterMs: Long = 800
 )
@@ -49,6 +50,7 @@ object RecipeLoader {
                 val stepName = stepObj.getString("step_name")
                 val action = stepObj.optString("action", "CLICK")
                 val isMenuTrigger = stepObj.optBoolean("is_menu_trigger", false)
+                val requiresDialogTitle = if (stepObj.has("requires_dialog_title")) stepObj.getString("requires_dialog_title") else null
                 val timeoutMs = stepObj.optLong("timeout_ms", 5000)
                 val waitAfterMs = stepObj.optLong("wait_after_ms", 800)
 
@@ -71,6 +73,7 @@ object RecipeLoader {
                         targetLabels = labels,
                         targetViewIds = viewIds,
                         isMenuTrigger = isMenuTrigger,
+                        requiresDialogTitle = requiresDialogTitle,
                         timeoutMs = timeoutMs,
                         waitAfterMs = waitAfterMs
                     )

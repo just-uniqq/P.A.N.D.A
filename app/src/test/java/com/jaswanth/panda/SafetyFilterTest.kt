@@ -59,4 +59,20 @@ class SafetyFilterTest {
         assertFalse(safetyFilter.isSafeToTap("Uninstall", null, isMenuTrigger = true))
         assertFalse(safetyFilter.isSafeToTap("Force stop", null, isMenuTrigger = true))
     }
+
+    @Test
+    fun testConfirmationDialogTitleSafety() {
+        // Must contain "Clear cache"
+        assertTrue(safetyFilter.isConfirmationSafe("Clear cache?"))
+        assertTrue(safetyFilter.isConfirmationSafe("Clear Cache"))
+        assertTrue(safetyFilter.isConfirmationSafe("Do you want to clear cache?"))
+
+        // Unsafe or dangerous dialogs MUST ABORT
+        assertFalse(safetyFilter.isConfirmationSafe("Clear all data?"))
+        assertFalse(safetyFilter.isConfirmationSafe("Delete app data?"))
+        assertFalse(safetyFilter.isConfirmationSafe("Uninstall application?"))
+        assertFalse(safetyFilter.isConfirmationSafe("Force stop?"))
+        assertFalse(safetyFilter.isConfirmationSafe(null))
+        assertFalse(safetyFilter.isConfirmationSafe(""))
+    }
 }

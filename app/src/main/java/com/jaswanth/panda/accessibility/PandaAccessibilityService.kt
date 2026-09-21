@@ -185,6 +185,18 @@ class PandaAccessibilityService : AccessibilityService() {
             return
         }
 
+        // Hard safety rule: Confirm tap ("OK") may ONLY run when the dialog title contains "Clear cache"; otherwise abort
+        if (step.requiresDialogTitle != null) {
+            val titleFound = roots.any { root ->
+                hasNodeContainingText(root, step.requiresDialogTitle)
+            }
+            if (!titleFound || !safetyFilter.isConfirmationSafe(step.requiresDialogTitle)) {
+                android.util.Log.w("PandaA11y", "Safety abort: Dialog title '${step.requiresDialogTitle}' not found or unsafe")
+                stopExecution(false, "Safety abort: Dialog title does not contain '${step.requiresDialogTitle}'")
+                return
+            }
+        }
+
         val clicked = performClick(targetNode)
         android.util.Log.d("PandaA11y", "performClick on '${step.stepName}' returned $clicked")
             if (clicked) {
@@ -273,6 +285,21 @@ class PandaAccessibilityService : AccessibilityService() {
             val stroke = android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, 50)
             val gesture = android.accessibilityservice.GestureDescription.Builder().addStroke(stroke).build()
             return dispatchGesture(gesture, null, null)
+        }
+        return false
+    }
+
+    private fun hasNodeContainingText(node: AccessibilityNodeInfo, targetText: String): Boolean {
+        val nodeText = node.text?.toString() ?: ""
+        val nodeDesc = node.contentDescription?.toString() ?: ""
+        if (nodeText.contains(targetText, ignoreCase = true) || nodeDesc.contains(targetText, ignoreCase = true)) {
+            return true
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            if (hasNodeContainingText(child, targetText)) {
+                return true
+            }
         }
         return false
     }

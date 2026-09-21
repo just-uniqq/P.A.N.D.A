@@ -42,6 +42,7 @@
           "target_labels": ["OK", "Confirm", "Clear"],
           "target_view_ids": ["android:id/button1"],
           "is_menu_trigger": false,
+          "requires_dialog_title": "Clear cache",
           "timeout_ms": 6000,
           "wait_after_ms": 800
         }

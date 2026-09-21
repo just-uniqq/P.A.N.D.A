@@ -64,4 +64,20 @@
     <string name="speech_lab_col_in_grm_on">IN Model (Grammar ON)</string>
     <string name="speech_lab_col_in_grm_off">IN Model (Grammar OFF)</string>
     <string name="close">Close</string>
+
+    <!-- Stage B: Wake Word & Background Execution Strings -->
+    <string name="notification_channel_name">P.A.N.D.A Wake Word</string>
+    <string name="notification_channel_desc">Offline wake word listener for hands-free automation</string>
+    <string name="notification_listening_wake">Listening for \"Panda\" (Offline)</string>
+    <string name="notification_listening_command">Listening for command...</string>
+    <string name="notification_stop">Stop</string>
+    <string name="wake_word_toggle">Wake Word (\"Panda\")</string>
+    <string name="wake_word_desc">Listens for \"Panda\" or \"Hey Panda\" offline while active</string>
+    <string name="wake_word_status_active">Wake Word: Active</string>
+    <string name="wake_word_status_inactive">Wake Word: Stopped</string>
+    <string name="onboarding_hyperos_bg_title">HyperOS Background Optimization</string>
+    <string name="onboarding_hyperos_bg_desc">HyperOS terminates background services by default. To allow the offline wake word listener to persist:\n1. Enable \"Autostart\" for P.A.N.D.A\n2. Set Battery Saver to \"No restrictions\"</string>
+    <string name="btn_open_autostart">Open Autostart Settings</string>
+    <string name="btn_open_battery_saver">Open Battery Saver Settings</string>
+    <string name="permission_notification_required">Notification permission is required for the foreground wake word listener</string>
 </resources>
