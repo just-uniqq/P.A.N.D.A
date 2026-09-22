@@ -110,25 +110,38 @@ class CommandParser {
         // Step 2: Check language pack commands first
         val packCommands = loadedPackCommands[language] ?: commandConfig.commands
         for (cmd in packCommands) {
-            val phrases = cmd.phrases[language] ?: cmd.phrases[commandConfig.defaultLanguage] ?: emptyList()
+            val phrases = mutableListOf<String>()
+            cmd.phrases[language]?.let { phrases.addAll(it) }
+            cmd.phrases.values.forEach { list ->
+                for (p in list) {
+                    if (!phrases.contains(p)) phrases.add(p)
+                }
+            }
             for (phrase in phrases) {
                 val phrasePhonetic = com.jaswanth.panda.matcher.IndicTransliterator.normalizePhonetics(phrase)
                 if (cmd.hasArgument) {
-                    val regexPattern = "^" + Regex.escape(phrase).replace("\\{arg\\}", "(.+)") + "$"
+                    val parts = phrase.split("{arg}")
+                    val regexPattern = "^" + parts.joinToString("(.+)") { Regex.escape(it) } + "$"
                     val match = regexPattern.toRegex().matchEntire(clean)
                     if (match != null && match.groupValues.size > 1) {
                         val arg = match.groupValues[1].trim()
                         return mapAction(cmd.action, arg, clean)
                     }
                     // Try with phonetic version
-                    val phoneticPattern = "^" + Regex.escape(phrasePhonetic).replace("\\{arg\\}", "(.+)") + "$"
+                    val phoneticParts = phrasePhonetic.split("{arg}")
+                    val phoneticPattern = "^" + phoneticParts.joinToString("(.+)") { Regex.escape(it) } + "$"
                     val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
                     if (pMatch != null && pMatch.groupValues.size > 1) {
                         val arg = pMatch.groupValues[1].trim()
                         return mapAction(cmd.action, arg, clean)
                     }
                 } else {
-                    if (clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)) {
+                    val isMatch = if (phrase.length <= 4) {
+                        clean == phrase || phoneticClean == phrasePhonetic
+                    } else {
+                        clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)
+                    }
+                    if (isMatch) {
                         return mapAction(cmd.action, null, clean)
                     }
                 }
@@ -137,18 +150,37 @@ class CommandParser {
 
         // Also check default commands config
         for (cmd in commandConfig.commands) {
-            val phrases = cmd.phrases[language] ?: cmd.phrases[commandConfig.defaultLanguage] ?: emptyList()
+            val phrases = mutableListOf<String>()
+            cmd.phrases[language]?.let { phrases.addAll(it) }
+            cmd.phrases.values.forEach { list ->
+                for (p in list) {
+                    if (!phrases.contains(p)) phrases.add(p)
+                }
+            }
             for (phrase in phrases) {
                 val phrasePhonetic = com.jaswanth.panda.matcher.IndicTransliterator.normalizePhonetics(phrase)
                 if (cmd.hasArgument) {
-                    val regexPattern = "^" + Regex.escape(phrase).replace("\\{arg\\}", "(.+)") + "$"
+                    val parts = phrase.split("{arg}")
+                    val regexPattern = "^" + parts.joinToString("(.+)") { Regex.escape(it) } + "$"
                     val match = regexPattern.toRegex().matchEntire(clean)
                     if (match != null && match.groupValues.size > 1) {
                         val arg = match.groupValues[1].trim()
                         return mapAction(cmd.action, arg, clean)
                     }
+                    val phoneticParts = phrasePhonetic.split("{arg}")
+                    val phoneticPattern = "^" + phoneticParts.joinToString("(.+)") { Regex.escape(it) } + "$"
+                    val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
+                    if (pMatch != null && pMatch.groupValues.size > 1) {
+                        val arg = pMatch.groupValues[1].trim()
+                        return mapAction(cmd.action, arg, clean)
+                    }
                 } else {
-                    if (clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)) {
+                    val isMatch = if (phrase.length <= 4) {
+                        clean == phrase || phoneticClean == phrasePhonetic
+                    } else {
+                        clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)
+                    }
+                    if (isMatch) {
                         return mapAction(cmd.action, null, clean)
                     }
                 }
@@ -165,11 +197,11 @@ class CommandParser {
             return ParsedCommand.FlashlightOff
         }
         // Volume UP
-        if (clean.contains("volume up") || clean.contains("increase volume") || clean.contains("volume penchu") || clean.contains("sound penchu") || clean.contains("volume badhao") || clean.contains("aawaz badhao") || clean.contains("penchu") || phoneticClean.contains("penchu")) {
+        if (clean.contains("volume up") || clean.contains("increase volume") || clean.contains("volume penchu") || clean.contains("sound penchu") || clean.contains("volume badhao") || clean.contains("aawaz badhao") || clean.contains("penchu") || phoneticClean.contains("penchu") || clean.contains("valume up") || clean.contains("bolume up") || clean.contains("volum up") || clean.contains("volum ap")) {
             return ParsedCommand.VolumeUp
         }
         // Volume DOWN
-        if (clean.contains("volume down") || clean.contains("decrease volume") || clean.contains("volume tagginchu") || clean.contains("sound tagginchu") || clean.contains("volume kam") || clean.contains("aawaz kam") || clean.contains("tagginchu") || phoneticClean.contains("taginchu") || clean.contains("thagginchu")) {
+        if (clean.contains("volume down") || clean.contains("decrease volume") || clean.contains("volume tagginchu") || clean.contains("sound tagginchu") || clean.contains("volume kam") || clean.contains("aawaz kam") || clean.contains("tagginchu") || phoneticClean.contains("taginchu") || clean.contains("thagginchu") || clean.contains("valume down") || clean.contains("bolume down") || clean.contains("valum down") || clean.contains("volum down")) {
             return ParsedCommand.VolumeDown
         }
 
@@ -260,7 +292,7 @@ class CommandParser {
         }
 
         // Timers & Alarms
-        if (clean.contains("timer") || clean.contains("alarm")) {
+        if (clean.contains("timer") || clean.contains("alarm") || clean.contains("timr") || clean.contains("time er") || clean.contains("time or")) {
             val seconds = parseTimerSeconds(clean)
             if (seconds > 0) return ParsedCommand.SetTimer(seconds)
         }
@@ -299,6 +331,14 @@ class CommandParser {
                     "FLASHLIGHT_OFF" -> return ParsedCommand.FlashlightOff
                     "VOLUME_UP" -> return ParsedCommand.VolumeUp
                     "VOLUME_DOWN" -> return ParsedCommand.VolumeDown
+                    "GO_BACK" -> return ParsedCommand.GoBack
+                    "GO_HOME" -> return ParsedCommand.GoHome
+                    "OPEN_RECENTS" -> return ParsedCommand.OpenRecents
+                    "OPEN_NOTIFICATIONS" -> return ParsedCommand.OpenNotifications
+                    "OPEN_QUICK_SETTINGS" -> return ParsedCommand.OpenQuickSettings
+                    "SCROLL_DOWN" -> return ParsedCommand.ScrollDown
+                    "SCROLL_UP" -> return ParsedCommand.ScrollUp
+                    "SCROLL_TO_TOP" -> return ParsedCommand.ScrollToTop
                     "SET_TIMER" -> {
                         val s = parseTimerSeconds(clean)
                         return ParsedCommand.SetTimer(if (s > 0) s else 300)
@@ -347,16 +387,34 @@ class CommandParser {
 
         // 3. Common variants and acoustic mishearings
         trainingData.getOrPut("FLASHLIGHT_ON") { mutableListOf() }.addAll(
-            listOf("torch on", "light on", "flash light on", "torchon", "torch on chey", "torch jalao", "turn on flashlight")
+            listOf("torch on", "light on", "flash light on", "flush light on", "torchon", "turch on", "torch on chey", "torch jalao", "turn on flashlight")
         )
         trainingData.getOrPut("FLASHLIGHT_OFF") { mutableListOf() }.addAll(
-            listOf("torch off", "light off", "flash light off", "torchoff", "torch off chey", "torch band karo", "turn off torch")
+            listOf("torch off", "light off", "flash light off", "torchoff", "turch off", "torch off chey", "torch aape", "torch aapey", "torch band karo", "turn off torch")
         )
         trainingData.getOrPut("VOLUME_UP") { mutableListOf() }.addAll(
-            listOf("volume up", "increase volume", "volume penchu", "sound penchu", "volume badhao", "valume up", "bolume up")
+            listOf("volume up", "increase volume", "volume penchu", "sound penchu", "volume badhao", "valume up", "bolume up", "volum up", "volum ap")
         )
         trainingData.getOrPut("VOLUME_DOWN") { mutableListOf() }.addAll(
-            listOf("volume down", "decrease volume", "volume tagginchu", "volume kam karo", "volum down", "bolume down")
+            listOf("volume down", "decrease volume", "volume tagginchu", "volume kam karo", "volum down", "bolume down", "valum down", "valume down")
+        )
+        trainingData.getOrPut("CLEAR_CACHE") { mutableListOf() }.addAll(
+            listOf("clear cash app", "clean kash app", "cler cach app", "clear kache app")
+        )
+        trainingData.getOrPut("SET_TIMER") { mutableListOf() }.addAll(
+            listOf("timr 10 second", "time er 5 minutes", "set time or five minutes")
+        )
+        trainingData.getOrPut("GO_BACK") { mutableListOf() }.addAll(
+            listOf("back", "go back", "venakki", "peeche")
+        )
+        trainingData.getOrPut("GO_HOME") { mutableListOf() }.addAll(
+            listOf("home", "go home", "home screen")
+        )
+        trainingData.getOrPut("SCROLL_DOWN") { mutableListOf() }.addAll(
+            listOf("scroll down", "down", "neeche scroll", "kindhiki")
+        )
+        trainingData.getOrPut("SCROLL_UP") { mutableListOf() }.addAll(
+            listOf("scroll up", "up", "upar scroll", "paiki")
         )
 
         // 4. From user taught macros
@@ -373,8 +431,19 @@ class CommandParser {
             "FLASHLIGHT_OFF" -> ParsedCommand.FlashlightOff
             "VOLUME_UP" -> ParsedCommand.VolumeUp
             "VOLUME_DOWN" -> ParsedCommand.VolumeDown
+            "GO_BACK" -> ParsedCommand.GoBack
+            "GO_HOME" -> ParsedCommand.GoHome
+            "OPEN_RECENTS" -> ParsedCommand.OpenRecents
+            "OPEN_NOTIFICATIONS" -> ParsedCommand.OpenNotifications
+            "OPEN_QUICK_SETTINGS" -> ParsedCommand.OpenQuickSettings
+            "SCROLL_DOWN" -> ParsedCommand.ScrollDown
+            "SCROLL_UP" -> ParsedCommand.ScrollUp
+            "SCROLL_TO_TOP" -> ParsedCommand.ScrollToTop
             "OPEN_APP" -> if (!arg.isNullOrBlank()) ParsedCommand.OpenApp(arg) else ParsedCommand.Unknown(raw)
-            "CLEAR_CACHE" -> if (!arg.isNullOrBlank()) ParsedCommand.ClearCache(arg) else ParsedCommand.Unknown(raw)
+            "CLEAR_CACHE" -> {
+                val cleanArg = arg?.removePrefix("of ")?.removeSuffix(" ka")?.trim()
+                if (!cleanArg.isNullOrBlank()) ParsedCommand.ClearCache(cleanArg) else ParsedCommand.Unknown(raw)
+            }
             "SET_TIMER" -> {
                 val seconds = arg?.let { parseTimerSeconds(it) } ?: parseTimerSeconds(raw)
                 if (seconds > 0) ParsedCommand.SetTimer(seconds) else ParsedCommand.Unknown(raw)

@@ -41,8 +41,8 @@ Measured via `ActivityManager.getProcessMemoryInfo()` and Android JVM runtime on
 
 | Component | Size on Disk | Purpose / Notes |
 | :--- | :--- | :--- |
-| **Debug APK (`app-debug.apk`)** | **~148 MB** | Uncompressed debug symbols and asset copies. |
-| **Release APK (`app-release-unsigned.apk`)** | **~128 MB** | Stripped binaries, compressed assets. |
+| **Debug APK (`app-debug.apk`)** | **~169.3 MB** | Uncompressed debug symbols and asset copies (includes 3 offline models + 4 native CPU ABIs). |
+| **Release APK (`app-release-unsigned.apk`)** | **~85 MB (single ABI) / ~145 MB (fat APK)** | Stripped binaries, compressed assets. |
 | **Bundled Model: US English (`model-en-us`)** | **~40 MB** | `vosk-model-small-en-us-0.15` (acoustic model + pruned HMM graph). |
 | **Bundled Model: Indian English (`model-en-in`)** | **~40 MB** | `vosk-model-small-en-in-0.4` (Indian accent adaptation). |
 | **Bundled Model: Hindi (`model-hi`)** | **~42 MB** | `vosk-model-small-hi-0.22` (Hindi acoustic model). |

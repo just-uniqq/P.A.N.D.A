@@ -36,3 +36,12 @@
 - **Dynamic Content & WebViews**: Apps rendering via custom OpenGL/Vulkan canvas (games) or opaque WebViews without exposed accessibility node trees cannot be reliably automated via node identity.
 - **Security & Password Fields**: Nodes marked as password fields or containing deny-listed keywords (PIN, password, CVV, OTP) are rejected at recording time.
 - **Banking App Blocklist**: Recording is prohibited inside banking and payment apps listed in `teach_blocklist.json`.
+
+---
+
+## 5. Automated ADB Verification & Hardware Connection
+- **Physical USB Disconnection**: The automated end-to-end ADB test script (`scripts/test_full_flow.ps1`) requires an active device connection (`adb devices`). If the physical test device is unplugged or goes into deep sleep during extended background execution, reconnect the device via USB and run `.\scripts\test_full_flow.ps1` to execute the live verification flow.
+- **Display Stay-On Command**: When testing is complete, restore normal phone power behavior using:
+  ```bash
+  adb shell svc power stayon false
+  ```
