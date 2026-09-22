@@ -83,4 +83,22 @@ class PrivacyManagerTest {
         manager.clearAllLogs()
         assertTrue(manager.getActivityLogs().isEmpty())
     }
+
+    @Test
+    fun testDeclaredPermissions_neverContainsNetwork() {
+        val manager = PrivacyManager(mockContext)
+        val perms = manager.getDeclaredPermissions()
+        for (p in perms) {
+            assertTrue("Must not contain INTERNET", !p.permission.contains("INTERNET", ignoreCase = true))
+            assertTrue("Must not contain ACCESS_NETWORK_STATE", !p.permission.contains("NETWORK", ignoreCase = true))
+        }
+    }
+
+    @Test
+    fun testStoredDataDescription_confirmsNoAudioOnDisk() {
+        val manager = PrivacyManager(mockContext)
+        val dataDesc = manager.getStoredDataDescription()
+        val combined = dataDesc.joinToString { "${it.first}: ${it.second}" }
+        assertTrue(combined.contains("Zero audio data"))
+    }
 }

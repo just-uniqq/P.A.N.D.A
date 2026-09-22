@@ -127,6 +127,16 @@ class PrivacyManager(private val context: Context) {
                 permission = "BIND_ACCESSIBILITY_SERVICE",
                 title = "Accessibility Automation",
                 purpose = "Navigates system App Info and triggers cache clearing. No window or keyboard data is recorded or stored."
+            ),
+            PermissionDetail(
+                permission = "android.permission.SYSTEM_ALERT_WINDOW",
+                title = "Display Over Other Apps",
+                purpose = "Displays the animated offline panda face above the navigation bar during active sessions. Touches pass through completely."
+            ),
+            PermissionDetail(
+                permission = "android.permission.WAKE_LOCK",
+                title = "Wake Lock",
+                purpose = "Prevents CPU sleep when screen is turned off so offline wake word detection can continue listening."
             )
         )
     }
