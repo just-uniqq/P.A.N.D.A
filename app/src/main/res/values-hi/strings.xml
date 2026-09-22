@@ -155,4 +155,17 @@
     <string name="status_label_ambiguous">\"%1$s\" के लिए कई विकल्प मिले</string>
     <string name="status_action_blocked_safety">सुरक्षा नीति द्वारा कार्रवाई अवरोधित</string>
     <string name="status_risky_confirmation_needed">जोखिम भरी कार्रवाई \"%1$s\" के लिए बोलकर पुष्टि आवश्यक है</string>
+
+    <string name="popup_title">पांडा स्क्रीन ओवरले</string>
+    <string name="popup_desc">वॉयस सत्र के दौरान नेविगेशन बार के ऊपर एक एनिमेटेड पांडा दिखाता है</string>
+    <string name="popup_toggle">पांडा पॉप-अप दिखाएं</string>
+    <string name="popup_size_title">पॉप-अप आकार</string>
+    <string name="popup_size_small">छोटा (120 dp)</string>
+    <string name="popup_size_medium">मध्यम (160 dp)</string>
+    <string name="popup_size_large">बड़ा (200 dp)</string>
+    <string name="onboarding_overlay_title">अन्य ऐप्स के ऊपर प्रदर्शित करें</string>
+    <string name="onboarding_overlay_desc">अन्य ऐप्स का उपयोग करते समय P.A.N.D.A को इंटरैक्टिव पांडा पॉप-अप दिखाने की अनुमति दें।</string>
+    <string name="btn_grant_overlay">ओवरले अनुमति दें</string>
+    <string name="onboarding_hyperos_popup_desc">HyperOS को \'पृष्ठभूमि में चलते समय पॉप-अप विंडो प्रदर्शित करें\' की आवश्यकता है। कॉन्फ़िगर करने के लिए नीचे टैप करें।</string>
+    <string name="btn_open_hyperos_popup">HyperOS बैकग्राउंड पॉप-अप सेटिंग्स खोलें</string>
 </resources>

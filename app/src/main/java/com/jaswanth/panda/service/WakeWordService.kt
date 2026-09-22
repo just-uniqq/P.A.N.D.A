@@ -60,6 +60,7 @@ class WakeWordService : Service() {
         const val ACTION_START = "com.jaswanth.panda.service.WAKE_WORD_START"
         const val ACTION_STOP = "com.jaswanth.panda.service.WAKE_WORD_STOP"
         const val ACTION_SIMULATE_WAKE = "com.jaswanth.panda.service.SIMULATE_WAKE"
+        const val ACTION_DEBUG_POPUP = "com.jaswanth.panda.ACTION_DEBUG_POPUP"
 
         private val _isRunning = MutableStateFlow(false)
         val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
@@ -126,21 +127,41 @@ class WakeWordService : Service() {
     private var wakeLockRenewalJob: Job? = null
     private var isExplicitStop = false
     private var nearMissCount = 0
+    private lateinit var overlayManager: com.jaswanth.panda.overlay.PandaOverlayManager
+
+    private val debugPopupReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent != null) {
+                handleDebugPopup(intent)
+            }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
         feedbackManager = FeedbackManager(this)
         commandParser = CommandParser(this)
         commandExecutor = CommandExecutor(this, feedbackManager)
+        overlayManager = com.jaswanth.panda.overlay.PandaOverlayManager.getInstance(this)
 
         createNotificationChannel()
         loadWakeConfig()
 
-        // Sync mic level to WakeLabData
+        // Sync mic level to WakeLabData and overlay popup
         serviceScope.launch {
             audioCapture.loudnessMeter.loudness.collect { level ->
                 _wakeLabData.value = _wakeLabData.value.copy(micLevel = level)
+                if (isListeningForCommand) {
+                    overlayManager.updateLoudness(level)
+                }
             }
+        }
+
+        val filter = android.content.IntentFilter(ACTION_DEBUG_POPUP)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(debugPopupReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(debugPopupReceiver, filter)
         }
     }
 
@@ -155,6 +176,10 @@ class WakeWordService : Service() {
             }
             ACTION_SIMULATE_WAKE -> {
                 handleWakeWordTriggered(1.0)
+                return START_STICKY
+            }
+            ACTION_DEBUG_POPUP -> {
+                handleDebugPopup(intent)
                 return START_STICKY
             }
         }
@@ -172,6 +197,42 @@ class WakeWordService : Service() {
         return START_STICKY
     }
 
+    private fun handleDebugPopup(intent: Intent) {
+        val sweep = intent.getBooleanExtra("sweep", false)
+        if (sweep) {
+            overlayManager.showListening()
+            serviceScope.launch {
+                for (i in 0..10) {
+                    overlayManager.updateLoudness(i / 10f)
+                    delay(50)
+                }
+                for (i in 10 downTo 0) {
+                    overlayManager.updateLoudness(i / 10f)
+                    delay(50)
+                }
+            }
+            return
+        }
+
+        val state = intent.getStringExtra("state") ?: "wake"
+        val cmd = intent.getStringExtra("command")
+        val reason = intent.getStringExtra("reason")
+        val loudness = intent.getFloatExtra("loudness", -1f)
+
+        if (loudness >= 0f) {
+            overlayManager.updateLoudness(loudness)
+        }
+
+        when (state.lowercase()) {
+            "wake" -> overlayManager.showWake()
+            "listening" -> overlayManager.showListening()
+            "processing" -> overlayManager.showProcessing(cmd)
+            "success" -> overlayManager.showSuccess(cmd ?: "flashlight_on")
+            "failure" -> overlayManager.showFailure(reason ?: "Command failed")
+            "hide" -> overlayManager.hide()
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
@@ -184,8 +245,10 @@ class WakeWordService : Service() {
         commandRecognizer?.close()
         commandRecognizer = null
         activeRecognizer = null
-        model?.close()
-        model = null
+        try {
+            unregisterReceiver(debugPopupReceiver)
+        } catch (_: Exception) {}
+        overlayManager.hide()
         feedbackManager.release()
 
         val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
@@ -392,6 +455,7 @@ class WakeWordService : Service() {
                 activeRecognizer = wRec
             }
         }
+        overlayManager.hide()
         PandaFlow.returnToListening()
     }
 
@@ -430,6 +494,7 @@ class WakeWordService : Service() {
         )
 
         feedbackManager.playWakeAlert()
+        overlayManager.showWake()
         startCommandListening()
     }
 
@@ -449,6 +514,12 @@ class WakeWordService : Service() {
                 activeRecognizer = cmdRec
             }
         }
+
+        mainHandler.postDelayed({
+            if (isListeningForCommand) {
+                overlayManager.showListening()
+            }
+        }, 350)
 
         // 6 second maximum listening duration
         commandTimeoutJob?.cancel()
@@ -485,9 +556,11 @@ class WakeWordService : Service() {
 
             val commandId = parsed.commandId
             PandaFlow.commandMatched(commandId)
+            overlayManager.showProcessing(commandId)
 
             if (isLocked && isScreenRequiredCommand(parsed)) {
                 feedbackManager.playFailure()
+                overlayManager.showFailure("Device locked")
                 PandaFlow.executorResult(commandId, false, "Device locked")
                 mainHandler.post {
                     Toast.makeText(
@@ -499,12 +572,23 @@ class WakeWordService : Service() {
             } else {
                 PandaFlow.executorStarted(commandId)
                 val result = commandExecutor.execute(parsed) { asyncResult ->
+                    if (asyncResult.isSuccess) {
+                        overlayManager.showSuccess(commandId)
+                    } else {
+                        overlayManager.showFailure("Failed")
+                    }
                     PandaFlow.executorResult(commandId, asyncResult.isSuccess, asyncResult.javaClass.simpleName)
+                }
+                if (result.isSuccess) {
+                    overlayManager.showSuccess(commandId)
+                } else {
+                    overlayManager.showFailure("Failed")
                 }
                 PandaFlow.executorResult(commandId, result.isSuccess, result.javaClass.simpleName)
             }
         } else {
             feedbackManager.playFailure()
+            overlayManager.showFailure("No speech")
             PandaFlow.executorResult("none", false, "Empty speech / timeout")
         }
 

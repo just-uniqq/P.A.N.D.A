@@ -165,4 +165,18 @@
     <string name="status_label_ambiguous">Multiple items match \"%1$s\"</string>
     <string name="status_action_blocked_safety">Action blocked by safety policy</string>
     <string name="status_risky_confirmation_needed">Risky action \"%1$s\" requires spoken confirmation</string>
+
+    <!-- Stage 6: Panda Popup Overlay Strings -->
+    <string name="popup_title">Panda Screen Overlay</string>
+    <string name="popup_desc">Draws an animated panda above the navigation bar during voice sessions</string>
+    <string name="popup_toggle">Show Panda Popup</string>
+    <string name="popup_size_title">Popup Size</string>
+    <string name="popup_size_small">Small (120 dp)</string>
+    <string name="popup_size_medium">Medium (160 dp)</string>
+    <string name="popup_size_large">Large (200 dp)</string>
+    <string name="onboarding_overlay_title">Display Over Other Apps</string>
+    <string name="onboarding_overlay_desc">Allow P.A.N.D.A to display the interactive panda face while using other apps.</string>
+    <string name="btn_grant_overlay">Grant Overlay Permission</string>
+    <string name="onboarding_hyperos_popup_desc">HyperOS requires \'Display pop-up windows while running in the background\'. Tap below to configure.</string>
+    <string name="btn_open_hyperos_popup">Open HyperOS Background Pop-up Settings</string>
 </resources>

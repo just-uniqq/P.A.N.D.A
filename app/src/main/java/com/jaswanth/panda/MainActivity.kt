@@ -146,6 +146,7 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
             }
         }
         viewModel.refreshAccessibilityStatus()
+        viewModel.refreshOverlayPermission()
     }
 
     Column(
@@ -324,6 +325,72 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(text = stringResource(R.string.btn_restart_wake_word), color = Color.White)
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        // Stage 6: Overlay Permission Onboarding Card
+        if (!uiState.hasOverlayPermission) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.onboarding_overlay_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_overlay_desc),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(
+                        onClick = {
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                                val intent = Intent(
+                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                    android.net.Uri.parse("package:${context.packageName}")
+                                ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                                context.startActivity(intent)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.btn_grant_overlay))
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_hyperos_popup_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = {
+                            try {
+                                val intent = Intent("miui.intent.action.APP_PERM_EDITOR").apply {
+                                    setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity")
+                                    putExtra("extra_pkgname", context.packageName)
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(intent)
+                            } catch (_: Exception) {
+                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                    data = android.net.Uri.parse("package:${context.packageName}")
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(intent)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.btn_open_hyperos_popup), fontSize = 11.sp)
                     }
                 }
             }
@@ -521,6 +588,62 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                             FilterChip(
                                 selected = isSelected,
                                 onClick = { viewModel.setWakeSensitivity(level) },
+                                label = { Text(text = stringResource(labelRes), fontSize = 10.sp) }
+                            )
+                        }
+                    }
+                }
+
+                // Stage 6: Panda Screen Overlay Toggle
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.popup_toggle),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(R.string.popup_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = uiState.isPopupEnabled,
+                        onCheckedChange = { isChecked ->
+                            viewModel.setPopupEnabled(isChecked)
+                        }
+                    )
+                }
+
+                // Popup Size Selector
+                if (uiState.isPopupEnabled) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.popup_size_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf("small", "medium", "large").forEach { sizeKey ->
+                            val isSelected = uiState.popupSize == sizeKey
+                            val labelRes = when (sizeKey) {
+                                "small" -> R.string.popup_size_small
+                                "large" -> R.string.popup_size_large
+                                else -> R.string.popup_size_medium
+                            }
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { viewModel.setPopupSize(sizeKey) },
                                 label = { Text(text = stringResource(labelRes), fontSize = 10.sp) }
                             )
                         }

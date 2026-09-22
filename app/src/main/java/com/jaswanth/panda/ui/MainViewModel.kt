@@ -36,7 +36,10 @@ data class MainUiState(
     val recordedSteps: List<com.jaswanth.panda.teach.MacroStep> = emptyList(),
     val userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList(),
     val isWakeWordStopped: Boolean = false,
-    val wakeSensitivity: String = "medium"
+    val wakeSensitivity: String = "medium",
+    val isPopupEnabled: Boolean = true,
+    val popupSize: String = "medium",
+    val hasOverlayPermission: Boolean = false
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -47,6 +50,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val savedWakeWord = prefs.getBoolean("wake_word_enabled", false)
     private val savedWakeStopped = prefs.getBoolean("wake_word_stopped", false)
     private val savedSensitivity = prefs.getString("wake_sensitivity", "medium") ?: "medium"
+    private val savedPopupEnabled = prefs.getBoolean("popup_enabled", true)
+    private val savedPopupSize = prefs.getString("popup_size", "medium") ?: "medium"
+
     private val speechEngine: SpeechEngine = VoskSpeechEngine(application, initialModel)
     private val commandParser = CommandParser(application)
     private val feedbackManager = FeedbackManager(application)
@@ -62,7 +68,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isWakeWordStopped = savedWakeStopped,
             wakeSensitivity = savedSensitivity,
             isLoggingPaused = privacyManager.isPaused,
-            activityLogs = privacyManager.getActivityLogs()
+            activityLogs = privacyManager.getActivityLogs(),
+            isPopupEnabled = savedPopupEnabled,
+            popupSize = savedPopupSize
         )
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
@@ -376,6 +384,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun replayMacro(macro: com.jaswanth.panda.teach.UserMacro) {
         executeCommandText(macro.triggerPhrase)
+    }
+
+    fun refreshOverlayPermission() {
+        val hasPerm = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            android.provider.Settings.canDrawOverlays(getApplication())
+        } else {
+            true
+        }
+        _uiState.value = _uiState.value.copy(hasOverlayPermission = hasPerm)
+    }
+
+    fun setPopupEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("popup_enabled", enabled).apply()
+        _uiState.value = _uiState.value.copy(isPopupEnabled = enabled)
+    }
+
+    fun setPopupSize(size: String) {
+        prefs.edit().putString("popup_size", size).apply()
+        _uiState.value = _uiState.value.copy(popupSize = size)
     }
 
     override fun onCleared() {

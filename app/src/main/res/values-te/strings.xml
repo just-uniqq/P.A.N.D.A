@@ -155,4 +155,17 @@
     <string name="status_label_ambiguous">\"%1$s\" కోసం బహుళ ఎంపికలు దొరికాయి</string>
     <string name="status_action_blocked_safety">భద్రతా నియమాల ప్రకారం ఈ చర్య నిరోధించబడింది</string>
     <string name="status_risky_confirmation_needed">ప్రమాదకరమైన చర్య \"%1$s\" కోసం మీ నిర్ధారణ అవసరం</string>
+
+    <string name="popup_title">పాండా స్క్రీన్ ఓవర్‌లే</string>
+    <string name="popup_desc">వాయిస్ సెషన్ల సమయంలో నావిగేషన్ బార్ పైన యానిమేటెడ్ పాండాను చూపిస్తుంది</string>
+    <string name="popup_toggle">పాండా పాప్-అప్ చూపించు</string>
+    <string name="popup_size_title">పాప్-అప్ పరిమాణం</string>
+    <string name="popup_size_small">చిన్నది (120 dp)</string>
+    <string name="popup_size_medium">మధ్యస్థం (160 dp)</string>
+    <string name="popup_size_large">పెద్దది (200 dp)</string>
+    <string name="onboarding_overlay_title">ఇతర యాప్‌ల పైన ప్రదర్శించు</string>
+    <string name="onboarding_overlay_desc">ఇతర యాప్‌లను ఉపయోగిస్తున్నప్పుడు P.A.N.D.A ఇంటరాక్టివ్ పాండా పాప్-అప్‌ను ప్రదర్శించడానికి అనుమతించండి.</string>
+    <string name="btn_grant_overlay">ఓవర్‌లే అనుమతి ఇవ్వండి</string>
+    <string name="onboarding_hyperos_popup_desc">HyperOS లో \'నేపథ్యంలో నడుస్తున్నప్పుడు పాప్-అప్ విండోలను ప్రదర్శించు\' అవసరం. సెట్ చేయడానికి క్రింద నొక్కండి.</string>
+    <string name="btn_open_hyperos_popup">HyperOS బ్యాక్‌గ్రౌండ్ పాప్-అప్ సెట్టింగ్‌లు తెరవండి</string>
 </resources>
