@@ -8,7 +8,23 @@ class SafetyFilter {
             "clear all data",
             "uninstall",
             "force stop",
-            "delete"
+            "delete",
+            "factory reset",
+            "erase",
+            "format",
+            "sign out",
+            "pay",
+            "send money",
+            "buy"
+        )
+
+        val RISKY_WORDS = listOf(
+            "reset",
+            "restart",
+            "shut down",
+            "shutdown",
+            "turn off phone",
+            "call"
         )
     }
 
@@ -17,7 +33,7 @@ class SafetyFilter {
      *
      * @param text Node text
      * @param contentDescription Node content description
-     * @param isMenuTrigger Set to true only for the intermediate OEM menu button
+     * @param isMenuTrigger Set to true only for intermediate OEM menu button
      *                       (e.g., HyperOS uses "Clear data" as the title of the submenu containing "Clear cache").
      * @return true if the node is safe to tap, false if it violates safety rules.
      */
@@ -32,13 +48,13 @@ class SafetyFilter {
         // Strict deny-list check
         for (forbidden in FORBIDDEN_WORDS) {
             if (combined.contains(forbidden)) {
-                // If it's explicitly designated as an OEM menu trigger, allow "clear data"
-                // ONLY IF it does NOT contain the truly destructive terms ("clear all data", "delete", "uninstall", "force stop")
                 if (isMenuTrigger && forbidden == "clear data") {
                     val hasDestructiveWords = combined.contains("clear all data") ||
                             combined.contains("delete") ||
                             combined.contains("uninstall") ||
-                            combined.contains("force stop")
+                            combined.contains("force stop") ||
+                            combined.contains("factory reset") ||
+                            combined.contains("erase")
                     if (!hasDestructiveWords) {
                         continue
                     }
@@ -47,6 +63,15 @@ class SafetyFilter {
             }
         }
         return true
+    }
+
+    /**
+     * Checks if a target action requires explicit voice confirmation ("yes" within 5s).
+     */
+    fun isRiskyAction(text: CharSequence?, contentDescription: CharSequence?): Boolean {
+        val combined = "${text ?: ""} ${contentDescription ?: ""}".lowercase().trim()
+        if (combined.isBlank()) return false
+        return RISKY_WORDS.any { combined.contains(it) }
     }
 
     /**

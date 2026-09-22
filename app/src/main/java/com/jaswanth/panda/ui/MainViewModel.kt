@@ -250,6 +250,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             is com.jaswanth.panda.command.ParsedCommand.ReplayMacro -> "macro=${command.macro.name}"
             is com.jaswanth.panda.command.ParsedCommand.StartTeach -> "teach=start"
             is com.jaswanth.panda.command.ParsedCommand.StopTeach -> "teach=stop"
+            is com.jaswanth.panda.command.ParsedCommand.GoBack -> "nav=back"
+            is com.jaswanth.panda.command.ParsedCommand.GoHome -> "nav=home"
+            is com.jaswanth.panda.command.ParsedCommand.OpenRecents -> "nav=recents"
+            is com.jaswanth.panda.command.ParsedCommand.OpenNotifications -> "nav=notifications"
+            is com.jaswanth.panda.command.ParsedCommand.OpenQuickSettings -> "nav=quick_settings"
+            is com.jaswanth.panda.command.ParsedCommand.ScrollDown -> "nav=scroll_down"
+            is com.jaswanth.panda.command.ParsedCommand.ScrollUp -> "nav=scroll_up"
+            is com.jaswanth.panda.command.ParsedCommand.ScrollToTop -> "nav=scroll_to_top"
+            is com.jaswanth.panda.command.ParsedCommand.OpenSettingsShortcut -> "shortcut=${command.shortcutName}"
+            is com.jaswanth.panda.command.ParsedCommand.TapLabel -> "label=${command.label}"
+            is com.jaswanth.panda.command.ParsedCommand.ToggleSwitch -> "label=${command.label},enable=${command.enable}"
+            is com.jaswanth.panda.command.ParsedCommand.ScrollToLabel -> "label=${command.label}"
             is com.jaswanth.panda.command.ParsedCommand.Unknown -> "unrecognized"
         }
         privacyManager.logCommandExecution(actionName, details)

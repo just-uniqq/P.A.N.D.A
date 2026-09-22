@@ -50,6 +50,45 @@ class PandaAccessibilityService : AccessibilityService() {
             service.startMacro(macro, onResult)
         }
 
+        fun performBack(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_BACK) ?: false
+        fun performHome(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_HOME) ?: false
+        fun performRecents(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_RECENTS) ?: false
+        fun performNotifications(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS) ?: false
+        fun performQuickSettings(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS) ?: false
+
+        fun performScroll(forward: Boolean): Boolean = instance?.executeScroll(forward) ?: false
+        fun performScrollToTop(): Boolean = instance?.executeScrollToTop() ?: false
+        fun performSwipe(swipeLeft: Boolean): Boolean = instance?.executeSwipe(swipeLeft) ?: false
+
+        fun tapLabel(label: String, onResult: (Boolean, String) -> Unit) {
+            val service = instance
+            if (service == null) {
+                onResult(false, "Accessibility service is not running")
+                return
+            }
+            service.executeTapLabel(label, onResult)
+        }
+
+        fun toggleSwitch(label: String, enable: Boolean, onResult: (Boolean, String) -> Unit) {
+            val service = instance
+            if (service == null) {
+                onResult(false, "Accessibility service is not running")
+                return
+            }
+            service.executeToggleSwitch(label, enable, onResult)
+        }
+
+        fun scrollToLabel(label: String, onResult: (Boolean, String) -> Unit) {
+            val service = instance
+            if (service == null) {
+                onResult(false, "Accessibility service is not running")
+                return
+            }
+            service.executeScrollToLabel(label, onResult)
+        }
+
+        fun getVisibleActionableLabels(): List<String> = instance?.collectVisibleActionableLabels() ?: emptyList()
+
         fun getTeachModeManager(): com.jaswanth.panda.teach.TeachModeManager? = instance?.teachModeManager
     }
 
@@ -80,10 +119,24 @@ class PandaAccessibilityService : AccessibilityService() {
         }
     }
 
+    private val blockedPackages = mutableSetOf<String>()
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
         teachModeManager = com.jaswanth.panda.teach.TeachModeManager(applicationContext)
+        try {
+            val jsonStr = assets.open("teach_blocklist.json").bufferedReader().use { it.readText() }
+            val root = org.json.JSONObject(jsonStr)
+            val arr = root.optJSONArray("blocked_packages")
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    blockedPackages.add(arr.getString(i))
+                }
+            }
+        } catch (_: Exception) {}
+        blockedPackages.add(packageName)
+
         try {
             val info = serviceInfo ?: android.accessibilityservice.AccessibilityServiceInfo()
             info.eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or
@@ -200,14 +253,18 @@ class PandaAccessibilityService : AccessibilityService() {
         val windowList = try { windows } catch (_: Exception) { emptyList() }
         for (window in windowList) {
             val r = window.root ?: continue
-            // Skip pure system UI status bar/nav bar if application window exists
-            if (r.packageName != "com.android.systemui") {
-                roots.add(r)
-            }
+            val pkg = r.packageName?.toString() ?: ""
+            if (pkg == "com.android.systemui") continue
+            if (pkg == packageName) continue // Skip panda popup window
+            if (pkg in blockedPackages) continue // Skip sensitive/banking apps
+            roots.add(r)
         }
         val active = rootInActiveWindow
-        if (active != null && !roots.contains(active)) {
-            roots.add(active)
+        if (active != null) {
+            val activePkg = active.packageName?.toString() ?: ""
+            if (activePkg != "com.android.systemui" && activePkg != packageName && activePkg !in blockedPackages && !roots.contains(active)) {
+                roots.add(active)
+            }
         }
         return roots
     }
@@ -529,5 +586,292 @@ class PandaAccessibilityService : AccessibilityService() {
         val cb = callback
         callback = null
         cb?.invoke(success, message)
+    }
+
+    fun executeScroll(forward: Boolean): Boolean {
+        val roots = getActiveRoots()
+        for (root in roots) {
+            val scrollable = findFirstScrollable(root)
+            if (scrollable != null) {
+                val action = if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                if (scrollable.performAction(action)) return true
+            }
+        }
+        val metrics = resources.displayMetrics
+        val startX = (metrics.widthPixels / 2).toFloat()
+        val startY = (metrics.heightPixels * (if (forward) 0.75f else 0.25f))
+        val endY = (metrics.heightPixels * (if (forward) 0.25f else 0.75f))
+        val path = android.graphics.Path().apply {
+            moveTo(startX, startY)
+            lineTo(startX, endY)
+        }
+        val stroke = android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, 200)
+        val gesture = android.accessibilityservice.GestureDescription.Builder().addStroke(stroke).build()
+        return dispatchGesture(gesture, null, null)
+    }
+
+    private fun findFirstScrollable(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        if (node.isScrollable) return node
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            val found = findFirstScrollable(child)
+            if (found != null) return found
+        }
+        return null
+    }
+
+    fun executeScrollToTop(): Boolean {
+        var scrolled = false
+        for (i in 0 until 5) {
+            val res = executeScroll(false)
+            if (res) scrolled = true
+            try { Thread.sleep(80) } catch (_: Exception) {}
+        }
+        return scrolled
+    }
+
+    fun executeSwipe(swipeLeft: Boolean): Boolean {
+        val metrics = resources.displayMetrics
+        val startY = (metrics.heightPixels / 2).toFloat()
+        val startX = (metrics.widthPixels * (if (swipeLeft) 0.85f else 0.15f))
+        val endX = (metrics.widthPixels * (if (swipeLeft) 0.15f else 0.85f))
+        val path = android.graphics.Path().apply {
+            moveTo(startX, startY)
+            lineTo(endX, startY)
+        }
+        val stroke = android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, 200)
+        val gesture = android.accessibilityservice.GestureDescription.Builder().addStroke(stroke).build()
+        return dispatchGesture(gesture, null, null)
+    }
+
+    fun collectVisibleActionableLabels(): List<String> {
+        val roots = getActiveRoots()
+        val labels = mutableListOf<String>()
+        for (root in roots) {
+            collectLabelsRecursive(root, labels)
+        }
+        return labels.distinct()
+    }
+
+    private fun collectLabelsRecursive(node: AccessibilityNodeInfo, outList: MutableList<String>) {
+        if (node.isPassword) return
+        val text = node.text?.toString()?.trim()
+        val desc = node.contentDescription?.toString()?.trim()
+        val isActionable = node.isClickable || node.isScrollable || node.isCheckable
+        if (isActionable) {
+            if (!text.isNullOrBlank()) outList.add(text)
+            if (!desc.isNullOrBlank()) outList.add(desc)
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            collectLabelsRecursive(child, outList)
+        }
+    }
+
+    fun executeTapLabel(label: String, onResult: (Boolean, String) -> Unit) {
+        val roots = getActiveRoots()
+        if (roots.isEmpty()) {
+            onResult(false, "No active window")
+            return
+        }
+        val appMatcher = com.jaswanth.panda.matcher.AppMatcher()
+        data class Candidate(val node: AccessibilityNodeInfo, val text: String, val score: Double)
+        val candidates = mutableListOf<Candidate>()
+
+        fun searchCandidates(node: AccessibilityNodeInfo) {
+            if (node.isPassword) return
+            val text = node.text?.toString()?.trim() ?: ""
+            val desc = node.contentDescription?.toString()?.trim() ?: ""
+            val candidateText = if (text.isNotBlank()) text else desc
+            if (candidateText.isNotBlank()) {
+                val score = appMatcher.scoreSimilarity(label, candidateText)
+                if (score >= 0.60) {
+                    candidates.add(Candidate(node, candidateText, score))
+                }
+            }
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i) ?: continue
+                searchCandidates(child)
+            }
+        }
+
+        for (root in roots) {
+            searchCandidates(root)
+        }
+
+        if (candidates.isEmpty()) {
+            onResult(false, "Could not find \"$label\" on screen")
+            return
+        }
+
+        candidates.sortByDescending { it.score }
+        val best = candidates[0]
+        if (candidates.size > 1) {
+            val second = candidates[1]
+            if (Math.abs(best.score - second.score) < 0.05 && best.text != second.text) {
+                onResult(false, "Multiple items match \"$label\"")
+                return
+            }
+        }
+
+        if (!safetyFilter.isSafeToTap(best.node.text, best.node.contentDescription)) {
+            onResult(false, "Action blocked by safety policy")
+            return
+        }
+
+        if (safetyFilter.isRiskyAction(best.node.text, best.node.contentDescription)) {
+            onResult(false, "Risky action requires spoken confirmation")
+            return
+        }
+
+        val clicked = performClick(best.node)
+        if (clicked) {
+            onResult(true, "Tapped ${best.text}")
+        } else {
+            onResult(false, "Failed to tap ${best.text}")
+        }
+    }
+
+    fun executeToggleSwitch(label: String, enable: Boolean, onResult: (Boolean, String) -> Unit) {
+        val roots = getActiveRoots()
+        if (roots.isEmpty()) {
+            onResult(false, "No active window")
+            return
+        }
+        val appMatcher = com.jaswanth.panda.matcher.AppMatcher()
+        data class Candidate(val node: AccessibilityNodeInfo, val text: String, val score: Double)
+        val candidates = mutableListOf<Candidate>()
+
+        fun searchCandidates(node: AccessibilityNodeInfo) {
+            if (node.isPassword) return
+            val text = node.text?.toString()?.trim() ?: ""
+            val desc = node.contentDescription?.toString()?.trim() ?: ""
+            val candidateText = if (text.isNotBlank()) text else desc
+            if (candidateText.isNotBlank()) {
+                val score = appMatcher.scoreSimilarity(label, candidateText)
+                if (score >= 0.60) {
+                    candidates.add(Candidate(node, candidateText, score))
+                }
+            }
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i) ?: continue
+                searchCandidates(child)
+            }
+        }
+
+        for (root in roots) {
+            searchCandidates(root)
+        }
+
+        if (candidates.isEmpty()) {
+            onResult(false, "Could not find \"$label\" on screen")
+            return
+        }
+
+        candidates.sortByDescending { it.score }
+        val best = candidates[0]
+
+        var checkableNode: AccessibilityNodeInfo? = if (best.node.isCheckable) best.node else null
+        if (checkableNode == null) {
+            for (i in 0 until best.node.childCount) {
+                val child = best.node.getChild(i)
+                if (child != null && child.isCheckable) {
+                    checkableNode = child
+                    break
+                }
+            }
+        }
+        if (checkableNode == null) {
+            var p = best.node.parent
+            while (p != null && checkableNode == null) {
+                if (p.isCheckable) {
+                    checkableNode = p
+                    break
+                }
+                for (i in 0 until p.childCount) {
+                    val sib = p.getChild(i)
+                    if (sib != null && sib.isCheckable) {
+                        checkableNode = sib
+                        break
+                    }
+                }
+                p = p.parent
+            }
+        }
+
+        if (checkableNode == null) {
+            performClick(best.node)
+            onResult(true, "Toggled ${best.text}")
+            return
+        }
+
+        if (checkableNode.isChecked == enable) {
+            onResult(true, "${best.text} is already ${if (enable) "on" else "off"}")
+            return
+        }
+
+        val clicked = performClick(checkableNode)
+        if (clicked) {
+            onResult(true, "${best.text} turned ${if (enable) "on" else "off"}")
+        } else {
+            onResult(false, "Failed to toggle switch for ${best.text}")
+        }
+    }
+
+    fun executeScrollToLabel(label: String, onResult: (Boolean, String) -> Unit) {
+        var attempts = 0
+        val maxScrollsPerDirection = 8
+        var forward = true
+
+        fun checkAndScroll() {
+            val roots = getActiveRoots()
+            val appMatcher = com.jaswanth.panda.matcher.AppMatcher()
+            for (root in roots) {
+                val found = findNodeMatchingLabel(root, label, appMatcher)
+                if (found != null) {
+                    onResult(true, "Found $label")
+                    return
+                }
+            }
+
+            if (attempts < maxScrollsPerDirection) {
+                attempts++
+                val scrolled = executeScroll(forward)
+                if (!scrolled) {
+                    forward = !forward
+                    attempts = 0
+                }
+                mainHandler.postDelayed({ checkAndScroll() }, 400)
+            } else if (forward) {
+                forward = false
+                attempts = 0
+                mainHandler.postDelayed({ checkAndScroll() }, 400)
+            } else {
+                onResult(false, "Could not find \"$label\" after scrolling")
+            }
+        }
+
+        checkAndScroll()
+    }
+
+    private fun findNodeMatchingLabel(
+        node: AccessibilityNodeInfo,
+        label: String,
+        matcher: com.jaswanth.panda.matcher.AppMatcher
+    ): AccessibilityNodeInfo? {
+        if (node.isPassword) return null
+        val text = node.text?.toString()?.trim() ?: ""
+        val desc = node.contentDescription?.toString()?.trim() ?: ""
+        val candidateText = if (text.isNotBlank()) text else desc
+        if (candidateText.isNotBlank()) {
+            val score = matcher.scoreSimilarity(label, candidateText)
+            if (score >= 0.70) return node
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            val found = findNodeMatchingLabel(child, label, matcher)
+            if (found != null) return found
+        }
+        return null
     }
 }

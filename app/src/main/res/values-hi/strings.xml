@@ -138,4 +138,21 @@
     <string name="benchmark_classifier_desc">पुनः प्रशिक्षण अवधि और औसत अनुमान विलंबता</string>
     <string name="benchmark_run_test">लाइव लेटेंसी परीक्षण चलाएं</string>
     <string name="benchmark_refresh">मेट्रिक्स रीफ़्रेश करें</string>
+
+    <string name="status_nav_back">पीछे गए</string>
+    <string name="status_nav_home">होम स्क्रीन पर गए</string>
+    <string name="status_nav_recents">हाल के ऐप्स खोले</string>
+    <string name="status_nav_notifications">सूचनाएं खोलीं</string>
+    <string name="status_nav_quick_settings">त्वरित सेटिंग्स खोलीं</string>
+    <string name="status_nav_scroll_down">नीचे स्क्रॉल किया</string>
+    <string name="status_nav_scroll_up">ऊपर स्क्रॉल किया</string>
+    <string name="status_nav_scroll_to_top">शीर्ष पर स्क्रॉल किया</string>
+    <string name="status_settings_opened">%1$s सेटिंग्स खोली गई</string>
+    <string name="status_label_tapped">%1$s पर टैप किया गया</string>
+    <string name="status_switch_toggled">%1$s को %2$s किया गया</string>
+    <string name="status_label_scrolled_to">%1$s तक स्क्रॉल किया गया</string>
+    <string name="status_label_not_found">स्क्रीन पर \"%1$s\" नहीं मिला</string>
+    <string name="status_label_ambiguous">\"%1$s\" के लिए कई विकल्प मिले</string>
+    <string name="status_action_blocked_safety">सुरक्षा नीति द्वारा कार्रवाई अवरोधित</string>
+    <string name="status_risky_confirmation_needed">जोखिम भरी कार्रवाई \"%1$s\" के लिए बोलकर पुष्टि आवश्यक है</string>
 </resources>

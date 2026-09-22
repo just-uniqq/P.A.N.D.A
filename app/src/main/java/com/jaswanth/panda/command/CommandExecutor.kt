@@ -38,6 +38,22 @@ sealed class ExecutionResult(
     data class MacroFailed(val macroName: String, val reason: String) : ExecutionResult(false, R.string.status_macro_failed, listOf(macroName, reason))
     data object TeachStarted : ExecutionResult(true, R.string.teach_start)
     data object TeachStopped : ExecutionResult(true, R.string.teach_stop)
+    data object NavBack : ExecutionResult(true, R.string.status_nav_back)
+    data object NavHome : ExecutionResult(true, R.string.status_nav_home)
+    data object NavRecents : ExecutionResult(true, R.string.status_nav_recents)
+    data object NavNotifications : ExecutionResult(true, R.string.status_nav_notifications)
+    data object NavQuickSettings : ExecutionResult(true, R.string.status_nav_quick_settings)
+    data object NavScrollDown : ExecutionResult(true, R.string.status_nav_scroll_down)
+    data object NavScrollUp : ExecutionResult(true, R.string.status_nav_scroll_up)
+    data object NavScrollToTop : ExecutionResult(true, R.string.status_nav_scroll_to_top)
+    data class SettingsOpened(val name: String) : ExecutionResult(true, R.string.status_settings_opened, listOf(name))
+    data class LabelTapped(val label: String) : ExecutionResult(true, R.string.status_label_tapped, listOf(label))
+    data class SwitchToggled(val label: String, val state: String) : ExecutionResult(true, R.string.status_switch_toggled, listOf(label, state))
+    data class LabelScrolledTo(val label: String) : ExecutionResult(true, R.string.status_label_scrolled_to, listOf(label))
+    data class LabelNotFound(val label: String) : ExecutionResult(false, R.string.status_label_not_found, listOf(label))
+    data class LabelAmbiguous(val label: String) : ExecutionResult(false, R.string.status_label_ambiguous, listOf(label))
+    data object ActionBlockedSafety : ExecutionResult(false, R.string.status_action_blocked_safety)
+    data class RiskyConfirmationNeeded(val action: String) : ExecutionResult(false, R.string.status_risky_confirmation_needed, listOf(action))
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
 }
 
@@ -87,10 +103,44 @@ class CommandExecutor(
                 manager?.stopRecording()
                 ExecutionResult.TeachStopped
             }
+            is ParsedCommand.GoBack -> {
+                if (PandaAccessibilityService.performBack()) ExecutionResult.NavBack else ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+            }
+            is ParsedCommand.GoHome -> {
+                if (PandaAccessibilityService.performHome()) ExecutionResult.NavHome else ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+            }
+            is ParsedCommand.OpenRecents -> {
+                if (PandaAccessibilityService.performRecents()) ExecutionResult.NavRecents else ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+            }
+            is ParsedCommand.OpenNotifications -> {
+                if (PandaAccessibilityService.performNotifications()) ExecutionResult.NavNotifications else ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+            }
+            is ParsedCommand.OpenQuickSettings -> {
+                if (PandaAccessibilityService.performQuickSettings()) ExecutionResult.NavQuickSettings else ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+            }
+            is ParsedCommand.ScrollDown -> {
+                if (PandaAccessibilityService.performScroll(true)) ExecutionResult.NavScrollDown else ExecutionResult.Failure()
+            }
+            is ParsedCommand.ScrollUp -> {
+                if (PandaAccessibilityService.performScroll(false)) ExecutionResult.NavScrollUp else ExecutionResult.Failure()
+            }
+            is ParsedCommand.ScrollToTop -> {
+                if (PandaAccessibilityService.performScrollToTop()) ExecutionResult.NavScrollToTop else ExecutionResult.Failure()
+            }
+            is ParsedCommand.OpenSettingsShortcut -> openSettingsShortcut(command.shortcutName)
+            is ParsedCommand.TapLabel -> tapLabel(command.label, onAsyncResult)
+            is ParsedCommand.ToggleSwitch -> toggleSwitch(command.label, command.enable, onAsyncResult)
+            is ParsedCommand.ScrollToLabel -> scrollToLabel(command.label, onAsyncResult)
             is ParsedCommand.Unknown -> ExecutionResult.Failure(R.string.status_unknown_command)
         }
 
-        if (command !is ParsedCommand.ClearCache && command !is ParsedCommand.ReplayMacro) {
+        val isAsyncCommand = command is ParsedCommand.ClearCache ||
+                command is ParsedCommand.ReplayMacro ||
+                command is ParsedCommand.TapLabel ||
+                command is ParsedCommand.ToggleSwitch ||
+                command is ParsedCommand.ScrollToLabel
+
+        if (!isAsyncCommand) {
             if (result.isSuccess) {
                 feedbackManager.playSuccess()
             } else {
@@ -252,5 +302,135 @@ class CommandExecutor(
         }
 
         return ExecutionResult.CacheClearing(appLabel)
+    }
+
+    private fun openSettingsShortcut(shortcutName: String): ExecutionResult {
+        val clean = shortcutName.lowercase().trim()
+        var targetAction: String? = null
+        var matchedName: String = clean
+
+        try {
+            val jsonStr = context.assets.open("settings_shortcuts.json").bufferedReader().use { it.readText() }
+            val root = org.json.JSONObject(jsonStr)
+            val arr = root.getJSONArray("shortcuts")
+            for (i in 0 until arr.length()) {
+                val item = arr.getJSONObject(i)
+                val name = item.getString("name")
+                val action = item.getString("intent_action")
+                val syns = item.getJSONArray("synonyms")
+                var match = clean == name || clean.contains(name)
+                if (!match) {
+                    for (j in 0 until syns.length()) {
+                        val s = syns.getString(j).lowercase().trim()
+                        if (clean == s || clean.contains(s)) {
+                            match = true
+                            break
+                        }
+                    }
+                }
+                if (match) {
+                    targetAction = action
+                    matchedName = name
+                    break
+                }
+            }
+        } catch (_: Exception) {}
+
+        if (targetAction != null) {
+            try {
+                val intent = Intent(targetAction).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                if (intent.resolveActivity(context.packageManager) != null) {
+                    context.startActivity(intent)
+                    return ExecutionResult.SettingsOpened(matchedName)
+                }
+            } catch (_: Exception) {}
+        }
+
+        // Fallback: Open standard settings and navigate on-screen
+        try {
+            val intent = Intent(Settings.ACTION_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+            if (PandaAccessibilityService.isRunning()) {
+                PandaAccessibilityService.scrollToLabel(matchedName) { success, _ ->
+                    if (success) {
+                        PandaAccessibilityService.tapLabel(matchedName) { _, _ -> }
+                    }
+                }
+            }
+            return ExecutionResult.SettingsOpened(matchedName)
+        } catch (_: Exception) {
+            return ExecutionResult.Failure()
+        }
+    }
+
+    private fun tapLabel(
+        label: String,
+        onAsyncResult: ((ExecutionResult) -> Unit)?
+    ): ExecutionResult {
+        if (!PandaAccessibilityService.isRunning()) {
+            feedbackManager.playFailure()
+            return ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+        }
+        PandaAccessibilityService.tapLabel(label) { success, reason ->
+            if (success) {
+                feedbackManager.playSuccess()
+                onAsyncResult?.invoke(ExecutionResult.LabelTapped(label))
+            } else {
+                feedbackManager.playFailure()
+                when {
+                    reason.contains("safety") -> onAsyncResult?.invoke(ExecutionResult.ActionBlockedSafety)
+                    reason.contains("Risky") -> onAsyncResult?.invoke(ExecutionResult.RiskyConfirmationNeeded(label))
+                    reason.contains("Multiple") -> onAsyncResult?.invoke(ExecutionResult.LabelAmbiguous(label))
+                    else -> onAsyncResult?.invoke(ExecutionResult.LabelNotFound(label))
+                }
+            }
+        }
+        return ExecutionResult.LabelTapped(label)
+    }
+
+    private fun toggleSwitch(
+        label: String,
+        enable: Boolean,
+        onAsyncResult: ((ExecutionResult) -> Unit)?
+    ): ExecutionResult {
+        if (!PandaAccessibilityService.isRunning()) {
+            feedbackManager.playFailure()
+            return ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+        }
+        PandaAccessibilityService.toggleSwitch(label, enable) { success, _ ->
+            val stateStr = if (enable) "on" else "off"
+            if (success) {
+                feedbackManager.playSuccess()
+                onAsyncResult?.invoke(ExecutionResult.SwitchToggled(label, stateStr))
+            } else {
+                feedbackManager.playFailure()
+                onAsyncResult?.invoke(ExecutionResult.LabelNotFound(label))
+            }
+        }
+        return ExecutionResult.SwitchToggled(label, if (enable) "on" else "off")
+    }
+
+    private fun scrollToLabel(
+        label: String,
+        onAsyncResult: ((ExecutionResult) -> Unit)?
+    ): ExecutionResult {
+        if (!PandaAccessibilityService.isRunning()) {
+            feedbackManager.playFailure()
+            return ExecutionResult.Failure(R.string.status_accessibility_not_enabled)
+        }
+        PandaAccessibilityService.scrollToLabel(label) { success, _ ->
+            if (success) {
+                feedbackManager.playSuccess()
+                onAsyncResult?.invoke(ExecutionResult.LabelScrolledTo(label))
+            } else {
+                feedbackManager.playFailure()
+                onAsyncResult?.invoke(ExecutionResult.LabelNotFound(label))
+            }
+        }
+        return ExecutionResult.LabelScrolledTo(label)
     }
 }

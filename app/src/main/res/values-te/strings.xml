@@ -138,4 +138,21 @@
     <string name="benchmark_classifier_desc">రీ-ట్రైనింగ్ సమయం మరియు యావరేజ్ అనుమాన లేటెన్సీ</string>
     <string name="benchmark_run_test">లైవ్ లేటెన్సీ టెస్ట్ చేయండి</string>
     <string name="benchmark_refresh">మెట్రిక్స్ రీఫ్రెష్ చేయండి</string>
+
+    <string name="status_nav_back">వెనక్కి వెళ్ళింది</string>
+    <string name="status_nav_home">హోమ్ స్క్రీన్‌కు వెళ్ళింది</string>
+    <string name="status_nav_recents">రీసెంట్ యాప్స్ తెరిచింది</string>
+    <string name="status_nav_notifications">నోటిఫికేషన్లు తెరిచింది</string>
+    <string name="status_nav_quick_settings">త్వరిత సెట్టింగ్‌లు తెరిచింది</string>
+    <string name="status_nav_scroll_down">కిందికి స్క్రోల్ చేసింది</string>
+    <string name="status_nav_scroll_up">పైకి స్క్రోల్ చేసింది</string>
+    <string name="status_nav_scroll_to_top">పైకి పూర్తిగా స్క్రోల్ చేసింది</string>
+    <string name="status_settings_opened">%1$s సెట్టింగ్‌లు తెరిచింది</string>
+    <string name="status_label_tapped">%1$s పై ట్యాప్ చేసింది</string>
+    <string name="status_switch_toggled">%1$s ను %2$s కు మార్చింది</string>
+    <string name="status_label_scrolled_to">%1$s వరకు స్క్రోల్ చేసింది</string>
+    <string name="status_label_not_found">స్క్రీన్‌పై \"%1$s\" కనపడలేదు</string>
+    <string name="status_label_ambiguous">\"%1$s\" కోసం బహుళ ఎంపికలు దొరికాయి</string>
+    <string name="status_action_blocked_safety">భద్రతా నియమాల ప్రకారం ఈ చర్య నిరోధించబడింది</string>
+    <string name="status_risky_confirmation_needed">ప్రమాదకరమైన చర్య \"%1$s\" కోసం మీ నిర్ధారణ అవసరం</string>
 </resources>

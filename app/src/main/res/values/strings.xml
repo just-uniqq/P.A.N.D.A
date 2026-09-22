@@ -147,4 +147,22 @@
     <string name="benchmark_classifier_desc">Retrain duration and average inference latency</string>
     <string name="benchmark_run_test">Run Live Latency Test</string>
     <string name="benchmark_refresh">Refresh Metrics</string>
+
+    <!-- Stage 5: Screen-Aware Navigation Strings -->
+    <string name="status_nav_back">Went back</string>
+    <string name="status_nav_home">Went home</string>
+    <string name="status_nav_recents">Opened recent apps</string>
+    <string name="status_nav_notifications">Opened notifications</string>
+    <string name="status_nav_quick_settings">Opened quick settings</string>
+    <string name="status_nav_scroll_down">Scrolled down</string>
+    <string name="status_nav_scroll_up">Scrolled up</string>
+    <string name="status_nav_scroll_to_top">Scrolled to top</string>
+    <string name="status_settings_opened">Opened %1$s settings</string>
+    <string name="status_label_tapped">Tapped %1$s</string>
+    <string name="status_switch_toggled">%1$s set to %2$s</string>
+    <string name="status_label_scrolled_to">Scrolled to %1$s</string>
+    <string name="status_label_not_found">Could not find \"%1$s\" on screen</string>
+    <string name="status_label_ambiguous">Multiple items match \"%1$s\"</string>
+    <string name="status_action_blocked_safety">Action blocked by safety policy</string>
+    <string name="status_risky_confirmation_needed">Risky action \"%1$s\" requires spoken confirmation</string>
 </resources>

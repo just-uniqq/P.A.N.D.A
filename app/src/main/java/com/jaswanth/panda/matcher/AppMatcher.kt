@@ -83,6 +83,15 @@ class AppMatcher(
         return AppMatchResult.Success(best.app, best.score)
     }
 
+    fun scoreSimilarity(query: String, label: String): Double {
+        val cleanQuery = query.lowercase().trim().replace(Regex("[^a-z0-9 ]"), "")
+        val cleanLabel = label.lowercase().trim().replace(Regex("[^a-z0-9 ]"), "")
+        if (cleanQuery.isBlank() || cleanLabel.isBlank()) return 0.0
+        val queryWords = cleanQuery.split("\\s+".toRegex()).filter { it.isNotBlank() }
+        val queryMeta = doubleMetaphone.encode(cleanQuery)
+        return computeSimilarity(cleanQuery, queryWords, queryMeta, cleanLabel)
+    }
+
     private fun computeSimilarity(
         query: String,
         queryWords: List<String>,

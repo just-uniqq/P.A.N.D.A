@@ -1,0 +1,59 @@
+{
+  "shortcuts": [
+    {
+      "name": "about phone",
+      "intent_action": "android.settings.DEVICE_INFO_SETTINGS",
+      "synonyms": ["about phone", "device info", "about device", "phone info"]
+    },
+    {
+      "name": "wifi",
+      "intent_action": "android.settings.WIFI_SETTINGS",
+      "synonyms": ["wifi", "wi-fi", "wireless", "internet"]
+    },
+    {
+      "name": "bluetooth",
+      "intent_action": "android.settings.BLUETOOTH_SETTINGS",
+      "synonyms": ["bluetooth", "bt"]
+    },
+    {
+      "name": "display",
+      "intent_action": "android.settings.DISPLAY_SETTINGS",
+      "synonyms": ["display", "screen", "brightness"]
+    },
+    {
+      "name": "sound",
+      "intent_action": "android.settings.SOUND_SETTINGS",
+      "synonyms": ["sound", "audio", "volume settings", "ringtone"]
+    },
+    {
+      "name": "battery",
+      "intent_action": "android.settings.BATTERY_SAVER_SETTINGS",
+      "synonyms": ["battery", "power", "battery saver", "battery usage"]
+    },
+    {
+      "name": "storage",
+      "intent_action": "android.settings.INTERNAL_STORAGE_SETTINGS",
+      "synonyms": ["storage", "memory", "internal storage", "disk space"]
+    },
+    {
+      "name": "apps",
+      "intent_action": "android.settings.APPLICATION_SETTINGS",
+      "synonyms": ["apps", "applications", "installed apps", "app manager"]
+    },
+    {
+      "name": "accessibility",
+      "intent_action": "android.settings.ACCESSIBILITY_SETTINGS",
+      "synonyms": ["accessibility", "accessibility settings"]
+    },
+    {
+      "name": "developer options",
+      "intent_action": "android.settings.APPLICATION_DEVELOPMENT_SETTINGS",
+      "synonyms": ["developer options", "developer settings", "dev options"]
+    },
+    {
+      "name": "location",
+      "intent_action": "android.settings.LOCATION_SOURCE_SETTINGS",
+      "synonyms": ["location", "gps", "location services"]
+    }
+  ]
+}

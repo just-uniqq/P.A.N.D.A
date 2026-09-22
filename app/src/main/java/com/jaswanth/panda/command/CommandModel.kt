@@ -47,6 +47,42 @@ sealed interface ParsedCommand {
     data object StopTeach : ParsedCommand {
         override val commandId: String = "stop_teach"
     }
+    data object GoBack : ParsedCommand {
+        override val commandId: String = "go_back"
+    }
+    data object GoHome : ParsedCommand {
+        override val commandId: String = "go_home"
+    }
+    data object OpenRecents : ParsedCommand {
+        override val commandId: String = "open_recents"
+    }
+    data object OpenNotifications : ParsedCommand {
+        override val commandId: String = "open_notifications"
+    }
+    data object OpenQuickSettings : ParsedCommand {
+        override val commandId: String = "open_quick_settings"
+    }
+    data object ScrollDown : ParsedCommand {
+        override val commandId: String = "scroll_down"
+    }
+    data object ScrollUp : ParsedCommand {
+        override val commandId: String = "scroll_up"
+    }
+    data object ScrollToTop : ParsedCommand {
+        override val commandId: String = "scroll_to_top"
+    }
+    data class OpenSettingsShortcut(val shortcutName: String) : ParsedCommand {
+        override val commandId: String = "open_settings_shortcut"
+    }
+    data class TapLabel(val label: String) : ParsedCommand {
+        override val commandId: String = "tap_label"
+    }
+    data class ToggleSwitch(val label: String, val enable: Boolean) : ParsedCommand {
+        override val commandId: String = "toggle_switch"
+    }
+    data class ScrollToLabel(val label: String) : ParsedCommand {
+        override val commandId: String = "scroll_to_label"
+    }
     data class Unknown(val rawText: String) : ParsedCommand {
         override val commandId: String = "unknown"
     }

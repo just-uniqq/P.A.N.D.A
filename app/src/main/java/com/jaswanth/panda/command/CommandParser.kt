@@ -173,6 +173,64 @@ class CommandParser {
             return ParsedCommand.VolumeDown
         }
 
+        // Navigation Global Actions
+        if (clean == "back" || clean == "go back" || clean == "venakki" || clean == "peechhe" || clean == "peeche") {
+            return ParsedCommand.GoBack
+        }
+        if (clean == "home" || clean == "go home") {
+            return ParsedCommand.GoHome
+        }
+        if (clean == "recents" || clean == "open recents" || clean == "recent apps") {
+            return ParsedCommand.OpenRecents
+        }
+        if (clean == "notifications" || clean == "open notifications" || clean == "show notifications") {
+            return ParsedCommand.OpenNotifications
+        }
+        if (clean == "quick settings" || clean == "open quick settings") {
+            return ParsedCommand.OpenQuickSettings
+        }
+        if (clean.contains("scroll down") || clean.contains("kinda scroll") || clean.contains("neeche scroll")) {
+            return ParsedCommand.ScrollDown
+        }
+        if (clean.contains("scroll up") || clean.contains("paina scroll") || clean.contains("upar scroll")) {
+            return ParsedCommand.ScrollUp
+        }
+        if (clean.contains("scroll to top") || clean.contains("go to top")) {
+            return ParsedCommand.ScrollToTop
+        }
+
+        // Settings Shortcuts
+        if (clean == "settings" || clean == "open settings" || clean == "settings open chey" || clean == "settings kholo") {
+            return ParsedCommand.OpenSettingsShortcut("settings")
+        }
+        if (clean.contains("about phone") || clean.contains("device info")) {
+            return ParsedCommand.OpenSettingsShortcut("about phone")
+        }
+        if (clean.contains("wifi") || clean.contains("wi-fi")) {
+            return ParsedCommand.OpenSettingsShortcut("wifi")
+        }
+        if (clean.contains("bluetooth")) {
+            return ParsedCommand.OpenSettingsShortcut("bluetooth")
+        }
+
+        // Actionable screen reader commands
+        if (clean.startsWith("scroll to ")) {
+            val label = clean.removePrefix("scroll to ").trim()
+            if (label.isNotBlank()) return ParsedCommand.ScrollToLabel(label)
+        }
+        if (clean.startsWith("turn on ") || clean.startsWith("enable ")) {
+            val label = clean.removePrefix("turn on ").removePrefix("enable ").trim()
+            if (label.isNotBlank() && label != "flashlight" && label != "torch") return ParsedCommand.ToggleSwitch(label, true)
+        }
+        if (clean.startsWith("turn off ") || clean.startsWith("disable ")) {
+            val label = clean.removePrefix("turn off ").removePrefix("disable ").trim()
+            if (label.isNotBlank() && label != "flashlight" && label != "torch") return ParsedCommand.ToggleSwitch(label, false)
+        }
+        if (clean.startsWith("tap ") || clean.startsWith("click ") || clean.startsWith("select ") || clean.startsWith("go to ")) {
+            val label = clean.removePrefix("tap ").removePrefix("click ").removePrefix("select ").removePrefix("go to ").trim()
+            if (label.isNotBlank()) return ParsedCommand.TapLabel(label)
+        }
+
         // Multilingual Open App (English, Telugu, Tenglish, Hindi)
         val openSuffixes = listOf(
             " open chey", " open cheyyi", " open cheyi", " start chey",

@@ -75,4 +75,37 @@ class SafetyFilterTest {
         assertFalse(safetyFilter.isConfirmationSafe(null))
         assertFalse(safetyFilter.isConfirmationSafe(""))
     }
+
+    @Test
+    fun testStage5ForbiddenWordsAreBlocked() {
+        // Stage 5 additions: Factory reset, Erase, Format, Sign out, Pay, Send money, Buy
+        assertFalse(safetyFilter.isSafeToTap("Factory reset", null))
+        assertFalse(safetyFilter.isSafeToTap("Erase all content", null))
+        assertFalse(safetyFilter.isSafeToTap("Format SD card", null))
+        assertFalse(safetyFilter.isSafeToTap("Sign out", null))
+        assertFalse(safetyFilter.isSafeToTap("Pay now", null))
+        assertFalse(safetyFilter.isSafeToTap("Send money to friend", null))
+        assertFalse(safetyFilter.isSafeToTap("Buy now", null))
+        assertFalse(safetyFilter.isSafeToTap(null, "Erase"))
+        assertFalse(safetyFilter.isSafeToTap(null, "Format"))
+        assertFalse(safetyFilter.isSafeToTap(null, "Sign out"))
+        assertFalse(safetyFilter.isSafeToTap(null, "Pay"))
+    }
+
+    @Test
+    fun testRiskyActionsRequireConfirmation() {
+        // Risky targets: Reset, Restart, Shut down, Turn off phone, Call
+        assertTrue(safetyFilter.isRiskyAction("Reset network settings", null))
+        assertTrue(safetyFilter.isRiskyAction("Restart device", null))
+        assertTrue(safetyFilter.isRiskyAction("Shut down", null))
+        assertTrue(safetyFilter.isRiskyAction("Turn off phone", null))
+        assertTrue(safetyFilter.isRiskyAction("Call emergency", null))
+        assertTrue(safetyFilter.isRiskyAction(null, "Restart"))
+
+        // Safe targets should not be flagged as risky
+        assertFalse(safetyFilter.isRiskyAction("Clear cache", null))
+        assertFalse(safetyFilter.isRiskyAction("Bluetooth", null))
+        assertFalse(safetyFilter.isRiskyAction("Display", null))
+        assertFalse(safetyFilter.isRiskyAction("Open settings", null))
+    }
 }
