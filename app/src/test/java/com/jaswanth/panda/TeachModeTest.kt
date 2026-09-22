@@ -98,4 +98,85 @@ class TeachModeTest {
         storage.deleteMacro("m1")
         assertTrue(storage.loadMacros().none { it.id == "m1" })
     }
+
+    @Test
+    fun testTeachModeManager_stepReorderingAndEditing() {
+        val manager = com.jaswanth.panda.teach.TeachModeManager(mockContext)
+        manager.startRecording()
+        assertTrue(manager.isRecording.value)
+
+        // Inject simulated steps via reflection or saveMacro testing
+        val step1 = MacroStep(
+            actionType = "CLICK",
+            packageName = "com.android.settings",
+            className = "android.widget.TextView",
+            text = "Display"
+        )
+        val step2 = MacroStep(
+            actionType = "CLICK",
+            packageName = "com.android.settings",
+            className = "android.widget.TextView",
+            text = "Dark theme"
+        )
+
+        // Add steps by calling private or state flow through reflection or helper
+        val field = manager.javaClass.getDeclaredField("_currentRecordedSteps")
+        field.isAccessible = true
+        @Suppress("UNCHECKED_CAST")
+        val stateFlow = field.get(manager) as kotlinx.coroutines.flow.MutableStateFlow<List<MacroStep>>
+        stateFlow.value = listOf(step1, step2)
+
+        assertEquals(2, manager.currentRecordedSteps.value.size)
+        assertEquals("Display", manager.currentRecordedSteps.value[0].text)
+        assertEquals("Dark theme", manager.currentRecordedSteps.value[1].text)
+
+        // Move step 1 (Dark theme) up
+        manager.moveStepUp(1)
+        assertEquals("Dark theme", manager.currentRecordedSteps.value[0].text)
+        assertEquals("Display", manager.currentRecordedSteps.value[1].text)
+
+        // Move step 0 down
+        manager.moveStepDown(0)
+        assertEquals("Display", manager.currentRecordedSteps.value[0].text)
+        assertEquals("Dark theme", manager.currentRecordedSteps.value[1].text)
+
+        // Delete step 0
+        manager.deleteStep(0)
+        assertEquals(1, manager.currentRecordedSteps.value.size)
+        assertEquals("Dark theme", manager.currentRecordedSteps.value[0].text)
+
+        // Save macro
+        val saved = manager.saveMacro("Dark Mode", "enable dark mode")
+        assertNotNull(saved)
+        assertEquals("enable dark mode", saved?.triggerPhrase)
+        assertEquals(false, manager.isRecording.value)
+    }
+
+    @Test
+    fun testCommandParser_matchesUserMacroTriggerPhrase() {
+        val storage = MacroStorage(mockContext)
+        val macro = UserMacro(
+            id = "custom_macro_dark",
+            name = "Dark Theme",
+            triggerPhrase = "turn on dark mode",
+            steps = listOf(
+                MacroStep("CLICK", "com.android.settings", "android.widget.TextView", text = "Dark theme")
+            )
+        )
+        storage.addMacro(macro)
+
+        val parser = com.jaswanth.panda.command.CommandParser("""
+            {
+              "version": 1,
+              "default_language": "en",
+              "commands": []
+            }
+        """.trimIndent())
+        parser.userMacros = listOf(macro)
+
+        val result = parser.parse("turn on dark mode")
+        assertTrue("Parser should match user macro", result is com.jaswanth.panda.command.ParsedCommand.ReplayMacro)
+        val macroCmd = result as com.jaswanth.panda.command.ParsedCommand.ReplayMacro
+        assertEquals("custom_macro_dark", macroCmd.macro.id)
+    }
 }
