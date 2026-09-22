@@ -74,6 +74,22 @@
     <string name="onboarding_hyperos_bg_desc">బ్యాక్‌గ్రౌండ్‌లో నిరంతరం పనిచేయడానికి:\n1. P.A.N.D.A కోసం \"Autostart\" ఎనేబుల్ చేయండి\n2. బ్యాటరీ సేవర్ ని \"No restrictions\" గా మార్చండి</string>
     <string name="btn_open_autostart">ఆటోస్టార్ట్ సెట్టింగ్‌లు తెరవండి</string>
     <string name="btn_open_battery_saver">బ్యాటరీ సేవర్ సెట్టింగ్‌లు తెరవండి</string>
+    <string name="wake_word_restart_title">వేక్ వర్డ్ సేవ ఆగిపోయింది</string>
+    <string name="wake_word_restart_desc">సిస్టమ్ లేదా మెమరీ కారణాల వల్ల సేవ నిలిచిపోయింది. పునఃప్రారంభించడానికి నొక్కండి.</string>
+    <string name="btn_restart_wake_word">వేక్ వర్డ్ పునఃప్రారంభించండి</string>
+    <string name="wake_sensitivity_title">వేక్ వర్డ్ సున్నితత్వం</string>
+    <string name="wake_sensitivity_low">తక్కువ (తప్పుడు గుర్తింపులు తక్కువ)</string>
+    <string name="wake_sensitivity_med">మధ్యస్థం (సమతుల్యం)</string>
+    <string name="wake_sensitivity_high">ఎక్కువ (సులభంగా స్పందిస్తుంది)</string>
+    <string name="onboarding_recents_lock_title">రీసెంట్స్ యాప్స్‌లో లాక్ చేయండి</string>
+    <string name="onboarding_recents_lock_desc">HyperOS లో P.A.N.D.A కార్డును నొక్కి పట్టుకుని ప్యాడ్‌లాక్ ఐకాన్ నొక్కండి.</string>
+    <string name="error_device_locked">పరికరం లాక్ చేయబడింది. దయచేసి స్క్రీన్‌ను అన్‌లాక్ చేయండి.</string>
+    <string name="wake_lab_title">వేక్ వర్డ్ ల్యాబ్</string>
+    <string name="wake_lab_btn_open">వేక్ వర్డ్ ల్యాబ్ తెరవండి</string>
+    <string name="wake_lab_mic_level">మైక్ ఇన్‌పుట్ స్థాయి</string>
+    <string name="wake_lab_last_partial">చివరి మాటలు</string>
+    <string name="wake_lab_last_conf">గుర్తింపు కాన్ఫిడెన్స్</string>
+    <string name="wake_lab_last_stop_reason">సేవ ఆగిపోయిన కారణం</string>
     <string name="permission_notification_required">వేక్ వర్డ్ సేవ కోసం నోటిఫికేషన్ అనుమతి అవసరం</string>
 
     <string name="language_selection_title">భాష / కల్చరల్ ప్యాక్</string>

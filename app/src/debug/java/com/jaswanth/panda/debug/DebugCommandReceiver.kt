@@ -29,6 +29,15 @@ class DebugCommandReceiver : BroadcastReceiver() {
             return
         }
 
+        if (action == "com.jaswanth.panda.ACTION_LOG_WAKE_STATE") {
+            val state = com.jaswanth.panda.service.WakeWordService.wakeLabData.value
+            android.util.Log.i(
+                "PandaWakeLab",
+                "WAKE_STATE: running=${state.isRunning}, listeningCommand=${state.isCommandListening}, partial='${state.lastPartialText}', conf=${state.lastConfidence}, stopReason='${state.lastStopReason}', nearMisses=${state.nearMissesCount}"
+            )
+            return
+        }
+
         if (action == "com.jaswanth.panda.ACTION_START_TEACH") {
             android.util.Log.d("PandaDebug", "Starting Teach recording via broadcast")
             com.jaswanth.panda.accessibility.PandaAccessibilityService.getTeachModeManager()?.startRecording()

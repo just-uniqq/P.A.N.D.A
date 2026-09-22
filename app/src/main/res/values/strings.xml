@@ -79,6 +79,22 @@
     <string name="onboarding_hyperos_bg_desc">HyperOS terminates background services by default. To allow the offline wake word listener to persist:\n1. Enable \"Autostart\" for P.A.N.D.A\n2. Set Battery Saver to \"No restrictions\"</string>
     <string name="btn_open_autostart">Open Autostart Settings</string>
     <string name="btn_open_battery_saver">Open Battery Saver Settings</string>
+    <string name="wake_word_restart_title">Wake Word Service Stopped</string>
+    <string name="wake_word_restart_desc">The background listener was stopped by the system or memory pressure. Tap to resume.</string>
+    <string name="btn_restart_wake_word">Restart Wake Word</string>
+    <string name="wake_sensitivity_title">Wake Word Sensitivity</string>
+    <string name="wake_sensitivity_low">Low (Fewer false triggers)</string>
+    <string name="wake_sensitivity_med">Medium (Balanced)</string>
+    <string name="wake_sensitivity_high">High (Easier to trigger)</string>
+    <string name="onboarding_recents_lock_title">Lock in HyperOS Recents</string>
+    <string name="onboarding_recents_lock_desc">In HyperOS app switcher, press and hold the P.A.N.D.A preview and tap the Padlock icon so the cleaner never terminates the wake listener.</string>
+    <string name="error_device_locked">Device is locked. Unlock the screen to perform this action.</string>
+    <string name="wake_lab_title">Wake Word Lab</string>
+    <string name="wake_lab_btn_open">Open Wake Word Lab</string>
+    <string name="wake_lab_mic_level">Microphone Input Level</string>
+    <string name="wake_lab_last_partial">Last Partial Text</string>
+    <string name="wake_lab_last_conf">Detection Confidence</string>
+    <string name="wake_lab_last_stop_reason">Last Service Stop Reason</string>
     <string name="permission_notification_required">Notification permission is required for the foreground wake word listener</string>
 
     <!-- Stage C: Language & Cultural Pack Strings -->

@@ -34,7 +34,9 @@ data class MainUiState(
     val activityLogs: List<com.jaswanth.panda.privacy.ActivityLogEntry> = emptyList(),
     val isTeaching: Boolean = false,
     val recordedSteps: List<com.jaswanth.panda.teach.MacroStep> = emptyList(),
-    val userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList()
+    val userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList(),
+    val isWakeWordStopped: Boolean = false,
+    val wakeSensitivity: String = "medium"
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -43,6 +45,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val initialModel = prefs.getString("speech_model", "model-en-us") ?: "model-en-us"
     private val initialLang = prefs.getString("command_language", "en") ?: "en"
     private val savedWakeWord = prefs.getBoolean("wake_word_enabled", false)
+    private val savedWakeStopped = prefs.getBoolean("wake_word_stopped", false)
+    private val savedSensitivity = prefs.getString("wake_sensitivity", "medium") ?: "medium"
     private val speechEngine: SpeechEngine = VoskSpeechEngine(application, initialModel)
     private val commandParser = CommandParser(application)
     private val feedbackManager = FeedbackManager(application)
@@ -55,6 +59,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             currentModel = initialModel,
             selectedLanguage = initialLang,
             isWakeWordEnabled = savedWakeWord,
+            isWakeWordStopped = savedWakeStopped,
+            wakeSensitivity = savedSensitivity,
             isLoggingPaused = privacyManager.isPaused,
             activityLogs = privacyManager.getActivityLogs()
         )
@@ -173,13 +179,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleWakeWord(enabled: Boolean) {
-        prefs.edit().putBoolean("wake_word_enabled", enabled).apply()
-        _uiState.value = _uiState.value.copy(isWakeWordEnabled = enabled)
+        prefs.edit().putBoolean("wake_word_enabled", enabled).putBoolean("wake_word_stopped", false).apply()
+        _uiState.value = _uiState.value.copy(isWakeWordEnabled = enabled, isWakeWordStopped = false)
         if (enabled) {
             com.jaswanth.panda.service.WakeWordService.start(getApplication())
         } else {
             com.jaswanth.panda.service.WakeWordService.stop(getApplication())
         }
+    }
+
+    fun restartWakeWord() {
+        prefs.edit().putBoolean("wake_word_enabled", true).putBoolean("wake_word_stopped", false).apply()
+        _uiState.value = _uiState.value.copy(isWakeWordEnabled = true, isWakeWordStopped = false)
+        com.jaswanth.panda.service.WakeWordService.start(getApplication())
+    }
+
+    fun setWakeSensitivity(level: String) {
+        prefs.edit().putString("wake_sensitivity", level).apply()
+        _uiState.value = _uiState.value.copy(wakeSensitivity = level)
     }
 
     fun onMicToggled() {

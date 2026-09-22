@@ -14,6 +14,9 @@ object AudioConstants {
     const val AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT
     const val AUDIO_SOURCE = MediaRecorder.AudioSource.VOICE_RECOGNITION
 
+    /** Command start timeout in milliseconds (5.0 s). */
+    const val COMMAND_START_TIMEOUT_MS = 5000L
+
     /** End of speech silence detection timeout in milliseconds (1.2 s). */
     const val END_OF_SPEECH_SILENCE_MS = 1200L
 

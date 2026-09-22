@@ -9,6 +9,7 @@
                 <action android:name="com.jaswanth.panda.ACTION_SIMULATE_WAKE_WORD" />
                 <action android:name="com.jaswanth.panda.ACTION_START_WAKE_WORD" />
                 <action android:name="com.jaswanth.panda.ACTION_STOP_WAKE_WORD" />
+                <action android:name="com.jaswanth.panda.ACTION_LOG_WAKE_STATE" />
                 <action android:name="com.jaswanth.panda.ACTION_REPLAY_MACRO" />
                 <action android:name="com.jaswanth.panda.ACTION_START_TEACH" />
                 <action android:name="com.jaswanth.panda.ACTION_STOP_TEACH" />
@@ -31,6 +32,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.jaswanth.panda.ACTION_BENCHMARK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".debug.WakeLabActivity"
+            android:label="Wake Word Lab"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jaswanth.panda.ACTION_WAKE_LAB" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

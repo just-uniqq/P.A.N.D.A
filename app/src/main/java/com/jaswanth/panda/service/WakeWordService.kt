@@ -1,5 +1,6 @@
 package com.jaswanth.panda.service
 
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -12,11 +13,14 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import com.jaswanth.panda.MainActivity
 import com.jaswanth.panda.R
 import com.jaswanth.panda.command.CommandExecutor
 import com.jaswanth.panda.command.CommandParser
+import com.jaswanth.panda.command.ParsedCommand
 import com.jaswanth.panda.feedback.FeedbackManager
 import com.jaswanth.panda.speech.AudioConstants
 import com.jaswanth.panda.speech.GrammarManager
@@ -38,6 +42,15 @@ import org.vosk.android.RecognitionListener
 import org.vosk.android.SpeechService
 import java.io.File
 
+data class WakeLabData(
+    val isRunning: Boolean = false,
+    val isCommandListening: Boolean = false,
+    val lastPartialText: String = "",
+    val lastConfidence: Double = 0.0,
+    val lastStopReason: String = "",
+    val nearMissesCount: Int = 0
+)
+
 class WakeWordService : Service(), RecognitionListener {
 
     companion object {
@@ -50,6 +63,9 @@ class WakeWordService : Service(), RecognitionListener {
 
         private val _isRunning = MutableStateFlow(false)
         val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
+
+        private val _wakeLabData = MutableStateFlow(WakeLabData())
+        val wakeLabData: StateFlow<WakeLabData> = _wakeLabData.asStateFlow()
 
         fun start(context: Context) {
             val intent = Intent(context, WakeWordService::class.java).apply {
@@ -87,7 +103,8 @@ class WakeWordService : Service(), RecognitionListener {
     private var model: Model? = null
     private var speechService: SpeechService? = null
 
-    private var wakeGrammarJson: String = "[\"panda\", \"hey\", \"[unk]\"]"
+    private var wakePhrases = mutableListOf("panda", "hey panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
+    private var wakeGrammarJson: String = "[\"panda\", \"hey panda\", \"paanda\", \"hey paanda\", \"bhanda\", \"hey bhanda\", \"penda\", \"hey penda\", \"hey\", \"[unk]\"]"
     private var commandGrammarJson: String? = null
 
     private var isListeningForCommand = false
@@ -97,6 +114,11 @@ class WakeWordService : Service(), RecognitionListener {
     private var commandTimeoutJob: Job? = null
     private var commandSilenceJob: Job? = null
     private var lastCommandText: String = ""
+
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var wakeLockRenewalJob: Job? = null
+    private var isExplicitStop = false
+    private var nearMissCount = 0
 
     override fun onCreate() {
         super.onCreate()
@@ -111,17 +133,26 @@ class WakeWordService : Service(), RecognitionListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                isExplicitStop = true
+                val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
+                prefs.edit().putBoolean("wake_word_enabled", false).putBoolean("wake_word_stopped", false).apply()
                 stopSelf()
                 return START_NOT_STICKY
             }
             ACTION_SIMULATE_WAKE -> {
-                handleWakeWordTriggered()
+                handleWakeWordTriggered(1.0)
                 return START_STICKY
             }
         }
 
+        isExplicitStop = false
+        val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
+        prefs.edit().putBoolean("wake_word_enabled", true).putBoolean("wake_word_stopped", false).apply()
+
+        acquireWakeLock()
         startForegroundNotification()
         _isRunning.value = true
+        _wakeLabData.value = _wakeLabData.value.copy(isRunning = true, lastStopReason = "")
 
         initializeModelAndStartWakeListener()
         return START_STICKY
@@ -132,10 +163,64 @@ class WakeWordService : Service(), RecognitionListener {
     override fun onDestroy() {
         super.onDestroy()
         _isRunning.value = false
+        releaseWakeLock()
         stopListening()
         model?.close()
         model = null
         feedbackManager.release()
+
+        val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
+        if (!isExplicitStop) {
+            prefs.edit()
+                .putBoolean("wake_word_stopped", true)
+                .putString("last_stop_reason", "Terminated by OS or memory pressure")
+                .apply()
+            _wakeLabData.value = _wakeLabData.value.copy(
+                isRunning = false,
+                lastStopReason = "Terminated by OS or memory pressure"
+            )
+        } else {
+            prefs.edit()
+                .putBoolean("wake_word_stopped", false)
+                .putString("last_stop_reason", "Explicitly stopped by user")
+                .apply()
+            _wakeLabData.value = _wakeLabData.value.copy(
+                isRunning = false,
+                lastStopReason = "Explicitly stopped by user"
+            )
+        }
+    }
+
+    private fun acquireWakeLock() {
+        try {
+            val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+            wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "panda:WakeWordServiceLock")
+            wakeLock?.acquire(10 * 60 * 1000L) // 10 minutes timeout
+
+            wakeLockRenewalJob?.cancel()
+            wakeLockRenewalJob = serviceScope.launch {
+                while (_isRunning.value) {
+                    delay(8 * 60 * 1000L) // Renew every 8 minutes
+                    try {
+                        wakeLock?.let {
+                            if (it.isHeld) it.release()
+                            it.acquire(10 * 60 * 1000L)
+                        }
+                    } catch (_: Exception) {}
+                }
+            }
+        } catch (_: Exception) {}
+    }
+
+    private fun releaseWakeLock() {
+        wakeLockRenewalJob?.cancel()
+        wakeLockRenewalJob = null
+        try {
+            if (wakeLock?.isHeld == true) {
+                wakeLock?.release()
+            }
+        } catch (_: Exception) {}
+        wakeLock = null
     }
 
     private fun createNotificationChannel() {
@@ -201,12 +286,20 @@ class WakeWordService : Service(), RecognitionListener {
         try {
             val jsonStr = assets.open("wake_phrases.json").bufferedReader().use { it.readText() }
             val root = JSONObject(jsonStr)
+            val wpArr = root.optJSONArray("wake_phrases")
+            if (wpArr != null) {
+                wakePhrases.clear()
+                for (i in 0 until wpArr.length()) {
+                    wakePhrases.add(wpArr.getString(i).lowercase().trim())
+                }
+            }
             val grammarArr = root.optJSONArray("grammar")
             if (grammarArr != null) {
                 wakeGrammarJson = grammarArr.toString()
             }
         } catch (_: Exception) {
-            wakeGrammarJson = "[\"panda\", \"hey\", \"[unk]\"]"
+            wakePhrases = mutableListOf("panda", "hey panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
+            wakeGrammarJson = "[\"panda\", \"hey panda\", \"paanda\", \"hey paanda\", \"bhanda\", \"hey bhanda\", \"penda\", \"hey penda\", \"hey\", \"[unk]\"]"
         }
     }
 
@@ -238,6 +331,7 @@ class WakeWordService : Service(), RecognitionListener {
     private fun startWakeListening() {
         val currentModel = model ?: return
         isListeningForCommand = false
+        _wakeLabData.value = _wakeLabData.value.copy(isCommandListening = false)
         startForegroundNotification(isCommandListening = false)
 
         try {
@@ -250,12 +344,36 @@ class WakeWordService : Service(), RecognitionListener {
         }
     }
 
-    private fun handleWakeWordTriggered() {
+    private fun getSensitivityThreshold(): Double {
+        val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
+        return when (prefs.getString("wake_sensitivity", "medium")) {
+            "low" -> 0.75
+            "high" -> 0.30
+            else -> 0.50
+        }
+    }
+
+    private fun handleWakeWordTriggered(confidence: Double = 1.0) {
+        val threshold = getSensitivityThreshold()
+        if (confidence < threshold) {
+            nearMissCount++
+            android.util.Log.d("PandaWake", "Wake word near-miss: conf=$confidence < threshold=$threshold")
+            _wakeLabData.value = _wakeLabData.value.copy(
+                lastConfidence = confidence,
+                nearMissesCount = nearMissCount
+            )
+            return
+        }
+
         val now = System.currentTimeMillis()
         if (now - lastWakeTriggerTime < cooldownMs) {
             return
         }
         lastWakeTriggerTime = now
+
+        _wakeLabData.value = _wakeLabData.value.copy(
+            lastConfidence = confidence
+        )
 
         feedbackManager.playWakeAlert()
         startCommandListening()
@@ -265,6 +383,7 @@ class WakeWordService : Service(), RecognitionListener {
         val currentModel = model ?: return
         isListeningForCommand = true
         lastCommandText = ""
+        _wakeLabData.value = _wakeLabData.value.copy(isCommandListening = true)
         startForegroundNotification(isCommandListening = true)
 
         try {
@@ -311,22 +430,44 @@ class WakeWordService : Service(), RecognitionListener {
 
         if (commandText.isNotBlank()) {
             val parsed = commandParser.parse(commandText)
-            commandExecutor.execute(parsed)
+            val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            val isLocked = km?.isKeyguardLocked ?: false
+
+            if (isLocked && isScreenRequiredCommand(parsed)) {
+                feedbackManager.playFailure()
+                mainHandler.post {
+                    Toast.makeText(
+                        this@WakeWordService,
+                        getString(R.string.error_device_locked),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            } else {
+                commandExecutor.execute(parsed)
+            }
         } else {
             feedbackManager.playFailure()
         }
 
-        // Return to wake listening
+        // Return to wake listening with 2s cooldown
         mainHandler.postDelayed({
             if (_isRunning.value) {
                 startWakeListening()
             }
-        }, 1000)
+        }, cooldownMs)
+    }
+
+    private fun isScreenRequiredCommand(command: ParsedCommand): Boolean {
+        return command is ParsedCommand.ClearCache ||
+                command is ParsedCommand.ReplayMacro ||
+                command is ParsedCommand.StartTeach ||
+                command is ParsedCommand.StopTeach
     }
 
     override fun onPartialResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "partial")
+        hypothesis?.let { json ->
+            val text = extractText(json, "partial")
+            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text)
             if (isListeningForCommand) {
                 if (text.isNotBlank()) {
                     lastCommandText = text
@@ -339,39 +480,54 @@ class WakeWordService : Service(), RecognitionListener {
                     }
                 }
             } else {
-                if (text.contains("panda", ignoreCase = true)) {
-                    handleWakeWordTriggered()
+                if (matchesWakePhrase(text)) {
+                    handleWakeWordTriggered(1.0)
                 }
             }
         }
     }
 
     override fun onResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "text")
+        hypothesis?.let { json ->
+            val text = extractText(json, "text")
+            val conf = extractConfidence(json)
+            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text, lastConfidence = conf)
             if (isListeningForCommand) {
                 if (text.isNotBlank()) {
                     processCommandAndResumeWake(text)
                 }
             } else {
-                if (text.contains("panda", ignoreCase = true)) {
-                    handleWakeWordTriggered()
+                if (matchesWakePhrase(text)) {
+                    handleWakeWordTriggered(conf)
                 }
             }
         }
     }
 
     override fun onFinalResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "text")
+        hypothesis?.let { json ->
+            val text = extractText(json, "text")
+            val conf = extractConfidence(json)
+            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text, lastConfidence = conf)
             if (isListeningForCommand) {
                 processCommandAndResumeWake(if (text.isNotBlank()) text else lastCommandText)
             } else {
-                if (text.contains("panda", ignoreCase = true)) {
-                    handleWakeWordTriggered()
+                if (matchesWakePhrase(text)) {
+                    handleWakeWordTriggered(conf)
                 }
             }
         }
+    }
+
+    private fun matchesWakePhrase(text: String): Boolean {
+        val clean = text.lowercase().trim()
+        if (clean.isBlank()) return false
+        for (phrase in wakePhrases) {
+            if (clean == phrase || clean.contains(phrase)) {
+                return true
+            }
+        }
+        return false
     }
 
     override fun onError(exception: java.lang.Exception?) {
@@ -397,6 +553,28 @@ class WakeWordService : Service(), RecognitionListener {
             JSONObject(json).optString(key, "").trim()
         } catch (_: Exception) {
             ""
+        }
+    }
+
+    private fun extractConfidence(json: String): Double {
+        return try {
+            val root = JSONObject(json)
+            val resultArr = root.optJSONArray("result")
+            if (resultArr != null && resultArr.length() > 0) {
+                var totalConf = 0.0
+                var count = 0
+                for (i in 0 until resultArr.length()) {
+                    val wordObj = resultArr.getJSONObject(i)
+                    val conf = wordObj.optDouble("conf", 1.0)
+                    totalConf += conf
+                    count++
+                }
+                if (count > 0) totalConf / count else 1.0
+            } else {
+                1.0
+            }
+        } catch (_: Exception) {
+            1.0
         }
     }
 

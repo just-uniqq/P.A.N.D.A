@@ -1,13 +1,32 @@
 {
   "wake_phrases": [
     "panda",
-    "hey panda"
+    "hey panda",
+    "paanda",
+    "hey paanda",
+    "bhanda",
+    "hey bhanda",
+    "penda",
+    "hey penda"
   ],
   "grammar": [
     "panda",
+    "hey panda",
+    "paanda",
+    "hey paanda",
+    "bhanda",
+    "hey bhanda",
+    "penda",
+    "hey penda",
     "hey",
     "[unk]"
   ],
+  "sensitivity_thresholds": {
+    "low": 0.75,
+    "medium": 0.50,
+    "high": 0.30
+  },
   "cooldown_ms": 2000,
-  "command_listen_timeout_ms": 6000
+  "command_listen_timeout_ms": 6000,
+  "silence_timeout_ms": 1200
 }

@@ -74,6 +74,22 @@
     <string name="onboarding_hyperos_bg_desc">बैकग्राउंड में सुचारू रूप से चलने के लिए:\n1. P.A.N.D.A के लिए \"Autostart\" चालू करें\n2. बैटरी सेवर को \"No restrictions\" पर सेट करें</string>
     <string name="btn_open_autostart">ऑटोस्टार्ट सेटिंग्स खोलें</string>
     <string name="btn_open_battery_saver">बैटरी सेवर सेटिंग्स खोलें</string>
+    <string name="wake_word_restart_title">वेक वर्ड सेवा बंद हो गई</string>
+    <string name="wake_word_restart_desc">सिस्टम या मेमोरी दबाव के कारण सेवा रुक गई थी। पुनः आरंभ करने के लिए टैप करें।</string>
+    <string name="btn_restart_wake_word">वेक वर्ड पुनः आरंभ करें</string>
+    <string name="wake_sensitivity_title">वेक वर्ड संवेदनशीलता</string>
+    <string name="wake_sensitivity_low">कम (कम गलत ट्रिगर)</string>
+    <string name="wake_sensitivity_med">मध्यम (संतुलित)</string>
+    <string name="wake_sensitivity_high">उच्च (आसानी से ट्रिगर)</string>
+    <string name="onboarding_recents_lock_title">हाल के ऐप्स में लॉक करें</string>
+    <string name="onboarding_recents_lock_desc">HyperOS रीसेंट स्क्रीन में P.A.N.D.A कार्ड को देर तक दबाएं और पैडलॉक आइकन पर टैप करें।</string>
+    <string name="error_device_locked">डिवाइस लॉक है। कृपया इस क्रिया के लिए स्क्रीन अनलॉक करें।</string>
+    <string name="wake_lab_title">वेक वर्ड लैब</string>
+    <string name="wake_lab_btn_open">वेक वर्ड लैब खोलें</string>
+    <string name="wake_lab_mic_level">माइक इनपुट स्तर</string>
+    <string name="wake_lab_last_partial">अंतिम आंशिक पाठ</string>
+    <string name="wake_lab_last_conf">पहचान का विश्वास</string>
+    <string name="wake_lab_last_stop_reason">सेवा बंद होने का कारण</string>
     <string name="permission_notification_required">वेक वर्ड सेवा के लिए सूचना अनुमति आवश्यक है</string>
 
     <string name="language_selection_title">भाषा / सांस्कृतिक पैक</string>

@@ -32,8 +32,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -283,6 +285,39 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
             Spacer(modifier = Modifier.height(12.dp))
         }
 
+        // Stage 1: Wake Word Stopped One-Tap Restart Card
+        if (uiState.isWakeWordStopped) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.wake_word_restart_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFB71C1C)
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.wake_word_restart_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFC62828)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(
+                        onClick = { viewModel.restartWakeWord() },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.btn_restart_wake_word), color = Color.White)
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
         // Settings Card: Model Switch & Grammar Toggle
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -451,6 +486,35 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                     )
                 }
 
+                // Sensitivity selector
+                if (uiState.isWakeWordEnabled) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.wake_sensitivity_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf("low", "medium", "high").forEach { level ->
+                            val isSelected = uiState.wakeSensitivity == level
+                            val labelRes = when (level) {
+                                "low" -> R.string.wake_sensitivity_low
+                                "high" -> R.string.wake_sensitivity_high
+                                else -> R.string.wake_sensitivity_med
+                            }
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { viewModel.setWakeSensitivity(level) },
+                                label = { Text(text = stringResource(labelRes), fontSize = 10.sp) }
+                            )
+                        }
+                    }
+                }
+
                 // Dropped words expandable info
                 if (uiState.droppedWords.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(10.dp))
@@ -503,6 +567,21 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(text = stringResource(R.string.benchmark_btn_open))
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            context.startActivity(
+                                Intent("com.jaswanth.panda.ACTION_WAKE_LAB").apply {
+                                    setPackage(context.packageName)
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = stringResource(R.string.wake_lab_btn_open))
                     }
                 }
             }
@@ -583,6 +662,20 @@ fun PandaVoiceScreen(viewModel: MainViewModel) {
                         Text(text = stringResource(R.string.btn_open_battery_saver), fontSize = 11.sp)
                     }
                 }
+
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.onboarding_recents_lock_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF6A1B9A)
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = stringResource(R.string.onboarding_recents_lock_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF4A148C)
+                )
             }
         }
 
