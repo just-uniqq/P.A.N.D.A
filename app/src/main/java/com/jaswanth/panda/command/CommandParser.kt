@@ -104,11 +104,15 @@ class CommandParser {
             }
         }
 
+        // Step 1.6: Check Cross-Script Phonetic Normalization (Telugu / Devanagari)
+        val phoneticClean = com.jaswanth.panda.matcher.IndicTransliterator.normalizePhonetics(clean)
+
         // Step 2: Check language pack commands first
         val packCommands = loadedPackCommands[language] ?: commandConfig.commands
         for (cmd in packCommands) {
             val phrases = cmd.phrases[language] ?: cmd.phrases[commandConfig.defaultLanguage] ?: emptyList()
             for (phrase in phrases) {
+                val phrasePhonetic = com.jaswanth.panda.matcher.IndicTransliterator.normalizePhonetics(phrase)
                 if (cmd.hasArgument) {
                     val regexPattern = "^" + Regex.escape(phrase).replace("\\{arg\\}", "(.+)") + "$"
                     val match = regexPattern.toRegex().matchEntire(clean)
@@ -116,8 +120,15 @@ class CommandParser {
                         val arg = match.groupValues[1].trim()
                         return mapAction(cmd.action, arg, clean)
                     }
+                    // Try with phonetic version
+                    val phoneticPattern = "^" + Regex.escape(phrasePhonetic).replace("\\{arg\\}", "(.+)") + "$"
+                    val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
+                    if (pMatch != null && pMatch.groupValues.size > 1) {
+                        val arg = pMatch.groupValues[1].trim()
+                        return mapAction(cmd.action, arg, clean)
+                    }
                 } else {
-                    if (clean == phrase || clean.contains(phrase)) {
+                    if (clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)) {
                         return mapAction(cmd.action, null, clean)
                     }
                 }
@@ -128,6 +139,7 @@ class CommandParser {
         for (cmd in commandConfig.commands) {
             val phrases = cmd.phrases[language] ?: cmd.phrases[commandConfig.defaultLanguage] ?: emptyList()
             for (phrase in phrases) {
+                val phrasePhonetic = com.jaswanth.panda.matcher.IndicTransliterator.normalizePhonetics(phrase)
                 if (cmd.hasArgument) {
                     val regexPattern = "^" + Regex.escape(phrase).replace("\\{arg\\}", "(.+)") + "$"
                     val match = regexPattern.toRegex().matchEntire(clean)
@@ -136,7 +148,7 @@ class CommandParser {
                         return mapAction(cmd.action, arg, clean)
                     }
                 } else {
-                    if (clean == phrase || clean.contains(phrase)) {
+                    if (clean == phrase || clean.contains(phrase) || phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)) {
                         return mapAction(cmd.action, null, clean)
                     }
                 }
@@ -145,36 +157,48 @@ class CommandParser {
 
         // Step 3: Robust fallbacks (English, Tenglish & Hindi)
         // Flashlight ON
-        if (clean.contains("flashlight on") || clean.contains("torch on") || clean.contains("light on") || clean.contains("torch jalao")) {
+        if (clean.contains("flashlight on") || clean.contains("torch on") || clean.contains("light on") || clean.contains("torch jalao") || phoneticClean.contains("veliginchu") || phoneticClean.contains("chalu chey")) {
             return ParsedCommand.FlashlightOn
         }
         // Flashlight OFF
-        if (clean.contains("flashlight off") || clean.contains("torch off") || clean.contains("light off") || clean.contains("torch band") || clean.contains("light aapey") || clean.contains("torch aapey")) {
+        if (clean.contains("flashlight off") || clean.contains("torch off") || clean.contains("light off") || clean.contains("torch band") || clean.contains("light aapey") || clean.contains("torch aapey") || clean.contains("aarpu") || phoneticClean.contains("arpu") || phoneticClean.contains("band karo")) {
             return ParsedCommand.FlashlightOff
         }
         // Volume UP
-        if (clean.contains("volume up") || clean.contains("increase volume") || clean.contains("volume penchu") || clean.contains("sound penchu") || clean.contains("volume badhao") || clean.contains("aawaz badhao")) {
+        if (clean.contains("volume up") || clean.contains("increase volume") || clean.contains("volume penchu") || clean.contains("sound penchu") || clean.contains("volume badhao") || clean.contains("aawaz badhao") || clean.contains("penchu") || phoneticClean.contains("penchu")) {
             return ParsedCommand.VolumeUp
         }
         // Volume DOWN
-        if (clean.contains("volume down") || clean.contains("decrease volume") || clean.contains("volume tagginchu") || clean.contains("sound tagginchu") || clean.contains("volume kam") || clean.contains("aawaz kam")) {
+        if (clean.contains("volume down") || clean.contains("decrease volume") || clean.contains("volume tagginchu") || clean.contains("sound tagginchu") || clean.contains("volume kam") || clean.contains("aawaz kam") || clean.contains("tagginchu") || phoneticClean.contains("taginchu") || clean.contains("thagginchu")) {
             return ParsedCommand.VolumeDown
         }
 
-        // Tenglish Open App: "{arg} open chey", "{arg} open cheyyi"
-        if (clean.endsWith(" open chey") || clean.endsWith(" open cheyyi") || clean.endsWith(" start chey")) {
-            val app = clean.removeSuffix(" open chey").removeSuffix(" open cheyyi").removeSuffix(" start chey").trim()
-            if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+        // Multilingual Open App (English, Telugu, Tenglish, Hindi)
+        val openSuffixes = listOf(
+            " open chey", " open cheyyi", " open cheyi", " start chey",
+            " teruvu", " teeyi", " teyi", " kholo", " kolo", " open karo", " chalao", " open"
+        )
+        for (suffix in openSuffixes) {
+            if (clean.endsWith(suffix)) {
+                val app = clean.removeSuffix(suffix).trim()
+                if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+            }
+            if (phoneticClean.endsWith(suffix)) {
+                val app = phoneticClean.removeSuffix(suffix).trim()
+                if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+            }
         }
-        // Hindi Open App: "{arg} kholo", "{arg} open karo"
-        if (clean.endsWith(" kholo") || clean.endsWith(" open karo") || clean.endsWith(" chalao")) {
-            val app = clean.removeSuffix(" kholo").removeSuffix(" open karo").removeSuffix(" chalao").trim()
-            if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
-        }
-        // English Open App: "open {arg}"
-        if (clean.startsWith("open ") || clean.startsWith("launch ")) {
-            val app = clean.substringAfter(" ").trim()
-            if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+
+        val openPrefixes = listOf("open ", "launch ", "teruvu ", "teeyi ")
+        for (prefix in openPrefixes) {
+            if (clean.startsWith(prefix)) {
+                val app = clean.removePrefix(prefix).trim()
+                if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+            }
+            if (phoneticClean.startsWith(prefix)) {
+                val app = phoneticClean.removePrefix(prefix).trim()
+                if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
+            }
         }
 
         // Timers & Alarms
@@ -310,5 +334,30 @@ class CommandParser {
             text.contains("hour") || text.contains("ganta") || text.contains("ghanta") -> value * 3600
             else -> value
         }
+    }
+
+    /**
+     * Splits code-mixed sequential sentences (e.g. "panda, youtube open chesi volume penchu")
+     * into up to 3 individual commands and parses them in order.
+     */
+    fun parseMultiple(text: String, language: String = "en"): List<ParsedCommand> {
+        var clean = text.lowercase().trim()
+        if (clean.startsWith("panda")) {
+            clean = clean.removePrefix("panda").trim().removePrefix(",").trim()
+        } else if (clean.startsWith("hey panda")) {
+            clean = clean.removePrefix("hey panda").trim().removePrefix(",").trim()
+        }
+
+        if (clean.isBlank()) return emptyList()
+
+        val splitRegex = Regex("\\s+(?:chesi|tarvata|mariyu|inka|aur|phir|and|then)\\s+|,\\s*")
+        val parts = clean.split(splitRegex)
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .take(3)
+
+        if (parts.isEmpty()) return emptyList()
+
+        return parts.map { parse(it, language) }
     }
 }

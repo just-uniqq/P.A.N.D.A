@@ -133,4 +133,42 @@ class CommandParserTest {
         val result = parser.parse("what is the weather today")
         assertTrue(result is ParsedCommand.Unknown)
     }
+
+    @Test
+    fun testParseMultipleSequentialCommands() {
+        val commands = parser.parseMultiple("panda, youtube open chesi volume penchu")
+        assertEquals(2, commands.size)
+        assertTrue(commands[0] is ParsedCommand.OpenApp)
+        assertEquals("youtube", (commands[0] as ParsedCommand.OpenApp).appName)
+        assertEquals(ParsedCommand.VolumeUp, commands[1])
+
+        val commandsHindi = parser.parseMultiple("flashlight on aur volume down")
+        assertEquals(2, commandsHindi.size)
+        assertEquals(ParsedCommand.FlashlightOn, commandsHindi[0])
+        assertEquals(ParsedCommand.VolumeDown, commandsHindi[1])
+    }
+
+    @Test
+    fun testCrossScriptPhoneticMatching() {
+        val teluguOpen = parser.parse("యూట్యూబ్ ఓపెన్ చెయ్యి")
+        assertTrue("Telugu script should parse as OpenApp", teluguOpen is ParsedCommand.OpenApp)
+
+        val tenglishOpen = parser.parse("youtube open cheyyi")
+        assertTrue("Tenglish should parse as OpenApp", tenglishOpen is ParsedCommand.OpenApp)
+
+        val hindiOpen = parser.parse("यूट्यूब खोलो")
+        assertTrue("Devanagari should parse as OpenApp", hindiOpen is ParsedCommand.OpenApp)
+
+        val dialectTorch = parser.parse("veliginchu")
+        assertEquals(ParsedCommand.FlashlightOn, dialectTorch)
+
+        val dialectAarpu = parser.parse("aarpu")
+        assertEquals(ParsedCommand.FlashlightOff, dialectAarpu)
+
+        val dialectPenchu = parser.parse("penchu")
+        assertEquals(ParsedCommand.VolumeUp, dialectPenchu)
+
+        val dialectTagginchu = parser.parse("tagginchu")
+        assertEquals(ParsedCommand.VolumeDown, dialectTagginchu)
+    }
 }

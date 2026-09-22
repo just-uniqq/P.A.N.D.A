@@ -1,0 +1,104 @@
+{
+  "language": "te",
+  "name": "Telugu (తెలుగు)",
+  "commands": [
+    {
+      "id": "flashlight_on",
+      "action": "FLASHLIGHT_ON",
+      "phrases": [
+        "టార్చ్ ఆన్ చెయ్యి",
+        "torch on cheyyi",
+        "టార్చ్ వెలిగించు",
+        "torch veliginchu",
+        "వెలిగించు",
+        "veliginchu",
+        "లైట్ ఆన్ చెయ్యి",
+        "light on cheyyi",
+        "టార్చ్ చాలు చెయ్యి",
+        "torch chalu cheyyi"
+      ]
+    },
+    {
+      "id": "flashlight_off",
+      "action": "FLASHLIGHT_OFF",
+      "phrases": [
+        "టార్చ్ ఆఫ్ చెయ్యి",
+        "torch off cheyyi",
+        "టార్చ్ ఆర్పు",
+        "torch aarpu",
+        "ఆర్పు",
+        "aarpu",
+        "టార్చ్ బంద్ చెయ్యి",
+        "torch bandh cheyyi",
+        "లైట్ ఆపు",
+        "light aapu"
+      ]
+    },
+    {
+      "id": "volume_up",
+      "action": "VOLUME_UP",
+      "phrases": [
+        "వాల్యూమ్ పెంచు",
+        "volume penchu",
+        "సౌండ్ పెంచు",
+        "sound penchu",
+        "పెంచు",
+        "penchu"
+      ]
+    },
+    {
+      "id": "volume_down",
+      "action": "VOLUME_DOWN",
+      "phrases": [
+        "వాల్యూమ్ తగ్గించు",
+        "volume tagginchu",
+        "సౌండ్ తగ్గించు",
+        "sound tagginchu",
+        "తగ్గించు",
+        "tagginchu"
+      ]
+    },
+    {
+      "id": "open_app",
+      "action": "OPEN_APP",
+      "has_argument": true,
+      "argument_prefix": "open",
+      "phrases": [
+        "{arg} ఓపెన్ చెయ్యి",
+        "{arg} open cheyyi",
+        "{arg} తెరువు",
+        "{arg} teruvu",
+        "{arg} తీయి",
+        "{arg} teeyi",
+        "ఓపెన్ చెయ్యి {arg}",
+        "open cheyyi {arg}"
+      ]
+    },
+    {
+      "id": "set_timer",
+      "action": "SET_TIMER",
+      "has_argument": true,
+      "argument_prefix": "timer",
+      "phrases": [
+        "{arg} టైమర్ పెట్టు",
+        "{arg} timer pettu",
+        "{arg} అలారం పెట్టు",
+        "{arg} alarm pettu",
+        "టైమర్ పెట్టు {arg}",
+        "timer pettu {arg}"
+      ]
+    },
+    {
+      "id": "clear_cache",
+      "action": "CLEAR_CACHE",
+      "has_argument": true,
+      "argument_prefix": "clear cache",
+      "phrases": [
+        "{arg} క్యాష్ క్లియర్ చెయ్యి",
+        "{arg} cache clear cheyyi",
+        "{arg} క్యాష్ క్లీన్ చెయ్యి",
+        "{arg} cache clean cheyyi"
+      ]
+    }
+  ]
+}

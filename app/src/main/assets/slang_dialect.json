@@ -1,0 +1,165 @@
+{
+  "lexicon": [
+    {
+      "word": "penchu",
+      "meaning": "increase (volume)",
+      "region": "Coastal Andhra",
+      "target_action": "VOLUME_UP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "tagginchu",
+      "meaning": "decrease (volume)",
+      "region": "Coastal Andhra",
+      "target_action": "VOLUME_DOWN",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "aapu",
+      "meaning": "stop / pause",
+      "region": "Rayalaseema",
+      "target_action": "SESSION_STOP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "veliginchu",
+      "meaning": "turn on / illuminate (torch)",
+      "region": "Coastal Andhra",
+      "target_action": "FLASHLIGHT_ON",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "aarpu",
+      "meaning": "turn off / extinguish (torch)",
+      "region": "Coastal Andhra",
+      "target_action": "FLASHLIGHT_OFF",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "pettu",
+      "meaning": "set / put (alarm/timer)",
+      "region": "Rayalaseema",
+      "target_action": "SET_TIMER",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "teeyi",
+      "meaning": "open / take out",
+      "region": "Uttarandhra",
+      "target_action": "OPEN_APP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "teruvu",
+      "meaning": "open",
+      "region": "Uttarandhra",
+      "target_action": "OPEN_APP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "cheyyi",
+      "meaning": "do / execute",
+      "region": "Telangana",
+      "target_action": "EXECUTE",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "chey",
+      "meaning": "do",
+      "region": "Telangana",
+      "target_action": "EXECUTE",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "chesi",
+      "meaning": "after doing (sequential connector)",
+      "region": "Telangana",
+      "target_action": "CONNECTOR",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "chalu cheyyi",
+      "meaning": "start / turn on",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "FLASHLIGHT_ON",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "bandh cheyyi",
+      "meaning": "stop / turn off",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "FLASHLIGHT_OFF",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "on cheyyi",
+      "meaning": "turn on (Tenglish)",
+      "region": "Telangana",
+      "target_action": "FLASHLIGHT_ON",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "off cheyyi",
+      "meaning": "turn off (Tenglish)",
+      "region": "Telangana",
+      "target_action": "FLASHLIGHT_OFF",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "torch",
+      "meaning": "flashlight",
+      "region": "Universal",
+      "target_action": "FLASHLIGHT_ON",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "alarm pettu",
+      "meaning": "set alarm",
+      "region": "Coastal Andhra",
+      "target_action": "SET_TIMER",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "timer pettu",
+      "meaning": "set timer",
+      "region": "Telangana",
+      "target_action": "SET_TIMER",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "kholo",
+      "meaning": "open",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "OPEN_APP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "band karo",
+      "meaning": "close / turn off",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "FLASHLIGHT_OFF",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "chalu karo",
+      "meaning": "start / turn on",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "FLASHLIGHT_ON",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "badhao",
+      "meaning": "increase (volume)",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "VOLUME_UP",
+      "needs_native_speaker_review": true
+    },
+    {
+      "word": "kam karo",
+      "meaning": "decrease (volume)",
+      "region": "Hindi-Urdu loanwords",
+      "target_action": "VOLUME_DOWN",
+      "needs_native_speaker_review": true
+    }
+  ]
+}
