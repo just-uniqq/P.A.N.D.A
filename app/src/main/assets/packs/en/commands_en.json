@@ -1,0 +1,434 @@
+[
+  {
+    "id": "FLASHLIGHT_ON",
+    "phrases": [
+      "flashlight on",
+      "turn on flashlight",
+      "torch on",
+      "turn on torch",
+      "flash on",
+      "toggle flashlight",
+      "open flashlight",
+      "light on",
+      "switch on torch",
+      "switch on flashlight",
+      "flashlight please",
+      "torch please",
+      "put the flashlight on",
+      "can you turn on the torch",
+      "switch the light on",
+      "torch on please",
+      "lights on",
+      "can you switch on the torch",
+      "hey turn on the torch",
+      "turn the flashlight on",
+      "turn the torch on"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_OFF",
+    "phrases": [
+      "flashlight off",
+      "turn off flashlight",
+      "torch off",
+      "turn off torch",
+      "flash off",
+      "toggle flashlight off",
+      "close flashlight",
+      "light off",
+      "switch off torch",
+      "switch off flashlight",
+      "torch off please",
+      "put the flashlight off",
+      "turn the torch off",
+      "switch the light off",
+      "lights off",
+      "can you switch off the torch",
+      "hey turn off the torch",
+      "turn the flashlight off"
+    ]
+  },
+  {
+    "id": "VOLUME_UP",
+    "phrases": [
+      "volume up",
+      "increase volume",
+      "raise volume",
+      "louder",
+      "turn it up",
+      "volume high",
+      "sound up",
+      "make it louder",
+      "volume increase",
+      "turn up the volume",
+      "increase the sound",
+      "raise the sound",
+      "volume up please",
+      "can you increase the volume",
+      "sound louder",
+      "make the volume higher",
+      "can you raise the volume",
+      "turn the volume up",
+      "more volume",
+      "higher volume"
+    ]
+  },
+  {
+    "id": "VOLUME_DOWN",
+    "phrases": [
+      "volume down",
+      "decrease volume",
+      "lower volume",
+      "quieter",
+      "turn it down",
+      "volume low",
+      "sound down",
+      "make it quieter",
+      "volume decrease",
+      "turn down the volume",
+      "decrease the sound",
+      "lower the sound",
+      "volume down please",
+      "can you decrease the volume",
+      "sound softer",
+      "make the volume lower",
+      "can you lower the volume",
+      "turn the volume down",
+      "less volume",
+      "lower volume please"
+    ]
+  },
+  {
+    "id": "MUTE",
+    "phrases": [
+      "mute",
+      "mute the phone",
+      "silent mode",
+      "silence",
+      "sound off",
+      "go silent",
+      "turn off sound",
+      "mute please",
+      "put it on silent",
+      "vibrate mode",
+      "silent the phone",
+      "turn the sound off",
+      "keep it silent",
+      "dnd on",
+      "do not disturb",
+      "enable silent mode",
+      "enable dnd",
+      "keep quiet",
+      "put on silent",
+      "phone on silent"
+    ]
+  },
+  {
+    "id": "UNMUTE",
+    "phrases": [
+      "unmute",
+      "unmute the phone",
+      "sound on",
+      "unsilence",
+      "turn on sound",
+      "unmute please",
+      "take off silent",
+      "disable silent mode",
+      "disable dnd",
+      "dnd off",
+      "do not disturb off",
+      "sound back on",
+      "turn the sound on",
+      "remove silent mode",
+      "take it off silent"
+    ]
+  },
+  {
+    "id": "OPEN_APP",
+    "phrases": [
+      "open [app]",
+      "launch [app]",
+      "start [app]",
+      "go to [app]",
+      "show [app]",
+      "[app] open",
+      "[app] app",
+      "open the [app]",
+      "open [app] app",
+      "start the [app]",
+      "can you open [app]",
+      "please open [app]",
+      "take me to [app]",
+      "switch to [app]",
+      "bring up [app]",
+      "i want to open [app]",
+      "hey open [app]",
+      "open up [app]"
+    ]
+  },
+  {
+    "id": "CLEAR_CACHE",
+    "phrases": [
+      "clear cache",
+      "clear cache [app]",
+      "clean cache",
+      "delete cache",
+      "remove cache",
+      "cache clear",
+      "clear the cache",
+      "clear app cache",
+      "clean the cache",
+      "clear [app] cache",
+      "wipe cache",
+      "clear the app cache",
+      "clean up cache",
+      "remove app cache",
+      "free up space",
+      "clear storage",
+      "empty cache",
+      "cache cleanup",
+      "delete app cache",
+      "remove app storage cache"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "phrases": [
+      "set alarm",
+      "set an alarm",
+      "alarm at [time]",
+      "wake me up at [time]",
+      "set alarm for [time]",
+      "create alarm",
+      "add alarm",
+      "alarm [time]",
+      "set a timer for waking up",
+      "morning alarm",
+      "set the alarm",
+      "alarm set for [time]",
+      "alarm please",
+      "can you set an alarm",
+      "please set an alarm for [time]",
+      "put an alarm for [time]"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "phrases": [
+      "set timer",
+      "start timer",
+      "timer for [duration]",
+      "[duration] timer",
+      "set a timer",
+      "create timer",
+      "countdown [duration]",
+      "timer [duration]",
+      "start a timer",
+      "set timer for [duration]",
+      "[duration] countdown",
+      "can you set a timer",
+      "timer please",
+      "put a timer for [duration]",
+      "please set a timer for [duration]"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "phrases": [
+      "open settings",
+      "settings",
+      "go to settings",
+      "show settings",
+      "launch settings",
+      "settings open",
+      "take me to settings",
+      "open system settings",
+      "open the settings",
+      "settings please",
+      "can you open settings",
+      "settings menu",
+      "open settings menu",
+      "hey open settings",
+      "please open settings"
+    ]
+  },
+  {
+    "id": "TAKE_SCREENSHOT",
+    "phrases": [
+      "screenshot",
+      "take a screenshot",
+      "take screenshot",
+      "capture screen",
+      "screen capture",
+      "capture the screen",
+      "screenshot please",
+      "take a screen capture",
+      "take a screenie",
+      "snap the screen",
+      "grab a screenshot",
+      "take a snap of the screen"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "phrases": [
+      "scroll up",
+      "go up",
+      "move up",
+      "scroll to top",
+      "page up",
+      "swipe up",
+      "up please",
+      "scroll higher",
+      "move higher",
+      "go to the top",
+      "scroll all the way up"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "phrases": [
+      "scroll down",
+      "go down",
+      "move down",
+      "scroll to bottom",
+      "page down",
+      "swipe down",
+      "down please",
+      "scroll lower",
+      "move lower",
+      "go to the bottom",
+      "scroll all the way down"
+    ]
+  },
+  {
+    "id": "GO_BACK",
+    "phrases": [
+      "back",
+      "go back",
+      "previous",
+      "return",
+      "go to previous",
+      "back please",
+      "take me back",
+      "return to previous",
+      "go back please",
+      "one step back",
+      "go one step back"
+    ]
+  },
+  {
+    "id": "GO_HOME",
+    "phrases": [
+      "home",
+      "go home",
+      "home screen",
+      "go to home",
+      "home page",
+      "take me home",
+      "home please",
+      "go to home screen",
+      "back to home",
+      "go to the home screen",
+      "home button"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "phrases": [
+      "open camera",
+      "camera",
+      "take a photo",
+      "take a picture",
+      "take a selfie",
+      "selfie",
+      "start camera",
+      "photo please",
+      "open the camera",
+      "launch camera",
+      "camera please",
+      "can you open camera",
+      "hey open camera",
+      "i want to take a photo"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "phrases": [
+      "open gallery",
+      "gallery",
+      "show photos",
+      "my photos",
+      "open photos",
+      "photo gallery",
+      "view photos",
+      "pictures",
+      "show my pictures",
+      "open my photos",
+      "launch gallery",
+      "gallery please",
+      "show me my photos",
+      "open photo gallery"
+    ]
+  },
+  {
+    "id": "MAKE_CALL",
+    "phrases": [
+      "call [contact]",
+      "dial [contact]",
+      "phone [contact]",
+      "ring [contact]",
+      "make a call to [contact]",
+      "call [contact] please",
+      "dial [contact] now",
+      "give [contact] a call",
+      "phone [contact] please",
+      "ring [contact] up",
+      "can you call [contact]",
+      "please call [contact]",
+      "i want to call [contact]"
+    ]
+  },
+  {
+    "id": "SEND_MESSAGE",
+    "phrases": [
+      "message [contact]",
+      "text [contact]",
+      "send message to [contact]",
+      "send text to [contact]",
+      "send sms to [contact]",
+      "sms [contact]",
+      "whatsapp [contact]",
+      "send whatsapp to [contact]",
+      "message [contact] please",
+      "text [contact] please",
+      "can you message [contact]",
+      "please message [contact]",
+      "i want to message [contact]"
+    ]
+  },
+  {
+    "id": "STOP_SESSION",
+    "phrases": [
+      "stop",
+      "exit",
+      "done",
+      "that is all",
+      "finish",
+      "end",
+      "quit",
+      "close",
+      "stop please",
+      "that will be all",
+      "we are done",
+      "end session",
+      "close session",
+      "all done",
+      "nothing else",
+      "i am done",
+      "that is enough",
+      "stop now",
+      "ok done"
+    ]
+  }
+]

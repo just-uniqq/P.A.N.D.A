@@ -1,0 +1,234 @@
+[
+  {
+    "id": "FLASHLIGHT_ON",
+    "phrases": [
+      "torch on kar",
+      "light on kar do bhai",
+      "flashlight on karo yaar",
+      "torch on ho jao",
+      "light chalu kar bhai",
+      "torch on karna hai",
+      "on kar torch ko",
+      "torch on kar de bhai",
+      "torch on kar lo yaar",
+      "torch on kar na",
+      "bhai torch on kar lo"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_OFF",
+    "phrases": [
+      "torch off kar",
+      "light off kar do bhai",
+      "flashlight off karo yaar",
+      "torch band kar",
+      "light band kar do",
+      "off kar torch ko",
+      "torch off kar de bhai",
+      "torch band karna hai",
+      "torch off kar lo yaar",
+      "torch band kar na"
+    ]
+  },
+  {
+    "id": "VOLUME_UP",
+    "phrases": [
+      "volume up kar",
+      "volume badhao bhai",
+      "sound up karo yaar",
+      "volume raise karo",
+      "increase karo volume ko",
+      "thoda volume up kar bhai",
+      "volume aur up karo yaar",
+      "volume up kar na",
+      "sound thoda zyada kar bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_DOWN",
+    "phrases": [
+      "volume down kar",
+      "volume kam karo bhai",
+      "sound down karo yaar",
+      "volume lower karo",
+      "decrease karo volume ko",
+      "thoda volume down kar bhai",
+      "volume thoda kam kar yaar",
+      "volume down kar na",
+      "sound thoda kam kar bhai"
+    ]
+  },
+  {
+    "id": "OPEN_APP",
+    "phrases": [
+      "[app] open kar",
+      "[app] open kar do bhai",
+      "[app] open karo yaar",
+      "[app] launch kar",
+      "[app] start kar",
+      "[app] open kar de",
+      "[app] open karna hai",
+      "woh [app] open kar",
+      "[app] ko open kar bhai",
+      "[app] open kar lo yaar",
+      "[app] open kar na"
+    ]
+  },
+  {
+    "id": "CLEAR_CACHE",
+    "phrases": [
+      "cache clear kar",
+      "[app] ka cache clear kar do bhai",
+      "cache saaf kar yaar",
+      "storage clear karo",
+      "[app] cache delete kar",
+      "cache clean kar de",
+      "cache clear karna hai",
+      "memory clear karo bhai",
+      "[app] cache clear kar lo",
+      "cache saaf kar na yaar"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "phrases": [
+      "alarm set kar",
+      "[time] pe alarm set kar do bhai",
+      "alarm laga yaar",
+      "[time] ka alarm set karo",
+      "alarm set karna hai",
+      "wake up alarm set kar bhai",
+      "[time] baje alarm set kar lo",
+      "alarm set kar na yaar"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "phrases": [
+      "timer set kar",
+      "[duration] ka timer set kar do bhai",
+      "timer start karo yaar",
+      "countdown set karo",
+      "[duration] timer set karna hai",
+      "timer laga bhai",
+      "[duration] ke liye timer set kar lo",
+      "timer set kar na yaar"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "phrases": [
+      "settings open kar",
+      "settings open kar do bhai",
+      "settings pe jao yaar",
+      "settings launch karo",
+      "settings open kar na",
+      "settings open karna hai",
+      "settings mein jao bhai",
+      "settings open kar lo"
+    ]
+  },
+  {
+    "id": "TAKE_SCREENSHOT",
+    "phrases": [
+      "screenshot le",
+      "screenshot lo bhai",
+      "screen capture karo yaar",
+      "screenshot le lo",
+      "screenshot lena hai",
+      "screen snap le bhai",
+      "screenie lo yaar"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "phrases": [
+      "upar jao",
+      "scroll up karo bhai",
+      "upar scroll karo yaar",
+      "upar swipe karo",
+      "upar le jao bhai",
+      "upar ja na",
+      "scroll up kar lo"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "phrases": [
+      "neeche jao",
+      "scroll down karo bhai",
+      "neeche scroll karo yaar",
+      "neeche swipe karo",
+      "neeche le jao bhai",
+      "neeche ja na",
+      "scroll down kar lo"
+    ]
+  },
+  {
+    "id": "GO_BACK",
+    "phrases": [
+      "back ja",
+      "wapas jao bhai",
+      "back karo yaar",
+      "peeche jao",
+      "back kar lo",
+      "wapas ho ja",
+      "back press kar bhai",
+      "peeche ja na"
+    ]
+  },
+  {
+    "id": "GO_HOME",
+    "phrases": [
+      "home ja",
+      "home jao bhai",
+      "home screen pe jao yaar",
+      "home pe ja",
+      "home screen lao bhai",
+      "home button press kar",
+      "home pe jao na"
+    ]
+  },
+  {
+    "id": "MAKE_CALL",
+    "phrases": [
+      "[contact] ko call kar",
+      "[contact] ko call karo bhai",
+      "[contact] ko ring karo yaar",
+      "[contact] ko phone kar",
+      "[contact] ko call kar de bhai",
+      "[contact] se baat karo yaar",
+      "[contact] ko call laga bhai"
+    ]
+  },
+  {
+    "id": "SEND_MESSAGE",
+    "phrases": [
+      "[contact] ko message kar",
+      "[contact] ko message karo bhai",
+      "[contact] ko text karo yaar",
+      "[contact] ko msg kar",
+      "[contact] ko message kar de bhai",
+      "[contact] ko whatsapp karo yaar",
+      "[contact] ko msg bhej bhai"
+    ]
+  },
+  {
+    "id": "STOP_SESSION",
+    "phrases": [
+      "stop kar",
+      "band kar do bhai",
+      "exit karo yaar",
+      "done kar",
+      "finish kar",
+      "khatam kar bhai",
+      "ok stop",
+      "bas stop",
+      "end kar de yaar",
+      "rokja bhai",
+      "bas ho gaya",
+      "ok done yaar",
+      "stop kar na"
+    ]
+  }
+]

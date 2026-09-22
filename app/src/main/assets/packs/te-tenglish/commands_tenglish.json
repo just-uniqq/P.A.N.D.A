@@ -1,0 +1,217 @@
+[
+  {
+    "id": "FLASHLIGHT_ON",
+    "phrases": [
+      "torch on chey",
+      "light on peyyi",
+      "flashlight on cheskorey",
+      "torch ni on cheyyi",
+      "light on cheyyavoy bhai",
+      "torch on chesi veliginchu",
+      "on cheyyi torch ni",
+      "torch on kar cheyyi",
+      "light start cheyyi",
+      "torch on chesi chupu bhai"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_OFF",
+    "phrases": [
+      "torch off chey",
+      "light off peyyi",
+      "flashlight off cheskorey",
+      "torch ni off cheyyi",
+      "light off cheyyavoy bhai",
+      "torch off chesi aarapu",
+      "off cheyyi torch ni",
+      "torch band kar cheyyi",
+      "light stop cheyyi"
+    ]
+  },
+  {
+    "id": "VOLUME_UP",
+    "phrases": [
+      "volume penchu",
+      "volume up cheyyi",
+      "sound ekkuva cheyyi bhai",
+      "volume raise cheyyi",
+      "volume increase cheyyi",
+      "volume up cheyyavoy",
+      "volume ni increase cheyyi",
+      "volume boost cheyyi",
+      "louder cheyyi",
+      "volume up cheskorey bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_DOWN",
+    "phrases": [
+      "volume tagginchu",
+      "volume down cheyyi",
+      "sound takkuva cheyyi bhai",
+      "volume decrease cheyyi",
+      "volume lower cheyyi",
+      "volume down cheyyavoy",
+      "volume ni decrease cheyyi",
+      "volume reduce cheyyi",
+      "quieter cheyyi",
+      "volume down cheskorey bhai"
+    ]
+  },
+  {
+    "id": "OPEN_APP",
+    "phrases": [
+      "[app] open chey",
+      "[app] open chesi eduv",
+      "[app] ni open cheyyi",
+      "[app] open cheskovavoy",
+      "[app] open cheskorey bhai",
+      "[app] open chesi chupu",
+      "[app] open chesi ivvu",
+      "aa app open chey",
+      "ahh app open cheskovavoy",
+      "[app] launch chesi chupu",
+      "[app] start chesi chupu",
+      "[app] open cheyyavoy anna"
+    ]
+  },
+  {
+    "id": "CLEAR_CACHE",
+    "phrases": [
+      "cache clear chey",
+      "[app] cache clear cheskorey",
+      "cache delete cheyyi bhai",
+      "[app] cache clean cheyyi",
+      "cache ni clear cheyyi",
+      "storage clear cheyyi",
+      "[app] cache wipe cheyyi",
+      "cache free cheyyi",
+      "[app] cache clear chesi chupu",
+      "cache saaf cheyyi bhai"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "phrases": [
+      "alarm set chey",
+      "[time] ki alarm set cheyyi",
+      "alarm create cheyyi bhai",
+      "alarm add cheyyi",
+      "wake up alarm peyyi",
+      "alarm set cheskorey",
+      "[time] ki alarm set cheskorey bhai"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "phrases": [
+      "timer set chey",
+      "[duration] timer set cheyyi",
+      "timer start cheyyi bhai",
+      "timer create cheyyi",
+      "timer set cheskorey",
+      "countdown cheyyi",
+      "[duration] ki timer set chesi chupu"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "phrases": [
+      "settings open chey",
+      "settings ki po bhai",
+      "settings open cheskorey",
+      "settings open cheyyavoy anna",
+      "settings launch cheyyi",
+      "settings open chesi chupu"
+    ]
+  },
+  {
+    "id": "TAKE_SCREENSHOT",
+    "phrases": [
+      "screenshot teyyi bhai",
+      "screenshot lo cheyyi",
+      "screen capture cheyyi macha",
+      "screenshot cheskorey",
+      "screen snap cheyyi",
+      "screenshot teesi chupu"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "phrases": [
+      "paina scroll cheyyi bhai",
+      "paina po macha",
+      "scroll up cheskorey",
+      "paina swipe cheyyi",
+      "up scroll cheskorey bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "phrases": [
+      "kinda scroll cheyyi bhai",
+      "kinda po macha",
+      "scroll down cheskorey",
+      "kinda swipe cheyyi",
+      "down scroll cheskorey bhai"
+    ]
+  },
+  {
+    "id": "GO_BACK",
+    "phrases": [
+      "back po bhai",
+      "back cheyyi macha",
+      "back cheskorey",
+      "go back cheyyi",
+      "back press cheyyi",
+      "back ki po cheskorey bhai"
+    ]
+  },
+  {
+    "id": "GO_HOME",
+    "phrases": [
+      "home ki po bhai",
+      "home screen ki cheyyi macha",
+      "home cheskorey",
+      "go home cheyyi",
+      "home screen ki po cheskorey bhai"
+    ]
+  },
+  {
+    "id": "MAKE_CALL",
+    "phrases": [
+      "[contact] ki call cheyyi bhai",
+      "[contact] ni call cheyyavoy",
+      "[contact] ki ring cheyyi macha",
+      "call cheyyi [contact] ki",
+      "[contact] ki call cheskorey bhai"
+    ]
+  },
+  {
+    "id": "SEND_MESSAGE",
+    "phrases": [
+      "[contact] ki message cheyyi bhai",
+      "[contact] ni msg cheyyavoy",
+      "[contact] ki text cheyyi macha",
+      "message cheyyi [contact] ki",
+      "[contact] ki whatsapp message cheyyi bhai"
+    ]
+  },
+  {
+    "id": "STOP_SESSION",
+    "phrases": [
+      "stop chey",
+      "exit chey",
+      "bas ayindi",
+      "ok stop",
+      "done cheyyi",
+      "finish cheyyi",
+      "end cheyyi",
+      "chalu cheyyi",
+      "aapu cheyyi",
+      "bas bhai",
+      "ok done macha",
+      "stop cheskorey"
+    ]
+  }
+]
