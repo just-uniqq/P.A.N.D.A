@@ -22,8 +22,10 @@ import com.jaswanth.panda.command.CommandExecutor
 import com.jaswanth.panda.command.CommandParser
 import com.jaswanth.panda.command.ParsedCommand
 import com.jaswanth.panda.feedback.FeedbackManager
+import com.jaswanth.panda.log.PandaFlow
 import com.jaswanth.panda.speech.AudioConstants
 import com.jaswanth.panda.speech.GrammarManager
+import com.jaswanth.panda.speech.PandaAudioCapture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,24 +36,22 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
 import org.json.JSONObject
 import org.vosk.Model
 import org.vosk.Recognizer
-import org.vosk.android.RecognitionListener
-import org.vosk.android.SpeechService
 import java.io.File
 
 data class WakeLabData(
     val isRunning: Boolean = false,
     val isCommandListening: Boolean = false,
+    val micLevel: Float = 0f,
     val lastPartialText: String = "",
     val lastConfidence: Double = 0.0,
     val lastStopReason: String = "",
     val nearMissesCount: Int = 0
 )
 
-class WakeWordService : Service(), RecognitionListener {
+class WakeWordService : Service() {
 
     companion object {
         const val CHANNEL_ID = "panda_wake_word_channel"
@@ -100,13 +100,19 @@ class WakeWordService : Service(), RecognitionListener {
     private lateinit var commandParser: CommandParser
     private lateinit var commandExecutor: CommandExecutor
 
+    val audioCapture = PandaAudioCapture()
+
     private var model: Model? = null
-    private var speechService: SpeechService? = null
+    private var wakeRecognizer: Recognizer? = null
+    private var commandRecognizer: Recognizer? = null
+    @Volatile
+    private var activeRecognizer: Recognizer? = null
 
     private var wakePhrases = mutableListOf("panda", "hey panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
     private var wakeGrammarJson: String = "[\"panda\", \"hey panda\", \"paanda\", \"hey paanda\", \"bhanda\", \"hey bhanda\", \"penda\", \"hey penda\", \"hey\", \"[unk]\"]"
     private var commandGrammarJson: String? = null
 
+    @Volatile
     private var isListeningForCommand = false
     private var lastWakeTriggerTime: Long = 0L
     private val cooldownMs = 2000L
@@ -114,6 +120,7 @@ class WakeWordService : Service(), RecognitionListener {
     private var commandTimeoutJob: Job? = null
     private var commandSilenceJob: Job? = null
     private var lastCommandText: String = ""
+    private var firstFrameReported = false
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wakeLockRenewalJob: Job? = null
@@ -128,6 +135,13 @@ class WakeWordService : Service(), RecognitionListener {
 
         createNotificationChannel()
         loadWakeConfig()
+
+        // Sync mic level to WakeLabData
+        serviceScope.launch {
+            audioCapture.loudnessMeter.loudness.collect { level ->
+                _wakeLabData.value = _wakeLabData.value.copy(micLevel = level)
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -154,7 +168,7 @@ class WakeWordService : Service(), RecognitionListener {
         _isRunning.value = true
         _wakeLabData.value = _wakeLabData.value.copy(isRunning = true, lastStopReason = "")
 
-        initializeModelAndStartWakeListener()
+        initializeModelAndAudioCapture()
         return START_STICKY
     }
 
@@ -164,7 +178,12 @@ class WakeWordService : Service(), RecognitionListener {
         super.onDestroy()
         _isRunning.value = false
         releaseWakeLock()
-        stopListening()
+        audioCapture.stop()
+        wakeRecognizer?.close()
+        wakeRecognizer = null
+        commandRecognizer?.close()
+        commandRecognizer = null
+        activeRecognizer = null
         model?.close()
         model = null
         feedbackManager.release()
@@ -303,7 +322,7 @@ class WakeWordService : Service(), RecognitionListener {
         }
     }
 
-    private fun initializeModelAndStartWakeListener() {
+    private fun initializeModelAndAudioCapture() {
         serviceScope.launch {
             if (model == null) {
                 val prefs = getSharedPreferences("panda_prefs", Context.MODE_PRIVATE)
@@ -315,33 +334,65 @@ class WakeWordService : Service(), RecognitionListener {
                     }
                     target
                 }
-                model = withContext(Dispatchers.IO) {
+                val loadedModel = withContext(Dispatchers.IO) {
                     Model(targetDir.absolutePath)
                 }
+                model = loadedModel
+
                 // Prebuild command grammar
                 withContext(Dispatchers.IO) {
                     val gResult = GrammarManager.buildGrammar(this@WakeWordService, targetDir, includeInstalledApps = true)
                     commandGrammarJson = gResult.grammarJson
                 }
+
+                // Initialize both recognizers in memory
+                wakeRecognizer = Recognizer(loadedModel, AudioConstants.SAMPLE_RATE_FLOAT, wakeGrammarJson)
+                commandRecognizer = if (!commandGrammarJson.isNullOrBlank()) {
+                    Recognizer(loadedModel, AudioConstants.SAMPLE_RATE_FLOAT, commandGrammarJson)
+                } else {
+                    Recognizer(loadedModel, AudioConstants.SAMPLE_RATE_FLOAT)
+                }
             }
+
+            // Set frame sink
+            audioCapture.setActiveSink { buffer, readCount ->
+                val rec = activeRecognizer ?: return@setActiveSink
+                synchronized(rec) {
+                    if (rec !== activeRecognizer) return@setActiveSink
+                    if (isListeningForCommand && !firstFrameReported) {
+                        firstFrameReported = true
+                        PandaFlow.firstFrame()
+                    }
+
+                    if (rec.acceptWaveForm(buffer, readCount)) {
+                        val resJson = rec.result
+                        onResult(resJson)
+                    } else {
+                        val partJson = rec.partialResult
+                        onPartialResult(partJson)
+                    }
+                }
+            }
+
+            // Start the ONE unified audio loop
+            audioCapture.start()
             startWakeListening()
         }
     }
 
     private fun startWakeListening() {
-        val currentModel = model ?: return
         isListeningForCommand = false
         _wakeLabData.value = _wakeLabData.value.copy(isCommandListening = false)
         startForegroundNotification(isCommandListening = false)
 
-        try {
-            stopListening()
-            val recognizer = Recognizer(currentModel, AudioConstants.SAMPLE_RATE_FLOAT, wakeGrammarJson)
-            val service = SpeechService(recognizer, AudioConstants.SAMPLE_RATE_FLOAT)
-            service.startListening(this)
-            speechService = service
-        } catch (_: Exception) {
+        val wRec = wakeRecognizer
+        if (wRec != null) {
+            synchronized(wRec) {
+                wRec.reset()
+                activeRecognizer = wRec
+            }
         }
+        PandaFlow.returnToListening()
     }
 
     private fun getSensitivityThreshold(): Double {
@@ -371,6 +422,9 @@ class WakeWordService : Service(), RecognitionListener {
         }
         lastWakeTriggerTime = now
 
+        PandaFlow.wakeDetected(confidence)
+        PandaFlow.sessionStart()
+
         _wakeLabData.value = _wakeLabData.value.copy(
             lastConfidence = confidence
         )
@@ -380,43 +434,29 @@ class WakeWordService : Service(), RecognitionListener {
     }
 
     private fun startCommandListening() {
-        val currentModel = model ?: return
         isListeningForCommand = true
+        firstFrameReported = false
         lastCommandText = ""
         _wakeLabData.value = _wakeLabData.value.copy(isCommandListening = true)
         startForegroundNotification(isCommandListening = true)
 
-        try {
-            stopListening()
-            val recognizer = if (!commandGrammarJson.isNullOrBlank()) {
-                Recognizer(currentModel, AudioConstants.SAMPLE_RATE_FLOAT, commandGrammarJson)
-            } else {
-                Recognizer(currentModel, AudioConstants.SAMPLE_RATE_FLOAT)
-            }
-            val service = SpeechService(recognizer, AudioConstants.SAMPLE_RATE_FLOAT)
-            service.startListening(this)
-            speechService = service
+        PandaFlow.commandRecognizerStarted()
 
-            // 6 second maximum listening duration
-            commandTimeoutJob?.cancel()
-            commandTimeoutJob = serviceScope.launch {
-                delay(AudioConstants.MAX_SPEECH_DURATION_MS)
-                if (isListeningForCommand) {
-                    processCommandAndResumeWake(lastCommandText)
-                }
+        val cmdRec = commandRecognizer
+        if (cmdRec != null) {
+            synchronized(cmdRec) {
+                cmdRec.reset()
+                activeRecognizer = cmdRec
             }
-        } catch (_: Exception) {
-            startWakeListening()
         }
-    }
 
-    private fun stopListening() {
-        try {
-            speechService?.stop()
-            speechService?.shutdown()
-        } catch (_: Exception) {
-        } finally {
-            speechService = null
+        // 6 second maximum listening duration
+        commandTimeoutJob?.cancel()
+        commandTimeoutJob = serviceScope.launch {
+            delay(AudioConstants.MAX_SPEECH_DURATION_MS)
+            if (isListeningForCommand) {
+                processCommandAndResumeWake(lastCommandText)
+            }
         }
     }
 
@@ -426,15 +466,29 @@ class WakeWordService : Service(), RecognitionListener {
         commandSilenceJob?.cancel()
         commandSilenceJob = null
 
-        stopListening()
+        val cmdRec = commandRecognizer
+        activeRecognizer = null // Stop frame routing into cmdRec before finalResult
 
-        if (commandText.isNotBlank()) {
-            val parsed = commandParser.parse(commandText)
+        val textFromFinal = if (cmdRec != null) {
+            synchronized(cmdRec) {
+                extractText(cmdRec.finalResult, "text")
+            }
+        } else ""
+        val resolvedText = if (commandText.isNotBlank()) commandText else textFromFinal
+
+        PandaFlow.finalResult(resolvedText.isNotBlank())
+
+        if (resolvedText.isNotBlank()) {
+            val parsed = commandParser.parse(resolvedText)
             val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
             val isLocked = km?.isKeyguardLocked ?: false
 
+            val commandId = parsed.commandId
+            PandaFlow.commandMatched(commandId)
+
             if (isLocked && isScreenRequiredCommand(parsed)) {
                 feedbackManager.playFailure()
+                PandaFlow.executorResult(commandId, false, "Device locked")
                 mainHandler.post {
                     Toast.makeText(
                         this@WakeWordService,
@@ -443,10 +497,15 @@ class WakeWordService : Service(), RecognitionListener {
                     ).show()
                 }
             } else {
-                commandExecutor.execute(parsed)
+                PandaFlow.executorStarted(commandId)
+                val result = commandExecutor.execute(parsed) { asyncResult ->
+                    PandaFlow.executorResult(commandId, asyncResult.isSuccess, asyncResult.javaClass.simpleName)
+                }
+                PandaFlow.executorResult(commandId, result.isSuccess, result.javaClass.simpleName)
             }
         } else {
             feedbackManager.playFailure()
+            PandaFlow.executorResult("none", false, "Empty speech / timeout")
         }
 
         // Return to wake listening with 2s cooldown
@@ -464,57 +523,39 @@ class WakeWordService : Service(), RecognitionListener {
                 command is ParsedCommand.StopTeach
     }
 
-    override fun onPartialResult(hypothesis: String?) {
-        hypothesis?.let { json ->
-            val text = extractText(json, "partial")
-            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text)
-            if (isListeningForCommand) {
-                if (text.isNotBlank()) {
-                    lastCommandText = text
-                    commandSilenceJob?.cancel()
-                    commandSilenceJob = serviceScope.launch {
-                        delay(AudioConstants.END_OF_SPEECH_SILENCE_MS)
-                        if (isListeningForCommand && lastCommandText.isNotBlank()) {
-                            processCommandAndResumeWake(lastCommandText)
-                        }
+    private fun onPartialResult(hypothesis: String) {
+        val text = extractText(hypothesis, "partial")
+        _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text)
+        if (isListeningForCommand) {
+            if (text.isNotBlank()) {
+                PandaFlow.partialResult(true)
+                lastCommandText = text
+                commandSilenceJob?.cancel()
+                commandSilenceJob = serviceScope.launch {
+                    delay(AudioConstants.END_OF_SPEECH_SILENCE_MS)
+                    if (isListeningForCommand && lastCommandText.isNotBlank()) {
+                        processCommandAndResumeWake(lastCommandText)
                     }
                 }
-            } else {
-                if (matchesWakePhrase(text)) {
-                    handleWakeWordTriggered(1.0)
-                }
+            }
+        } else {
+            if (matchesWakePhrase(text)) {
+                handleWakeWordTriggered(1.0)
             }
         }
     }
 
-    override fun onResult(hypothesis: String?) {
-        hypothesis?.let { json ->
-            val text = extractText(json, "text")
-            val conf = extractConfidence(json)
-            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text, lastConfidence = conf)
-            if (isListeningForCommand) {
-                if (text.isNotBlank()) {
-                    processCommandAndResumeWake(text)
-                }
-            } else {
-                if (matchesWakePhrase(text)) {
-                    handleWakeWordTriggered(conf)
-                }
+    private fun onResult(hypothesis: String) {
+        val text = extractText(hypothesis, "text")
+        val conf = extractConfidence(hypothesis)
+        _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text, lastConfidence = conf)
+        if (isListeningForCommand) {
+            if (text.isNotBlank()) {
+                processCommandAndResumeWake(text)
             }
-        }
-    }
-
-    override fun onFinalResult(hypothesis: String?) {
-        hypothesis?.let { json ->
-            val text = extractText(json, "text")
-            val conf = extractConfidence(json)
-            _wakeLabData.value = _wakeLabData.value.copy(lastPartialText = text, lastConfidence = conf)
-            if (isListeningForCommand) {
-                processCommandAndResumeWake(if (text.isNotBlank()) text else lastCommandText)
-            } else {
-                if (matchesWakePhrase(text)) {
-                    handleWakeWordTriggered(conf)
-                }
+        } else {
+            if (matchesWakePhrase(text)) {
+                handleWakeWordTriggered(conf)
             }
         }
     }
@@ -528,24 +569,6 @@ class WakeWordService : Service(), RecognitionListener {
             }
         }
         return false
-    }
-
-    override fun onError(exception: java.lang.Exception?) {
-        if (isListeningForCommand) {
-            processCommandAndResumeWake("")
-        } else {
-            mainHandler.postDelayed({
-                if (_isRunning.value) startWakeListening()
-            }, 1000)
-        }
-    }
-
-    override fun onTimeout() {
-        if (isListeningForCommand) {
-            processCommandAndResumeWake(lastCommandText)
-        } else {
-            startWakeListening()
-        }
     }
 
     private fun extractText(json: String, key: String): String {

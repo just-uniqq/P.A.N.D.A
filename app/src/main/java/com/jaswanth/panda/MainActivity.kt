@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        handleStartWakeWord(intent)
         setContent {
             MaterialTheme {
                 Surface(
@@ -78,6 +79,17 @@ class MainActivity : ComponentActivity() {
                     PandaVoiceScreen(viewModel = viewModel)
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleStartWakeWord(intent)
+    }
+
+    private fun handleStartWakeWord(intent: Intent?) {
+        if (intent?.getBooleanExtra("start_wake_word", false) == true) {
+            viewModel.restartWakeWord()
         }
     }
 

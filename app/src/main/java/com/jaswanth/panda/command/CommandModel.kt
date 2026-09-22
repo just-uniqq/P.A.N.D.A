@@ -15,15 +15,39 @@ data class CommandDefinition(
 )
 
 sealed interface ParsedCommand {
-    data object FlashlightOn : ParsedCommand
-    data object FlashlightOff : ParsedCommand
-    data object VolumeUp : ParsedCommand
-    data object VolumeDown : ParsedCommand
-    data class OpenApp(val appName: String) : ParsedCommand
-    data class SetTimer(val seconds: Int) : ParsedCommand
-    data class ClearCache(val appName: String) : ParsedCommand
-    data class ReplayMacro(val macro: com.jaswanth.panda.teach.UserMacro) : ParsedCommand
-    data object StartTeach : ParsedCommand
-    data object StopTeach : ParsedCommand
-    data class Unknown(val rawText: String) : ParsedCommand
+    val commandId: String
+
+    data object FlashlightOn : ParsedCommand {
+        override val commandId: String = "flashlight_on"
+    }
+    data object FlashlightOff : ParsedCommand {
+        override val commandId: String = "flashlight_off"
+    }
+    data object VolumeUp : ParsedCommand {
+        override val commandId: String = "volume_up"
+    }
+    data object VolumeDown : ParsedCommand {
+        override val commandId: String = "volume_down"
+    }
+    data class OpenApp(val appName: String) : ParsedCommand {
+        override val commandId: String = "open_app"
+    }
+    data class SetTimer(val seconds: Int) : ParsedCommand {
+        override val commandId: String = "set_timer"
+    }
+    data class ClearCache(val appName: String) : ParsedCommand {
+        override val commandId: String = "clear_cache"
+    }
+    data class ReplayMacro(val macro: com.jaswanth.panda.teach.UserMacro) : ParsedCommand {
+        override val commandId: String = "replay_macro"
+    }
+    data object StartTeach : ParsedCommand {
+        override val commandId: String = "start_teach"
+    }
+    data object StopTeach : ParsedCommand {
+        override val commandId: String = "stop_teach"
+    }
+    data class Unknown(val rawText: String) : ParsedCommand {
+        override val commandId: String = "unknown"
+    }
 }
