@@ -38,6 +38,33 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SpeechLabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jaswanth.panda.ACTION_SPEECH_LAB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".WakeLabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jaswanth.panda.ACTION_WAKE_LAB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BenchmarkActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jaswanth.panda.ACTION_BENCHMARK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".service.WakeWordService"
             android:enabled="true"
