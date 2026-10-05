@@ -80,6 +80,10 @@ class CommandParser {
     }
 
     var userMacros: List<com.jaswanth.panda.teach.UserMacro> = emptyList()
+        set(value) {
+            field = value
+            retrainClassifier()
+        }
     var enableClassifierFallback: Boolean = true
 
     fun parse(text: String, language: String = "en"): ParsedCommand {
@@ -468,11 +472,12 @@ class CommandParser {
 
 
         // 4. From user taught macros
+        val taughtData = mutableMapOf<String, MutableList<String>>()
         for (macro in userMacros) {
-            trainingData.getOrPut("MACRO:${macro.id}") { mutableListOf() }.add(macro.triggerPhrase)
+            taughtData.getOrPut("MACRO:${macro.id}") { mutableListOf() }.add(macro.triggerPhrase)
         }
 
-        classifier.train(trainingData)
+        classifier.trainWithTaught(trainingData, taughtData)
     }
 
     private fun mapAction(action: String, arg: String?, raw: String): ParsedCommand {

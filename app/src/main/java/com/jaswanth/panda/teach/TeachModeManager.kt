@@ -116,46 +116,42 @@ class TeachModeManager(private val context: Context) {
         }
 
         val source = event.source ?: return
-        try {
-            val actionType = when (event.eventType) {
-                AccessibilityEvent.TYPE_VIEW_CLICKED -> "CLICK"
-                AccessibilityEvent.TYPE_VIEW_SCROLLED -> "SCROLL"
-                AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> "SET_TEXT"
-                else -> return
-            }
-
-            val isPassword = source.isPassword || event.isPassword
-            val text = if (isPassword) null else event.text.joinToString(" ").ifBlank { null }
-            val nodeText = if (isPassword) null else source.text?.toString()
-            val contentDesc = source.contentDescription?.toString()
-
-            // 2. Safety filter check: reject forbidden destructive terms
-            if (!safetyFilter.isSafeToTap(nodeText ?: text, contentDesc)) {
-                return
-            }
-
-            val rect = Rect()
-            source.getBoundsInScreen(rect)
-
-            val step = MacroStep(
-                actionType = actionType,
-                packageName = pkg,
-                className = source.className?.toString() ?: "",
-                viewId = source.viewIdResourceName,
-                text = nodeText ?: text,
-                contentDescription = contentDesc,
-                boundsLeft = rect.left,
-                boundsTop = rect.top,
-                boundsRight = rect.right,
-                boundsBottom = rect.bottom,
-                inputText = if (actionType == "SET_TEXT" && !isPassword) text else null
-            )
-
-            val current = _currentRecordedSteps.value.toMutableList()
-            current.add(step)
-            _currentRecordedSteps.value = current
-        } finally {
-            source.recycle()
+        val actionType = when (event.eventType) {
+            AccessibilityEvent.TYPE_VIEW_CLICKED -> "CLICK"
+            AccessibilityEvent.TYPE_VIEW_SCROLLED -> "SCROLL"
+            AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> "SET_TEXT"
+            else -> return
         }
+
+        val isPassword = source.isPassword || event.isPassword
+        val text = if (isPassword) null else event.text.joinToString(" ").ifBlank { null }
+        val nodeText = if (isPassword) null else source.text?.toString()
+        val contentDesc = source.contentDescription?.toString()
+
+        // 2. Safety filter check: reject forbidden destructive terms
+        if (!safetyFilter.isSafeToTap(nodeText ?: text, contentDesc)) {
+            return
+        }
+
+        val rect = Rect()
+        source.getBoundsInScreen(rect)
+
+        val step = MacroStep(
+            actionType = actionType,
+            packageName = pkg,
+            className = source.className?.toString() ?: "",
+            viewId = source.viewIdResourceName,
+            text = nodeText ?: text,
+            contentDescription = contentDesc,
+            boundsLeft = rect.left,
+            boundsTop = rect.top,
+            boundsRight = rect.right,
+            boundsBottom = rect.bottom,
+            inputText = if (actionType == "SET_TEXT" && !isPassword) text else null
+        )
+
+        val current = _currentRecordedSteps.value.toMutableList()
+        current.add(step)
+        _currentRecordedSteps.value = current
     }
 }

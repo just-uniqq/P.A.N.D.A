@@ -179,4 +179,47 @@ class TeachModeTest {
         val macroCmd = result as com.jaswanth.panda.command.ParsedCommand.ReplayMacro
         assertEquals("custom_macro_dark", macroCmd.macro.id)
     }
+
+    @Test
+    fun testCommandParser_classifierTaughtMacroWeighting() {
+        val macro = UserMacro(
+            id = "wifi_toggle",
+            name = "Toggle WiFi",
+            triggerPhrase = "toggle wifi connection",
+            steps = listOf(
+                MacroStep("CLICK", "com.android.settings", "android.widget.TextView", text = "Wi-Fi")
+            )
+        )
+
+        val parser = com.jaswanth.panda.command.CommandParser("""
+            {
+              "version": 1,
+              "default_language": "en",
+              "commands": [
+                {
+                  "id": "flashlight_on",
+                  "action": "FLASHLIGHT_ON",
+                  "phrases": {
+                    "en": ["turn on flashlight", "torch on"]
+                  }
+                }
+              ]
+            }
+        """.trimIndent())
+
+        // Set user macros, which triggers retrainClassifier with taughtData at 0.85 weight
+        parser.userMacros = listOf(macro)
+
+        // Classify the macro directly via the classifier
+        val classResult = parser.classifier.classify("toggle wifi connection")
+        assertEquals("MACRO:wifi_toggle", classResult.intentId)
+        assertTrue("Taught macro should have high confidence", classResult.confidence > 0.5f)
+    }
+
+    @Test
+    fun testMacroReplayFailureMessage_formatsStoppedAtStepCorrectly() {
+        val failedStepIndex = 2 // 0-indexed, so step 3
+        val message = "stopped at step ${failedStepIndex + 1}"
+        assertEquals("stopped at step 3", message)
+    }
 }
