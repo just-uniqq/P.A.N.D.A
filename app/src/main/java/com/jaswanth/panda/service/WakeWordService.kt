@@ -86,6 +86,20 @@ class WakeWordService : Service() {
             context.startService(intent)
         }
 
+        val defaultWakePhrases = listOf("panda", "hey panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
+
+        fun matchesWakePhrase(text: String, phrases: List<String> = defaultWakePhrases): Boolean {
+            val clean = text.lowercase().trim()
+            if (clean.isBlank() || clean == "[unk]") return false
+            for (phrase in phrases) {
+                val pattern = Regex("(^|\\s+)${Regex.escape(phrase.lowercase().trim())}(\\s+|$)")
+                if (pattern.containsMatchIn(clean)) {
+                    return true
+                }
+            }
+            return false
+        }
+
         fun simulateWake(context: Context) {
             val intent = Intent(context, WakeWordService::class.java).apply {
                 action = ACTION_SIMULATE_WAKE
@@ -645,15 +659,9 @@ class WakeWordService : Service() {
     }
 
     private fun matchesWakePhrase(text: String): Boolean {
-        val clean = text.lowercase().trim()
-        if (clean.isBlank()) return false
-        for (phrase in wakePhrases) {
-            if (clean == phrase || clean.contains(phrase)) {
-                return true
-            }
-        }
-        return false
+        return Companion.matchesWakePhrase(text, wakePhrases)
     }
+
 
     private fun extractText(json: String, key: String): String {
         return try {
