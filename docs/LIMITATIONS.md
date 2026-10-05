@@ -45,3 +45,14 @@
   ```bash
   adb shell svc power stayon false
   ```
+
+---
+
+## 6. Tier 5 Action Stubs (Android API Restrictions)
+The following actions cannot be executed directly or silently via third-party application code due to Android platform security architecture:
+1. **`UNPIN_APP`**:
+   - *Limitation Reason*: Screen pinning (Task Locking) is an Android OS security sandbox feature designed to prevent users from escaping a pinned task. Android strictly reserves unpinning to physical hardware gesture/button combinations (simultaneously pressing *Back* and *Overview/Recents* or *Power*). Android APIs explicitly forbid third-party applications, accessibility services, and non-Device-Owner apps from programmatically unpinning the screen (`Activity.stopLockTask()` only works if the app itself called `startLockTask()`).
+   - *Status*: Labelled stub `TODO_IMPL` in `CommandExecutor.kt`.
+2. **`FACTORY_RESET_CONFIRM`**:
+   - *Limitation Reason*: Triggering an automated factory wipe without explicit user navigation requires `android.permission.MASTER_CLEAR`, which is signature/system-only and protected by SELinux. Third-party apps are prohibited from wiping storage or factory resetting the device. P.A.N.D.A safely opens `SETTINGS_RESET` (`Settings.ACTION_PRIVACY_SETTINGS` / Reset settings screen) and blocks automated wipe taps through the Accessibility safety deny-list.
+   - *Status*: Labelled stub `TODO_IMPL` in `CommandExecutor.kt`.

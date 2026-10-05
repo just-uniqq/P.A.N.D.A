@@ -1,473 +1,5685 @@
 [
   {
     "id": "FLASHLIGHT_ON",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "torch on cheyyi", "region": "STD" },
-      { "text": "torch veliginchu", "region": "STD" },
-      { "text": "veligimpu on cheyyi", "region": "STD" },
-      { "text": "veligimpu veliginchu", "region": "STD" },
-      { "text": "torch on cheyyavoy", "region": "TG" },
-      { "text": "torch pedo bhai", "region": "TG" },
-      { "text": "torch teyyi bhai", "region": "TG" },
-      { "text": "torch on cheskorey", "region": "TG" },
-      { "text": "light on pedo macha", "region": "TG" },
-      { "text": "light veyyi yaar", "region": "TG" },
-      { "text": "bhai torch veyyi", "region": "TG" },
-      { "text": "torch on chesi chupu", "region": "TG" },
-      { "text": "torch on cheyandi", "region": "CA" },
-      { "text": "torch veliginchandi", "region": "CA" },
-      { "text": "veligimpu pampandi", "region": "CA" },
-      { "text": "veligimpu on cheyandi", "region": "CA" },
-      { "text": "torch on cheyyandi", "region": "CA" },
-      { "text": "torch on cheyyara", "region": "RS" },
-      { "text": "torch veliginchura", "region": "RS" },
-      { "text": "light veliginchura", "region": "RS" },
-      { "text": "torch on cheyyira", "region": "RS" },
-      { "text": "torch on cheyyi anna", "region": "UA" },
-      { "text": "veligimpu peyyi anna", "region": "UA" },
-      { "text": "torch on cheyyi babu", "region": "UA" },
-      { "text": "on cheyyi torch ni", "region": "STD" },
-      { "text": "torch ni veliginchu", "region": "STD" },
-      { "text": "veligimpu start cheyyi", "region": "STD" }
+      "టార్చ్ ఆన్ చెయ్యి (STD)",
+      "లైట్ ఆన్ చెయ్యి (STD)",
+      "టార్చ్ వెలిగించు (CA)",
+      "లైట్ వెలిగించు (CA)",
+      "టార్చ్ పెట్టవయ్యా (RS)",
+      "లైట్ ఏయి రా (TG)",
+      "టార్చ్ పెట్టు రా (TG)",
+      "టార్చ్ ఆన్ చేసి చూపు (UA)",
+      "వెలుగు పెట్టు (CA)",
+      "లైట్ ఆన్ చేయ్ (STD)"
     ]
   },
   {
     "id": "FLASHLIGHT_OFF",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "torch off cheyyi", "region": "STD" },
-      { "text": "torch aarapu", "region": "STD" },
-      { "text": "veligimpu off cheyyi", "region": "STD" },
-      { "text": "veligimpu aapu", "region": "STD" },
-      { "text": "torch off cheyyavoy", "region": "TG" },
-      { "text": "torch off cheskorey", "region": "TG" },
-      { "text": "torch band cheyyi", "region": "TG" },
-      { "text": "light off cheyyi", "region": "TG" },
-      { "text": "light aapu bhai", "region": "TG" },
-      { "text": "bhai torch off cheyyi", "region": "TG" },
-      { "text": "torch off cheyandi", "region": "CA" },
-      { "text": "torch aarpandi", "region": "CA" },
-      { "text": "veligimpu aapu cheyandi", "region": "CA" },
-      { "text": "torch off cheyyara", "region": "RS" },
-      { "text": "torch band cheyyara", "region": "RS" },
-      { "text": "torch ni aapu", "region": "RS" },
-      { "text": "torch off cheyyi anna", "region": "UA" },
-      { "text": "veligimpu aapu cheyyi anna", "region": "UA" },
-      { "text": "torch off cheyyi babu", "region": "UA" },
-      { "text": "torch ni off cheyyi", "region": "STD" },
-      { "text": "light band cheyyi", "region": "STD" }
+      "టార్చ్ ఆఫ్ చెయ్యి (STD)",
+      "లైట్ ఆఫ్ చెయ్యి (STD)",
+      "టార్చ్ ఆపేయి (CA)",
+      "లైట్ ఆర్పేయి (CA)",
+      "టార్చ్ బంద్ చెయ్ (TG)",
+      "లైట్ బంద్ చెయ్యి (TG)",
+      "టార్చ్ తీసేయి (RS)",
+      "లైట్ ఆఫ్ చేసి చూపు (UA)",
+      "టార్చ్ ముగించు (RS)"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_TOGGLE",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "టార్చ్ మార్చు (STD)",
+      "లైట్ మార్చు (CA)",
+      "టార్చ్ తిప్పు (TG)",
+      "టార్చ్ అటు ఇటు చెయ్ (RS)",
+      "లైట్ టోగుల్ చెయ్యి (UA)",
+      "టార్చ్ స్విచ్ చెయ్యి (STD)",
+      "లైట్ మార్చి పెట్టు (TG)",
+      "టార్చ్ ఫ్లిప్ చెయ్ (CA)"
     ]
   },
   {
     "id": "VOLUME_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "volume penchinchu", "region": "STD" },
-      { "text": "volume ekkuva cheyyi", "region": "STD" },
-      { "text": "sound ekkuva cheyyi", "region": "STD" },
-      { "text": "volume penchu bhai", "region": "TG" },
-      { "text": "sound ekkuva cheyyi bhai", "region": "TG" },
-      { "text": "volume penchu macha", "region": "TG" },
-      { "text": "volume up cheskorey", "region": "TG" },
-      { "text": "arey volume penchu", "region": "TG" },
-      { "text": "volume full cheyyi", "region": "TG" },
-      { "text": "loud ga cheyyi", "region": "TG" },
-      { "text": "volume raise cheyyi", "region": "TG" },
-      { "text": "volume penchandi", "region": "CA" },
-      { "text": "sound ekkuva cheyandi", "region": "CA" },
-      { "text": "volume ekkuva cheyandi", "region": "CA" },
-      { "text": "volume penchinchu ra", "region": "RS" },
-      { "text": "sound ekkuva cheyyara", "region": "RS" },
-      { "text": "volume ni penchinchu", "region": "RS" },
-      { "text": "volume penchu anna", "region": "UA" },
-      { "text": "sound ekkuva cheyyi anna", "region": "UA" },
-      { "text": "volume penchu babu", "region": "UA" },
-      { "text": "volume ni penchu", "region": "STD" },
-      { "text": "sound ni ekkuva cheyyi", "region": "STD" }
+      "వాల్యూమ్ పెంచు (STD)",
+      "సౌండ్ పెంచు (STD)",
+      "వాల్యూమ్ ఎక్కువా చెయ్యి (CA)",
+      "సౌండ్ పెద్దగా చెయ్ (TG)",
+      "వాల్యూమ్ పైన చెయ్యి (RS)",
+      "ఆవాజ్ పెంచు (TG)",
+      "సౌండ్ ఎక్కువ పెట్టు (UA)",
+      "వాల్యూమ్ పైకి అను (RS)",
+      "ధ్వని పెంచు (STD)"
     ]
   },
   {
     "id": "VOLUME_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "volume tagginchu", "region": "STD" },
-      { "text": "volume takkuva cheyyi", "region": "STD" },
-      { "text": "sound takkuva cheyyi", "region": "STD" },
-      { "text": "volume tagginchu bhai", "region": "TG" },
-      { "text": "sound takkuva cheyyi bhai", "region": "TG" },
-      { "text": "volume tagginchu macha", "region": "TG" },
-      { "text": "volume down cheskorey", "region": "TG" },
-      { "text": "arey volume tagginchu", "region": "TG" },
-      { "text": "volume chinna ga cheyyi", "region": "TG" },
-      { "text": "volume tagginchu cheskovavoy", "region": "TG" },
-      { "text": "volume taggandi", "region": "CA" },
-      { "text": "sound takkuva cheyandi", "region": "CA" },
-      { "text": "volume takkuva cheyandi", "region": "CA" },
-      { "text": "volume tagginchu ra", "region": "RS" },
-      { "text": "sound takkuva cheyyara", "region": "RS" },
-      { "text": "volume ni tagginchu", "region": "RS" },
-      { "text": "volume tagginchu anna", "region": "UA" },
-      { "text": "sound takkuva cheyyi anna", "region": "UA" },
-      { "text": "volume tagginchu babu", "region": "UA" },
-      { "text": "volume ni tagginchu", "region": "STD" },
-      { "text": "sound ni takkuva cheyyi", "region": "STD" }
+      "వాల్యూమ్ తగ్గించు (STD)",
+      "సౌండ్ తగ్గించు (STD)",
+      "వాల్యూమ్ తక్కువ చెయ్యి (CA)",
+      "సౌండ్ చిన్నగా చెయ్ (TG)",
+      "వాల్యూమ్ కింద చెయ్యి (RS)",
+      "ఆవాజ్ దించు (TG)",
+      "సౌండ్ తక్కువ పెట్టు (UA)",
+      "వాల్యూమ్ కిందకి అను (RS)",
+      "ధ్వని తగ్గించు (STD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MAX",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పూర్తి వాల్యూమ్ పెట్టు (STD)",
+      "ఫుల్ సౌండ్ పెట్టు (STD)",
+      "వాల్యూమ్ మాక్స్ చెయ్యి (CA)",
+      "సౌండ్ మొత్తం పెంచు (TG)",
+      "ఫుల్ వాల్యూమ్ ఇయ్యి (RS)",
+      "గరిష్ట ధ్వని పెట్టు (STD)",
+      "సౌండ్ బ్లాస్ట్ చెయ్యి (TG)",
+      "వాల్యూమ్ అంతా పెట్టు (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_MIN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కనిష్ట వాల్యూమ్ పెట్టు (STD)",
+      "వాల్యూమ్ జీరో చెయ్యి (STD)",
+      "సౌండ్ మొత్తం దించు (TG)",
+      "వాల్యూమ్ కనిష్టంగా ఉంచు (CA)",
+      "సౌండ్ తీసేయి (RS)",
+      "వాల్యూమ్ సున్నా చెయ్ (UA)",
+      "ఆవాజ్ బంద్ పెట్టు (TG)",
+      "అతి తక్కువ ధ్వని పెట్టు (STD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మీడియా వాల్యూమ్ పెంచు (STD)",
+      "పాటల సౌండ్ పెంచు (STD)",
+      "మ్యూజిక్ సౌండ్ ఎక్కువా చెయ్యి (CA)",
+      "మీడియా సౌండ్ పెద్దగా చెయ్ (TG)",
+      "సాంగ్స్ వాల్యూమ్ పెంచు (RS)",
+      "సంగీతం ధ్వని పెంచు (STD)",
+      "మ్యూజిక్ వాల్యూమ్ పైన చెయ్యి (UA)",
+      "పాటల ఆవాజ్ పెంచు (TG)"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మీడియా వాల్యూమ్ తగ్గించు (STD)",
+      "పాటల సౌండ్ తగ్గించు (STD)",
+      "మ్యూజిక్ సౌండ్ తక్కువ చెయ్యి (CA)",
+      "మీడియా సౌండ్ చిన్నగా చెయ్ (TG)",
+      "సాంగ్స్ వాల్యూమ్ దించు (RS)",
+      "సంగీతం ధ్వని తగ్గించు (STD)",
+      "మ్యూజిక్ వాల్యూమ్ కింద చెయ్యి (UA)",
+      "పాటల ఆవాజ్ తగ్గించు (TG)"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రింగ్‌టోన్ సౌండ్ పెంచు (STD)",
+      "రింగ్ వాల్యూమ్ పెంచు (STD)",
+      "ఫోన్ రింగ్ పెద్దగా చెయ్ (TG)",
+      "రింగ్ వాల్యూమ్ ఎక్కువా చెయ్యి (CA)",
+      "రింగ్‌టోన్ పైకి చెయ్యి (RS)",
+      "రింగర్ సౌండ్ పెంచు (UA)",
+      "ఫోన్ సౌండ్ పెంచు (TG)",
+      "రింగ్ శబ్దం పెంచు (STD)"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రింగ్‌టోన్ సౌండ్ తగ్గించు (STD)",
+      "రింగ్ వాల్యూమ్ తగ్గించు (STD)",
+      "ఫోన్ రింగ్ చిన్నగా చెయ్ (TG)",
+      "రింగ్ వాల్యూమ్ తక్కువ చెయ్యి (CA)",
+      "రింగ్‌టోన్ దించు (RS)",
+      "రింగర్ సౌండ్ దించు (UA)",
+      "ఫోన్ సౌండ్ తగ్గించు (TG)",
+      "రింగ్ శబ్దం తగ్గించు (STD)"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అలారం వాల్యూమ్ పెంచు (STD)",
+      "అలారం సౌండ్ పెంచు (STD)",
+      "అలారం పెద్దగా చెయ్ (TG)",
+      "అలారం సౌండ్ ఎక్కువా చెయ్యి (CA)",
+      "అలారం పైకి పెట్టు (RS)",
+      "అలారం ఆవాజ్ పెంచు (TG)",
+      "అలారం ధ్వని పెంచు (STD)",
+      "అలారం సౌండ్ పైన చెయ్యి (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అలారం వాల్యూమ్ తగ్గించు (STD)",
+      "అలారం సౌండ్ తగ్గించు (STD)",
+      "అలారం చిన్నగా చెయ్ (TG)",
+      "అలారం సౌండ్ తక్కువ చెయ్యి (CA)",
+      "అలారం దించు (RS)",
+      "అలారం ఆవాజ్ తగ్గించు (TG)",
+      "అలారం ధ్వని తగ్గించు (STD)",
+      "అలారం సౌండ్ కింద చెయ్యి (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నోటిఫికేషన్ వాల్యూమ్ పెంచు (STD)",
+      "నోటిఫికేషన్ సౌండ్ పెంచు (STD)",
+      "మెసేజ్ సౌండ్ పెద్దగా చెయ్ (TG)",
+      "నోటిఫికేషన్ సౌండ్ ఎక్కువా చెయ్యి (CA)",
+      "నోటిఫికేషన్ పైకి పెట్టు (RS)",
+      "నోటిఫికేషన్ ఆవాజ్ పెంచు (TG)",
+      "నోటిఫికేషన్ ధ్వని పెంచు (STD)",
+      "నోటిఫికేషన్ సౌండ్ పైన చెయ్యి (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నోటిఫికేషన్ వాల్యూమ్ తగ్గించు (STD)",
+      "నోటిఫికేషన్ సౌండ్ తగ్గించు (STD)",
+      "మెసేజ్ సౌండ్ చిన్నగా చెయ్ (TG)",
+      "నోటిఫికేషన్ సౌండ్ తక్కువ చెయ్యి (CA)",
+      "నోటిఫికేషన్ దించు (RS)",
+      "నోటిఫికేషన్ ఆవాజ్ తగ్గించు (TG)",
+      "నోటిఫికేషన్ ధ్వని తగ్గించు (STD)",
+      "నోటిఫికేషన్ సౌండ్ కింద చెయ్యి (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కాల్ వాల్యూమ్ పెంచు (STD)",
+      "కాల్ సౌండ్ పెంచు (STD)",
+      "ఫోన్ మాట్లాడే సౌండ్ పెద్దగా చెయ్ (TG)",
+      "కాల్ సౌండ్ ఎక్కువా చెయ్యి (CA)",
+      "ఇయర్ పీస్ సౌండ్ పెంచు (RS)",
+      "కాల్ ఆవాజ్ పెంచు (TG)",
+      "కాల్ ధ్వని పెంచు (STD)",
+      "కాల్ సౌండ్ పైన చెయ్యి (UA)"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కాల్ వాల్యూమ్ తగ్గించు (STD)",
+      "కాల్ సౌండ్ తగ్గించు (STD)",
+      "ఫోన్ మాట్లాడే సౌండ్ చిన్నగా చెయ్ (TG)",
+      "కాల్ సౌండ్ తక్కువ చెయ్యి (CA)",
+      "ఇయర్ పీస్ సౌండ్ దించు (RS)",
+      "కాల్ ఆవాజ్ తగ్గించు (TG)",
+      "కాల్ ధ్వని తగ్గించు (STD)",
+      "కాల్ సౌండ్ కింద చెయ్యి (UA)"
     ]
   },
   {
     "id": "MUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "mute cheyyi", "region": "STD" },
-      { "text": "phone silent cheyyi", "region": "STD" },
-      { "text": "silent mode on cheyyi", "region": "STD" },
-      { "text": "sound off cheyyi", "region": "STD" },
-      { "text": "ring off cheyyi", "region": "STD" },
-      { "text": "mute cheskorey", "region": "TG" },
-      { "text": "silent pedo macha", "region": "TG" },
-      { "text": "mute cheyyavoy", "region": "TG" },
-      { "text": "ring off cheyyi bhai", "region": "TG" },
-      { "text": "sound off cheskorey yaar", "region": "TG" },
-      { "text": "phone ni silent cheyyi", "region": "TG" },
-      { "text": "silent mode lo peyyi", "region": "TG" },
-      { "text": "sound band cheyyi", "region": "TG" },
-      { "text": "silent cheyandi", "region": "CA" },
-      { "text": "mute cheyandi", "region": "CA" },
-      { "text": "sound off cheyandi", "region": "CA" },
-      { "text": "silent cheyyara", "region": "RS" },
-      { "text": "mute cheyyara", "region": "RS" },
-      { "text": "ring off cheyyara", "region": "RS" },
-      { "text": "silent cheyyi anna", "region": "UA" },
-      { "text": "mute cheyyi anna", "region": "UA" },
-      { "text": "phone ni silent cheyyi anna", "region": "UA" }
+      "మ్యూట్ చెయ్యి (STD)",
+      "ఫోన్ సైలెంట్‌లో పెట్టు (STD)",
+      "సౌండ్ బంద్ చెయ్ (TG)",
+      "సైలెంట్ మోడ్ ఆన్ చెయ్యి (CA)",
+      "సౌండ్ తీసేయి (RS)",
+      "నిశ్శబ్దం చెయ్యి (STD)",
+      "ఆవాజ్ ఆపేయి (TG)",
+      "ఫోన్ సైలెంట్ చెయ్ (UA)"
+    ]
+  },
+  {
+    "id": "UNMUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అన్‌మ్యూట్ చెయ్యి (STD)",
+      "సౌండ్ ఆన్ చెయ్యి (STD)",
+      "సైలెంట్ తీసేయి (TG)",
+      "సైలెంట్ మోడ్ ఆఫ్ చెయ్యి (CA)",
+      "సౌండ్ మళ్ళీ పెట్టు (RS)",
+      "శబ్దం ఆన్ చెయ్యి (STD)",
+      "ఆవాజ్ తెరువు (TG)",
+      "అన్‌మ్యూట్ చేసి చూపు (UA)"
+    ]
+  },
+  {
+    "id": "VIBRATE_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైబ్రేట్ మోడ్ పెట్టు (STD)",
+      "ఫోన్ వైబ్రేషన్‌లో పెట్టు (STD)",
+      "వైబ్రేట్ చెయ్ (TG)",
+      "వైబ్రేట్ మోడ్ ఆన్ చెయ్యి (CA)",
+      "వైబ్రేషన్ ఇయ్యి (RS)",
+      "కంపన మోడ్ పెట్టు (STD)",
+      "వైబ్రేట్ లో పెట్టు (UA)",
+      "వైబ్రేషన్ మాత్రమే పెట్టు (CA)"
+    ]
+  },
+  {
+    "id": "RING_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రింగ్ మోడ్ పెట్టు (STD)",
+      "సాధారణ మోడ్ పెట్టు (STD)",
+      "రింగింగ్ ఆన్ చెయ్ (TG)",
+      "రింగ్ మోడ్ కి మారు (CA)",
+      "రింగ్ మోడ్ ఇయ్యి (RS)",
+      "నార్మల్ సౌండ్ పెట్టు (UA)",
+      "ఫోన్ రింగ్ లో ఉంచు (TG)",
+      "రింగ్ సౌండ్ పెట్టు (CA)"
+    ]
+  },
+  {
+    "id": "DND_ON",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డూ నాట్ డిస్టర్బ్ ఆన్ చెయ్యి (STD)",
+      "డి ఎన్ డి పెట్టు (STD)",
+      "డిస్టర్బ్ చేయకు మోడ్ ఆన్ చెయ్ (CA)",
+      "సైలెంట్ గా ఉంచు (TG)",
+      "ఎవరూ డిస్టర్బ్ చేయొద్దు (RS)",
+      "శాంతంగా ఉంచు (STD)",
+      "డి ఎన్ డి ఆన్ చేసి చూపు (UA)",
+      "ఫోన్ డూ నాట్ డిస్టర్బ్ లో పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DND_OFF",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డూ నాట్ డిస్టర్బ్ ఆఫ్ చెయ్యి (STD)",
+      "డి ఎన్ డి తీసేయి (STD)",
+      "డిస్టర్బ్ చేయకు మోడ్ ఆపేయి (CA)",
+      "డి ఎన్ డి బంద్ చెయ్ (TG)",
+      "అన్ని నోటిఫికేషన్లు ఇయ్యి (RS)",
+      "సాధారణంగా ఉంచు (STD)",
+      "డి ఎన్ డి ఆఫ్ చేసి చూపు (UA)",
+      "డి ఎన్ డి ఆపు (TG)"
+    ]
+  },
+  {
+    "id": "DND_PRIORITY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డి ఎన్ డి ప్రయారిటీ మాత్రమే పెట్టు (STD)",
+      "ముఖ్యమైనవి మాత్రమే రానివ్వు (STD)",
+      "ప్రయారిటీ డి ఎన్ డి ఆన్ చెయ్ (CA)",
+      "అవసరమైనవి మాత్రమే ఇయ్యి (RS)",
+      "ముఖ్యమైన కాల్స్ మాత్రమే ఇయ్యి (TG)",
+      "ప్రయారిటీ మోడ్ పెట్టు (STD)",
+      "డి ఎన్ డి ప్రయారిటీ మోడ్ ఇయ్యి (UA)",
+      "ముఖ్యమైనవి అలౌ చెయ్ (TG)"
+    ]
+  },
+  {
+    "id": "DND_ALARMS_ONLY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డి ఎన్ డి అలారాలు మాత్రమే పెట్టు (STD)",
+      "అలారం మాత్రమే మోగనివ్వు (STD)",
+      "అలారమ్స్ ఓన్లీ మోడ్ ఆన్ చెయ్ (CA)",
+      "అలారాలు మాత్రమే ఇయ్యి (RS)",
+      "వేరే శబ్దాలు వద్దు అలారమే రానివ్వు (TG)",
+      "అలారమ్స్ మాత్రమే మోగించు (STD)",
+      "డి ఎన్ డి అలారమ్స్ ఇయ్యి (UA)",
+      "అలారం ఒక్కటే మోగు (TG)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_UP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్రైట్‌నెస్ పెంచు (STD)",
+      "స్క్రీన్ వెలుతురు పెంచు (STD)",
+      "లైటింగ్ ఎక్కువ చెయ్యి (CA)",
+      "వెలుతురు పెద్దగా చెయ్ (TG)",
+      "బ్రైట్‌నెస్ పైకి చెయ్యి (RS)",
+      "కాంతి పెంచు (STD)",
+      "స్క్రీన్ బ్రైట్ గా చెయ్ (UA)",
+      "బ్రైట్‌నెస్ ఎక్కువ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_DOWN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్రైట్‌నెస్ తగ్గించు (STD)",
+      "స్క్రీన్ వెలుతురు తగ్గించు (STD)",
+      "లైటింగ్ తక్కువ చెయ్యి (CA)",
+      "వెలుతురు చిన్నగా చెయ్ (TG)",
+      "బ్రైట్‌నెస్ కిందకి చెయ్యి (RS)",
+      "కాంతి తగ్గించు (STD)",
+      "స్క్రీన్ డిమ్ చెయ్ (UA)",
+      "బ్రైట్‌నెస్ తక్కువ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MAX",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పూర్తి బ్రైట్‌నెస్ పెట్టు (STD)",
+      "ఫుల్ వెలుతురు పెట్టు (STD)",
+      "బ్రైట్‌నెస్ మాక్స్ చెయ్యి (CA)",
+      "మొత్తం వెలుగు పెంచు (TG)",
+      "గరిష్ట కాంతి ఇయ్యి (RS)",
+      "స్క్రీన్ ఫుల్ బ్రైట్ చెయ్ (STD)",
+      "బ్రైట్‌నెస్ అంతా పెట్టు (UA)",
+      "ఫుల్ లైటింగ్ ఇయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కనిష్ట బ్రైట్‌నెస్ పెట్టు (STD)",
+      "అతి తక్కువ వెలుతురు పెట్టు (STD)",
+      "బ్రైట్‌నెస్ మినిమమ్ చెయ్యి (CA)",
+      "వెలుతురు మొత్తం దించు (TG)",
+      "కనిష్ట కాంతి ఇయ్యి (RS)",
+      "స్క్రీన్ మొత్తం డిమ్ చెయ్ (STD)",
+      "బ్రైట్‌నెస్ సున్నా దగ్గర పెట్టు (UA)",
+      "లైటింగ్ మొత్తం తగ్గించు (TG)"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఆటో బ్రైట్‌నెస్ ఆన్ చెయ్యి (STD)",
+      "ఆటోమేటిక్ వెలుతురు పెట్టు (STD)",
+      "అడాప్టివ్ బ్రైట్‌నెస్ ఆన్ చెయ్ (CA)",
+      "వెలుతురు ఆటోమేటిక్ గా మార్చు (TG)",
+      "ఆటో బ్రైట్‌నెస్ ఇయ్యి (RS)",
+      "కాంతి ఆటోమేటిక్ చెయ్యి (STD)",
+      "ఆటో బ్రైట్‌నెస్ ఆన్ చేసి చూపు (UA)",
+      "స్క్రీన్ ఆటో బ్రైట్‌నెస్ లో పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఆటో బ్రైట్‌నెస్ ఆఫ్ చెయ్యి (STD)",
+      "ఆటోమేటిక్ వెలుతురు తీసేయి (STD)",
+      "మ్యాన్యువల్ బ్రైట్‌నెస్ పెట్టు (CA)",
+      "ఆటో బ్రైట్‌నెస్ బంద్ చెయ్ (TG)",
+      "ఆటో కాంతి ఆపేయి (RS)",
+      "సొంతంగా పెట్టుకునే బ్రైట్‌నెస్ ఇయ్యి (STD)",
+      "ఆటో బ్రైట్‌నెస్ ఆఫ్ చేసి చూపు (UA)",
+      "ఆటో వెలుతురు ఆపు (TG)"
+    ]
+  },
+  {
+    "id": "DARK_MODE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డార్క్ మోడ్ ఆన్ చెయ్యి (STD)",
+      "నలుపు థీమ్ పెట్టు (STD)",
+      "నైట్ మోడ్ ఆన్ చెయ్ (CA)",
+      "డార్క్ థీమ్ మార్చు (TG)",
+      "నల్లటి స్క్రీన్ పెట్టు (RS)",
+      "చీకటి మోడ్ ఆన్ చెయ్యి (STD)",
+      "డార్క్ మోడ్ ఆన్ చేసి చూపు (UA)",
+      "స్క్రీన్ డార్క్ చెయ్ (TG)"
+    ]
+  },
+  {
+    "id": "DARK_MODE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డార్క్ మోడ్ ఆఫ్ చెయ్యి (STD)",
+      "తెలుపు థీమ్ పెట్టు (STD)",
+      "లైట్ మోడ్ ఆన్ చెయ్ (CA)",
+      "డార్క్ థీమ్ తీసేయి (TG)",
+      "తెల్లటి స్క్రీన్ పెట్టు (RS)",
+      "వెలుతురు మోడ్ ఆన్ చెయ్యి (STD)",
+      "డార్క్ మోడ్ ఆఫ్ చేసి చూపు (UA)",
+      "స్క్రీన్ లైట్ చెయ్ (TG)"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నైట్ లైట్ ఆన్ చెయ్యి (STD)",
+      "రీడింగ్ మోడ్ ఆన్ చెయ్యి (STD)",
+      "బ్లూ లైట్ ఫిల్టర్ ఆన్ చెయ్ (CA)",
+      "కంటి రక్షణ మోడ్ పెట్టు (TG)",
+      "స్క్రీన్ వెచ్చగా చెయ్యి (RS)",
+      "నైట్ లైట్ పెట్టు (STD)",
+      "రీడింగ్ మోడ్ ఆన్ చేసి చూపు (UA)",
+      "కళ్లకు హాయిగా పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నైట్ లైట్ ఆఫ్ చెయ్యి (STD)",
+      "రీడింగ్ మోడ్ ఆఫ్ చెయ్యి (STD)",
+      "బ్లూ లైట్ ఫిల్టర్ తీసేయి (CA)",
+      "కంటి రక్షణ మోడ్ తీసేయి (TG)",
+      "సాధారణ రంగులు పెట్టు (RS)",
+      "నైట్ లైట్ ఆపేయి (STD)",
+      "రీడింగ్ మోడ్ ఆఫ్ చేసి చూపు (UA)",
+      "నైట్ లైట్ బంద్ చెయ్ (TG)"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఆటో రొటేట్ ఆన్ చెయ్యి (STD)",
+      "స్క్రీన్ తిరగడం ఆన్ చెయ్యి (STD)",
+      "రొటేషన్ అనుమతించు (CA)",
+      "స్క్రీన్ రొటేట్ చెయ్ (TG)",
+      "ఆటో రొటేట్ ఇయ్యి (RS)",
+      "స్క్రీన్ తిప్పు (STD)",
+      "ఆటో రొటేట్ ఆన్ చేసి చూపు (UA)",
+      "స్క్రీన్ తిరిగేలా పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఆటో రొటేట్ ఆఫ్ చెయ్యి (STD)",
+      "స్క్రీన్ రొటేషన్ లాక్ చెయ్యి (STD)",
+      "రొటేషన్ ఆపేయి (CA)",
+      "పోర్ట్రెయిట్ మోడ్ లో ఉంచు (TG)",
+      "రొటేషన్ బంద్ చెయ్ (RS)",
+      "స్క్రీన్ తిరగకుండా లాక్ చెయ్యి (STD)",
+      "ఆటో రొటేట్ ఆఫ్ చేసి చూపు (UA)",
+      "స్క్రీన్ లాక్ చెయ్ (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_15",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ టైమౌట్ 15 సెకన్లు పెట్టు (STD)",
+      "15 సెకన్లలో స్క్రీన్ ఆపేయి (STD)",
+      "15 సెకన్లకు స్లీప్ చెయ్ (CA)",
+      "15 సెకన్ల టైమౌట్ ఇయ్యి (RS)",
+      "15 సెకన్లలో డిస్ప్లే ఆఫ్ చెయ్ (TG)",
+      "స్క్రీన్ 15 సెకన్ల సమయం పెట్టు (STD)",
+      "15 సెకన్లు టైమౌట్ చేసి చూపు (UA)",
+      "15 సెకండ్ల స్లీప్ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_30",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ టైమౌట్ 30 సెకన్లు పెట్టు (STD)",
+      "30 సెకన్లలో స్క్రీన్ ఆపేయి (STD)",
+      "30 సెకన్లకు స్లీప్ చెయ్ (CA)",
+      "30 సెకన్ల టైమౌట్ ఇయ్యి (RS)",
+      "30 సెకన్లలో డిస్ప్లే ఆఫ్ చెయ్ (TG)",
+      "స్క్రీన్ 30 సెకన్ల సమయం పెట్టు (STD)",
+      "30 సెకన్లు టైమౌట్ చేసి చూపు (UA)",
+      "30 సెకండ్ల స్లీప్ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_1MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ టైమౌట్ ఒక నిమిషం పెట్టు (STD)",
+      "ఒక నిమిషంలో స్క్రీన్ ఆపేయి (STD)",
+      "ఒక నిమిషానికి స్లీప్ చెయ్ (CA)",
+      "ఒక నిమిషం టైమౌట్ ఇయ్యి (RS)",
+      "ఒక నిమిషంలో డిస్ప్లే ఆఫ్ చెయ్ (TG)",
+      "స్క్రీన్ 1 నిమిషం సమయం పెట్టు (STD)",
+      "ఒక నిమిషం టైమౌట్ చేసి చూపు (UA)",
+      "1 నిమిషం స్లీప్ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_2MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ టైమౌట్ రెండు నిమిషాలు పెట్టు (STD)",
+      "రెండు నిమిషాల్లో స్క్రీన్ ఆపేయి (STD)",
+      "రెండు నిమిషాలకు స్లీప్ చెయ్ (CA)",
+      "రెండు నిమిషాల టైమౌట్ ఇయ్యి (RS)",
+      "రెండు నిమిషాల్లో డిస్ప్లే ఆఫ్ చెయ్ (TG)",
+      "స్క్రీన్ 2 నిమిషాల సమయం పెట్టు (STD)",
+      "రెండు నిమిషాలు టైమౌట్ చేసి చూపు (UA)",
+      "2 నిమిషాల స్లీప్ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_5MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ టైమౌట్ ఐదు నిమిషాలు పెట్టు (STD)",
+      "ఐదు నిమిషాల్లో స్క్రీన్ ఆపేయి (STD)",
+      "ఐదు నిమిషాలకు స్లీప్ చెయ్ (CA)",
+      "ఐదు నిమిషాల టైమౌట్ ఇయ్యి (RS)",
+      "ఐదు నిమిషాల్లో డిస్ప్లే ఆఫ్ చెయ్ (TG)",
+      "స్క్రీన్ 5 నిమిషాల సమయం పెట్టు (STD)",
+      "ఐదు నిమిషాలు టైమౌట్ చేసి చూపు (UA)",
+      "5 నిమిషాల స్లీప్ పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_NEVER",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ ఎప్పుడూ ఆన్ లో ఉంచు (STD)",
+      "స్క్రీన్ ఆపొద్దు (STD)",
+      "ఎప్పుడూ ఆన్ డిస్ప్లే పెట్టు (CA)",
+      "స్క్రీన్ అస్సలు ఆఫ్ చేయకు (TG)",
+      "ఎల్లప్పుడూ వెలిగించి ఉంచు (RS)",
+      "స్క్రీన్ వెలుగుతూనే ఉంచు (STD)",
+      "ఆల్వేస్ ఆన్ డిస్ప్లే ఇయ్యి (UA)",
+      "స్క్రీన్ బంద్ చేయకు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ ఆన్ చెయ్యి (STD)",
+      "డిస్ప్లే ఆన్ చెయ్యి (STD)",
+      "స్క్రీన్ మేల్కొలుపు (CA)",
+      "స్క్రీన్ వెలిగించు (TG)",
+      "డిస్ప్లే లైట్ ఇయ్యి (RS)",
+      "స్క్రీన్ ఆన్ చేసి చూపు (UA)",
+      "స్క్రీన్ పైకి లేపు (TG)",
+      "స్క్రీన్ వెలుగు పెట్టు (CA)"
+    ]
+  },
+  {
+    "id": "SCREEN_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ ఆఫ్ చెయ్యి (STD)",
+      "డిస్ప్లే ఆఫ్ చెయ్యి (STD)",
+      "స్క్రీన్ నిద్రపుచ్చు (CA)",
+      "స్క్రీన్ బంద్ చెయ్ (TG)",
+      "డిస్ప్లే లైట్ ఆపేయి (RS)",
+      "స్క్రీన్ ఆఫ్ చేసి చూపు (UA)",
+      "స్క్రీన్ లాక్ చెయ్ (TG)",
+      "స్క్రీన్ ఆర్పేయి (CA)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "చిన్న అక్షరాలు పెట్టు (STD)",
+      "ఫాంట్ సైజ్ తగ్గించు (STD)",
+      "అక్షరాల సైజ్ చిన్నగా చెయ్ (CA)",
+      "ఫాంట్ సైజ్ తక్కువ చెయ్యి (TG)",
+      "అక్షరాలు చిన్నవి ఇయ్యి (RS)",
+      "చిన్న ఫాంట్ పెట్టు (STD)",
+      "ఫాంట్ సైజ్ చిన్నగా చేసి చూపు (UA)",
+      "అక్షరాలు చిన్నగా పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సాధారణ అక్షరాలు పెట్టు (STD)",
+      "ఫాంట్ సైజ్ రీసెట్ చెయ్యి (STD)",
+      "మామూలు ఫాంట్ సైజ్ పెట్టు (CA)",
+      "నార్మల్ ఫాంట్ సైజ్ ఇయ్యి (TG)",
+      "సాధారణ సైజుకి మార్చు (RS)",
+      "డిఫాల్ట్ ఫాంట్ సైజ్ పెట్టు (STD)",
+      "నార్మల్ ఫాంట్ చేసి చూపు (UA)",
+      "సాధారణ అక్షరాల సైజు ఇయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పెద్ద అక్షరాలు పెట్టు (STD)",
+      "ఫాంట్ సైజ్ పెంచు (STD)",
+      "అక్షరాల సైజ్ పెద్దగా చెయ్ (CA)",
+      "ఫాంట్ సైజ్ ఎక్కువ చెయ్యి (TG)",
+      "అక్షరాలు పెద్దవి ఇయ్యి (RS)",
+      "పెద్ద ఫాంట్ పెట్టు (STD)",
+      "ఫాంట్ సైజ్ పెద్దగా చేసి చూపు (UA)",
+      "అక్షరాలు పెద్దగా పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGEST",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అతి పెద్ద అక్షరాలు పెట్టు (STD)",
+      "గరిష్ట ఫాంట్ సైజ్ పెట్టు (STD)",
+      "అక్షరాల సైజ్ చాలా పెద్దగా చెయ్ (CA)",
+      "ఫాంట్ సైజ్ ఫుల్ పెంచు (TG)",
+      "అక్షరాలు అతి పెద్దవి ఇయ్యి (RS)",
+      "లార్జెస్ట్ ఫాంట్ పెట్టు (STD)",
+      "ఫాంట్ సైజ్ మాగ్జిమమ్ చేసి చూపు (UA)",
+      "అక్షరాలు అతి పెద్దవి పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "చిన్న డిస్ప్లే సైజ్ పెట్టు (STD)",
+      "ఐకాన్లు చిన్నవి చెయ్యి (STD)",
+      "స్క్రీన్ ఎలిమెంట్స్ చిన్నవి చెయ్ (CA)",
+      "డిస్ప్లే సైజ్ తగ్గించు (TG)",
+      "చిన్న డిస్ప్లే ఇయ్యి (RS)",
+      "కాంపాక్ట్ డిస్ప్లే పెట్టు (STD)",
+      "డిస్ప్లే సైజ్ చిన్నగా చేసి చూపు (UA)",
+      "ఐకాన్లు చిన్నవి పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సాధారణ డిస్ప్లే సైజ్ పెట్టు (STD)",
+      "మామూలు ఐకాన్ సైజ్ పెట్టు (STD)",
+      "డిస్ప్లే సైజ్ రీసెట్ చెయ్యి (CA)",
+      "నార్మల్ డిస్ప్లే సైజ్ ఇయ్యి (TG)",
+      "సాధారణ సైజు డిస్ప్లే పెట్టు (RS)",
+      "డిఫాల్ట్ డిస్ప్లే సైజ్ ఇయ్యి (STD)",
+      "నార్మల్ డిస్ప్లే చేసి చూపు (UA)",
+      "సాధారణ ఐకాన్లు పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పెద్ద డిస్ప్లే సైజ్ పెట్టు (STD)",
+      "ఐకాన్లు పెద్దవి చెయ్యి (STD)",
+      "స్క్రీన్ ఎలిమెంట్స్ పెద్దవి చెయ్ (CA)",
+      "డిస్ప్లే సైజ్ పెంచు (TG)",
+      "పెద్ద డిస్ప్లే ఇయ్యి (RS)",
+      "లార్జ్ డిస్ప్లే పెట్టు (STD)",
+      "డిస్ప్లే సైజ్ పెద్దగా చేసి చూపు (UA)",
+      "ఐకాన్లు పెద్దవి పెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREENSHOT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్‌షాట్ తీయి (STD)",
+      "స్క్రీన్ క్యాప్చర్ చెయ్యి (STD)",
+      "స్క్రీన్‌షాట్ ఫోటో తీయి (CA)",
+      "స్క్రీన్ ని స్నాప్ చెయ్ (TG)",
+      "స్క్రీన్ కాపీ తీయి (RS)",
+      "స్క్రీన్‌షాట్ పట్టుకో (STD)",
+      "స్క్రీన్‌షాట్ తీసి చూపు (UA)",
+      "స్క్రీన్ ఫోటో తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_START",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ రికార్డింగ్ ప్రారంభించు (STD)",
+      "స్క్రీన్ రికార్డ్ చెయ్యి (STD)",
+      "స్క్రీన్ వీడియో తీయి (CA)",
+      "స్క్రీన్ రికార్డర్ ఆన్ చెయ్ (TG)",
+      "స్క్రీన్ వీడియో రికార్డింగ్ మొదలుపెట్టు (RS)",
+      "స్క్రీన్ రికార్డ్ మొదలుపెట్టు (STD)",
+      "స్క్రీన్ రికార్డింగ్ ఆన్ చేసి చూపు (UA)",
+      "స్క్రీన్ వీడియో మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_STOP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ రికార్డింగ్ ఆపు (STD)",
+      "స్క్రీన్ రికార్డ్ ముగించు (STD)",
+      "స్క్రీన్ వీడియో తీయడం ఆపేయి (CA)",
+      "స్క్రీన్ రికార్డర్ బంద్ చెయ్ (TG)",
+      "స్క్రీన్ వీడియో ఆపేయి (RS)",
+      "స్క్రీన్ రికార్డ్ పూర్తి చెయ్యి (STD)",
+      "స్క్రీన్ రికార్డింగ్ ఆఫ్ చేసి చూపు (UA)",
+      "రికార్డింగ్ ఆపు (TG)"
+    ]
+  },
+  {
+    "id": "WIFI_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై ఆన్ చెయ్యి (STD)",
+      "వైఫై ప్రారంభించు (STD)",
+      "వైఫై మొదలుపెట్టు (CA)",
+      "వైఫై స్టార్ట్ చెయ్యి (CA)",
+      "వైఫై ఆన్ చెయ్ రా (TG)",
+      "వైఫై వెలిగించు లేదా పెట్టు (RS)",
+      "వైఫై ఆన్ చేసి చూపు (UA)",
+      "వైఫై మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "WIFI_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై ఆఫ్ చెయ్యి (STD)",
+      "వైఫై ఆపు (STD)",
+      "వైఫై ముగించు (CA)",
+      "వైఫై క్లోజ్ చెయ్యి (CA)",
+      "వైఫై బంద్ చెయ్ (TG)",
+      "వైఫై తీసేయి (RS)",
+      "వైఫై ఆఫ్ చేసి చూపు (UA)",
+      "వైఫై ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "WIFI_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై మార్చు (STD)",
+      "వైఫై స్విచ్ చెయ్యి (STD)",
+      "వైఫై టోగుల్ చెయ్యి (CA)",
+      "వైఫై తిప్పు (TG)",
+      "వైఫై అటు ఇటు చెయ్యి (RS)",
+      "వైఫై మార్చి పెట్టు (TG)",
+      "వైఫై టోగుల్ చేసి చూపు (UA)",
+      "వైఫై ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ ఆన్ చెయ్యి (STD)",
+      "బ్లూటూత్ ప్రారంభించు (STD)",
+      "బ్లూటూత్ మొదలుపెట్టు (CA)",
+      "బ్లూటూత్ స్టార్ట్ చెయ్యి (CA)",
+      "బ్లూటూత్ ఆన్ చెయ్ రా (TG)",
+      "బ్లూటూత్ వెలిగించు లేదా పెట్టు (RS)",
+      "బ్లూటూత్ ఆన్ చేసి చూపు (UA)",
+      "బ్లూటూత్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ ఆఫ్ చెయ్యి (STD)",
+      "బ్లూటూత్ ఆపు (STD)",
+      "బ్లూటూత్ ముగించు (CA)",
+      "బ్లూటూత్ క్లోజ్ చెయ్యి (CA)",
+      "బ్లూటూత్ బంద్ చెయ్ (TG)",
+      "బ్లూటూత్ తీసేయి (RS)",
+      "బ్లూటూత్ ఆఫ్ చేసి చూపు (UA)",
+      "బ్లూటూత్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ మార్చు (STD)",
+      "బ్లూటూత్ స్విచ్ చెయ్యి (STD)",
+      "బ్లూటూత్ టోగుల్ చెయ్యి (CA)",
+      "బ్లూటూత్ తిప్పు (TG)",
+      "బ్లూటూత్ అటు ఇటు చెయ్యి (RS)",
+      "బ్లూటూత్ మార్చి పెట్టు (TG)",
+      "బ్లూటూత్ టోగుల్ చేసి చూపు (UA)",
+      "బ్లూటూత్ ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మొబైల్ డేటా ఆన్ చెయ్యి (STD)",
+      "మొబైల్ డేటా ప్రారంభించు (STD)",
+      "మొబైల్ డేటా మొదలుపెట్టు (CA)",
+      "మొబైల్ డేటా స్టార్ట్ చెయ్యి (CA)",
+      "మొబైల్ డేటా ఆన్ చెయ్ రా (TG)",
+      "మొబైల్ డేటా వెలిగించు లేదా పెట్టు (RS)",
+      "మొబైల్ డేటా ఆన్ చేసి చూపు (UA)",
+      "మొబైల్ డేటా మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మొబైల్ డేటా ఆఫ్ చెయ్యి (STD)",
+      "మొబైల్ డేటా ఆపు (STD)",
+      "మొబైల్ డేటా ముగించు (CA)",
+      "మొబైల్ డేటా క్లోజ్ చెయ్యి (CA)",
+      "మొబైల్ డేటా బంద్ చెయ్ (TG)",
+      "మొబైల్ డేటా తీసేయి (RS)",
+      "మొబైల్ డేటా ఆఫ్ చేసి చూపు (UA)",
+      "మొబైల్ డేటా ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మొబైల్ డేటా మార్చు (STD)",
+      "మొబైల్ డేటా స్విచ్ చెయ్యి (STD)",
+      "మొబైల్ డేటా టోగుల్ చెయ్యి (CA)",
+      "మొబైల్ డేటా తిప్పు (TG)",
+      "మొబైల్ డేటా అటు ఇటు చెయ్యి (RS)",
+      "మొబైల్ డేటా మార్చి పెట్టు (TG)",
+      "మొబైల్ డేటా టోగుల్ చేసి చూపు (UA)",
+      "మొబైల్ డేటా ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఏరోప్లేన్ మోడ్ ఆన్ చెయ్యి (STD)",
+      "ఏరోప్లేన్ మోడ్ ప్రారంభించు (STD)",
+      "ఏరోప్లేన్ మోడ్ మొదలుపెట్టు (CA)",
+      "ఏరోప్లేన్ మోడ్ స్టార్ట్ చెయ్యి (CA)",
+      "ఏరోప్లేన్ మోడ్ ఆన్ చెయ్ రా (TG)",
+      "ఏరోప్లేన్ మోడ్ వెలిగించు లేదా పెట్టు (RS)",
+      "ఏరోప్లేన్ మోడ్ ఆన్ చేసి చూపు (UA)",
+      "ఏరోప్లేన్ మోడ్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఏరోప్లేన్ మోడ్ ఆఫ్ చెయ్యి (STD)",
+      "ఏరోప్లేన్ మోడ్ ఆపు (STD)",
+      "ఏరోప్లేన్ మోడ్ ముగించు (CA)",
+      "ఏరోప్లేన్ మోడ్ క్లోజ్ చెయ్యి (CA)",
+      "ఏరోప్లేన్ మోడ్ బంద్ చెయ్ (TG)",
+      "ఏరోప్లేన్ మోడ్ తీసేయి (RS)",
+      "ఏరోప్లేన్ మోడ్ ఆఫ్ చేసి చూపు (UA)",
+      "ఏరోప్లేన్ మోడ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఏరోప్లేన్ మోడ్ మార్చు (STD)",
+      "ఏరోప్లేన్ మోడ్ స్విచ్ చెయ్యి (STD)",
+      "ఏరోప్లేన్ మోడ్ టోగుల్ చెయ్యి (CA)",
+      "ఏరోప్లేన్ మోడ్ తిప్పు (TG)",
+      "ఏరోప్లేన్ మోడ్ అటు ఇటు చెయ్యి (RS)",
+      "ఏరోప్లేన్ మోడ్ మార్చి పెట్టు (TG)",
+      "ఏరోప్లేన్ మోడ్ టోగుల్ చేసి చూపు (UA)",
+      "ఏరోప్లేన్ మోడ్ ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హాట్‌స్పాట్ ఆన్ చెయ్యి (STD)",
+      "హాట్‌స్పాట్ ప్రారంభించు (STD)",
+      "హాట్‌స్పాట్ మొదలుపెట్టు (CA)",
+      "హాట్‌స్పాట్ స్టార్ట్ చెయ్యి (CA)",
+      "హాట్‌స్పాట్ ఆన్ చెయ్ రా (TG)",
+      "హాట్‌స్పాట్ వెలిగించు లేదా పెట్టు (RS)",
+      "హాట్‌స్పాట్ ఆన్ చేసి చూపు (UA)",
+      "హాట్‌స్పాట్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హాట్‌స్పాట్ ఆఫ్ చెయ్యి (STD)",
+      "హాట్‌స్పాట్ ఆపు (STD)",
+      "హాట్‌స్పాట్ ముగించు (CA)",
+      "హాట్‌స్పాట్ క్లోజ్ చెయ్యి (CA)",
+      "హాట్‌స్పాట్ బంద్ చెయ్ (TG)",
+      "హాట్‌స్పాట్ తీసేయి (RS)",
+      "హాట్‌స్పాట్ ఆఫ్ చేసి చూపు (UA)",
+      "హాట్‌స్పాట్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హాట్‌స్పాట్ మార్చు (STD)",
+      "హాట్‌స్పాట్ స్విచ్ చెయ్యి (STD)",
+      "హాట్‌స్పాట్ టోగుల్ చెయ్యి (CA)",
+      "హాట్‌స్పాట్ తిప్పు (TG)",
+      "హాట్‌స్పాట్ అటు ఇటు చెయ్యి (RS)",
+      "హాట్‌స్పాట్ మార్చి పెట్టు (TG)",
+      "హాట్‌స్పాట్ టోగుల్ చేసి చూపు (UA)",
+      "హాట్‌స్పాట్ ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "NFC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఎన్ఎఫ్సి ఆన్ చెయ్యి (STD)",
+      "ఎన్ఎఫ్సి ప్రారంభించు (STD)",
+      "ఎన్ఎఫ్సి మొదలుపెట్టు (CA)",
+      "ఎన్ఎఫ్సి స్టార్ట్ చెయ్యి (CA)",
+      "ఎన్ఎఫ్సి ఆన్ చెయ్ రా (TG)",
+      "ఎన్ఎఫ్సి వెలిగించు లేదా పెట్టు (RS)",
+      "ఎన్ఎఫ్సి ఆన్ చేసి చూపు (UA)",
+      "ఎన్ఎఫ్సి మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "NFC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఎన్ఎఫ్సి ఆఫ్ చెయ్యి (STD)",
+      "ఎన్ఎఫ్సి ఆపు (STD)",
+      "ఎన్ఎఫ్సి ముగించు (CA)",
+      "ఎన్ఎఫ్సి క్లోజ్ చెయ్యి (CA)",
+      "ఎన్ఎఫ్సి బంద్ చెయ్ (TG)",
+      "ఎన్ఎఫ్సి తీసేయి (RS)",
+      "ఎన్ఎఫ్సి ఆఫ్ చేసి చూపు (UA)",
+      "ఎన్ఎఫ్సి ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "NFC_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఎన్ఎఫ్సి మార్చు (STD)",
+      "ఎన్ఎఫ్సి స్విచ్ చెయ్యి (STD)",
+      "ఎన్ఎఫ్సి టోగుల్ చెయ్యి (CA)",
+      "ఎన్ఎఫ్సి తిప్పు (TG)",
+      "ఎన్ఎఫ్సి అటు ఇటు చెయ్యి (RS)",
+      "ఎన్ఎఫ్సి మార్చి పెట్టు (TG)",
+      "ఎన్ఎఫ్సి టోగుల్ చేసి చూపు (UA)",
+      "ఎన్ఎఫ్సి ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "LOCATION_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "లొకేషన్ ఆన్ చెయ్యి (STD)",
+      "లొకేషన్ ప్రారంభించు (STD)",
+      "లొకేషన్ మొదలుపెట్టు (CA)",
+      "లొకేషన్ స్టార్ట్ చెయ్యి (CA)",
+      "లొకేషన్ ఆన్ చెయ్ రా (TG)",
+      "లొకేషన్ వెలిగించు లేదా పెట్టు (RS)",
+      "లొకేషన్ ఆన్ చేసి చూపు (UA)",
+      "లొకేషన్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "LOCATION_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "లొకేషన్ ఆఫ్ చెయ్యి (STD)",
+      "లొకేషన్ ఆపు (STD)",
+      "లొకేషన్ ముగించు (CA)",
+      "లొకేషన్ క్లోజ్ చెయ్యి (CA)",
+      "లొకేషన్ బంద్ చెయ్ (TG)",
+      "లొకేషన్ తీసేయి (RS)",
+      "లొకేషన్ ఆఫ్ చేసి చూపు (UA)",
+      "లొకేషన్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "LOCATION_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "లొకేషన్ మార్చు (STD)",
+      "లొకేషన్ స్విచ్ చెయ్యి (STD)",
+      "లొకేషన్ టోగుల్ చెయ్యి (CA)",
+      "లొకేషన్ తిప్పు (TG)",
+      "లొకేషన్ అటు ఇటు చెయ్యి (RS)",
+      "లొకేషన్ మార్చి పెట్టు (TG)",
+      "లొకేషన్ టోగుల్ చేసి చూపు (UA)",
+      "లొకేషన్ ఫ్లిప్ చెయ్యి (CA)"
+    ]
+  },
+  {
+    "id": "VPN_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "విపిఎన్ ఆన్ చెయ్యి (STD)",
+      "విపిఎన్ ప్రారంభించు (STD)",
+      "విపిఎన్ మొదలుపెట్టు (CA)",
+      "విపిఎన్ స్టార్ట్ చెయ్యి (CA)",
+      "విపిఎన్ ఆన్ చెయ్ రా (TG)",
+      "విపిఎన్ వెలిగించు లేదా పెట్టు (RS)",
+      "విపిఎన్ ఆన్ చేసి చూపు (UA)",
+      "విపిఎన్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "VPN_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "విపిఎన్ ఆఫ్ చెయ్యి (STD)",
+      "విపిఎన్ ఆపు (STD)",
+      "విపిఎన్ ముగించు (CA)",
+      "విపిఎన్ క్లోజ్ చెయ్యి (CA)",
+      "విపిఎన్ బంద్ చెయ్ (TG)",
+      "విపిఎన్ తీసేయి (RS)",
+      "విపిఎన్ ఆఫ్ చేసి చూపు (UA)",
+      "విపిఎన్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "యుఎస్బి టెథరింగ్ ఆన్ చెయ్యి (STD)",
+      "యుఎస్బి టెథరింగ్ ప్రారంభించు (STD)",
+      "యుఎస్బి టెథరింగ్ మొదలుపెట్టు (CA)",
+      "యుఎస్బి టెథరింగ్ స్టార్ట్ చెయ్యి (CA)",
+      "యుఎస్బి టెథరింగ్ ఆన్ చెయ్ రా (TG)",
+      "యుఎస్బి టెథరింగ్ వెలిగించు లేదా పెట్టు (RS)",
+      "యుఎస్బి టెథరింగ్ ఆన్ చేసి చూపు (UA)",
+      "యుఎస్బి టెథరింగ్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "యుఎస్బి టెథరింగ్ ఆఫ్ చెయ్యి (STD)",
+      "యుఎస్బి టెథరింగ్ ఆపు (STD)",
+      "యుఎస్బి టెథరింగ్ ముగించు (CA)",
+      "యుఎస్బి టెథరింగ్ క్లోజ్ చెయ్యి (CA)",
+      "యుఎస్బి టెథరింగ్ బంద్ చెయ్ (TG)",
+      "యుఎస్బి టెథరింగ్ తీసేయి (RS)",
+      "యుఎస్బి టెథరింగ్ ఆఫ్ చేసి చూపు (UA)",
+      "యుఎస్బి టెథరింగ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ టెథరింగ్ ఆన్ చెయ్యి (STD)",
+      "బ్లూటూత్ టెథరింగ్ ప్రారంభించు (STD)",
+      "బ్లూటూత్ టెథరింగ్ మొదలుపెట్టు (CA)",
+      "బ్లూటూత్ టెథరింగ్ స్టార్ట్ చెయ్యి (CA)",
+      "బ్లూటూత్ టెథరింగ్ ఆన్ చెయ్ రా (TG)",
+      "బ్లూటూత్ టెథరింగ్ వెలిగించు లేదా పెట్టు (RS)",
+      "బ్లూటూత్ టెథరింగ్ ఆన్ చేసి చూపు (UA)",
+      "బ్లూటూత్ టెథరింగ్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ టెథరింగ్ ఆఫ్ చెయ్యి (STD)",
+      "బ్లూటూత్ టెథరింగ్ ఆపు (STD)",
+      "బ్లూటూత్ టెథరింగ్ ముగించు (CA)",
+      "బ్లూటూత్ టెథరింగ్ క్లోజ్ చెయ్యి (CA)",
+      "బ్లూటూత్ టెథరింగ్ బంద్ చెయ్ (TG)",
+      "బ్లూటూత్ టెథరింగ్ తీసేయి (RS)",
+      "బ్లూటూత్ టెథరింగ్ ఆఫ్ చేసి చూపు (UA)",
+      "బ్లూటూత్ టెథరింగ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై డైరెక్ట్ ఆన్ చెయ్యి (STD)",
+      "వైఫై డైరెక్ట్ ప్రారంభించు (STD)",
+      "వైఫై డైరెక్ట్ మొదలుపెట్టు (CA)",
+      "వైఫై డైరెక్ట్ స్టార్ట్ చెయ్యి (CA)",
+      "వైఫై డైరెక్ట్ ఆన్ చెయ్ రా (TG)",
+      "వైఫై డైరెక్ట్ వెలిగించు లేదా పెట్టు (RS)",
+      "వైఫై డైరెక్ట్ ఆన్ చేసి చూపు (UA)",
+      "వైఫై డైరెక్ట్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై డైరెక్ట్ ఆఫ్ చెయ్యి (STD)",
+      "వైఫై డైరెక్ట్ ఆపు (STD)",
+      "వైఫై డైరెక్ట్ ముగించు (CA)",
+      "వైఫై డైరెక్ట్ క్లోజ్ చెయ్యి (CA)",
+      "వైఫై డైరెక్ట్ బంద్ చెయ్ (TG)",
+      "వైఫై డైరెక్ట్ తీసేయి (RS)",
+      "వైఫై డైరెక్ట్ ఆఫ్ చేసి చూపు (UA)",
+      "వైఫై డైరెక్ట్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "SYNC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సింక్ ఆన్ చెయ్యి (STD)",
+      "సింక్ ప్రారంభించు (STD)",
+      "సింక్ మొదలుపెట్టు (CA)",
+      "సింక్ స్టార్ట్ చెయ్యి (CA)",
+      "సింక్ ఆన్ చెయ్ రా (TG)",
+      "సింక్ వెలిగించు లేదా పెట్టు (RS)",
+      "సింక్ ఆన్ చేసి చూపు (UA)",
+      "సింక్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SYNC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సింక్ ఆఫ్ చెయ్యి (STD)",
+      "సింక్ ఆపు (STD)",
+      "సింక్ ముగించు (CA)",
+      "సింక్ క్లోజ్ చెయ్యి (CA)",
+      "సింక్ బంద్ చెయ్ (TG)",
+      "సింక్ తీసేయి (RS)",
+      "సింక్ ఆఫ్ చేసి చూపు (UA)",
+      "సింక్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాటరీ సేవర్ ఆన్ చెయ్యి (STD)",
+      "బ్యాటరీ సేవర్ ప్రారంభించు (STD)",
+      "బ్యాటరీ సేవర్ మొదలుపెట్టు (CA)",
+      "బ్యాటరీ సేవర్ స్టార్ట్ చెయ్యి (CA)",
+      "బ్యాటరీ సేవర్ ఆన్ చెయ్ రా (TG)",
+      "బ్యాటరీ సేవర్ వెలిగించు లేదా పెట్టు (RS)",
+      "బ్యాటరీ సేవర్ ఆన్ చేసి చూపు (UA)",
+      "బ్యాటరీ సేవర్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాటరీ సేవర్ ఆఫ్ చెయ్యి (STD)",
+      "బ్యాటరీ సేవర్ ఆపు (STD)",
+      "బ్యాటరీ సేవర్ ముగించు (CA)",
+      "బ్యాటరీ సేవర్ క్లోజ్ చెయ్యి (CA)",
+      "బ్యాటరీ సేవర్ బంద్ చెయ్ (TG)",
+      "బ్యాటరీ సేవర్ తీసేయి (RS)",
+      "బ్యాటరీ సేవర్ ఆఫ్ చేసి చూపు (UA)",
+      "బ్యాటరీ సేవర్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "BATTERY_STATUS",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery status చెయ్యి (STD)",
+      "battery status ప్రారంభించు (STD)",
+      "battery status తెరువు (CA)",
+      "battery status చెయ్ రా (TG)",
+      "battery status తీయి (RS)",
+      "battery status మొదలుపెట్టు (RS)",
+      "battery status చేసి చూపు (UA)",
+      "battery status సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అడాప్టివ్ బ్యాటరీ ఆన్ చెయ్యి (STD)",
+      "అడాప్టివ్ బ్యాటరీ ప్రారంభించు (STD)",
+      "అడాప్టివ్ బ్యాటరీ మొదలుపెట్టు (CA)",
+      "అడాప్టివ్ బ్యాటరీ స్టార్ట్ చెయ్యి (CA)",
+      "అడాప్టివ్ బ్యాటరీ ఆన్ చెయ్ రా (TG)",
+      "అడాప్టివ్ బ్యాటరీ వెలిగించు లేదా పెట్టు (RS)",
+      "అడాప్టివ్ బ్యాటరీ ఆన్ చేసి చూపు (UA)",
+      "అడాప్టివ్ బ్యాటరీ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అడాప్టివ్ బ్యాటరీ ఆఫ్ చెయ్యి (STD)",
+      "అడాప్టివ్ బ్యాటరీ ఆపు (STD)",
+      "అడాప్టివ్ బ్యాటరీ ముగించు (CA)",
+      "అడాప్టివ్ బ్యాటరీ క్లోజ్ చెయ్యి (CA)",
+      "అడాప్టివ్ బ్యాటరీ బంద్ చెయ్ (TG)",
+      "అడాప్టివ్ బ్యాటరీ తీసేయి (RS)",
+      "అడాప్టివ్ బ్యాటరీ ఆఫ్ చేసి చూపు (UA)",
+      "అడాప్టివ్ బ్యాటరీ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_SHOW",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాటరీ శాతం ఆన్ చెయ్యి (STD)",
+      "బ్యాటరీ శాతం ప్రారంభించు (STD)",
+      "బ్యాటరీ శాతం మొదలుపెట్టు (CA)",
+      "బ్యాటరీ శాతం స్టార్ట్ చెయ్యి (CA)",
+      "బ్యాటరీ శాతం ఆన్ చెయ్ రా (TG)",
+      "బ్యాటరీ శాతం వెలిగించు లేదా పెట్టు (RS)",
+      "బ్యాటరీ శాతం ఆన్ చేసి చూపు (UA)",
+      "బ్యాటరీ శాతం మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_HIDE",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాటరీ శాతం ఆఫ్ చెయ్యి (STD)",
+      "బ్యాటరీ శాతం ఆపు (STD)",
+      "బ్యాటరీ శాతం ముగించు (CA)",
+      "బ్యాటరీ శాతం క్లోజ్ చెయ్యి (CA)",
+      "బ్యాటరీ శాతం బంద్ చెయ్ (TG)",
+      "బ్యాటరీ శాతం తీసేయి (RS)",
+      "బ్యాటరీ శాతం ఆఫ్ చేసి చూపు (UA)",
+      "బ్యాటరీ శాతం ఆపేయి (TG)"
     ]
   },
   {
     "id": "OPEN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "[app] theruvu", "region": "STD" },
-      { "text": "[app] open cheyyi", "region": "STD" },
-      { "text": "[app] ki vellu", "region": "STD" },
-      { "text": "[app] start cheyyi", "region": "STD" },
-      { "text": "[app] launch cheyyi", "region": "STD" },
-      { "text": "[app] ni theruvu", "region": "STD" },
-      { "text": "aa app theruvu", "region": "STD" },
-      { "text": "aa app ni open cheyyi", "region": "STD" },
-      { "text": "aa app thiyyi", "region": "STD" },
-      { "text": "aa app ni theesi chupu", "region": "STD" },
-      { "text": "ahh app ni theruvu", "region": "STD" },
-      { "text": "ahh app thiyyi", "region": "STD" },
-      { "text": "ahh app ni theesi chupu", "region": "STD" },
-      { "text": "app no open chesi eduv", "region": "STD" },
-      { "text": "[app] teyyi bhai", "region": "TG" },
-      { "text": "[app] open cheyyavoy", "region": "TG" },
-      { "text": "[app] ki pogudaam", "region": "TG" },
-      { "text": "aa app teyyi macha", "region": "TG" },
-      { "text": "[app] open cheskorey", "region": "TG" },
-      { "text": "[app] ki jump maru", "region": "TG" },
-      { "text": "[app] pedo", "region": "TG" },
-      { "text": "[app] ni pedo", "region": "TG" },
-      { "text": "yaar [app] pedatav", "region": "TG" },
-      { "text": "[app] tiyyandi", "region": "CA" },
-      { "text": "[app] open cheyandi", "region": "CA" },
-      { "text": "[app] ki vellandi", "region": "CA" },
-      { "text": "aa app ni tiyyandi", "region": "CA" },
-      { "text": "[app] meeda click cheyandi", "region": "CA" },
-      { "text": "[app] thiyyi ra", "region": "RS" },
-      { "text": "[app] open cheyyara", "region": "RS" },
-      { "text": "[app] ki poguda", "region": "RS" },
-      { "text": "[app] pedara", "region": "RS" },
-      { "text": "[app] theruvu anna", "region": "UA" },
-      { "text": "[app] open cheyyi babu", "region": "UA" },
-      { "text": "[app] ki vellu anna", "region": "UA" }
+      "open app ఆన్ చెయ్యి (STD)",
+      "open app ప్రారంభించు (STD)",
+      "open app మొదలుపెట్టు (CA)",
+      "open app స్టార్ట్ చెయ్యి (CA)",
+      "open app ఆన్ చెయ్ రా (TG)",
+      "open app వెలిగించు లేదా పెట్టు (RS)",
+      "open app ఆన్ చేసి చూపు (UA)",
+      "open app మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CLOSE_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "close app ఆఫ్ చెయ్యి (STD)",
+      "close app ఆపు (STD)",
+      "close app ముగించు (CA)",
+      "close app క్లోజ్ చెయ్యి (CA)",
+      "close app బంద్ చెయ్ (TG)",
+      "close app తీసేయి (RS)",
+      "close app ఆఫ్ చేసి చూపు (UA)",
+      "close app ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "FORCE_STOP_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "force stop app ఆఫ్ చెయ్యి (STD)",
+      "force stop app ఆపు (STD)",
+      "force stop app ముగించు (CA)",
+      "force stop app క్లోజ్ చెయ్యి (CA)",
+      "force stop app బంద్ చెయ్ (TG)",
+      "force stop app తీసేయి (RS)",
+      "force stop app ఆఫ్ చేసి చూపు (UA)",
+      "force stop app ఆపేయి (TG)"
     ]
   },
   {
     "id": "CLEAR_CACHE",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "cache clear cheyyi", "region": "STD" },
-      { "text": "cache teyyi bhai", "region": "TG" },
-      { "text": "cache saafa cheyyi", "region": "STD" },
-      { "text": "[app] cache delete cheyyi", "region": "STD" },
-      { "text": "[app] cache theesi paro", "region": "STD" },
-      { "text": "cache clear cheyyavoy bhai", "region": "TG" },
-      { "text": "[app] cache teyyi macha", "region": "TG" },
-      { "text": "cache saafa cheyyavoy", "region": "TG" },
-      { "text": "cache delete cheyyi", "region": "STD" },
-      { "text": "cache teeyyi", "region": "STD" },
-      { "text": "[app] lo cache teeyskovavoy", "region": "TG" },
-      { "text": "cache ni saafa cheyyi", "region": "TG" },
-      { "text": "cache clear cheyandi", "region": "CA" },
-      { "text": "[app] cache delete cheyandi", "region": "CA" },
-      { "text": "cache tiyyandi", "region": "CA" },
-      { "text": "cache saafa cheyandi", "region": "CA" },
-      { "text": "cache clear cheyyara", "region": "RS" },
-      { "text": "cache teeyi ra", "region": "RS" },
-      { "text": "[app] cache delete cheyyara", "region": "RS" },
-      { "text": "cache clear cheyyi anna", "region": "UA" },
-      { "text": "cache teyyi babu", "region": "UA" },
-      { "text": "storage clean cheyyi", "region": "STD" },
-      { "text": "space free cheyyi", "region": "STD" },
-      { "text": "cache ni clear cheyyi", "region": "STD" }
+      "[app] clear cache చెయ్యి (STD)",
+      "[app] clear cache ప్రారంభించు (STD)",
+      "[app] clear cache తెరువు (CA)",
+      "[app] clear cache చెయ్ రా (TG)",
+      "[app] clear cache తీయి (RS)",
+      "[app] clear cache మొదలుపెట్టు (RS)",
+      "[app] clear cache చేసి చూపు (UA)",
+      "[app] clear cache మొదలెట్టు (TG)"
     ]
   },
   {
-    "id": "SET_ALARM",
+    "id": "CLEAR_DATA",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "alarm pettinchu", "region": "STD" },
-      { "text": "alarm set cheyyi", "region": "STD" },
-      { "text": "[time] ki alarm pettinchu", "region": "STD" },
-      { "text": "alarm create cheyyi", "region": "STD" },
-      { "text": "[time] ki nijayinchu", "region": "STD" },
-      { "text": "alarm ni set cheyyi", "region": "STD" },
-      { "text": "alarm peyyi bhai", "region": "TG" },
-      { "text": "alarm pedo macha", "region": "TG" },
-      { "text": "alarm set cheyyavoy", "region": "TG" },
-      { "text": "alarm pettukovoy", "region": "TG" },
-      { "text": "bhai [time] ki alarm peyyi", "region": "TG" },
-      { "text": "alarm pettandi", "region": "CA" },
-      { "text": "alarm set cheyandi", "region": "CA" },
-      { "text": "[time] ki alarm pampandi", "region": "CA" },
-      { "text": "alarm pettura", "region": "RS" },
-      { "text": "alarm set cheyyara", "region": "RS" },
-      { "text": "alarm peyyi anna", "region": "UA" },
-      { "text": "alarm pettinchu babu", "region": "UA" },
-      { "text": "[time] ki alarm peyyi anna", "region": "UA" }
+      "[app] clear data చెయ్యి (STD)",
+      "[app] clear data ప్రారంభించు (STD)",
+      "[app] clear data తెరువు (CA)",
+      "[app] clear data చెయ్ రా (TG)",
+      "[app] clear data తీయి (RS)",
+      "[app] clear data మొదలుపెట్టు (RS)",
+      "[app] clear data చేసి చూపు (UA)",
+      "[app] clear data మొదలెట్టు (TG)"
     ]
   },
   {
-    "id": "SET_TIMER",
+    "id": "UNINSTALL_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "timer pettinchu", "region": "STD" },
-      { "text": "timer set cheyyi", "region": "STD" },
-      { "text": "[duration] timer peyyi", "region": "STD" },
-      { "text": "timer start cheyyi", "region": "STD" },
-      { "text": "countdown start cheyyi", "region": "STD" },
-      { "text": "timer ni start cheyyi", "region": "STD" },
-      { "text": "timer peyyi bhai", "region": "TG" },
-      { "text": "timer pedo macha", "region": "TG" },
-      { "text": "timer set cheyyavoy", "region": "TG" },
-      { "text": "timer pettukovoy", "region": "TG" },
-      { "text": "[duration] ki timer peyyi", "region": "TG" },
-      { "text": "timer pettandi", "region": "CA" },
-      { "text": "timer set cheyandi", "region": "CA" },
-      { "text": "timer pettura", "region": "RS" },
-      { "text": "timer set cheyyara", "region": "RS" },
-      { "text": "timer peyyi anna", "region": "UA" },
-      { "text": "timer pettinchu babu", "region": "UA" }
+      "[app] uninstall app చెయ్యి (STD)",
+      "[app] uninstall app ప్రారంభించు (STD)",
+      "[app] uninstall app తెరువు (CA)",
+      "[app] uninstall app చెయ్ రా (TG)",
+      "[app] uninstall app తీయి (RS)",
+      "[app] uninstall app మొదలుపెట్టు (RS)",
+      "[app] uninstall app చేసి చూపు (UA)",
+      "[app] uninstall app మొదలెట్టు (TG)"
     ]
   },
   {
-    "id": "OPEN_SETTINGS",
+    "id": "DISABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "settings theruvu", "region": "STD" },
-      { "text": "settings open cheyyi", "region": "STD" },
-      { "text": "settings ki vellu", "region": "STD" },
-      { "text": "settings chupinchu", "region": "STD" },
-      { "text": "settings meeda vellu", "region": "STD" },
-      { "text": "settings ni theruvu", "region": "STD" },
-      { "text": "system settings theruvu", "region": "STD" },
-      { "text": "settings teyyi bhai", "region": "TG" },
-      { "text": "settings open cheyyavoy", "region": "TG" },
-      { "text": "settings ki po", "region": "TG" },
-      { "text": "settings open cheskorey", "region": "TG" },
-      { "text": "settings chudu bhai", "region": "TG" },
-      { "text": "settings theesi chupu", "region": "TG" },
-      { "text": "settings tiyyandi", "region": "CA" },
-      { "text": "settings ki vellandi", "region": "CA" },
-      { "text": "settings chupiyandi", "region": "CA" },
-      { "text": "settings thiyyi ra", "region": "RS" },
-      { "text": "settings ki poguda", "region": "RS" },
-      { "text": "settings cheyyira", "region": "RS" },
-      { "text": "settings theruvu anna", "region": "UA" },
-      { "text": "settings open cheyyi babu", "region": "UA" }
+      "disable app ఆఫ్ చెయ్యి (STD)",
+      "disable app ఆపు (STD)",
+      "disable app ముగించు (CA)",
+      "disable app క్లోజ్ చెయ్యి (CA)",
+      "disable app బంద్ చెయ్ (TG)",
+      "disable app తీసేయి (RS)",
+      "disable app ఆఫ్ చేసి చూపు (UA)",
+      "disable app ఆపేయి (TG)"
     ]
   },
   {
-    "id": "TAKE_SCREENSHOT",
+    "id": "ENABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "screenshot teyyi", "region": "STD" },
-      { "text": "screenshot teesi chupu", "region": "STD" },
-      { "text": "screen capture cheyyi", "region": "STD" },
-      { "text": "screenshot teyyi bhai", "region": "TG" },
-      { "text": "screenshot teeskovavoy", "region": "TG" },
-      { "text": "screen shot pedo yaar", "region": "TG" },
-      { "text": "screenshot tiyyandi", "region": "CA" },
-      { "text": "photo la teesi chupu screen", "region": "CA" },
-      { "text": "screenshot teyyi anna", "region": "UA" },
-      { "text": "screen ni capture cheyyi", "region": "STD" },
-      { "text": "screenshot please", "region": "STD" }
+      "enable app ఆన్ చెయ్యి (STD)",
+      "enable app ప్రారంభించు (STD)",
+      "enable app మొదలుపెట్టు (CA)",
+      "enable app స్టార్ట్ చెయ్యి (CA)",
+      "enable app ఆన్ చెయ్ రా (TG)",
+      "enable app వెలిగించు లేదా పెట్టు (RS)",
+      "enable app ఆన్ చేసి చూపు (UA)",
+      "enable app మొదలెట్టు (TG)"
     ]
   },
   {
-    "id": "SCROLL_UP",
+    "id": "APP_INFO",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "paina scroll cheyyi", "region": "STD" },
-      { "text": "paina vellu", "region": "STD" },
-      { "text": "paina chudu", "region": "STD" },
-      { "text": "paina pokku bhai", "region": "TG" },
-      { "text": "paina cheyyavoy", "region": "TG" },
-      { "text": "paina cheskorey", "region": "TG" },
-      { "text": "paina poguvavoy macha", "region": "TG" },
-      { "text": "paina scroll cheyandi", "region": "CA" },
-      { "text": "paina vellandi", "region": "CA" },
-      { "text": "paina vellu anna", "region": "UA" },
-      { "text": "paina ki scroll cheyyi", "region": "STD" }
+      "[app] app info చెయ్యి (STD)",
+      "[app] app info ప్రారంభించు (STD)",
+      "[app] app info తెరువు (CA)",
+      "[app] app info చెయ్ రా (TG)",
+      "[app] app info తీయి (RS)",
+      "[app] app info మొదలుపెట్టు (RS)",
+      "[app] app info చేసి చూపు (UA)",
+      "[app] app info మొదలెట్టు (TG)"
     ]
   },
   {
-    "id": "SCROLL_DOWN",
+    "id": "APP_PERMISSIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "kinda scroll cheyyi", "region": "STD" },
-      { "text": "kinda vellu", "region": "STD" },
-      { "text": "kinda chudu", "region": "STD" },
-      { "text": "kinda poguvavoy macha", "region": "TG" },
-      { "text": "kinda cheyyavoy", "region": "TG" },
-      { "text": "kinda cheskorey", "region": "TG" },
-      { "text": "kinda pokku bhai", "region": "TG" },
-      { "text": "kinda scroll cheyandi", "region": "CA" },
-      { "text": "kinda vellandi", "region": "CA" },
-      { "text": "kinda vellu anna", "region": "UA" },
-      { "text": "kinda ki scroll cheyyi", "region": "STD" }
+      "[app] app permissions చెయ్యి (STD)",
+      "[app] app permissions ప్రారంభించు (STD)",
+      "[app] app permissions తెరువు (CA)",
+      "[app] app permissions చెయ్ రా (TG)",
+      "[app] app permissions తీయి (RS)",
+      "[app] app permissions మొదలుపెట్టు (RS)",
+      "[app] app permissions చేసి చూపు (UA)",
+      "[app] app permissions మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "APP_NOTIFICATIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app notifications చెయ్యి (STD)",
+      "[app] app notifications ప్రారంభించు (STD)",
+      "[app] app notifications తెరువు (CA)",
+      "[app] app notifications చెయ్ రా (TG)",
+      "[app] app notifications తీయి (RS)",
+      "[app] app notifications మొదలుపెట్టు (RS)",
+      "[app] app notifications చేసి చూపు (UA)",
+      "[app] app notifications మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "UPDATE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] update app చెయ్యి (STD)",
+      "[app] update app ప్రారంభించు (STD)",
+      "[app] update app తెరువు (CA)",
+      "[app] update app చెయ్ రా (TG)",
+      "[app] update app తీయి (RS)",
+      "[app] update app మొదలుపెట్టు (RS)",
+      "[app] update app చేసి చూపు (UA)",
+      "[app] update app మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "UPDATE_ALL_APPS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "update all apps చెయ్యి (STD)",
+      "update all apps ప్రారంభించు (STD)",
+      "update all apps తెరువు (CA)",
+      "update all apps చెయ్ రా (TG)",
+      "update all apps తీయి (RS)",
+      "update all apps మొదలుపెట్టు (RS)",
+      "update all apps చేసి చూపు (UA)",
+      "update all apps సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PIN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] pin app చెయ్యి (STD)",
+      "[app] pin app ప్రారంభించు (STD)",
+      "[app] pin app తెరువు (CA)",
+      "[app] pin app చెయ్ రా (TG)",
+      "[app] pin app తీయి (RS)",
+      "[app] pin app మొదలుపెట్టు (RS)",
+      "[app] pin app చేసి చూపు (UA)",
+      "[app] pin app మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "UNPIN_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unpin app చెయ్యి (STD)",
+      "unpin app ప్రారంభించు (STD)",
+      "unpin app తెరువు (CA)",
+      "unpin app చెయ్ రా (TG)",
+      "unpin app తీయి (RS)",
+      "unpin app మొదలుపెట్టు (RS)",
+      "unpin app చేసి చూపు (UA)",
+      "unpin app సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SWITCH_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] switch app చెయ్యి (STD)",
+      "[app] switch app ప్రారంభించు (STD)",
+      "[app] switch app తెరువు (CA)",
+      "[app] switch app చెయ్ రా (TG)",
+      "[app] switch app తీయి (RS)",
+      "[app] switch app మొదలుపెట్టు (RS)",
+      "[app] switch app చేసి చూపు (UA)",
+      "[app] switch app మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "RECENT_APPS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "recent apps చెయ్యి (STD)",
+      "recent apps ప్రారంభించు (STD)",
+      "recent apps తెరువు (CA)",
+      "recent apps చెయ్ రా (TG)",
+      "recent apps తీయి (RS)",
+      "recent apps మొదలుపెట్టు (RS)",
+      "recent apps చేసి చూపు (UA)",
+      "recent apps సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CLEAR_RECENTS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear recents చెయ్యి (STD)",
+      "clear recents ప్రారంభించు (STD)",
+      "clear recents తెరువు (CA)",
+      "clear recents చెయ్ రా (TG)",
+      "clear recents తీయి (RS)",
+      "clear recents మొదలుపెట్టు (RS)",
+      "clear recents చేసి చూపు (UA)",
+      "clear recents సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "split screen చెయ్యి (STD)",
+      "split screen ప్రారంభించు (STD)",
+      "split screen తెరువు (CA)",
+      "split screen చెయ్ రా (TG)",
+      "split screen తీయి (RS)",
+      "split screen మొదలుపెట్టు (RS)",
+      "split screen చేసి చూపు (UA)",
+      "split screen సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "EXIT_SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "exit split screen చెయ్యి (STD)",
+      "exit split screen ప్రారంభించు (STD)",
+      "exit split screen తెరువు (CA)",
+      "exit split screen చెయ్ రా (TG)",
+      "exit split screen తీయి (RS)",
+      "exit split screen మొదలుపెట్టు (RS)",
+      "exit split screen చేసి చూపు (UA)",
+      "exit split screen సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PICTURE_IN_PICTURE",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "picture in picture చెయ్యి (STD)",
+      "picture in picture ప్రారంభించు (STD)",
+      "picture in picture తెరువు (CA)",
+      "picture in picture చెయ్ రా (TG)",
+      "picture in picture తీయి (RS)",
+      "picture in picture మొదలుపెట్టు (RS)",
+      "picture in picture చేసి చూపు (UA)",
+      "picture in picture సెట్ చెయ్యి (TG)"
     ]
   },
   {
     "id": "GO_BACK",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "venakki vellu", "region": "STD" },
-      { "text": "back ki vellu", "region": "STD" },
-      { "text": "back cheyyi", "region": "STD" },
-      { "text": "venakki tirigu", "region": "STD" },
-      { "text": "oka adugu venakki vellu", "region": "STD" },
-      { "text": "back povo bhai", "region": "TG" },
-      { "text": "venakki po macha", "region": "TG" },
-      { "text": "back cheskorey", "region": "TG" },
-      { "text": "venakki tirigivavoy", "region": "TG" },
-      { "text": "arey back po", "region": "TG" },
-      { "text": "venakki vellandi", "region": "CA" },
-      { "text": "back ki vellandi", "region": "CA" },
-      { "text": "venakki tirugandi", "region": "CA" },
-      { "text": "venakki poguda ra", "region": "RS" },
-      { "text": "back cheyyara", "region": "RS" },
-      { "text": "venakki vellu anna", "region": "UA" },
-      { "text": "back cheyyi babu", "region": "UA" }
+      "go back చెయ్యి (STD)",
+      "go back ప్రారంభించు (STD)",
+      "go back తెరువు (CA)",
+      "go back చెయ్ రా (TG)",
+      "go back తీయి (RS)",
+      "go back మొదలుపెట్టు (RS)",
+      "go back చేసి చూపు (UA)",
+      "go back సెట్ చెయ్యి (TG)"
     ]
   },
   {
     "id": "GO_HOME",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "home ki vellu", "region": "STD" },
-      { "text": "home screen ki vellu", "region": "STD" },
-      { "text": "home cheyyi", "region": "STD" },
-      { "text": "home page ki vellu", "region": "STD" },
-      { "text": "home ki pogudaam bhai", "region": "TG" },
-      { "text": "home povo macha", "region": "TG" },
-      { "text": "home screen ki cheyyavoy", "region": "TG" },
-      { "text": "home ki vellandi", "region": "CA" },
-      { "text": "home screen ki vellandi", "region": "CA" },
-      { "text": "home vellu anna", "region": "UA" },
-      { "text": "home ki tirigu", "region": "STD" },
-      { "text": "home please", "region": "STD" }
+      "go home చెయ్యి (STD)",
+      "go home ప్రారంభించు (STD)",
+      "go home తెరువు (CA)",
+      "go home చెయ్ రా (TG)",
+      "go home తీయి (RS)",
+      "go home మొదలుపెట్టు (RS)",
+      "go home చేసి చూపు (UA)",
+      "go home సెట్ చెయ్యి (TG)"
     ]
   },
   {
-    "id": "OPEN_CAMERA",
+    "id": "SCROLL_UP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "camera theruvu", "region": "STD" },
-      { "text": "photo teesi chupu", "region": "STD" },
-      { "text": "photo teeyyi", "region": "STD" },
-      { "text": "camera start cheyyi", "region": "STD" },
-      { "text": "selfie teeyyi", "region": "STD" },
-      { "text": "camera ni theruvu", "region": "STD" },
-      { "text": "camera teyyi bhai", "region": "TG" },
-      { "text": "selfie teeskovavoy", "region": "TG" },
-      { "text": "camera open cheyyavoy", "region": "TG" },
-      { "text": "photo teeskov macha", "region": "TG" },
-      { "text": "photo bedathav", "region": "TG" },
-      { "text": "camera tiyyandi", "region": "CA" },
-      { "text": "photo teyandi", "region": "CA" },
-      { "text": "selfie tiyyandi", "region": "CA" },
-      { "text": "camera thiyyi ra", "region": "RS" },
-      { "text": "photo theesi chupu ra", "region": "RS" },
-      { "text": "camera theruvu anna", "region": "UA" },
-      { "text": "photo teyyi babu", "region": "UA" }
+      "scroll up చెయ్యి (STD)",
+      "scroll up ప్రారంభించు (STD)",
+      "scroll up తెరువు (CA)",
+      "scroll up చెయ్ రా (TG)",
+      "scroll up తీయి (RS)",
+      "scroll up మొదలుపెట్టు (RS)",
+      "scroll up చేసి చూపు (UA)",
+      "scroll up సెట్ చెయ్యి (TG)"
     ]
   },
   {
-    "id": "OPEN_GALLERY",
+    "id": "SCROLL_DOWN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "gallery theruvu", "region": "STD" },
-      { "text": "photos chudaniki vellu", "region": "STD" },
-      { "text": "gallery open cheyyi", "region": "STD" },
-      { "text": "naa photos chupinchu", "region": "STD" },
-      { "text": "gallery teyyi bhai", "region": "TG" },
-      { "text": "photos chuddaam macha", "region": "TG" },
-      { "text": "gallery open cheyyavoy", "region": "TG" },
-      { "text": "gallery tiyyandi", "region": "CA" },
-      { "text": "photos chudandi", "region": "CA" },
-      { "text": "gallery theruvu anna", "region": "UA" },
-      { "text": "gallery ki vellu", "region": "STD" },
-      { "text": "naa pics chupu", "region": "STD" }
+      "scroll down చెయ్యి (STD)",
+      "scroll down ప్రారంభించు (STD)",
+      "scroll down తెరువు (CA)",
+      "scroll down చెయ్ రా (TG)",
+      "scroll down తీయి (RS)",
+      "scroll down మొదలుపెట్టు (RS)",
+      "scroll down చేసి చూపు (UA)",
+      "scroll down సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SCROLL_LEFT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll left చెయ్యి (STD)",
+      "scroll left ప్రారంభించు (STD)",
+      "scroll left తెరువు (CA)",
+      "scroll left చెయ్ రా (TG)",
+      "scroll left తీయి (RS)",
+      "scroll left మొదలుపెట్టు (RS)",
+      "scroll left చేసి చూపు (UA)",
+      "scroll left సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SCROLL_RIGHT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll right చెయ్యి (STD)",
+      "scroll right ప్రారంభించు (STD)",
+      "scroll right తెరువు (CA)",
+      "scroll right చెయ్ రా (TG)",
+      "scroll right తీయి (RS)",
+      "scroll right మొదలుపెట్టు (RS)",
+      "scroll right చేసి చూపు (UA)",
+      "scroll right సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_TOP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to top చెయ్యి (STD)",
+      "scroll to top ప్రారంభించు (STD)",
+      "scroll to top తెరువు (CA)",
+      "scroll to top చెయ్ రా (TG)",
+      "scroll to top తీయి (RS)",
+      "scroll to top మొదలుపెట్టు (RS)",
+      "scroll to top చేసి చూపు (UA)",
+      "scroll to top సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_BOTTOM",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to bottom చెయ్యి (STD)",
+      "scroll to bottom ప్రారంభించు (STD)",
+      "scroll to bottom తెరువు (CA)",
+      "scroll to bottom చెయ్ రా (TG)",
+      "scroll to bottom తీయి (RS)",
+      "scroll to bottom మొదలుపెట్టు (RS)",
+      "scroll to bottom చేసి చూపు (UA)",
+      "scroll to bottom సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "NOTIFICATIONS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నోటిఫికేషన్లు చెయ్యి (STD)",
+      "నోటిఫికేషన్లు ప్రారంభించు (STD)",
+      "నోటిఫికేషన్లు తెరువు (CA)",
+      "నోటిఫికేషన్లు చెయ్ రా (TG)",
+      "నోటిఫికేషన్లు తీయి (RS)",
+      "నోటిఫికేషన్లు మొదలుపెట్టు (RS)",
+      "నోటిఫికేషన్లు చేసి చూపు (UA)",
+      "నోటిఫికేషన్లు సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "QUICK_SETTINGS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "క్విక్ సెట్టింగ్స్ చెయ్యి (STD)",
+      "క్విక్ సెట్టింగ్స్ ప్రారంభించు (STD)",
+      "క్విక్ సెట్టింగ్స్ తెరువు (CA)",
+      "క్విక్ సెట్టింగ్స్ చెయ్ రా (TG)",
+      "క్విక్ సెట్టింగ్స్ తీయి (RS)",
+      "క్విక్ సెట్టింగ్స్ మొదలుపెట్టు (RS)",
+      "క్విక్ సెట్టింగ్స్ చేసి చూపు (UA)",
+      "క్విక్ సెట్టింగ్స్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STATUSBAR_EXPAND",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar expand చెయ్యి (STD)",
+      "statusbar expand ప్రారంభించు (STD)",
+      "statusbar expand తెరువు (CA)",
+      "statusbar expand చెయ్ రా (TG)",
+      "statusbar expand తీయి (RS)",
+      "statusbar expand మొదలుపెట్టు (RS)",
+      "statusbar expand చేసి చూపు (UA)",
+      "statusbar expand సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STATUSBAR_COLLAPSE",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar collapse చెయ్యి (STD)",
+      "statusbar collapse ప్రారంభించు (STD)",
+      "statusbar collapse తెరువు (CA)",
+      "statusbar collapse చెయ్ రా (TG)",
+      "statusbar collapse తీయి (RS)",
+      "statusbar collapse మొదలుపెట్టు (RS)",
+      "statusbar collapse చేసి చూపు (UA)",
+      "statusbar collapse సెట్ చెయ్యి (TG)"
     ]
   },
   {
     "id": "MAKE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      { "text": "[contact] ki call cheyyi", "region": "STD" },
-      { "text": "[contact] ki phone cheyyi", "region": "STD" },
-      { "text": "[contact] ki ring cheyyi", "region": "STD" },
-      { "text": "[contact] ni call cheyyi", "region": "STD" },
-      { "text": "[contact] ki call pettandu", "region": "STD" },
-      { "text": "[contact] ki ring kottavoy", "region": "TG" },
-      { "text": "[contact] ni call cheyyavoy", "region": "TG" },
-      { "text": "[contact] ki call peyyi bhai", "region": "TG" },
-      { "text": "[contact] ki phone cheskorey", "region": "TG" },
-      { "text": "[contact] ki call pedo macha", "region": "TG" },
-      { "text": "[contact] ring kodu bhai", "region": "TG" },
-      { "text": "[contact] ki call cheyandi", "region": "CA" },
-      { "text": "[contact] ki ring cheyandi", "region": "CA" },
-      { "text": "[contact] ki call cheyyara", "region": "RS" },
-      { "text": "[contact] ki ring kottara", "region": "RS" },
-      { "text": "[contact] ki call cheyyi anna", "region": "UA" },
-      { "text": "[contact] ni call peyyi babu", "region": "UA" }
+      "[contact] make call చెయ్యి (STD)",
+      "[contact] make call ప్రారంభించు (STD)",
+      "[contact] make call తెరువు (CA)",
+      "[contact] make call చెయ్ రా (TG)",
+      "[contact] make call తీయి (RS)",
+      "[contact] make call మొదలుపెట్టు (RS)",
+      "[contact] make call చేసి చూపు (UA)",
+      "[contact] make call మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CALL_BACK",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call back చెయ్యి (STD)",
+      "call back ప్రారంభించు (STD)",
+      "call back తెరువు (CA)",
+      "call back చెయ్ రా (TG)",
+      "call back తీయి (RS)",
+      "call back మొదలుపెట్టు (RS)",
+      "call back చేసి చూపు (UA)",
+      "call back సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CALL_EMERGENCY",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call emergency చెయ్యి (STD)",
+      "call emergency ప్రారంభించు (STD)",
+      "call emergency తెరువు (CA)",
+      "call emergency చెయ్ రా (TG)",
+      "call emergency తీయి (RS)",
+      "call emergency మొదలుపెట్టు (RS)",
+      "call emergency చేసి చూపు (UA)",
+      "call emergency సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "ANSWER_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "answer call చెయ్యి (STD)",
+      "answer call ప్రారంభించు (STD)",
+      "answer call తెరువు (CA)",
+      "answer call చెయ్ రా (TG)",
+      "answer call తీయి (RS)",
+      "answer call మొదలుపెట్టు (RS)",
+      "answer call చేసి చూపు (UA)",
+      "answer call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "REJECT_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reject call చెయ్యి (STD)",
+      "reject call ప్రారంభించు (STD)",
+      "reject call తెరువు (CA)",
+      "reject call చెయ్ రా (TG)",
+      "reject call తీయి (RS)",
+      "reject call మొదలుపెట్టు (RS)",
+      "reject call చేసి చూపు (UA)",
+      "reject call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "END_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "end call చెయ్యి (STD)",
+      "end call ప్రారంభించు (STD)",
+      "end call తెరువు (CA)",
+      "end call చెయ్ రా (TG)",
+      "end call తీయి (RS)",
+      "end call మొదలుపెట్టు (RS)",
+      "end call చేసి చూపు (UA)",
+      "end call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "MUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute call చెయ్యి (STD)",
+      "mute call ప్రారంభించు (STD)",
+      "mute call తెరువు (CA)",
+      "mute call చెయ్ రా (TG)",
+      "mute call తీయి (RS)",
+      "mute call మొదలుపెట్టు (RS)",
+      "mute call చేసి చూపు (UA)",
+      "mute call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "UNMUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute call చెయ్యి (STD)",
+      "unmute call ప్రారంభించు (STD)",
+      "unmute call తెరువు (CA)",
+      "unmute call చెయ్ రా (TG)",
+      "unmute call తీయి (RS)",
+      "unmute call మొదలుపెట్టు (RS)",
+      "unmute call చేసి చూపు (UA)",
+      "unmute call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SPEAKER_ON",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker on ఆన్ చెయ్యి (STD)",
+      "speaker on ప్రారంభించు (STD)",
+      "speaker on మొదలుపెట్టు (CA)",
+      "speaker on స్టార్ట్ చెయ్యి (CA)",
+      "speaker on ఆన్ చెయ్ రా (TG)",
+      "speaker on వెలిగించు లేదా పెట్టు (RS)",
+      "speaker on ఆన్ చేసి చూపు (UA)",
+      "speaker on మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SPEAKER_OFF",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker off ఆఫ్ చెయ్యి (STD)",
+      "speaker off ఆపు (STD)",
+      "speaker off ముగించు (CA)",
+      "speaker off క్లోజ్ చెయ్యి (CA)",
+      "speaker off బంద్ చెయ్ (TG)",
+      "speaker off తీసేయి (RS)",
+      "speaker off ఆఫ్ చేసి చూపు (UA)",
+      "speaker off ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "HOLD_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hold call చెయ్యి (STD)",
+      "hold call ప్రారంభించు (STD)",
+      "hold call తెరువు (CA)",
+      "hold call చెయ్ రా (TG)",
+      "hold call తీయి (RS)",
+      "hold call మొదలుపెట్టు (RS)",
+      "hold call చేసి చూపు (UA)",
+      "hold call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "RESUME_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume call చెయ్యి (STD)",
+      "resume call ప్రారంభించు (STD)",
+      "resume call తెరువు (CA)",
+      "resume call చెయ్ రా (TG)",
+      "resume call తీయి (RS)",
+      "resume call మొదలుపెట్టు (RS)",
+      "resume call చేసి చూపు (UA)",
+      "resume call సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CALL_LOGS",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call logs చెయ్యి (STD)",
+      "call logs ప్రారంభించు (STD)",
+      "call logs తెరువు (CA)",
+      "call logs చెయ్ రా (TG)",
+      "call logs తీయి (RS)",
+      "call logs మొదలుపెట్టు (RS)",
+      "call logs చేసి చూపు (UA)",
+      "call logs సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "VOICEMAIL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "voicemail చెయ్యి (STD)",
+      "voicemail ప్రారంభించు (STD)",
+      "voicemail తెరువు (CA)",
+      "voicemail చెయ్ రా (TG)",
+      "voicemail తీయి (RS)",
+      "voicemail మొదలుపెట్టు (RS)",
+      "voicemail చేసి చూపు (UA)",
+      "voicemail సెట్ చెయ్యి (TG)"
     ]
   },
   {
     "id": "SEND_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      { "text": "[contact] ki message cheyyi", "region": "STD" },
-      { "text": "[contact] ki text pampinchu", "region": "STD" },
-      { "text": "[contact] ki message pampinchu", "region": "STD" },
-      { "text": "[contact] ki sms pampinchu", "region": "STD" },
-      { "text": "[contact] ki message peyyi bhai", "region": "TG" },
-      { "text": "[contact] ki msg cheyyavoy", "region": "TG" },
-      { "text": "[contact] ki text pedo macha", "region": "TG" },
-      { "text": "[contact] ki message pampandi", "region": "CA" },
-      { "text": "[contact] ki text cheyandi", "region": "CA" },
-      { "text": "[contact] ki message cheyyara", "region": "RS" },
-      { "text": "[contact] ki message cheyyi anna", "region": "UA" },
-      { "text": "[contact] ki whatsapp cheyyi", "region": "STD" },
-      { "text": "[contact] ki msg peyyi", "region": "STD" }
+      "[contact] send message చెయ్యి (STD)",
+      "[contact] send message ప్రారంభించు (STD)",
+      "[contact] send message తెరువు (CA)",
+      "[contact] send message చెయ్ రా (TG)",
+      "[contact] send message తీయి (RS)",
+      "[contact] send message మొదలుపెట్టు (RS)",
+      "[contact] send message చేసి చూపు (UA)",
+      "[contact] send message మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SEND_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send email చెయ్యి (STD)",
+      "[contact] send email ప్రారంభించు (STD)",
+      "[contact] send email తెరువు (CA)",
+      "[contact] send email చెయ్ రా (TG)",
+      "[contact] send email తీయి (RS)",
+      "[contact] send email మొదలుపెట్టు (RS)",
+      "[contact] send email చేసి చూపు (UA)",
+      "[contact] send email మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open messages ఆన్ చెయ్యి (STD)",
+      "open messages ప్రారంభించు (STD)",
+      "open messages మొదలుపెట్టు (CA)",
+      "open messages స్టార్ట్ చెయ్యి (CA)",
+      "open messages ఆన్ చెయ్ రా (TG)",
+      "open messages వెలిగించు లేదా పెట్టు (RS)",
+      "open messages ఆన్ చేసి చూపు (UA)",
+      "open messages మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open email ఆన్ చెయ్యి (STD)",
+      "open email ప్రారంభించు (STD)",
+      "open email మొదలుపెట్టు (CA)",
+      "open email స్టార్ట్ చెయ్యి (CA)",
+      "open email ఆన్ చెయ్ రా (TG)",
+      "open email వెలిగించు లేదా పెట్టు (RS)",
+      "open email ఆన్ చేసి చూపు (UA)",
+      "open email మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "READ_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "read messages చెయ్యి (STD)",
+      "read messages ప్రారంభించు (STD)",
+      "read messages తెరువు (CA)",
+      "read messages చెయ్ రా (TG)",
+      "read messages తీయి (RS)",
+      "read messages మొదలుపెట్టు (RS)",
+      "read messages చేసి చూపు (UA)",
+      "read messages సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "REPLY_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reply message చెయ్యి (STD)",
+      "reply message ప్రారంభించు (STD)",
+      "reply message తెరువు (CA)",
+      "reply message చెయ్ రా (TG)",
+      "reply message తీయి (RS)",
+      "reply message మొదలుపెట్టు (RS)",
+      "reply message చేసి చూపు (UA)",
+      "reply message సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open camera ఆన్ చెయ్యి (STD)",
+      "open camera ప్రారంభించు (STD)",
+      "open camera మొదలుపెట్టు (CA)",
+      "open camera స్టార్ట్ చెయ్యి (CA)",
+      "open camera ఆన్ చెయ్ రా (TG)",
+      "open camera వెలిగించు లేదా పెట్టు (RS)",
+      "open camera ఆన్ చేసి చూపు (UA)",
+      "open camera మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "TAKE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take photo చెయ్యి (STD)",
+      "take photo ప్రారంభించు (STD)",
+      "take photo తెరువు (CA)",
+      "take photo చెయ్ రా (TG)",
+      "take photo తీయి (RS)",
+      "take photo మొదలుపెట్టు (RS)",
+      "take photo చేసి చూపు (UA)",
+      "take photo సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "TAKE_SELFIE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take selfie చెయ్యి (STD)",
+      "take selfie ప్రారంభించు (STD)",
+      "take selfie తెరువు (CA)",
+      "take selfie చెయ్ రా (TG)",
+      "take selfie తీయి (RS)",
+      "take selfie మొదలుపెట్టు (RS)",
+      "take selfie చేసి చూపు (UA)",
+      "take selfie సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SWITCH_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch camera చెయ్యి (STD)",
+      "switch camera ప్రారంభించు (STD)",
+      "switch camera తెరువు (CA)",
+      "switch camera చెయ్ రా (TG)",
+      "switch camera తీయి (RS)",
+      "switch camera మొదలుపెట్టు (RS)",
+      "switch camera చేసి చూపు (UA)",
+      "switch camera సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "TAKE_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take video చెయ్యి (STD)",
+      "take video ప్రారంభించు (STD)",
+      "take video తెరువు (CA)",
+      "take video చెయ్ రా (TG)",
+      "take video తీయి (RS)",
+      "take video మొదలుపెట్టు (RS)",
+      "take video చేసి చూపు (UA)",
+      "take video సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STOP_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop video ఆఫ్ చెయ్యి (STD)",
+      "stop video ఆపు (STD)",
+      "stop video ముగించు (CA)",
+      "stop video క్లోజ్ చెయ్యి (CA)",
+      "stop video బంద్ చెయ్ (TG)",
+      "stop video తీసేయి (RS)",
+      "stop video ఆఫ్ చేసి చూపు (UA)",
+      "stop video ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "PHOTO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "photo mode చెయ్యి (STD)",
+      "photo mode ప్రారంభించు (STD)",
+      "photo mode తెరువు (CA)",
+      "photo mode చెయ్ రా (TG)",
+      "photo mode తీయి (RS)",
+      "photo mode మొదలుపెట్టు (RS)",
+      "photo mode చేసి చూపు (UA)",
+      "photo mode సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "NIGHT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night mode చెయ్యి (STD)",
+      "night mode ప్రారంభించు (STD)",
+      "night mode తెరువు (CA)",
+      "night mode చెయ్ రా (TG)",
+      "night mode తీయి (RS)",
+      "night mode మొదలుపెట్టు (RS)",
+      "night mode చేసి చూపు (UA)",
+      "night mode సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PORTRAIT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "portrait mode చెయ్యి (STD)",
+      "portrait mode ప్రారంభించు (STD)",
+      "portrait mode తెరువు (CA)",
+      "portrait mode చెయ్ రా (TG)",
+      "portrait mode తీయి (RS)",
+      "portrait mode మొదలుపెట్టు (RS)",
+      "portrait mode చేసి చూపు (UA)",
+      "portrait mode సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PANORAMA_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panorama mode చెయ్యి (STD)",
+      "panorama mode ప్రారంభించు (STD)",
+      "panorama mode తెరువు (CA)",
+      "panorama mode చెయ్ రా (TG)",
+      "panorama mode తీయి (RS)",
+      "panorama mode మొదలుపెట్టు (RS)",
+      "panorama mode చేసి చూపు (UA)",
+      "panorama mode సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SLOW_MOTION",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "slow motion చెయ్యి (STD)",
+      "slow motion ప్రారంభించు (STD)",
+      "slow motion తెరువు (CA)",
+      "slow motion చెయ్ రా (TG)",
+      "slow motion తీయి (RS)",
+      "slow motion మొదలుపెట్టు (RS)",
+      "slow motion చేసి చూపు (UA)",
+      "slow motion సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "TIME_LAPSE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "time lapse చెయ్యి (STD)",
+      "time lapse ప్రారంభించు (STD)",
+      "time lapse తెరువు (CA)",
+      "time lapse చెయ్ రా (TG)",
+      "time lapse తీయి (RS)",
+      "time lapse మొదలుపెట్టు (RS)",
+      "time lapse చేసి చూపు (UA)",
+      "time lapse సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PRO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pro mode చెయ్యి (STD)",
+      "pro mode ప్రారంభించు (STD)",
+      "pro mode తెరువు (CA)",
+      "pro mode చెయ్ రా (TG)",
+      "pro mode తీయి (RS)",
+      "pro mode మొదలుపెట్టు (RS)",
+      "pro mode చేసి చూపు (UA)",
+      "pro mode సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "QR_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "qr scan చెయ్యి (STD)",
+      "qr scan ప్రారంభించు (STD)",
+      "qr scan తెరువు (CA)",
+      "qr scan చెయ్ రా (TG)",
+      "qr scan తీయి (RS)",
+      "qr scan మొదలుపెట్టు (RS)",
+      "qr scan చేసి చూపు (UA)",
+      "qr scan సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "DOCUMENT_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "document scan చెయ్యి (STD)",
+      "document scan ప్రారంభించు (STD)",
+      "document scan తెరువు (CA)",
+      "document scan చెయ్ రా (TG)",
+      "document scan తీయి (RS)",
+      "document scan మొదలుపెట్టు (RS)",
+      "document scan చేసి చూపు (UA)",
+      "document scan సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "ZOOM_IN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom in చెయ్యి (STD)",
+      "zoom in ప్రారంభించు (STD)",
+      "zoom in తెరువు (CA)",
+      "zoom in చెయ్ రా (TG)",
+      "zoom in తీయి (RS)",
+      "zoom in మొదలుపెట్టు (RS)",
+      "zoom in చేసి చూపు (UA)",
+      "zoom in సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "ZOOM_OUT",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom out చెయ్యి (STD)",
+      "zoom out ప్రారంభించు (STD)",
+      "zoom out తెరువు (CA)",
+      "zoom out చెయ్ రా (TG)",
+      "zoom out తీయి (RS)",
+      "zoom out మొదలుపెట్టు (RS)",
+      "zoom out చేసి చూపు (UA)",
+      "zoom out సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gallery ఆన్ చెయ్యి (STD)",
+      "open gallery ప్రారంభించు (STD)",
+      "open gallery మొదలుపెట్టు (CA)",
+      "open gallery స్టార్ట్ చెయ్యి (CA)",
+      "open gallery ఆన్ చెయ్ రా (TG)",
+      "open gallery వెలిగించు లేదా పెట్టు (RS)",
+      "open gallery ఆన్ చేసి చూపు (UA)",
+      "open gallery మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DELETE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete photo చెయ్యి (STD)",
+      "delete photo ప్రారంభించు (STD)",
+      "delete photo తెరువు (CA)",
+      "delete photo చెయ్ రా (TG)",
+      "delete photo తీయి (RS)",
+      "delete photo మొదలుపెట్టు (RS)",
+      "delete photo చేసి చూపు (UA)",
+      "delete photo సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SHARE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share photo చెయ్యి (STD)",
+      "share photo ప్రారంభించు (STD)",
+      "share photo తెరువు (CA)",
+      "share photo చెయ్ రా (TG)",
+      "share photo తీయి (RS)",
+      "share photo మొదలుపెట్టు (RS)",
+      "share photo చేసి చూపు (UA)",
+      "share photo సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SET_WALLPAPER",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set wallpaper చెయ్యి (STD)",
+      "set wallpaper ప్రారంభించు (STD)",
+      "set wallpaper తెరువు (CA)",
+      "set wallpaper చెయ్ రా (TG)",
+      "set wallpaper తీయి (RS)",
+      "set wallpaper మొదలుపెట్టు (RS)",
+      "set wallpaper చేసి చూపు (UA)",
+      "set wallpaper సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "time",
+    "phrases": [
+      "[time] set alarm చెయ్యి (STD)",
+      "[time] set alarm ప్రారంభించు (STD)",
+      "[time] set alarm తెరువు (CA)",
+      "[time] set alarm చెయ్ రా (TG)",
+      "[time] set alarm తీయి (RS)",
+      "[time] set alarm మొదలుపెట్టు (RS)",
+      "[time] set alarm చేసి చూపు (UA)",
+      "[time] set alarm మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CANCEL_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel alarm చెయ్యి (STD)",
+      "cancel alarm ప్రారంభించు (STD)",
+      "cancel alarm తెరువు (CA)",
+      "cancel alarm చెయ్ రా (TG)",
+      "cancel alarm తీయి (RS)",
+      "cancel alarm మొదలుపెట్టు (RS)",
+      "cancel alarm చేసి చూపు (UA)",
+      "cancel alarm సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SNOOZE_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze alarm చెయ్యి (STD)",
+      "snooze alarm ప్రారంభించు (STD)",
+      "snooze alarm తెరువు (CA)",
+      "snooze alarm చెయ్ రా (TG)",
+      "snooze alarm తీయి (RS)",
+      "snooze alarm మొదలుపెట్టు (RS)",
+      "snooze alarm చేసి చూపు (UA)",
+      "snooze alarm సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "DISMISS_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dismiss alarm చెయ్యి (STD)",
+      "dismiss alarm ప్రారంభించు (STD)",
+      "dismiss alarm తెరువు (CA)",
+      "dismiss alarm చెయ్ రా (TG)",
+      "dismiss alarm తీయి (RS)",
+      "dismiss alarm మొదలుపెట్టు (RS)",
+      "dismiss alarm చేసి చూపు (UA)",
+      "dismiss alarm సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "duration",
+    "phrases": [
+      "[duration] set timer చెయ్యి (STD)",
+      "[duration] set timer ప్రారంభించు (STD)",
+      "[duration] set timer తెరువు (CA)",
+      "[duration] set timer చెయ్ రా (TG)",
+      "[duration] set timer తీయి (RS)",
+      "[duration] set timer మొదలుపెట్టు (RS)",
+      "[duration] set timer చేసి చూపు (UA)",
+      "[duration] set timer మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "PAUSE_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause timer చెయ్యి (STD)",
+      "pause timer ప్రారంభించు (STD)",
+      "pause timer తెరువు (CA)",
+      "pause timer చెయ్ రా (TG)",
+      "pause timer తీయి (RS)",
+      "pause timer మొదలుపెట్టు (RS)",
+      "pause timer చేసి చూపు (UA)",
+      "pause timer సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "RESUME_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume timer చెయ్యి (STD)",
+      "resume timer ప్రారంభించు (STD)",
+      "resume timer తెరువు (CA)",
+      "resume timer చెయ్ రా (TG)",
+      "resume timer తీయి (RS)",
+      "resume timer మొదలుపెట్టు (RS)",
+      "resume timer చేసి చూపు (UA)",
+      "resume timer సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CANCEL_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel timer చెయ్యి (STD)",
+      "cancel timer ప్రారంభించు (STD)",
+      "cancel timer తెరువు (CA)",
+      "cancel timer చెయ్ రా (TG)",
+      "cancel timer తీయి (RS)",
+      "cancel timer మొదలుపెట్టు (RS)",
+      "cancel timer చేసి చూపు (UA)",
+      "cancel timer సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_START",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్టాప్‌వాచ్ ఆన్ చెయ్యి (STD)",
+      "స్టాప్‌వాచ్ ప్రారంభించు (STD)",
+      "స్టాప్‌వాచ్ మొదలుపెట్టు (CA)",
+      "స్టాప్‌వాచ్ స్టార్ట్ చెయ్యి (CA)",
+      "స్టాప్‌వాచ్ ఆన్ చెయ్ రా (TG)",
+      "స్టాప్‌వాచ్ వెలిగించు లేదా పెట్టు (RS)",
+      "స్టాప్‌వాచ్ ఆన్ చేసి చూపు (UA)",
+      "స్టాప్‌వాచ్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_STOP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్టాప్‌వాచ్ ఆఫ్ చెయ్యి (STD)",
+      "స్టాప్‌వాచ్ ఆపు (STD)",
+      "స్టాప్‌వాచ్ ముగించు (CA)",
+      "స్టాప్‌వాచ్ క్లోజ్ చెయ్యి (CA)",
+      "స్టాప్‌వాచ్ బంద్ చెయ్ (TG)",
+      "స్టాప్‌వాచ్ తీసేయి (RS)",
+      "స్టాప్‌వాచ్ ఆఫ్ చేసి చూపు (UA)",
+      "స్టాప్‌వాచ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_RESET",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్టాప్‌వాచ్ ఆఫ్ చెయ్యి (STD)",
+      "స్టాప్‌వాచ్ ఆపు (STD)",
+      "స్టాప్‌వాచ్ ముగించు (CA)",
+      "స్టాప్‌వాచ్ క్లోజ్ చెయ్యి (CA)",
+      "స్టాప్‌వాచ్ బంద్ చెయ్ (TG)",
+      "స్టాప్‌వాచ్ తీసేయి (RS)",
+      "స్టాప్‌వాచ్ ఆఫ్ చేసి చూపు (UA)",
+      "స్టాప్‌వాచ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_LAP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్టాప్‌వాచ్ ఆఫ్ చెయ్యి (STD)",
+      "స్టాప్‌వాచ్ ఆపు (STD)",
+      "స్టాప్‌వాచ్ ముగించు (CA)",
+      "స్టాప్‌వాచ్ క్లోజ్ చెయ్యి (CA)",
+      "స్టాప్‌వాచ్ బంద్ చెయ్ (TG)",
+      "స్టాప్‌వాచ్ తీసేయి (RS)",
+      "స్టాప్‌వాచ్ ఆఫ్ చేసి చూపు (UA)",
+      "స్టాప్‌వాచ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_CLOCK",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open clock ఆన్ చెయ్యి (STD)",
+      "open clock ప్రారంభించు (STD)",
+      "open clock మొదలుపెట్టు (CA)",
+      "open clock స్టార్ట్ చెయ్యి (CA)",
+      "open clock ఆన్ చెయ్ రా (TG)",
+      "open clock వెలిగించు లేదా పెట్టు (RS)",
+      "open clock ఆన్ చేసి చూపు (UA)",
+      "open clock మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open settings ఆన్ చెయ్యి (STD)",
+      "open settings ప్రారంభించు (STD)",
+      "open settings మొదలుపెట్టు (CA)",
+      "open settings స్టార్ట్ చెయ్యి (CA)",
+      "open settings ఆన్ చెయ్ రా (TG)",
+      "open settings వెలిగించు లేదా పెట్టు (RS)",
+      "open settings ఆన్ చేసి చూపు (UA)",
+      "open settings మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WIFI",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వైఫై సెట్టింగ్స్ తెరువు (STD)",
+      "వైఫై సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "వైఫై సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "వైఫై సెట్టింగ్స్ కి పో (TG)",
+      "వైఫై సెట్టింగ్స్ చూపించు (RS)",
+      "వైఫై ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "వైఫై సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "వైఫై సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BLUETOOTH",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్లూటూత్ సెట్టింగ్స్ తెరువు (STD)",
+      "బ్లూటూత్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "బ్లూటూత్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "బ్లూటూత్ సెట్టింగ్స్ కి పో (TG)",
+      "బ్లూటూత్ సెట్టింగ్స్ చూపించు (RS)",
+      "బ్లూటూత్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "బ్లూటూత్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "బ్లూటూత్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_MOBILE_NETWORK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings mobile network సెట్టింగ్స్ తెరువు (STD)",
+      "settings mobile network సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "settings mobile network సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "settings mobile network సెట్టింగ్స్ కి పో (TG)",
+      "settings mobile network సెట్టింగ్స్ చూపించు (RS)",
+      "settings mobile network ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "settings mobile network సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "settings mobile network సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SIM",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sim సెట్టింగ్స్ తెరువు (STD)",
+      "settings sim సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "settings sim సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "settings sim సెట్టింగ్స్ కి పో (TG)",
+      "settings sim సెట్టింగ్స్ చూపించు (RS)",
+      "settings sim ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "settings sim సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "settings sim సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_HOTSPOT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హాట్‌స్పాట్ సెట్టింగ్స్ తెరువు (STD)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ కి పో (TG)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ చూపించు (RS)",
+      "హాట్‌స్పాట్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "హాట్‌స్పాట్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_NFC",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ తెరువు (STD)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ కి పో (TG)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ చూపించు (RS)",
+      "ఎన్ఎఫ్సి ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఎన్ఎఫ్సి సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_VPN",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "విపిఎన్ సెట్టింగ్స్ తెరువు (STD)",
+      "విపిఎన్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "విపిఎన్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "విపిఎన్ సెట్టింగ్స్ కి పో (TG)",
+      "విపిఎన్ సెట్టింగ్స్ చూపించు (RS)",
+      "విపిఎన్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "విపిఎన్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "విపిఎన్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DISPLAY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings display సెట్టింగ్స్ తెరువు (STD)",
+      "settings display సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "settings display సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "settings display సెట్టింగ్స్ కి పో (TG)",
+      "settings display సెట్టింగ్స్ చూపించు (RS)",
+      "settings display ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "settings display సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "settings display సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WALLPAPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వాల్‌పేపర్ సెట్టింగ్స్ తెరువు (STD)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ కి పో (TG)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ చూపించు (RS)",
+      "వాల్‌పేపర్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "వాల్‌పేపర్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOUND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సౌండ్ సెట్టింగ్స్ తెరువు (STD)",
+      "సౌండ్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "సౌండ్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "సౌండ్ సెట్టింగ్స్ కి పో (TG)",
+      "సౌండ్ సెట్టింగ్స్ చూపించు (RS)",
+      "సౌండ్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "సౌండ్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "సౌండ్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_NOTIFICATIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "నోటిఫికేషన్లు సెట్టింగ్స్ తెరువు (STD)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ కి పో (TG)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ చూపించు (RS)",
+      "నోటిఫికేషన్లు ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "నోటిఫికేషన్లు సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ తెరువు (STD)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ కి పో (TG)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ చూపించు (RS)",
+      "డు నాట్ డిస్టర్బ్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "డు నాట్ డిస్టర్బ్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "యాప్స్ సెట్టింగ్స్ తెరువు (STD)",
+      "యాప్స్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "యాప్స్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "యాప్స్ సెట్టింగ్స్ కి పో (TG)",
+      "యాప్స్ సెట్టింగ్స్ చూపించు (RS)",
+      "యాప్స్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "యాప్స్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "యాప్స్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEFAULT_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings default apps సెట్టింగ్స్ తెరువు (STD)",
+      "settings default apps సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "settings default apps సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "settings default apps సెట్టింగ్స్ కి పో (TG)",
+      "settings default apps సెట్టింగ్స్ చూపించు (RS)",
+      "settings default apps ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "settings default apps సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "settings default apps సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_STORAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్టోరేజ్ సెట్టింగ్స్ తెరువు (STD)",
+      "స్టోరేజ్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "స్టోరేజ్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "స్టోరేజ్ సెట్టింగ్స్ కి పో (TG)",
+      "స్టోరేజ్ సెట్టింగ్స్ చూపించు (RS)",
+      "స్టోరేజ్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "స్టోరేజ్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "స్టోరేజ్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BATTERY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాటరీ సెట్టింగ్స్ తెరువు (STD)",
+      "బ్యాటరీ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "బ్యాటరీ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "బ్యాటరీ సెట్టింగ్స్ కి పో (TG)",
+      "బ్యాటరీ సెట్టింగ్స్ చూపించు (RS)",
+      "బ్యాటరీ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "బ్యాటరీ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "బ్యాటరీ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_MEMORY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ తెరువు (STD)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ కి పో (TG)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ చూపించు (RS)",
+      "ర్యామ్ మెమొరీ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ర్యామ్ మెమొరీ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SECURITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సెక్యూరిటీ సెట్టింగ్స్ తెరువు (STD)",
+      "సెక్యూరిటీ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "సెక్యూరిటీ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "సెక్యూరిటీ సెట్టింగ్స్ కి పో (TG)",
+      "సెక్యూరిటీ సెట్టింగ్స్ చూపించు (RS)",
+      "సెక్యూరిటీ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "సెక్యూరిటీ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "సెక్యూరిటీ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_FINGERPRINT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ తెరువు (STD)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ కి పో (TG)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ చూపించు (RS)",
+      "ఫింగర్‌ప్రింట్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఫింగర్‌ప్రింట్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_FACE_UNLOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ తెరువు (STD)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ కి పో (TG)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ చూపించు (RS)",
+      "ఫేస్ అన్‌లాక్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఫేస్ అన్‌లాక్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SCREEN_LOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ తెరువు (STD)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ కి పో (TG)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ చూపించు (RS)",
+      "స్క్రీన్ లాక్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "స్క్రీన్ లాక్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCOUNTS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఖాతాలు సెట్టింగ్స్ తెరువు (STD)",
+      "ఖాతాలు సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఖాతాలు సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఖాతాలు సెట్టింగ్స్ కి పో (TG)",
+      "ఖాతాలు సెట్టింగ్స్ చూపించు (RS)",
+      "ఖాతాలు ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఖాతాలు సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఖాతాలు సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_GOOGLE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "గూగుల్ సెట్టింగ్స్ తెరువు (STD)",
+      "గూగుల్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "గూగుల్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "గూగుల్ సెట్టింగ్స్ కి పో (TG)",
+      "గూగుల్ సెట్టింగ్స్ చూపించు (RS)",
+      "గూగుల్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "గూగుల్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "గూగుల్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BACKUP",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బ్యాకప్ సెట్టింగ్స్ తెరువు (STD)",
+      "బ్యాకప్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "బ్యాకప్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "బ్యాకప్ సెట్టింగ్స్ కి పో (TG)",
+      "బ్యాకప్ సెట్టింగ్స్ చూపించు (RS)",
+      "బ్యాకప్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "బ్యాకప్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "బ్యాకప్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_LANGUAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "భాష సెట్టింగ్స్ తెరువు (STD)",
+      "భాష సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "భాష సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "భాష సెట్టింగ్స్ కి పో (TG)",
+      "భాష సెట్టింగ్స్ చూపించు (RS)",
+      "భాష ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "భాష సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "భాష సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DATE_TIME",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "తేదీ మరియు సమయం సెట్టింగ్స్ తెరువు (STD)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ కి పో (TG)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ చూపించు (RS)",
+      "తేదీ మరియు సమయం ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "తేదీ మరియు సమయం సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCESSIBILITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ తెరువు (STD)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ కి పో (TG)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ చూపించు (RS)",
+      "యాక్సెసిబిలిటీ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "యాక్సెసిబిలిటీ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEVELOPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ తెరువు (STD)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ కి పో (TG)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ చూపించు (RS)",
+      "డెవలపర్ ఆప్షన్స్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "డెవలపర్ ఆప్షన్స్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ABOUT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఫోన్ గురించి సెట్టింగ్స్ తెరువు (STD)",
+      "ఫోన్ గురించి సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఫోన్ గురించి సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఫోన్ గురించి సెట్టింగ్స్ కి పో (TG)",
+      "ఫోన్ గురించి సెట్టింగ్స్ చూపించు (RS)",
+      "ఫోన్ గురించి ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఫోన్ గురించి సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఫోన్ గురించి సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOFTWARE_UPDATE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ తెరువు (STD)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ కి పో (TG)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ చూపించు (RS)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "సాఫ్ట్‌వేర్ అప్‌డేట్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_RESET",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ తెరువు (STD)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ కి పో (TG)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ చూపించు (RS)",
+      "రీసెట్ సెట్టింగ్స్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "రీసెట్ సెట్టింగ్స్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRIVACY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "గోప్యత సెట్టింగ్స్ తెరువు (STD)",
+      "గోప్యత సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "గోప్యత సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "గోప్యత సెట్టింగ్స్ కి పో (TG)",
+      "గోప్యత సెట్టింగ్స్ చూపించు (RS)",
+      "గోప్యత ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "గోప్యత సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "గోప్యత సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_LOCATION",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "లొకేషన్ సెట్టింగ్స్ తెరువు (STD)",
+      "లొకేషన్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "లొకేషన్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "లొకేషన్ సెట్టింగ్స్ కి పో (TG)",
+      "లొకేషన్ సెట్టింగ్స్ చూపించు (RS)",
+      "లొకేషన్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "లొకేషన్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "లొకేషన్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PERMISSIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "అనుమతులు సెట్టింగ్స్ తెరువు (STD)",
+      "అనుమతులు సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "అనుమతులు సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "అనుమతులు సెట్టింగ్స్ కి పో (TG)",
+      "అనుమతులు సెట్టింగ్స్ చూపించు (RS)",
+      "అనుమతులు ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "అనుమతులు సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "అనుమతులు సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BIOMETRICS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ తెరువు (STD)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ కి పో (TG)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ చూపించు (RS)",
+      "బయోమెట్రిక్స్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "బయోమెట్రిక్స్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_CAST",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ తెరువు (STD)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ కి పో (TG)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ చూపించు (RS)",
+      "స్క్రీన్ కాస్ట్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "స్క్రీన్ కాస్ట్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRINTING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ప్రింటింగ్ సెట్టింగ్స్ తెరువు (STD)",
+      "ప్రింటింగ్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ప్రింటింగ్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ప్రింటింగ్ సెట్టింగ్స్ కి పో (TG)",
+      "ప్రింటింగ్ సెట్టింగ్స్ చూపించు (RS)",
+      "ప్రింటింగ్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ప్రింటింగ్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ప్రింటింగ్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_EMERGENCY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఎమర్జెన్సీ సెట్టింగ్స్ తెరువు (STD)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ కి పో (TG)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ చూపించు (RS)",
+      "ఎమర్జెన్సీ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "ఎమర్జెన్సీ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DIGITAL_WELLBEING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ తెరువు (STD)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ కి పో (TG)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ చూపించు (RS)",
+      "డిజిటల్ వెల్‌బీయింగ్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "డిజిటల్ వెల్‌బీయింగ్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PARENTAL_CONTROLS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ తెరువు (STD)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ కి పో (TG)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ చూపించు (RS)",
+      "పేరెంటల్ కంట్రోల్స్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "పేరెంటల్ కంట్రోల్స్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WORK_PROFILE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ తెరువు (STD)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ లోకి వెళ్లు (STD)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ ఓపెన్ చెయ్యి (CA)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ కి పో (TG)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ చూపించు (RS)",
+      "వర్క్ ప్రొఫైల్ ఆప్షన్స్ కి వెళ్ళవయ్యా (RS)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ ఓపెన్ చేసి చూపు (UA)",
+      "వర్క్ ప్రొఫైల్ సెట్టింగ్స్ తీయి (TG)"
+    ]
+  },
+  {
+    "id": "RESTART_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "restart phone ఆన్ చెయ్యి (STD)",
+      "restart phone ప్రారంభించు (STD)",
+      "restart phone మొదలుపెట్టు (CA)",
+      "restart phone స్టార్ట్ చెయ్యి (CA)",
+      "restart phone ఆన్ చెయ్ రా (TG)",
+      "restart phone వెలిగించు లేదా పెట్టు (RS)",
+      "restart phone ఆన్ చేసి చూపు (UA)",
+      "restart phone మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "POWER_OFF",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power off ఆఫ్ చెయ్యి (STD)",
+      "power off ఆపు (STD)",
+      "power off ముగించు (CA)",
+      "power off క్లోజ్ చెయ్యి (CA)",
+      "power off బంద్ చెయ్ (TG)",
+      "power off తీసేయి (RS)",
+      "power off ఆఫ్ చేసి చూపు (UA)",
+      "power off ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "POWER_MENU",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power menu చెయ్యి (STD)",
+      "power menu ప్రారంభించు (STD)",
+      "power menu తెరువు (CA)",
+      "power menu చెయ్ రా (TG)",
+      "power menu తీయి (RS)",
+      "power menu మొదలుపెట్టు (RS)",
+      "power menu చేసి చూపు (UA)",
+      "power menu సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "LOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock phone చెయ్యి (STD)",
+      "lock phone ప్రారంభించు (STD)",
+      "lock phone తెరువు (CA)",
+      "lock phone చెయ్ రా (TG)",
+      "lock phone తీయి (RS)",
+      "lock phone మొదలుపెట్టు (RS)",
+      "lock phone చేసి చూపు (UA)",
+      "lock phone సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "UNLOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unlock phone చెయ్యి (STD)",
+      "unlock phone ప్రారంభించు (STD)",
+      "unlock phone తెరువు (CA)",
+      "unlock phone చెయ్ రా (TG)",
+      "unlock phone తీయి (RS)",
+      "unlock phone మొదలుపెట్టు (RS)",
+      "unlock phone చేసి చూపు (UA)",
+      "unlock phone సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "EMERGENCY_SOS",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency sos చెయ్యి (STD)",
+      "emergency sos ప్రారంభించు (STD)",
+      "emergency sos తెరువు (CA)",
+      "emergency sos చెయ్ రా (TG)",
+      "emergency sos తీయి (RS)",
+      "emergency sos మొదలుపెట్టు (RS)",
+      "emergency sos చేసి చూపు (UA)",
+      "emergency sos సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "FIND_MY_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "find my phone చెయ్యి (STD)",
+      "find my phone ప్రారంభించు (STD)",
+      "find my phone తెరువు (CA)",
+      "find my phone చెయ్ రా (TG)",
+      "find my phone తీయి (RS)",
+      "find my phone మొదలుపెట్టు (RS)",
+      "find my phone చేసి చూపు (UA)",
+      "find my phone సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "RAM_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ram clean చెయ్యి (STD)",
+      "ram clean ప్రారంభించు (STD)",
+      "ram clean తెరువు (CA)",
+      "ram clean చెయ్ రా (TG)",
+      "ram clean తీయి (RS)",
+      "ram clean మొదలుపెట్టు (RS)",
+      "ram clean చేసి చూపు (UA)",
+      "ram clean సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STORAGE_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "storage clean చెయ్యి (STD)",
+      "storage clean ప్రారంభించు (STD)",
+      "storage clean తెరువు (CA)",
+      "storage clean చెయ్ రా (TG)",
+      "storage clean తీయి (RS)",
+      "storage clean మొదలుపెట్టు (RS)",
+      "storage clean చేసి చూపు (UA)",
+      "storage clean సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SYSTEM_UPDATE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "system update చెయ్యి (STD)",
+      "system update ప్రారంభించు (STD)",
+      "system update తెరువు (CA)",
+      "system update చెయ్ రా (TG)",
+      "system update తీయి (RS)",
+      "system update మొదలుపెట్టు (RS)",
+      "system update చేసి చూపు (UA)",
+      "system update సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_WALLPAPER",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "వాల్‌పేపర్ చెయ్యి (STD)",
+      "వాల్‌పేపర్ ప్రారంభించు (STD)",
+      "వాల్‌పేపర్ తెరువు (CA)",
+      "వాల్‌పేపర్ చెయ్ రా (TG)",
+      "వాల్‌పేపర్ తీయి (RS)",
+      "వాల్‌పేపర్ మొదలుపెట్టు (RS)",
+      "వాల్‌పేపర్ చేసి చూపు (UA)",
+      "వాల్‌పేపర్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_RINGTONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రింగ్‌టోన్ చెయ్యి (STD)",
+      "రింగ్‌టోన్ ప్రారంభించు (STD)",
+      "రింగ్‌టోన్ తెరువు (CA)",
+      "రింగ్‌టోన్ చెయ్ రా (TG)",
+      "రింగ్‌టోన్ తీయి (RS)",
+      "రింగ్‌టోన్ మొదలుపెట్టు (RS)",
+      "రింగ్‌టోన్ చేసి చూపు (UA)",
+      "రింగ్‌టోన్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_FONT",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change font చెయ్యి (STD)",
+      "change font ప్రారంభించు (STD)",
+      "change font తెరువు (CA)",
+      "change font చెయ్ రా (TG)",
+      "change font తీయి (RS)",
+      "change font మొదలుపెట్టు (RS)",
+      "change font చేసి చూపు (UA)",
+      "change font సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PHONE_INFO",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "phone info చెయ్యి (STD)",
+      "phone info ప్రారంభించు (STD)",
+      "phone info తెరువు (CA)",
+      "phone info చెయ్ రా (TG)",
+      "phone info తీయి (RS)",
+      "phone info మొదలుపెట్టు (RS)",
+      "phone info చేసి చూపు (UA)",
+      "phone info సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CAST_SCREEN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast screen చెయ్యి (STD)",
+      "cast screen ప్రారంభించు (STD)",
+      "cast screen తెరువు (CA)",
+      "cast screen చెయ్ రా (TG)",
+      "cast screen తీయి (RS)",
+      "cast screen మొదలుపెట్టు (RS)",
+      "cast screen చేసి చూపు (UA)",
+      "cast screen సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_FILES",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open files ఆన్ చెయ్యి (STD)",
+      "open files ప్రారంభించు (STD)",
+      "open files మొదలుపెట్టు (CA)",
+      "open files స్టార్ట్ చెయ్యి (CA)",
+      "open files ఆన్ చెయ్ రా (TG)",
+      "open files వెలిగించు లేదా పెట్టు (RS)",
+      "open files ఆన్ చేసి చూపు (UA)",
+      "open files మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_DOWNLOADS",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open downloads ఆన్ చెయ్యి (STD)",
+      "open downloads ప్రారంభించు (STD)",
+      "open downloads మొదలుపెట్టు (CA)",
+      "open downloads స్టార్ట్ చెయ్యి (CA)",
+      "open downloads ఆన్ చెయ్ రా (TG)",
+      "open downloads వెలిగించు లేదా పెట్టు (RS)",
+      "open downloads ఆన్ చేసి చూపు (UA)",
+      "open downloads మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CREATE_FOLDER",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "create folder చెయ్యి (STD)",
+      "create folder ప్రారంభించు (STD)",
+      "create folder తెరువు (CA)",
+      "create folder చెయ్ రా (TG)",
+      "create folder తీయి (RS)",
+      "create folder మొదలుపెట్టు (RS)",
+      "create folder చేసి చూపు (UA)",
+      "create folder సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "DELETE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete file చెయ్యి (STD)",
+      "delete file ప్రారంభించు (STD)",
+      "delete file తెరువు (CA)",
+      "delete file చెయ్ రా (TG)",
+      "delete file తీయి (RS)",
+      "delete file మొదలుపెట్టు (RS)",
+      "delete file చేసి చూపు (UA)",
+      "delete file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "RENAME_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rename file చెయ్యి (STD)",
+      "rename file ప్రారంభించు (STD)",
+      "rename file తెరువు (CA)",
+      "rename file చెయ్ రా (TG)",
+      "rename file తీయి (RS)",
+      "rename file మొదలుపెట్టు (RS)",
+      "rename file చేసి చూపు (UA)",
+      "rename file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "MOVE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "location",
+    "phrases": [
+      "[location] move file చెయ్యి (STD)",
+      "[location] move file ప్రారంభించు (STD)",
+      "[location] move file తెరువు (CA)",
+      "[location] move file చెయ్ రా (TG)",
+      "[location] move file తీయి (RS)",
+      "[location] move file మొదలుపెట్టు (RS)",
+      "[location] move file చేసి చూపు (UA)",
+      "[location] move file మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "COPY_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "copy file చెయ్యి (STD)",
+      "copy file ప్రారంభించు (STD)",
+      "copy file తెరువు (CA)",
+      "copy file చెయ్ రా (TG)",
+      "copy file తీయి (RS)",
+      "copy file మొదలుపెట్టు (RS)",
+      "copy file చేసి చూపు (UA)",
+      "copy file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SHARE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share file చెయ్యి (STD)",
+      "share file ప్రారంభించు (STD)",
+      "share file తెరువు (CA)",
+      "share file చెయ్ రా (TG)",
+      "share file తీయి (RS)",
+      "share file మొదలుపెట్టు (RS)",
+      "share file చేసి చూపు (UA)",
+      "share file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "ZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zip file చెయ్యి (STD)",
+      "zip file ప్రారంభించు (STD)",
+      "zip file తెరువు (CA)",
+      "zip file చెయ్ రా (TG)",
+      "zip file తీయి (RS)",
+      "zip file మొదలుపెట్టు (RS)",
+      "zip file చేసి చూపు (UA)",
+      "zip file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "UNZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unzip file చెయ్యి (STD)",
+      "unzip file ప్రారంభించు (STD)",
+      "unzip file తెరువు (CA)",
+      "unzip file చెయ్ రా (TG)",
+      "unzip file తీయి (RS)",
+      "unzip file మొదలుపెట్టు (RS)",
+      "unzip file చేసి చూపు (UA)",
+      "unzip file సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PLAY_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "song",
+    "phrases": [
+      "[song] play music చెయ్యి (STD)",
+      "[song] play music ప్రారంభించు (STD)",
+      "[song] play music తెరువు (CA)",
+      "[song] play music చెయ్ రా (TG)",
+      "[song] play music తీయి (RS)",
+      "[song] play music మొదలుపెట్టు (RS)",
+      "[song] play music చేసి చూపు (UA)",
+      "[song] play music మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "PAUSE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause music చెయ్యి (STD)",
+      "pause music ప్రారంభించు (STD)",
+      "pause music తెరువు (CA)",
+      "pause music చెయ్ రా (TG)",
+      "pause music తీయి (RS)",
+      "pause music మొదలుపెట్టు (RS)",
+      "pause music చేసి చూపు (UA)",
+      "pause music సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "STOP_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop music ఆఫ్ చెయ్యి (STD)",
+      "stop music ఆపు (STD)",
+      "stop music ముగించు (CA)",
+      "stop music క్లోజ్ చెయ్యి (CA)",
+      "stop music బంద్ చెయ్ (TG)",
+      "stop music తీసేయి (RS)",
+      "stop music ఆఫ్ చేసి చూపు (UA)",
+      "stop music ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "NEXT_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "next song చెయ్యి (STD)",
+      "next song ప్రారంభించు (STD)",
+      "next song తెరువు (CA)",
+      "next song చెయ్ రా (TG)",
+      "next song తీయి (RS)",
+      "next song మొదలుపెట్టు (RS)",
+      "next song చేసి చూపు (UA)",
+      "next song సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PREVIOUS_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "previous song చెయ్యి (STD)",
+      "previous song ప్రారంభించు (STD)",
+      "previous song తెరువు (CA)",
+      "previous song చెయ్ రా (TG)",
+      "previous song తీయి (RS)",
+      "previous song మొదలుపెట్టు (RS)",
+      "previous song చేసి చూపు (UA)",
+      "previous song సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SHUFFLE_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle on ఆన్ చెయ్యి (STD)",
+      "shuffle on ప్రారంభించు (STD)",
+      "shuffle on మొదలుపెట్టు (CA)",
+      "shuffle on స్టార్ట్ చెయ్యి (CA)",
+      "shuffle on ఆన్ చెయ్ రా (TG)",
+      "shuffle on వెలిగించు లేదా పెట్టు (RS)",
+      "shuffle on ఆన్ చేసి చూపు (UA)",
+      "shuffle on మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SHUFFLE_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle off ఆఫ్ చెయ్యి (STD)",
+      "shuffle off ఆపు (STD)",
+      "shuffle off ముగించు (CA)",
+      "shuffle off క్లోజ్ చెయ్యి (CA)",
+      "shuffle off బంద్ చెయ్ (TG)",
+      "shuffle off తీసేయి (RS)",
+      "shuffle off ఆఫ్ చేసి చూపు (UA)",
+      "shuffle off ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "REPEAT_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat on ఆన్ చెయ్యి (STD)",
+      "repeat on ప్రారంభించు (STD)",
+      "repeat on మొదలుపెట్టు (CA)",
+      "repeat on స్టార్ట్ చెయ్యి (CA)",
+      "repeat on ఆన్ చెయ్ రా (TG)",
+      "repeat on వెలిగించు లేదా పెట్టు (RS)",
+      "repeat on ఆన్ చేసి చూపు (UA)",
+      "repeat on మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "REPEAT_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat off ఆఫ్ చెయ్యి (STD)",
+      "repeat off ఆపు (STD)",
+      "repeat off ముగించు (CA)",
+      "repeat off క్లోజ్ చెయ్యి (CA)",
+      "repeat off బంద్ చెయ్ (TG)",
+      "repeat off తీసేయి (RS)",
+      "repeat off ఆఫ్ చేసి చూపు (UA)",
+      "repeat off ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "PLAY_PAUSE",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "play pause చెయ్యి (STD)",
+      "play pause ప్రారంభించు (STD)",
+      "play pause తెరువు (CA)",
+      "play pause చెయ్ రా (TG)",
+      "play pause తీయి (RS)",
+      "play pause మొదలుపెట్టు (RS)",
+      "play pause చేసి చూపు (UA)",
+      "play pause సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_SPOTIFY",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open spotify ఆన్ చెయ్యి (STD)",
+      "open spotify ప్రారంభించు (STD)",
+      "open spotify మొదలుపెట్టు (CA)",
+      "open spotify స్టార్ట్ చెయ్యి (CA)",
+      "open spotify ఆన్ చెయ్ రా (TG)",
+      "open spotify వెలిగించు లేదా పెట్టు (RS)",
+      "open spotify ఆన్ చేసి చూపు (UA)",
+      "open spotify మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_YOUTUBE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open youtube music ఆన్ చెయ్యి (STD)",
+      "open youtube music ప్రారంభించు (STD)",
+      "open youtube music మొదలుపెట్టు (CA)",
+      "open youtube music స్టార్ట్ చెయ్యి (CA)",
+      "open youtube music ఆన్ చెయ్ రా (TG)",
+      "open youtube music వెలిగించు లేదా పెట్టు (RS)",
+      "open youtube music ఆన్ చేసి చూపు (UA)",
+      "open youtube music మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_GAANA",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gaana ఆన్ చెయ్యి (STD)",
+      "open gaana ప్రారంభించు (STD)",
+      "open gaana మొదలుపెట్టు (CA)",
+      "open gaana స్టార్ట్ చెయ్యి (CA)",
+      "open gaana ఆన్ చెయ్ రా (TG)",
+      "open gaana వెలిగించు లేదా పెట్టు (RS)",
+      "open gaana ఆన్ చేసి చూపు (UA)",
+      "open gaana మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_JIO_SAAVN",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open jio saavn ఆన్ చెయ్యి (STD)",
+      "open jio saavn ప్రారంభించు (STD)",
+      "open jio saavn మొదలుపెట్టు (CA)",
+      "open jio saavn స్టార్ట్ చెయ్యి (CA)",
+      "open jio saavn ఆన్ చెయ్ రా (TG)",
+      "open jio saavn వెలిగించు లేదా పెట్టు (RS)",
+      "open jio saavn ఆన్ చేసి చూపు (UA)",
+      "open jio saavn మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "MEDIA_FAST_FORWARD",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media fast forward చెయ్యి (STD)",
+      "media fast forward ప్రారంభించు (STD)",
+      "media fast forward తెరువు (CA)",
+      "media fast forward చెయ్ రా (TG)",
+      "media fast forward తీయి (RS)",
+      "media fast forward మొదలుపెట్టు (RS)",
+      "media fast forward చేసి చూపు (UA)",
+      "media fast forward సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "MEDIA_REWIND",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media rewind చెయ్యి (STD)",
+      "media rewind ప్రారంభించు (STD)",
+      "media rewind తెరువు (CA)",
+      "media rewind చెయ్ రా (TG)",
+      "media rewind తీయి (RS)",
+      "media rewind మొదలుపెట్టు (RS)",
+      "media rewind చేసి చూపు (UA)",
+      "media rewind సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SEARCH_WEB",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "query",
+    "phrases": [
+      "[query] search web చెయ్యి (STD)",
+      "[query] search web ప్రారంభించు (STD)",
+      "[query] search web తెరువు (CA)",
+      "[query] search web చెయ్ రా (TG)",
+      "[query] search web తీయి (RS)",
+      "[query] search web మొదలుపెట్టు (RS)",
+      "[query] search web చేసి చూపు (UA)",
+      "[query] search web మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "WEATHER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] weather చెయ్యి (STD)",
+      "[location] weather ప్రారంభించు (STD)",
+      "[location] weather తెరువు (CA)",
+      "[location] weather చెయ్ రా (TG)",
+      "[location] weather తీయి (RS)",
+      "[location] weather మొదలుపెట్టు (RS)",
+      "[location] weather చేసి చూపు (UA)",
+      "[location] weather మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "NEWS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "news చెయ్యి (STD)",
+      "news ప్రారంభించు (STD)",
+      "news తెరువు (CA)",
+      "news చెయ్ రా (TG)",
+      "news తీయి (RS)",
+      "news మొదలుపెట్టు (RS)",
+      "news చేసి చూపు (UA)",
+      "news సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SPORTS_SCORES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "sports scores చెయ్యి (STD)",
+      "sports scores ప్రారంభించు (STD)",
+      "sports scores తెరువు (CA)",
+      "sports scores చెయ్ రా (TG)",
+      "sports scores తీయి (RS)",
+      "sports scores మొదలుపెట్టు (RS)",
+      "sports scores చేసి చూపు (UA)",
+      "sports scores సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CALCULATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "expression",
+    "phrases": [
+      "[expression] calculate చెయ్యి (STD)",
+      "[expression] calculate ప్రారంభించు (STD)",
+      "[expression] calculate తెరువు (CA)",
+      "[expression] calculate చెయ్ రా (TG)",
+      "[expression] calculate తీయి (RS)",
+      "[expression] calculate మొదలుపెట్టు (RS)",
+      "[expression] calculate చేసి చూపు (UA)",
+      "[expression] calculate మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CONVERT_UNITS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] convert units చెయ్యి (STD)",
+      "[unit] convert units ప్రారంభించు (STD)",
+      "[unit] convert units తెరువు (CA)",
+      "[unit] convert units చెయ్ రా (TG)",
+      "[unit] convert units తీయి (RS)",
+      "[unit] convert units మొదలుపెట్టు (RS)",
+      "[unit] convert units చేసి చూపు (UA)",
+      "[unit] convert units మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CURRENCY_CONVERT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] currency convert చెయ్యి (STD)",
+      "[unit] currency convert ప్రారంభించు (STD)",
+      "[unit] currency convert తెరువు (CA)",
+      "[unit] currency convert చెయ్ రా (TG)",
+      "[unit] currency convert తీయి (RS)",
+      "[unit] currency convert మొదలుపెట్టు (RS)",
+      "[unit] currency convert చేసి చూపు (UA)",
+      "[unit] currency convert మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "TRANSLATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] translate చెయ్యి (STD)",
+      "[text] translate ప్రారంభించు (STD)",
+      "[text] translate తెరువు (CA)",
+      "[text] translate చెయ్ రా (TG)",
+      "[text] translate తీయి (RS)",
+      "[text] translate మొదలుపెట్టు (RS)",
+      "[text] translate చేసి చూపు (UA)",
+      "[text] translate మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "DEFINITION",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "word",
+    "phrases": [
+      "[word] definition చెయ్యి (STD)",
+      "[word] definition ప్రారంభించు (STD)",
+      "[word] definition తెరువు (CA)",
+      "[word] definition చెయ్ రా (TG)",
+      "[word] definition తీయి (RS)",
+      "[word] definition మొదలుపెట్టు (RS)",
+      "[word] definition చేసి చూపు (UA)",
+      "[word] definition మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SET_REMINDER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "task",
+    "phrases": [
+      "[task] set reminder చెయ్యి (STD)",
+      "[task] set reminder ప్రారంభించు (STD)",
+      "[task] set reminder తెరువు (CA)",
+      "[task] set reminder చెయ్ రా (TG)",
+      "[task] set reminder తీయి (RS)",
+      "[task] set reminder మొదలుపెట్టు (RS)",
+      "[task] set reminder చేసి చూపు (UA)",
+      "[task] set reminder మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_CALENDAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open calendar ఆన్ చెయ్యి (STD)",
+      "open calendar ప్రారంభించు (STD)",
+      "open calendar మొదలుపెట్టు (CA)",
+      "open calendar స్టార్ట్ చెయ్యి (CA)",
+      "open calendar ఆన్ చెయ్ రా (TG)",
+      "open calendar వెలిగించు లేదా పెట్టు (RS)",
+      "open calendar ఆన్ చేసి చూపు (UA)",
+      "open calendar మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CREATE_EVENT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "create event చెయ్యి (STD)",
+      "create event ప్రారంభించు (STD)",
+      "create event తెరువు (CA)",
+      "create event చెయ్ రా (TG)",
+      "create event తీయి (RS)",
+      "create event మొదలుపెట్టు (RS)",
+      "create event చేసి చూపు (UA)",
+      "create event సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "NAVIGATE_TO",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] navigate to చెయ్యి (STD)",
+      "[location] navigate to ప్రారంభించు (STD)",
+      "[location] navigate to తెరువు (CA)",
+      "[location] navigate to చెయ్ రా (TG)",
+      "[location] navigate to తీయి (RS)",
+      "[location] navigate to మొదలుపెట్టు (RS)",
+      "[location] navigate to చేసి చూపు (UA)",
+      "[location] navigate to మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "NEARBY_PLACES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "place",
+    "phrases": [
+      "[place] nearby places చెయ్యి (STD)",
+      "[place] nearby places ప్రారంభించు (STD)",
+      "[place] nearby places తెరువు (CA)",
+      "[place] nearby places చెయ్ రా (TG)",
+      "[place] nearby places తీయి (RS)",
+      "[place] nearby places మొదలుపెట్టు (RS)",
+      "[place] nearby places చేసి చూపు (UA)",
+      "[place] nearby places మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CALL_BUSINESS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "business",
+    "phrases": [
+      "[business] call business చెయ్యి (STD)",
+      "[business] call business ప్రారంభించు (STD)",
+      "[business] call business తెరువు (CA)",
+      "[business] call business చెయ్ రా (TG)",
+      "[business] call business తీయి (RS)",
+      "[business] call business మొదలుపెట్టు (RS)",
+      "[business] call business చేసి చూపు (UA)",
+      "[business] call business మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "PLAY_YOUTUBE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "video",
+    "phrases": [
+      "[video] play youtube చెయ్యి (STD)",
+      "[video] play youtube ప్రారంభించు (STD)",
+      "[video] play youtube తెరువు (CA)",
+      "[video] play youtube చెయ్ రా (TG)",
+      "[video] play youtube తీయి (RS)",
+      "[video] play youtube మొదలుపెట్టు (RS)",
+      "[video] play youtube చేసి చూపు (UA)",
+      "[video] play youtube మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "PLAY_NETFLIX",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play netflix చెయ్యి (STD)",
+      "[show] play netflix ప్రారంభించు (STD)",
+      "[show] play netflix తెరువు (CA)",
+      "[show] play netflix చెయ్ రా (TG)",
+      "[show] play netflix తీయి (RS)",
+      "[show] play netflix మొదలుపెట్టు (RS)",
+      "[show] play netflix చేసి చూపు (UA)",
+      "[show] play netflix మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "PLAY_HOTSTAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play hotstar చెయ్యి (STD)",
+      "[show] play hotstar ప్రారంభించు (STD)",
+      "[show] play hotstar తెరువు (CA)",
+      "[show] play hotstar చెయ్ రా (TG)",
+      "[show] play hotstar తీయి (RS)",
+      "[show] play hotstar మొదలుపెట్టు (RS)",
+      "[show] play hotstar చేసి చూపు (UA)",
+      "[show] play hotstar మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SEND_WHATSAPP",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send whatsapp చెయ్యి (STD)",
+      "[contact] send whatsapp ప్రారంభించు (STD)",
+      "[contact] send whatsapp తెరువు (CA)",
+      "[contact] send whatsapp చెయ్ రా (TG)",
+      "[contact] send whatsapp తీయి (RS)",
+      "[contact] send whatsapp మొదలుపెట్టు (RS)",
+      "[contact] send whatsapp చేసి చూపు (UA)",
+      "[contact] send whatsapp మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "READ_NOTIFICATIONS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "read notifications చెయ్యి (STD)",
+      "read notifications ప్రారంభించు (STD)",
+      "read notifications తెరువు (CA)",
+      "read notifications చెయ్ రా (TG)",
+      "read notifications తీయి (RS)",
+      "read notifications మొదలుపెట్టు (RS)",
+      "read notifications చేసి చూపు (UA)",
+      "read notifications సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_MAPS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open maps ఆన్ చెయ్యి (STD)",
+      "open maps ప్రారంభించు (STD)",
+      "open maps మొదలుపెట్టు (CA)",
+      "open maps స్టార్ట్ చెయ్యి (CA)",
+      "open maps ఆన్ చెయ్ రా (TG)",
+      "open maps వెలిగించు లేదా పెట్టు (RS)",
+      "open maps ఆన్ చేసి చూపు (UA)",
+      "open maps మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_PLAY_STORE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open play store ఆన్ చెయ్యి (STD)",
+      "open play store ప్రారంభించు (STD)",
+      "open play store మొదలుపెట్టు (CA)",
+      "open play store స్టార్ట్ చెయ్యి (CA)",
+      "open play store ఆన్ చెయ్ రా (TG)",
+      "open play store వెలిగించు లేదా పెట్టు (RS)",
+      "open play store ఆన్ చేసి చూపు (UA)",
+      "open play store మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_DRIVE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open drive ఆన్ చెయ్యి (STD)",
+      "open drive ప్రారంభించు (STD)",
+      "open drive మొదలుపెట్టు (CA)",
+      "open drive స్టార్ట్ చెయ్యి (CA)",
+      "open drive ఆన్ చెయ్ రా (TG)",
+      "open drive వెలిగించు లేదా పెట్టు (RS)",
+      "open drive ఆన్ చేసి చూపు (UA)",
+      "open drive మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_PHOTOS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open photos ఆన్ చెయ్యి (STD)",
+      "open photos ప్రారంభించు (STD)",
+      "open photos మొదలుపెట్టు (CA)",
+      "open photos స్టార్ట్ చెయ్యి (CA)",
+      "open photos ఆన్ చెయ్ రా (TG)",
+      "open photos వెలిగించు లేదా పెట్టు (RS)",
+      "open photos ఆన్ చేసి చూపు (UA)",
+      "open photos మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_DOCS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open docs ఆన్ చెయ్యి (STD)",
+      "open docs ప్రారంభించు (STD)",
+      "open docs మొదలుపెట్టు (CA)",
+      "open docs స్టార్ట్ చెయ్యి (CA)",
+      "open docs ఆన్ చెయ్ రా (TG)",
+      "open docs వెలిగించు లేదా పెట్టు (RS)",
+      "open docs ఆన్ చేసి చూపు (UA)",
+      "open docs మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_SHEETS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open sheets ఆన్ చెయ్యి (STD)",
+      "open sheets ప్రారంభించు (STD)",
+      "open sheets మొదలుపెట్టు (CA)",
+      "open sheets స్టార్ట్ చెయ్యి (CA)",
+      "open sheets ఆన్ చెయ్ రా (TG)",
+      "open sheets వెలిగించు లేదా పెట్టు (RS)",
+      "open sheets ఆన్ చేసి చూపు (UA)",
+      "open sheets మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_SLIDES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open slides ఆన్ చెయ్యి (STD)",
+      "open slides ప్రారంభించు (STD)",
+      "open slides మొదలుపెట్టు (CA)",
+      "open slides స్టార్ట్ చెయ్యి (CA)",
+      "open slides ఆన్ చెయ్ రా (TG)",
+      "open slides వెలిగించు లేదా పెట్టు (RS)",
+      "open slides ఆన్ చేసి చూపు (UA)",
+      "open slides మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_MEET",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open meet ఆన్ చెయ్యి (STD)",
+      "open meet ప్రారంభించు (STD)",
+      "open meet మొదలుపెట్టు (CA)",
+      "open meet స్టార్ట్ చెయ్యి (CA)",
+      "open meet ఆన్ చెయ్ రా (TG)",
+      "open meet వెలిగించు లేదా పెట్టు (RS)",
+      "open meet ఆన్ చేసి చూపు (UA)",
+      "open meet మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_CLASSROOM",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open classroom ఆన్ చెయ్యి (STD)",
+      "open classroom ప్రారంభించు (STD)",
+      "open classroom మొదలుపెట్టు (CA)",
+      "open classroom స్టార్ట్ చెయ్యి (CA)",
+      "open classroom ఆన్ చెయ్ రా (TG)",
+      "open classroom వెలిగించు లేదా పెట్టు (RS)",
+      "open classroom ఆన్ చేసి చూపు (UA)",
+      "open classroom మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SET_LANGUAGE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] set language చెయ్యి (STD)",
+      "[text] set language ప్రారంభించు (STD)",
+      "[text] set language తెరువు (CA)",
+      "[text] set language చెయ్ రా (TG)",
+      "[text] set language తీయి (RS)",
+      "[text] set language మొదలుపెట్టు (RS)",
+      "[text] set language చేసి చూపు (UA)",
+      "[text] set language మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "CLEAR_NOTIFICATIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear notifications చెయ్యి (STD)",
+      "clear notifications ప్రారంభించు (STD)",
+      "clear notifications తెరువు (CA)",
+      "clear notifications చెయ్ రా (TG)",
+      "clear notifications తీయి (RS)",
+      "clear notifications మొదలుపెట్టు (RS)",
+      "clear notifications చేసి చూపు (UA)",
+      "clear notifications సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CLEAR_ONE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear one notification చెయ్యి (STD)",
+      "clear one notification ప్రారంభించు (STD)",
+      "clear one notification తెరువు (CA)",
+      "clear one notification చెయ్ రా (TG)",
+      "clear one notification తీయి (RS)",
+      "clear one notification మొదలుపెట్టు (RS)",
+      "clear one notification చేసి చూపు (UA)",
+      "clear one notification సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "OPEN_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open notification ఆన్ చెయ్యి (STD)",
+      "open notification ప్రారంభించు (STD)",
+      "open notification మొదలుపెట్టు (CA)",
+      "open notification స్టార్ట్ చెయ్యి (CA)",
+      "open notification ఆన్ చెయ్ రా (TG)",
+      "open notification వెలిగించు లేదా పెట్టు (RS)",
+      "open notification ఆన్ చేసి చూపు (UA)",
+      "open notification మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "NOTIFICATION_HISTORY",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification history చెయ్యి (STD)",
+      "notification history ప్రారంభించు (STD)",
+      "notification history తెరువు (CA)",
+      "notification history చెయ్ రా (TG)",
+      "notification history తీయి (RS)",
+      "notification history మొదలుపెట్టు (RS)",
+      "notification history చేసి చూపు (UA)",
+      "notification history సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "SNOOZE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze notification చెయ్యి (STD)",
+      "snooze notification ప్రారంభించు (STD)",
+      "snooze notification తెరువు (CA)",
+      "snooze notification చెయ్ రా (TG)",
+      "snooze notification తీయి (RS)",
+      "snooze notification మొదలుపెట్టు (RS)",
+      "snooze notification చేసి చూపు (UA)",
+      "snooze notification సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "DO_NOT_DISTURB_EXCEPTIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb exceptions చెయ్యి (STD)",
+      "do not disturb exceptions ప్రారంభించు (STD)",
+      "do not disturb exceptions తెరువు (CA)",
+      "do not disturb exceptions చెయ్ రా (TG)",
+      "do not disturb exceptions తీయి (RS)",
+      "do not disturb exceptions మొదలుపెట్టు (RS)",
+      "do not disturb exceptions చేసి చూపు (UA)",
+      "do not disturb exceptions సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "TALKBACK_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "టాక్‌బ్యాక్ ఆన్ చెయ్యి (STD)",
+      "టాక్‌బ్యాక్ ప్రారంభించు (STD)",
+      "టాక్‌బ్యాక్ మొదలుపెట్టు (CA)",
+      "టాక్‌బ్యాక్ స్టార్ట్ చెయ్యి (CA)",
+      "టాక్‌బ్యాక్ ఆన్ చెయ్ రా (TG)",
+      "టాక్‌బ్యాక్ వెలిగించు లేదా పెట్టు (RS)",
+      "టాక్‌బ్యాక్ ఆన్ చేసి చూపు (UA)",
+      "టాక్‌బ్యాక్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "TALKBACK_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "టాక్‌బ్యాక్ ఆఫ్ చెయ్యి (STD)",
+      "టాక్‌బ్యాక్ ఆపు (STD)",
+      "టాక్‌బ్యాక్ ముగించు (CA)",
+      "టాక్‌బ్యాక్ క్లోజ్ చెయ్యి (CA)",
+      "టాక్‌బ్యాక్ బంద్ చెయ్ (TG)",
+      "టాక్‌బ్యాక్ తీసేయి (RS)",
+      "టాక్‌బ్యాక్ ఆఫ్ చేసి చూపు (UA)",
+      "టాక్‌బ్యాక్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మాగ్నిఫికేషన్ ఆన్ చెయ్యి (STD)",
+      "మాగ్నిఫికేషన్ ప్రారంభించు (STD)",
+      "మాగ్నిఫికేషన్ మొదలుపెట్టు (CA)",
+      "మాగ్నిఫికేషన్ స్టార్ట్ చెయ్యి (CA)",
+      "మాగ్నిఫికేషన్ ఆన్ చెయ్ రా (TG)",
+      "మాగ్నిఫికేషన్ వెలిగించు లేదా పెట్టు (RS)",
+      "మాగ్నిఫికేషన్ ఆన్ చేసి చూపు (UA)",
+      "మాగ్నిఫికేషన్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "మాగ్నిఫికేషన్ ఆఫ్ చెయ్యి (STD)",
+      "మాగ్నిఫికేషన్ ఆపు (STD)",
+      "మాగ్నిఫికేషన్ ముగించు (CA)",
+      "మాగ్నిఫికేషన్ క్లోజ్ చెయ్యి (CA)",
+      "మాగ్నిఫికేషన్ బంద్ చెయ్ (TG)",
+      "మాగ్నిఫికేషన్ తీసేయి (RS)",
+      "మాగ్నిఫికేషన్ ఆఫ్ చేసి చూపు (UA)",
+      "మాగ్నిఫికేషన్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రంగుల విలోమం ఆన్ చెయ్యి (STD)",
+      "రంగుల విలోమం ప్రారంభించు (STD)",
+      "రంగుల విలోమం మొదలుపెట్టు (CA)",
+      "రంగుల విలోమం స్టార్ట్ చెయ్యి (CA)",
+      "రంగుల విలోమం ఆన్ చెయ్ రా (TG)",
+      "రంగుల విలోమం వెలిగించు లేదా పెట్టు (RS)",
+      "రంగుల విలోమం ఆన్ చేసి చూపు (UA)",
+      "రంగుల విలోమం మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "రంగుల విలోమం ఆఫ్ చెయ్యి (STD)",
+      "రంగుల విలోమం ఆపు (STD)",
+      "రంగుల విలోమం ముగించు (CA)",
+      "రంగుల విలోమం క్లోజ్ చెయ్యి (CA)",
+      "రంగుల విలోమం బంద్ చెయ్ (TG)",
+      "రంగుల విలోమం తీసేయి (RS)",
+      "రంగుల విలోమం ఆఫ్ చేసి చూపు (UA)",
+      "రంగుల విలోమం ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కలర్ కరెక్షన్ ఆన్ చెయ్యి (STD)",
+      "కలర్ కరెక్షన్ ప్రారంభించు (STD)",
+      "కలర్ కరెక్షన్ మొదలుపెట్టు (CA)",
+      "కలర్ కరెక్షన్ స్టార్ట్ చెయ్యి (CA)",
+      "కలర్ కరెక్షన్ ఆన్ చెయ్ రా (TG)",
+      "కలర్ కరెక్షన్ వెలిగించు లేదా పెట్టు (RS)",
+      "కలర్ కరెక్షన్ ఆన్ చేసి చూపు (UA)",
+      "కలర్ కరెక్షన్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "కలర్ కరెక్షన్ ఆఫ్ చెయ్యి (STD)",
+      "కలర్ కరెక్షన్ ఆపు (STD)",
+      "కలర్ కరెక్షన్ ముగించు (CA)",
+      "కలర్ కరెక్షన్ క్లోజ్ చెయ్యి (CA)",
+      "కలర్ కరెక్షన్ బంద్ చెయ్ (TG)",
+      "కలర్ కరెక్షన్ తీసేయి (RS)",
+      "కలర్ కరెక్షన్ ఆఫ్ చేసి చూపు (UA)",
+      "కలర్ కరెక్షన్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హై కాంట్రాస్ట్ ఆన్ చెయ్యి (STD)",
+      "హై కాంట్రాస్ట్ ప్రారంభించు (STD)",
+      "హై కాంట్రాస్ట్ మొదలుపెట్టు (CA)",
+      "హై కాంట్రాస్ట్ స్టార్ట్ చెయ్యి (CA)",
+      "హై కాంట్రాస్ట్ ఆన్ చెయ్ రా (TG)",
+      "హై కాంట్రాస్ట్ వెలిగించు లేదా పెట్టు (RS)",
+      "హై కాంట్రాస్ట్ ఆన్ చేసి చూపు (UA)",
+      "హై కాంట్రాస్ట్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "హై కాంట్రాస్ట్ ఆఫ్ చెయ్యి (STD)",
+      "హై కాంట్రాస్ట్ ఆపు (STD)",
+      "హై కాంట్రాస్ట్ ముగించు (CA)",
+      "హై కాంట్రాస్ట్ క్లోజ్ చెయ్యి (CA)",
+      "హై కాంట్రాస్ట్ బంద్ చెయ్ (TG)",
+      "హై కాంట్రాస్ట్ తీసేయి (RS)",
+      "హై కాంట్రాస్ట్ ఆఫ్ చేసి చూపు (UA)",
+      "హై కాంట్రాస్ట్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బోల్డ్ ఫాంట్ ఆన్ చెయ్యి (STD)",
+      "బోల్డ్ ఫాంట్ ప్రారంభించు (STD)",
+      "బోల్డ్ ఫాంట్ మొదలుపెట్టు (CA)",
+      "బోల్డ్ ఫాంట్ స్టార్ట్ చెయ్యి (CA)",
+      "బోల్డ్ ఫాంట్ ఆన్ చెయ్ రా (TG)",
+      "బోల్డ్ ఫాంట్ వెలిగించు లేదా పెట్టు (RS)",
+      "బోల్డ్ ఫాంట్ ఆన్ చేసి చూపు (UA)",
+      "బోల్డ్ ఫాంట్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "బోల్డ్ ఫాంట్ ఆఫ్ చెయ్యి (STD)",
+      "బోల్డ్ ఫాంట్ ఆపు (STD)",
+      "బోల్డ్ ఫాంట్ ముగించు (CA)",
+      "బోల్డ్ ఫాంట్ క్లోజ్ చెయ్యి (CA)",
+      "బోల్డ్ ఫాంట్ బంద్ చెయ్ (TG)",
+      "బోల్డ్ ఫాంట్ తీసేయి (RS)",
+      "బోల్డ్ ఫాంట్ ఆఫ్ చేసి చూపు (UA)",
+      "బోల్డ్ ఫాంట్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్విచ్ యాక్సెస్ ఆన్ చెయ్యి (STD)",
+      "స్విచ్ యాక్సెస్ ప్రారంభించు (STD)",
+      "స్విచ్ యాక్సెస్ మొదలుపెట్టు (CA)",
+      "స్విచ్ యాక్సెస్ స్టార్ట్ చెయ్యి (CA)",
+      "స్విచ్ యాక్సెస్ ఆన్ చెయ్ రా (TG)",
+      "స్విచ్ యాక్సెస్ వెలిగించు లేదా పెట్టు (RS)",
+      "స్విచ్ యాక్సెస్ ఆన్ చేసి చూపు (UA)",
+      "స్విచ్ యాక్సెస్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "స్విచ్ యాక్సెస్ ఆఫ్ చెయ్యి (STD)",
+      "స్విచ్ యాక్సెస్ ఆపు (STD)",
+      "స్విచ్ యాక్సెస్ ముగించు (CA)",
+      "స్విచ్ యాక్సెస్ క్లోజ్ చెయ్యి (CA)",
+      "స్విచ్ యాక్సెస్ బంద్ చెయ్ (TG)",
+      "స్విచ్ యాక్సెస్ తీసేయి (RS)",
+      "స్విచ్ యాక్సెస్ ఆఫ్ చేసి చూపు (UA)",
+      "స్విచ్ యాక్సెస్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఒంటి చేతి మోడ్ ఆన్ చెయ్యి (STD)",
+      "ఒంటి చేతి మోడ్ ప్రారంభించు (STD)",
+      "ఒంటి చేతి మోడ్ మొదలుపెట్టు (CA)",
+      "ఒంటి చేతి మోడ్ స్టార్ట్ చెయ్యి (CA)",
+      "ఒంటి చేతి మోడ్ ఆన్ చెయ్ రా (TG)",
+      "ఒంటి చేతి మోడ్ వెలిగించు లేదా పెట్టు (RS)",
+      "ఒంటి చేతి మోడ్ ఆన్ చేసి చూపు (UA)",
+      "ఒంటి చేతి మోడ్ మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ఒంటి చేతి మోడ్ ఆఫ్ చెయ్యి (STD)",
+      "ఒంటి చేతి మోడ్ ఆపు (STD)",
+      "ఒంటి చేతి మోడ్ ముగించు (CA)",
+      "ఒంటి చేతి మోడ్ క్లోజ్ చెయ్యి (CA)",
+      "ఒంటి చేతి మోడ్ బంద్ చెయ్ (TG)",
+      "ఒంటి చేతి మోడ్ తీసేయి (RS)",
+      "ఒంటి చేతి మోడ్ ఆఫ్ చేసి చూపు (UA)",
+      "ఒంటి చేతి మోడ్ ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_PIN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పిన్ చెయ్యి (STD)",
+      "పిన్ ప్రారంభించు (STD)",
+      "పిన్ తెరువు (CA)",
+      "పిన్ చెయ్ రా (TG)",
+      "పిన్ తీయి (RS)",
+      "పిన్ మొదలుపెట్టు (RS)",
+      "పిన్ చేసి చూపు (UA)",
+      "పిన్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_PASSWORD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "పాస్‌వర్డ్ చెయ్యి (STD)",
+      "పాస్‌వర్డ్ ప్రారంభించు (STD)",
+      "పాస్‌వర్డ్ తెరువు (CA)",
+      "పాస్‌వర్డ్ చెయ్ రా (TG)",
+      "పాస్‌వర్డ్ తీయి (RS)",
+      "పాస్‌వర్డ్ మొదలుపెట్టు (RS)",
+      "పాస్‌వర్డ్ చేసి చూపు (UA)",
+      "పాస్‌వర్డ్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "CHANGE_PATTERN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ప్యాటర్న్ చెయ్యి (STD)",
+      "ప్యాటర్న్ ప్రారంభించు (STD)",
+      "ప్యాటర్న్ తెరువు (CA)",
+      "ప్యాటర్న్ చెయ్ రా (TG)",
+      "ప్యాటర్న్ తీయి (RS)",
+      "ప్యాటర్న్ మొదలుపెట్టు (RS)",
+      "ప్యాటర్న్ చేసి చూపు (UA)",
+      "ప్యాటర్న్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "LOCK_NOW",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock now చెయ్యి (STD)",
+      "lock now ప్రారంభించు (STD)",
+      "lock now తెరువు (CA)",
+      "lock now చెయ్ రా (TG)",
+      "lock now తీయి (RS)",
+      "lock now మొదలుపెట్టు (RS)",
+      "lock now చేసి చూపు (UA)",
+      "lock now సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "FACE_UNLOCK_SETUP",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "face unlock setup చెయ్యి (STD)",
+      "face unlock setup ప్రారంభించు (STD)",
+      "face unlock setup తెరువు (CA)",
+      "face unlock setup చెయ్ రా (TG)",
+      "face unlock setup తీయి (RS)",
+      "face unlock setup మొదలుపెట్టు (RS)",
+      "face unlock setup చేసి చూపు (UA)",
+      "face unlock setup సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_ADD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint add చెయ్యి (STD)",
+      "fingerprint add ప్రారంభించు (STD)",
+      "fingerprint add తెరువు (CA)",
+      "fingerprint add చెయ్ రా (TG)",
+      "fingerprint add తీయి (RS)",
+      "fingerprint add మొదలుపెట్టు (RS)",
+      "fingerprint add చేసి చూపు (UA)",
+      "fingerprint add సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_REMOVE",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint remove చెయ్యి (STD)",
+      "fingerprint remove ప్రారంభించు (STD)",
+      "fingerprint remove తెరువు (CA)",
+      "fingerprint remove చెయ్ రా (TG)",
+      "fingerprint remove తీయి (RS)",
+      "fingerprint remove మొదలుపెట్టు (RS)",
+      "fingerprint remove చేసి చూపు (UA)",
+      "fingerprint remove సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "APP_LOCK",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app lock చెయ్యి (STD)",
+      "[app] app lock ప్రారంభించు (STD)",
+      "[app] app lock తెరువు (CA)",
+      "[app] app lock చెయ్ రా (TG)",
+      "[app] app lock తీయి (RS)",
+      "[app] app lock మొదలుపెట్టు (RS)",
+      "[app] app lock చేసి చూపు (UA)",
+      "[app] app lock మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "TWO_STEP_VERIFICATION",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "two step verification చెయ్యి (STD)",
+      "two step verification ప్రారంభించు (STD)",
+      "two step verification తెరువు (CA)",
+      "two step verification చెయ్ రా (TG)",
+      "two step verification తీయి (RS)",
+      "two step verification మొదలుపెట్టు (RS)",
+      "two step verification చేసి చూపు (UA)",
+      "two step verification సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "PRIVATE_DNS",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ప్రైవేట్ డిఎన్ఎస్ చెయ్యి (STD)",
+      "ప్రైవేట్ డిఎన్ఎస్ ప్రారంభించు (STD)",
+      "ప్రైవేట్ డిఎన్ఎస్ తెరువు (CA)",
+      "ప్రైవేట్ డిఎన్ఎస్ చెయ్ రా (TG)",
+      "ప్రైవేట్ డిఎన్ఎస్ తీయి (RS)",
+      "ప్రైవేట్ డిఎన్ఎస్ మొదలుపెట్టు (RS)",
+      "ప్రైవేట్ డిఎన్ఎస్ చేసి చూపు (UA)",
+      "ప్రైవేట్ డిఎన్ఎస్ సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "TEACH_START",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach start ఆన్ చెయ్యి (STD)",
+      "teach start ప్రారంభించు (STD)",
+      "teach start మొదలుపెట్టు (CA)",
+      "teach start స్టార్ట్ చెయ్యి (CA)",
+      "teach start ఆన్ చెయ్ రా (TG)",
+      "teach start వెలిగించు లేదా పెట్టు (RS)",
+      "teach start ఆన్ చేసి చూపు (UA)",
+      "teach start మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "TEACH_STOP",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach stop ఆఫ్ చెయ్యి (STD)",
+      "teach stop ఆపు (STD)",
+      "teach stop ముగించు (CA)",
+      "teach stop క్లోజ్ చెయ్యి (CA)",
+      "teach stop బంద్ చెయ్ (TG)",
+      "teach stop తీసేయి (RS)",
+      "teach stop ఆఫ్ చేసి చూపు (UA)",
+      "teach stop ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "TEACH_CANCEL",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach cancel చెయ్యి (STD)",
+      "teach cancel ప్రారంభించు (STD)",
+      "teach cancel తెరువు (CA)",
+      "teach cancel చెయ్ రా (TG)",
+      "teach cancel తీయి (RS)",
+      "teach cancel మొదలుపెట్టు (RS)",
+      "teach cancel చేసి చూపు (UA)",
+      "teach cancel సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "LIST_COMMANDS",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "list commands చెయ్యి (STD)",
+      "list commands ప్రారంభించు (STD)",
+      "list commands తెరువు (CA)",
+      "list commands చెయ్ రా (TG)",
+      "list commands తీయి (RS)",
+      "list commands మొదలుపెట్టు (RS)",
+      "list commands చేసి చూపు (UA)",
+      "list commands సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "DELETE_COMMAND",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "name",
+    "phrases": [
+      "[name] delete command చెయ్యి (STD)",
+      "[name] delete command ప్రారంభించు (STD)",
+      "[name] delete command తెరువు (CA)",
+      "[name] delete command చెయ్ రా (TG)",
+      "[name] delete command తీయి (RS)",
+      "[name] delete command మొదలుపెట్టు (RS)",
+      "[name] delete command చేసి చూపు (UA)",
+      "[name] delete command మొదలెట్టు (TG)"
+    ]
+  },
+  {
+    "id": "WAKE",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wake చెయ్యి (STD)",
+      "wake ప్రారంభించు (STD)",
+      "wake తెరువు (CA)",
+      "wake చెయ్ రా (TG)",
+      "wake తీయి (RS)",
+      "wake మొదలుపెట్టు (RS)",
+      "wake చేసి చూపు (UA)",
+      "wake సెట్ చెయ్యి (TG)"
     ]
   },
   {
     "id": "STOP_SESSION",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "aapu", "region": "TG" },
-      { "text": "aapu bhai", "region": "TG" },
-      { "text": "aapu macha", "region": "TG" },
-      { "text": "aapu ra", "region": "TG" },
-      { "text": "ayipoyindi", "region": "STD" },
-      { "text": "ayyindi", "region": "STD" },
-      { "text": "sarley", "region": "TG" },
-      { "text": "chalu", "region": "STD" },
-      { "text": "chalu bhai", "region": "TG" },
-      { "text": "bas", "region": "STD" },
-      { "text": "ok aapu", "region": "TG" },
-      { "text": "adi chalu", "region": "STD" },
-      { "text": "adi chaalu bhai", "region": "TG" },
-      { "text": "sare aapu", "region": "TG" },
-      { "text": "ippudu chalu", "region": "STD" },
-      { "text": "vellipoyi", "region": "STD" },
-      { "text": "stop cheyyi", "region": "STD" },
-      { "text": "exit cheyyi", "region": "STD" },
-      { "text": "done", "region": "STD" },
-      { "text": "finish", "region": "STD" }
+      "stop session ఆఫ్ చెయ్యి (STD)",
+      "stop session ఆపు (STD)",
+      "stop session ముగించు (CA)",
+      "stop session క్లోజ్ చెయ్యి (CA)",
+      "stop session బంద్ చెయ్ (TG)",
+      "stop session తీసేయి (RS)",
+      "stop session ఆఫ్ చేసి చూపు (UA)",
+      "stop session ఆపేయి (TG)"
+    ]
+  },
+  {
+    "id": "REPEAT_COMMAND",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat command చెయ్యి (STD)",
+      "repeat command ప్రారంభించు (STD)",
+      "repeat command తెరువు (CA)",
+      "repeat command చెయ్ రా (TG)",
+      "repeat command తీయి (RS)",
+      "repeat command మొదలుపెట్టు (RS)",
+      "repeat command చేసి చూపు (UA)",
+      "repeat command సెట్ చెయ్యి (TG)"
+    ]
+  },
+  {
+    "id": "HELP",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "help చెయ్యి (STD)",
+      "help ప్రారంభించు (STD)",
+      "help తెరువు (CA)",
+      "help చెయ్ రా (TG)",
+      "help తీయి (RS)",
+      "help మొదలుపెట్టు (RS)",
+      "help చేసి చూపు (UA)",
+      "help సెట్ చెయ్యి (TG)"
     ]
   }
 ]

@@ -1,0 +1,5099 @@
+[
+  {
+    "id": "FLASHLIGHT_ON",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "flashlight on",
+      "turn on flashlight",
+      "torch on",
+      "turn on torch",
+      "flash on",
+      "light on",
+      "switch on torch",
+      "switch on flashlight",
+      "open flashlight",
+      "flashlight please",
+      "torch please",
+      "put the flashlight on",
+      "can you turn on the torch",
+      "switch the light on",
+      "torch on please",
+      "lights on",
+      "turn the flashlight on",
+      "turn the torch on",
+      "hey turn on the torch",
+      "enable flashlight",
+      "enable torch"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_OFF",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "flashlight off",
+      "turn off flashlight",
+      "torch off",
+      "turn off torch",
+      "flash off",
+      "light off",
+      "switch off torch",
+      "switch off flashlight",
+      "close flashlight",
+      "torch off please",
+      "put the flashlight off",
+      "turn the torch off",
+      "switch the light off",
+      "lights off",
+      "turn the flashlight off",
+      "disable flashlight",
+      "disable torch",
+      "hey turn off the torch"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_TOGGLE",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle flashlight",
+      "toggle torch",
+      "flashlight toggle",
+      "switch flashlight",
+      "flip the flashlight",
+      "flip the torch"
+    ]
+  },
+  {
+    "id": "VOLUME_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "volume up",
+      "increase volume",
+      "raise volume",
+      "louder",
+      "turn it up",
+      "volume high",
+      "sound up",
+      "make it louder",
+      "volume increase",
+      "turn up the volume",
+      "increase the sound",
+      "raise the sound",
+      "volume up please",
+      "sound louder",
+      "make the volume higher",
+      "turn the volume up",
+      "more volume",
+      "higher volume",
+      "can you raise the volume",
+      "crank up the volume"
+    ]
+  },
+  {
+    "id": "VOLUME_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "volume down",
+      "decrease volume",
+      "lower volume",
+      "quieter",
+      "turn it down",
+      "volume low",
+      "sound down",
+      "make it quieter",
+      "volume decrease",
+      "turn down the volume",
+      "decrease the sound",
+      "lower the sound",
+      "volume down please",
+      "sound softer",
+      "make the volume lower",
+      "turn the volume down",
+      "less volume",
+      "lower the volume"
+    ]
+  },
+  {
+    "id": "VOLUME_MAX",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max volume",
+      "maximum volume",
+      "full volume",
+      "volume full",
+      "volume to max",
+      "turn volume to maximum",
+      "loudest volume",
+      "volume hundred percent",
+      "blast the volume"
+    ]
+  },
+  {
+    "id": "VOLUME_MIN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum volume",
+      "volume zero",
+      "volume to minimum",
+      "lowest volume",
+      "volume to zero",
+      "no volume"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume up",
+      "increase media volume",
+      "music louder",
+      "raise media volume",
+      "music volume up"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume down",
+      "decrease media volume",
+      "music quieter",
+      "lower media volume",
+      "music volume down"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ringtone louder",
+      "ring volume up",
+      "increase ring volume",
+      "raise ringtone volume",
+      "ringer louder"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ringtone quieter",
+      "ring volume down",
+      "decrease ring volume",
+      "lower ringtone volume",
+      "ringer quieter"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm louder",
+      "alarm volume up",
+      "increase alarm volume",
+      "raise alarm volume",
+      "alarm volume higher"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm quieter",
+      "alarm volume down",
+      "decrease alarm volume",
+      "lower alarm volume",
+      "alarm volume lower"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume up",
+      "increase notification volume",
+      "notification louder",
+      "raise notification volume",
+      "panda notification volume up"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume down",
+      "decrease notification volume",
+      "notification quieter",
+      "lower notification volume",
+      "panda notification volume down"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume up",
+      "increase call volume",
+      "earpiece louder",
+      "raise call volume",
+      "in call volume up"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume down",
+      "decrease call volume",
+      "earpiece quieter",
+      "lower call volume",
+      "in call volume down"
+    ]
+  },
+  {
+    "id": "MUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute",
+      "mute the phone",
+      "silent mode",
+      "silence",
+      "sound off",
+      "go silent",
+      "turn off sound",
+      "mute please",
+      "put it on silent",
+      "silent the phone",
+      "turn the sound off",
+      "keep it silent",
+      "enable silent mode",
+      "phone on silent"
+    ]
+  },
+  {
+    "id": "UNMUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute",
+      "unmute the phone",
+      "sound on",
+      "unsilence",
+      "turn on sound",
+      "unmute please",
+      "take off silent",
+      "disable silent mode",
+      "sound back on",
+      "turn the sound on",
+      "remove silent mode"
+    ]
+  },
+  {
+    "id": "VIBRATE_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vibrate mode",
+      "set to vibrate",
+      "vibrate only",
+      "enable vibrate mode",
+      "switch to vibrate",
+      "phone on vibrate",
+      "vibrate please",
+      "put it on vibrate"
+    ]
+  },
+  {
+    "id": "RING_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring mode",
+      "set to ring",
+      "enable ringing",
+      "switch to ring mode",
+      "phone on ring",
+      "ring please",
+      "normal mode"
+    ]
+  },
+  {
+    "id": "DND_ON",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb",
+      "dnd on",
+      "enable do not disturb",
+      "turn on dnd",
+      "do not disturb mode",
+      "quiet mode on",
+      "enable quiet mode",
+      "turn on quiet mode",
+      "dnd please",
+      "focus mode on",
+      "no interruptions"
+    ]
+  },
+  {
+    "id": "DND_OFF",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "disable do not disturb",
+      "dnd off",
+      "turn off dnd",
+      "disable quiet mode",
+      "turn off quiet mode",
+      "dnd off please",
+      "focus mode off",
+      "allow interruptions",
+      "notifications on"
+    ]
+  },
+  {
+    "id": "DND_PRIORITY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb priority only",
+      "dnd priority",
+      "priority interruptions only",
+      "allow priority only",
+      "panda do not disturb priority only"
+    ]
+  },
+  {
+    "id": "DND_ALARMS_ONLY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb alarms only",
+      "dnd alarms only",
+      "alarms only mode",
+      "only alarms please",
+      "panda do not disturb alarms only"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_UP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness up",
+      "increase brightness",
+      "brighter",
+      "turn up brightness",
+      "make it brighter",
+      "brightness higher",
+      "more brightness",
+      "raise brightness",
+      "screen brighter"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_DOWN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness down",
+      "decrease brightness",
+      "dimmer",
+      "turn down brightness",
+      "make it dimmer",
+      "brightness lower",
+      "less brightness",
+      "lower brightness",
+      "screen dimmer"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MAX",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max brightness",
+      "maximum brightness",
+      "full brightness",
+      "brightness to max",
+      "brightest screen"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum brightness",
+      "lowest brightness",
+      "dim screen",
+      "brightness to minimum",
+      "darkest screen"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness on",
+      "enable auto brightness",
+      "automatic brightness",
+      "adaptive brightness on",
+      "turn on auto brightness"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness off",
+      "disable auto brightness",
+      "manual brightness",
+      "adaptive brightness off",
+      "turn off auto brightness"
+    ]
+  },
+  {
+    "id": "DARK_MODE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode on",
+      "enable dark mode",
+      "switch to dark mode",
+      "turn on dark mode",
+      "night mode on",
+      "dark theme",
+      "enable dark theme",
+      "go dark"
+    ]
+  },
+  {
+    "id": "DARK_MODE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode off",
+      "disable dark mode",
+      "switch to light mode",
+      "turn off dark mode",
+      "night mode off",
+      "light theme",
+      "enable light theme",
+      "go light"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light on",
+      "enable night light",
+      "blue light filter on",
+      "reading mode on",
+      "warm display",
+      "eye comfort on",
+      "reduce blue light"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light off",
+      "disable night light",
+      "blue light filter off",
+      "reading mode off",
+      "eye comfort off",
+      "normal display colors"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate on",
+      "enable auto rotate",
+      "screen rotation on",
+      "allow rotation",
+      "turn on auto rotate",
+      "rotate screen"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate off",
+      "disable auto rotate",
+      "screen rotation off",
+      "lock rotation",
+      "turn off auto rotate",
+      "lock screen rotation",
+      "portrait mode",
+      "landscape lock"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_15",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 15 seconds",
+      "set screen timeout to 15 seconds",
+      "sleep after 15 seconds",
+      "display off after 15 seconds",
+      "panda screen timeout 15 seconds"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_30",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 30 seconds",
+      "set screen timeout to 30 seconds",
+      "sleep after 30 seconds",
+      "display off after 30 seconds",
+      "panda screen timeout 30 seconds"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_1MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 1 minute",
+      "set screen timeout to one minute",
+      "sleep after one minute",
+      "display off after one minute",
+      "panda screen timeout 1 minute"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_2MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 2 minutes",
+      "set screen timeout to two minutes",
+      "sleep after two minutes",
+      "display off after two minutes",
+      "panda screen timeout 2 minutes"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_5MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 5 minutes",
+      "set screen timeout to five minutes",
+      "sleep after five minutes",
+      "display off after five minutes",
+      "panda screen timeout 5 minutes"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_NEVER",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout never",
+      "keep screen on",
+      "always on display",
+      "never turn off screen",
+      "screen always on"
+    ]
+  },
+  {
+    "id": "SCREEN_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn on screen",
+      "wake up screen",
+      "wake screen",
+      "turn on display",
+      "light up screen"
+    ]
+  },
+  {
+    "id": "SCREEN_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn off screen",
+      "sleep",
+      "screen off",
+      "lock screen",
+      "turn off display",
+      "sleep now",
+      "screen sleep"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small font",
+      "smaller text",
+      "decrease font size",
+      "smaller font size",
+      "font size small"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default font size",
+      "normal font",
+      "reset font size",
+      "medium font size",
+      "normal text size"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large font",
+      "bigger text",
+      "increase font size",
+      "larger font size",
+      "font size large",
+      "text bigger"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGEST",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "largest font",
+      "biggest text",
+      "maximum font size",
+      "font size largest",
+      "text biggest"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small display size",
+      "smaller icons",
+      "decrease display size",
+      "compact display",
+      "smaller screen elements"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default display size",
+      "normal display size",
+      "reset display size",
+      "normal icon size",
+      "panda default display size"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large display size",
+      "bigger icons",
+      "increase display size",
+      "larger screen elements",
+      "bigger interface"
+    ]
+  },
+  {
+    "id": "SCREENSHOT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screenshot",
+      "take a screenshot",
+      "take screenshot",
+      "capture screen",
+      "screen capture",
+      "capture the screen",
+      "screenshot please",
+      "take a screen capture",
+      "screenie",
+      "snap the screen",
+      "grab a screenshot",
+      "take a snap of the screen"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_START",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "start screen recording",
+      "record screen",
+      "screen record",
+      "begin screen record",
+      "record my screen",
+      "screen recorder on",
+      "capture my screen as video"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_STOP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop screen recording",
+      "stop recording screen",
+      "end screen record",
+      "screen recorder off",
+      "stop capturing screen"
+    ]
+  },
+  {
+    "id": "WIFI_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi on",
+      "turn on wifi",
+      "enable wifi",
+      "wireless on",
+      "switch on wifi",
+      "wifi please",
+      "connect to wifi",
+      "turn on wireless",
+      "enable wireless"
+    ]
+  },
+  {
+    "id": "WIFI_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi off",
+      "turn off wifi",
+      "disable wifi",
+      "wireless off",
+      "switch off wifi",
+      "disconnect wifi",
+      "turn off wireless",
+      "disable wireless"
+    ]
+  },
+  {
+    "id": "WIFI_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle wifi",
+      "switch wifi",
+      "flip wifi",
+      "wifi switch",
+      "panda toggle wifi"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth on",
+      "turn on bluetooth",
+      "enable bluetooth",
+      "switch on bluetooth",
+      "bt on",
+      "enable bt",
+      "bluetooth please",
+      "turn on bt",
+      "pair bluetooth"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth off",
+      "turn off bluetooth",
+      "disable bluetooth",
+      "switch off bluetooth",
+      "bt off",
+      "disable bt",
+      "turn off bt",
+      "bluetooth disconnect"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle bluetooth",
+      "switch bluetooth",
+      "flip bluetooth",
+      "bluetooth switch",
+      "bt toggle"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data on",
+      "turn on mobile data",
+      "enable mobile data",
+      "data on",
+      "turn on data",
+      "enable data",
+      "cellular on",
+      "turn on cellular",
+      "mobile network on",
+      "internet on",
+      "enable internet",
+      "net on"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data off",
+      "turn off mobile data",
+      "disable mobile data",
+      "data off",
+      "turn off data",
+      "disable data",
+      "cellular off",
+      "turn off cellular",
+      "mobile network off",
+      "internet off",
+      "disable internet",
+      "net off"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle mobile data",
+      "switch mobile data",
+      "data toggle",
+      "flip mobile data",
+      "panda toggle mobile data"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode on",
+      "turn on airplane mode",
+      "enable airplane mode",
+      "flight mode on",
+      "enable flight mode",
+      "turn on flight mode",
+      "offline mode on",
+      "plane mode on"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode off",
+      "turn off airplane mode",
+      "disable airplane mode",
+      "flight mode off",
+      "disable flight mode",
+      "turn off flight mode",
+      "offline mode off",
+      "plane mode off"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle airplane mode",
+      "switch airplane mode",
+      "flip airplane mode",
+      "airplane mode switch",
+      "panda toggle airplane mode"
+    ]
+  },
+  {
+    "id": "HOTSPOT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot on",
+      "turn on hotspot",
+      "enable hotspot",
+      "personal hotspot on",
+      "mobile hotspot on",
+      "tethering on",
+      "wifi hotspot on",
+      "share internet",
+      "turn on tethering",
+      "enable tethering"
+    ]
+  },
+  {
+    "id": "HOTSPOT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot off",
+      "turn off hotspot",
+      "disable hotspot",
+      "personal hotspot off",
+      "mobile hotspot off",
+      "tethering off",
+      "wifi hotspot off",
+      "stop sharing internet",
+      "turn off tethering",
+      "disable tethering"
+    ]
+  },
+  {
+    "id": "HOTSPOT_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle hotspot",
+      "switch hotspot",
+      "flip hotspot",
+      "panda toggle hotspot",
+      "can you toggle hotspot"
+    ]
+  },
+  {
+    "id": "NFC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc on",
+      "turn on nfc",
+      "enable nfc",
+      "near field on",
+      "nfc please",
+      "enable near field communication"
+    ]
+  },
+  {
+    "id": "NFC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc off",
+      "turn off nfc",
+      "disable nfc",
+      "near field off",
+      "disable near field communication"
+    ]
+  },
+  {
+    "id": "NFC_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle nfc",
+      "switch nfc",
+      "nfc switch",
+      "panda toggle nfc",
+      "can you toggle nfc"
+    ]
+  },
+  {
+    "id": "LOCATION_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location on",
+      "turn on location",
+      "enable location",
+      "gps on",
+      "enable gps",
+      "turn on gps",
+      "location services on",
+      "enable location services",
+      "find my location"
+    ]
+  },
+  {
+    "id": "LOCATION_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location off",
+      "turn off location",
+      "disable location",
+      "gps off",
+      "disable gps",
+      "turn off gps",
+      "location services off",
+      "disable location services"
+    ]
+  },
+  {
+    "id": "LOCATION_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "toggle location",
+      "switch location",
+      "location switch",
+      "gps toggle",
+      "panda toggle location"
+    ]
+  },
+  {
+    "id": "VPN_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn on",
+      "turn on vpn",
+      "connect vpn",
+      "enable vpn",
+      "vpn connect",
+      "start vpn"
+    ]
+  },
+  {
+    "id": "VPN_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn off",
+      "turn off vpn",
+      "disconnect vpn",
+      "disable vpn",
+      "vpn disconnect",
+      "stop vpn"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering on",
+      "enable usb tethering",
+      "share internet via usb",
+      "usb internet sharing on",
+      "panda usb tethering on"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering off",
+      "disable usb tethering",
+      "stop internet via usb",
+      "usb internet sharing off",
+      "panda usb tethering off"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering on",
+      "enable bluetooth tethering",
+      "share internet via bluetooth",
+      "bt tethering on",
+      "panda bluetooth tethering on"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering off",
+      "disable bluetooth tethering",
+      "stop internet via bluetooth",
+      "bt tethering off",
+      "panda bluetooth tethering off"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct on",
+      "enable wifi direct",
+      "peer to peer wifi",
+      "wifi p2p on",
+      "panda wifi direct on"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct off",
+      "disable wifi direct",
+      "wifi p2p off",
+      "panda wifi direct off",
+      "can you wifi direct off"
+    ]
+  },
+  {
+    "id": "SYNC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync on",
+      "enable sync",
+      "auto sync on",
+      "turn on sync",
+      "enable auto sync",
+      "sync my accounts"
+    ]
+  },
+  {
+    "id": "SYNC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync off",
+      "disable sync",
+      "auto sync off",
+      "turn off sync",
+      "disable auto sync",
+      "stop syncing"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver on",
+      "enable battery saver",
+      "power saver on",
+      "low power mode on",
+      "save battery",
+      "battery saving mode",
+      "turn on battery saver",
+      "enable power saving"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver off",
+      "disable battery saver",
+      "power saver off",
+      "low power mode off",
+      "normal power mode",
+      "turn off battery saver",
+      "disable power saving"
+    ]
+  },
+  {
+    "id": "BATTERY_STATUS",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery status",
+      "battery percentage",
+      "how much battery",
+      "battery level",
+      "check battery",
+      "how is my battery",
+      "battery info",
+      "what is my battery"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery on",
+      "enable adaptive battery",
+      "smart battery on",
+      "intelligent battery on",
+      "panda adaptive battery on"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery off",
+      "disable adaptive battery",
+      "smart battery off",
+      "intelligent battery off",
+      "panda adaptive battery off"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_SHOW",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "show battery percentage",
+      "display battery percentage",
+      "battery percentage on",
+      "show battery level",
+      "panda show battery percentage"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_HIDE",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hide battery percentage",
+      "battery percentage off",
+      "hide battery level",
+      "panda hide battery percentage",
+      "can you hide battery percentage"
+    ]
+  },
+  {
+    "id": "OPEN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "open [app]",
+      "launch [app]",
+      "start [app]",
+      "go to [app]",
+      "show [app]",
+      "[app] open",
+      "open the [app]",
+      "open [app] app",
+      "start the [app]",
+      "can you open [app]",
+      "take me to [app]",
+      "switch to [app]",
+      "bring up [app]",
+      "i want to open [app]",
+      "hey open [app]",
+      "open up [app]"
+    ]
+  },
+  {
+    "id": "CLOSE_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "close [app]",
+      "close the [app]",
+      "shut [app]",
+      "quit [app]",
+      "exit [app]",
+      "kill [app]",
+      "close [app] app",
+      "shut down [app]",
+      "stop [app]",
+      "get rid of [app]"
+    ]
+  },
+  {
+    "id": "FORCE_STOP_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "force stop [app]",
+      "force close [app]",
+      "forcefully stop [app]",
+      "forcefully close [app]",
+      "hard stop [app]",
+      "terminate [app]"
+    ]
+  },
+  {
+    "id": "CLEAR_CACHE",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "clear cache",
+      "clear cache [app]",
+      "clean cache",
+      "delete cache",
+      "remove cache",
+      "cache clear",
+      "clear the cache",
+      "clear app cache",
+      "clean the cache",
+      "clear [app] cache",
+      "wipe cache",
+      "free up space",
+      "clear storage",
+      "empty cache"
+    ]
+  },
+  {
+    "id": "CLEAR_DATA",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "clear data [app]",
+      "clear app data [app]",
+      "wipe data [app]",
+      "delete app data [app]",
+      "reset [app] data",
+      "clear [app] data"
+    ]
+  },
+  {
+    "id": "UNINSTALL_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "uninstall [app]",
+      "remove [app]",
+      "delete [app] app",
+      "uninstall the [app]",
+      "remove the [app] app",
+      "get rid of [app] app",
+      "delete [app]"
+    ]
+  },
+  {
+    "id": "DISABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "disable [app]",
+      "turn off [app]",
+      "deactivate [app]",
+      "disable the [app] app",
+      "panda disable [app]"
+    ]
+  },
+  {
+    "id": "ENABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "enable [app]",
+      "turn on [app]",
+      "activate [app]",
+      "enable the [app] app",
+      "re-enable [app]"
+    ]
+  },
+  {
+    "id": "APP_INFO",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "app info [app]",
+      "[app] app info",
+      "show [app] info",
+      "[app] details",
+      "app settings [app]",
+      "open [app] settings",
+      "[app] app settings",
+      "app information [app]"
+    ]
+  },
+  {
+    "id": "APP_PERMISSIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "app permissions [app]",
+      "[app] permissions",
+      "manage [app] permissions",
+      "show [app] permissions",
+      "permission settings [app]"
+    ]
+  },
+  {
+    "id": "APP_NOTIFICATIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] notifications",
+      "notification settings [app]",
+      "manage [app] notifications",
+      "[app] notification settings",
+      "panda [app] notifications"
+    ]
+  },
+  {
+    "id": "UPDATE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "update [app]",
+      "check for updates [app]",
+      "update the [app] app",
+      "upgrade [app]",
+      "panda update [app]"
+    ]
+  },
+  {
+    "id": "UPDATE_ALL_APPS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "update all apps",
+      "update all",
+      "check all updates",
+      "upgrade all apps",
+      "panda update all apps"
+    ]
+  },
+  {
+    "id": "PIN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "pin [app]",
+      "screen pin [app]",
+      "lock to [app]",
+      "pin the [app] screen",
+      "app pinning [app]"
+    ]
+  },
+  {
+    "id": "UNPIN_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unpin app",
+      "stop pinning",
+      "exit pinned mode",
+      "unpin screen",
+      "turn off screen pinning"
+    ]
+  },
+  {
+    "id": "SWITCH_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "switch to [app]",
+      "go to [app]",
+      "switch app",
+      "previous app",
+      "next app",
+      "switch between apps"
+    ]
+  },
+  {
+    "id": "RECENT_APPS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "recent apps",
+      "recents",
+      "show recent apps",
+      "open recents",
+      "recent applications",
+      "task manager",
+      "app switcher",
+      "show open apps",
+      "task switcher"
+    ]
+  },
+  {
+    "id": "CLEAR_RECENTS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear recents",
+      "clear recent apps",
+      "close all apps",
+      "clear all recent apps",
+      "remove all recents",
+      "dismiss all apps",
+      "close everything",
+      "clear the recents",
+      "wipe recents"
+    ]
+  },
+  {
+    "id": "SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "split screen",
+      "enable split screen",
+      "split view",
+      "multi window",
+      "two apps at once",
+      "split screen mode",
+      "enable multi window",
+      "side by side apps"
+    ]
+  },
+  {
+    "id": "EXIT_SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "exit split screen",
+      "disable split screen",
+      "single app",
+      "exit multi window",
+      "close split view",
+      "full screen"
+    ]
+  },
+  {
+    "id": "PICTURE_IN_PICTURE",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "picture in picture",
+      "pip mode",
+      "floating window",
+      "mini window",
+      "pop out video",
+      "float the video"
+    ]
+  },
+  {
+    "id": "GO_BACK",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "back",
+      "go back",
+      "previous",
+      "return",
+      "go to previous",
+      "take me back",
+      "one step back",
+      "go one step back",
+      "navigate back",
+      "press back"
+    ]
+  },
+  {
+    "id": "GO_HOME",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "home",
+      "go home",
+      "home screen",
+      "go to home",
+      "home page",
+      "take me home",
+      "go to home screen",
+      "back to home",
+      "home button",
+      "main screen"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll up",
+      "go up",
+      "move up",
+      "scroll to top",
+      "page up",
+      "swipe up",
+      "scroll higher",
+      "go to the top",
+      "scroll all the way up"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll down",
+      "go down",
+      "move down",
+      "scroll to bottom",
+      "page down",
+      "swipe down",
+      "scroll lower",
+      "go to the bottom",
+      "scroll all the way down"
+    ]
+  },
+  {
+    "id": "SCROLL_LEFT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll left",
+      "swipe left",
+      "go left",
+      "move left",
+      "slide left"
+    ]
+  },
+  {
+    "id": "SCROLL_RIGHT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll right",
+      "swipe right",
+      "go right",
+      "move right",
+      "slide right"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_TOP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to top",
+      "go to the top",
+      "jump to top",
+      "beginning of page",
+      "top of page",
+      "go to beginning"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_BOTTOM",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to bottom",
+      "go to the bottom",
+      "jump to bottom",
+      "end of page",
+      "bottom of page",
+      "go to end"
+    ]
+  },
+  {
+    "id": "NOTIFICATIONS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open notifications",
+      "notifications",
+      "show notifications",
+      "pull down notifications",
+      "notification panel",
+      "notification shade",
+      "expand notifications"
+    ]
+  },
+  {
+    "id": "QUICK_SETTINGS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "quick settings",
+      "open quick settings",
+      "quick panel",
+      "control center",
+      "settings panel",
+      "pull down settings"
+    ]
+  },
+  {
+    "id": "STATUSBAR_EXPAND",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pull down status bar",
+      "expand status bar",
+      "show status bar",
+      "pull down from top",
+      "panda pull down status bar"
+    ]
+  },
+  {
+    "id": "STATUSBAR_COLLAPSE",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "collapse status bar",
+      "close status bar",
+      "hide notification panel",
+      "collapse notifications",
+      "close notification panel"
+    ]
+  },
+  {
+    "id": "MAKE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "call [contact]",
+      "dial [contact]",
+      "phone [contact]",
+      "ring [contact]",
+      "make a call to [contact]",
+      "call [contact] please",
+      "give [contact] a call",
+      "i want to call [contact]",
+      "can you call [contact]",
+      "call [contact] now"
+    ]
+  },
+  {
+    "id": "CALL_BACK",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call back",
+      "return the call",
+      "call them back",
+      "redial",
+      "dial again",
+      "call again",
+      "callback"
+    ]
+  },
+  {
+    "id": "CALL_EMERGENCY",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call emergency",
+      "call 112",
+      "call 911",
+      "call 100",
+      "call 108",
+      "emergency call",
+      "sos call",
+      "call ambulance",
+      "call police",
+      "call fire brigade"
+    ]
+  },
+  {
+    "id": "ANSWER_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "answer call",
+      "pick up",
+      "answer",
+      "receive call",
+      "answer the phone",
+      "pick up the call"
+    ]
+  },
+  {
+    "id": "REJECT_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reject call",
+      "decline call",
+      "reject the call",
+      "decline the call",
+      "hang up",
+      "refuse call",
+      "ignore call"
+    ]
+  },
+  {
+    "id": "END_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "end call",
+      "hang up",
+      "end the call",
+      "disconnect call",
+      "cut the call",
+      "finish call",
+      "terminate call"
+    ]
+  },
+  {
+    "id": "MUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute call",
+      "mute microphone during call",
+      "silence my mic",
+      "mute myself on call",
+      "disable mic on call"
+    ]
+  },
+  {
+    "id": "UNMUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute call",
+      "unmute microphone",
+      "enable mic on call",
+      "unmute myself on call",
+      "mic on"
+    ]
+  },
+  {
+    "id": "SPEAKER_ON",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker on",
+      "enable speaker",
+      "speakerphone on",
+      "turn on speaker",
+      "loudspeaker on",
+      "hands free on"
+    ]
+  },
+  {
+    "id": "SPEAKER_OFF",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker off",
+      "disable speaker",
+      "speakerphone off",
+      "turn off speaker",
+      "loudspeaker off",
+      "hands free off"
+    ]
+  },
+  {
+    "id": "HOLD_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hold call",
+      "put on hold",
+      "call on hold",
+      "pause the call",
+      "hold please"
+    ]
+  },
+  {
+    "id": "RESUME_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume call",
+      "take off hold",
+      "unhold call",
+      "resume the call",
+      "continue call"
+    ]
+  },
+  {
+    "id": "CALL_LOGS",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call logs",
+      "call history",
+      "recent calls",
+      "show call history",
+      "open call log",
+      "dialer history"
+    ]
+  },
+  {
+    "id": "VOICEMAIL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "voicemail",
+      "check voicemail",
+      "open voicemail",
+      "listen to voicemail",
+      "voicemail messages"
+    ]
+  },
+  {
+    "id": "SEND_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "message [contact]",
+      "text [contact]",
+      "send message to [contact]",
+      "send text to [contact]",
+      "sms [contact]",
+      "whatsapp [contact]",
+      "send whatsapp to [contact]",
+      "send sms to [contact]",
+      "compose message to [contact]"
+    ]
+  },
+  {
+    "id": "SEND_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "email [contact]",
+      "send email to [contact]",
+      "compose email to [contact]",
+      "mail [contact]",
+      "send mail to [contact]"
+    ]
+  },
+  {
+    "id": "OPEN_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open messages",
+      "messages",
+      "sms",
+      "text messages",
+      "open sms",
+      "inbox",
+      "open inbox",
+      "message app"
+    ]
+  },
+  {
+    "id": "OPEN_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open email",
+      "email",
+      "gmail",
+      "open gmail",
+      "mail",
+      "open mail",
+      "email inbox",
+      "check email"
+    ]
+  },
+  {
+    "id": "READ_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "read messages",
+      "show messages",
+      "check messages",
+      "unread messages",
+      "show unread messages"
+    ]
+  },
+  {
+    "id": "REPLY_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reply",
+      "reply to message",
+      "send reply",
+      "reply to this message",
+      "write reply"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open camera",
+      "camera",
+      "take a photo",
+      "take a picture",
+      "take a selfie",
+      "selfie",
+      "start camera",
+      "launch camera",
+      "i want to take a photo"
+    ]
+  },
+  {
+    "id": "TAKE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take photo",
+      "capture photo",
+      "click photo",
+      "snap photo",
+      "take a picture",
+      "click a picture",
+      "photo please",
+      "click picture",
+      "snap a photo"
+    ]
+  },
+  {
+    "id": "TAKE_SELFIE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take selfie",
+      "selfie",
+      "front camera photo",
+      "take a selfie",
+      "self portrait",
+      "selfie please",
+      "click selfie"
+    ]
+  },
+  {
+    "id": "SWITCH_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch camera",
+      "flip camera",
+      "front camera",
+      "back camera",
+      "rear camera",
+      "selfie mode",
+      "switch to front camera",
+      "switch to back camera",
+      "rotate camera"
+    ]
+  },
+  {
+    "id": "TAKE_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "record video",
+      "start video",
+      "take video",
+      "video mode",
+      "switch to video",
+      "record",
+      "start recording"
+    ]
+  },
+  {
+    "id": "STOP_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop video",
+      "stop recording",
+      "end video",
+      "finish recording",
+      "stop recording video"
+    ]
+  },
+  {
+    "id": "PHOTO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "photo mode",
+      "switch to photo",
+      "camera mode",
+      "back to photo",
+      "stop video mode"
+    ]
+  },
+  {
+    "id": "NIGHT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night mode",
+      "low light mode",
+      "night camera",
+      "enable night mode",
+      "dark photo mode"
+    ]
+  },
+  {
+    "id": "PORTRAIT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "portrait mode",
+      "blur background",
+      "bokeh mode",
+      "depth effect",
+      "portrait photo"
+    ]
+  },
+  {
+    "id": "PANORAMA_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panorama",
+      "panorama mode",
+      "wide photo",
+      "wide angle photo",
+      "take panorama"
+    ]
+  },
+  {
+    "id": "SLOW_MOTION",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "slow motion",
+      "slo mo",
+      "slow mo video",
+      "slow motion video",
+      "slow mo mode"
+    ]
+  },
+  {
+    "id": "TIME_LAPSE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "time lapse",
+      "timelapse",
+      "time lapse video",
+      "speed up video",
+      "time lapse mode"
+    ]
+  },
+  {
+    "id": "PRO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pro mode",
+      "manual mode",
+      "professional mode",
+      "camera pro settings",
+      "manual camera"
+    ]
+  },
+  {
+    "id": "QR_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scan qr code",
+      "qr code",
+      "qr scan",
+      "scan code",
+      "scan barcode",
+      "barcode scan",
+      "read qr"
+    ]
+  },
+  {
+    "id": "DOCUMENT_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scan document",
+      "document scanner",
+      "scan a document",
+      "document scan",
+      "scan paper",
+      "scan page"
+    ]
+  },
+  {
+    "id": "ZOOM_IN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom in",
+      "get closer",
+      "more zoom",
+      "increase zoom",
+      "zoom in please",
+      "magnify"
+    ]
+  },
+  {
+    "id": "ZOOM_OUT",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom out",
+      "get further",
+      "less zoom",
+      "decrease zoom",
+      "zoom out please",
+      "wide angle"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gallery",
+      "gallery",
+      "show photos",
+      "my photos",
+      "photo gallery",
+      "view photos",
+      "pictures"
+    ]
+  },
+  {
+    "id": "DELETE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete photo",
+      "remove photo",
+      "delete this photo",
+      "trash photo",
+      "delete picture",
+      "remove picture"
+    ]
+  },
+  {
+    "id": "SHARE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share photo",
+      "share this photo",
+      "send photo",
+      "share picture",
+      "share image",
+      "send picture"
+    ]
+  },
+  {
+    "id": "SET_WALLPAPER",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set as wallpaper",
+      "wallpaper",
+      "set wallpaper",
+      "use as wallpaper",
+      "make wallpaper",
+      "set as background"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "time",
+    "phrases": [
+      "set alarm",
+      "set an alarm",
+      "alarm at [time]",
+      "wake me up at [time]",
+      "set alarm for [time]",
+      "create alarm",
+      "add alarm",
+      "morning alarm",
+      "put an alarm for [time]"
+    ]
+  },
+  {
+    "id": "CANCEL_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel alarm",
+      "remove alarm",
+      "delete alarm",
+      "stop alarm",
+      "disable alarm",
+      "turn off alarm",
+      "cancel the alarm"
+    ]
+  },
+  {
+    "id": "SNOOZE_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze",
+      "snooze alarm",
+      "snooze please",
+      "five more minutes",
+      "ten more minutes",
+      "snooze for five minutes"
+    ]
+  },
+  {
+    "id": "DISMISS_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dismiss alarm",
+      "stop alarm",
+      "turn off alarm",
+      "alarm off",
+      "stop ringing"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "duration",
+    "phrases": [
+      "set timer",
+      "start timer",
+      "timer for [duration]",
+      "create timer",
+      "countdown",
+      "start countdown",
+      "set a timer for [duration]"
+    ]
+  },
+  {
+    "id": "PAUSE_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause timer",
+      "hold timer",
+      "stop timer temporarily",
+      "freeze timer",
+      "timer pause"
+    ]
+  },
+  {
+    "id": "RESUME_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume timer",
+      "continue timer",
+      "unpause timer",
+      "restart timer",
+      "timer resume"
+    ]
+  },
+  {
+    "id": "CANCEL_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel timer",
+      "stop timer",
+      "delete timer",
+      "clear timer",
+      "remove timer",
+      "end timer"
+    ]
+  },
+  {
+    "id": "STOPWATCH_START",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "start stopwatch",
+      "stopwatch go",
+      "begin stopwatch",
+      "stopwatch start",
+      "start timing",
+      "time it"
+    ]
+  },
+  {
+    "id": "STOPWATCH_STOP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop stopwatch",
+      "stopwatch stop",
+      "end timing",
+      "finish stopwatch",
+      "halt stopwatch"
+    ]
+  },
+  {
+    "id": "STOPWATCH_RESET",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reset stopwatch",
+      "clear stopwatch",
+      "stopwatch reset",
+      "start stopwatch over",
+      "panda reset stopwatch"
+    ]
+  },
+  {
+    "id": "STOPWATCH_LAP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lap",
+      "record lap",
+      "lap time",
+      "mark lap",
+      "panda lap"
+    ]
+  },
+  {
+    "id": "OPEN_CLOCK",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open clock",
+      "clock",
+      "open alarm",
+      "time app",
+      "clock app",
+      "timer app"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open settings",
+      "settings",
+      "go to settings",
+      "show settings",
+      "system settings",
+      "settings menu"
+    ]
+  },
+  {
+    "id": "SETTINGS_WIFI",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi settings",
+      "open wifi settings",
+      "wireless settings",
+      "go to wifi settings",
+      "network settings wifi"
+    ]
+  },
+  {
+    "id": "SETTINGS_BLUETOOTH",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth settings",
+      "open bluetooth settings",
+      "go to bluetooth settings",
+      "bt settings",
+      "panda bluetooth settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_MOBILE_NETWORK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile network settings",
+      "cellular settings",
+      "network settings",
+      "sim settings",
+      "mobile data settings",
+      "carrier settings",
+      "go to network settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_SIM",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sim settings",
+      "dual sim settings",
+      "sim management",
+      "sim card settings",
+      "manage sim"
+    ]
+  },
+  {
+    "id": "SETTINGS_HOTSPOT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot settings",
+      "tethering settings",
+      "personal hotspot settings",
+      "open hotspot settings",
+      "panda hotspot settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_NFC",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc settings",
+      "open nfc settings",
+      "near field settings",
+      "panda nfc settings",
+      "can you nfc settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_VPN",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn settings",
+      "open vpn settings",
+      "virtual private network settings",
+      "panda vpn settings",
+      "can you vpn settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_DISPLAY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "display settings",
+      "screen settings",
+      "open display settings",
+      "brightness settings",
+      "display and brightness"
+    ]
+  },
+  {
+    "id": "SETTINGS_WALLPAPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wallpaper settings",
+      "change wallpaper",
+      "wallpaper",
+      "home screen wallpaper",
+      "lock screen wallpaper"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOUND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sound settings",
+      "audio settings",
+      "open sound settings",
+      "ringtone settings",
+      "volume settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_NOTIFICATIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification settings",
+      "open notification settings",
+      "manage notifications",
+      "alert settings",
+      "panda notification settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_DND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb settings",
+      "dnd settings",
+      "quiet mode settings",
+      "open dnd settings",
+      "panda do not disturb settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "app settings",
+      "manage apps",
+      "application settings",
+      "open app manager",
+      "installed apps",
+      "all apps"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEFAULT_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default apps",
+      "set default apps",
+      "manage default apps",
+      "default applications",
+      "choose default apps"
+    ]
+  },
+  {
+    "id": "SETTINGS_STORAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "storage settings",
+      "open storage settings",
+      "memory settings",
+      "storage management",
+      "check storage"
+    ]
+  },
+  {
+    "id": "SETTINGS_BATTERY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery settings",
+      "open battery settings",
+      "power settings",
+      "battery management",
+      "battery usage"
+    ]
+  },
+  {
+    "id": "SETTINGS_MEMORY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "memory settings",
+      "ram settings",
+      "open memory settings",
+      "panda memory settings",
+      "can you memory settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_SECURITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "security settings",
+      "open security settings",
+      "lock screen settings",
+      "fingerprint settings",
+      "face unlock settings",
+      "screen lock settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_FINGERPRINT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint settings",
+      "manage fingerprints",
+      "add fingerprint",
+      "fingerprint manager",
+      "panda fingerprint settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_FACE_UNLOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "face unlock settings",
+      "face recognition settings",
+      "manage face data",
+      "face id settings",
+      "panda face unlock settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_SCREEN_LOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen lock settings",
+      "change screen lock",
+      "pin settings",
+      "password settings",
+      "pattern settings",
+      "lock screen type"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCOUNTS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "account settings",
+      "manage accounts",
+      "google account",
+      "accounts and sync",
+      "add account",
+      "remove account"
+    ]
+  },
+  {
+    "id": "SETTINGS_GOOGLE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "google settings",
+      "manage google account",
+      "google account settings",
+      "open google account",
+      "panda google settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_BACKUP",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "backup settings",
+      "backup and restore",
+      "cloud backup",
+      "backup data settings",
+      "panda backup settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_LANGUAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "language settings",
+      "change language",
+      "language and input",
+      "keyboard settings",
+      "input settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_DATE_TIME",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "date and time settings",
+      "time settings",
+      "date settings",
+      "timezone settings",
+      "automatic time settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCESSIBILITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "accessibility settings",
+      "open accessibility",
+      "accessibility options",
+      "special needs settings",
+      "panda accessibility settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEVELOPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "developer options",
+      "developer settings",
+      "open developer options",
+      "debug settings",
+      "panda developer options"
+    ]
+  },
+  {
+    "id": "SETTINGS_ABOUT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "about phone",
+      "about device",
+      "device info",
+      "phone information",
+      "software info",
+      "open about phone"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOFTWARE_UPDATE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "software update",
+      "system update",
+      "check for update",
+      "update settings",
+      "os update",
+      "firmware update"
+    ]
+  },
+  {
+    "id": "SETTINGS_RESET",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reset settings",
+      "factory reset",
+      "open reset settings",
+      "restore settings",
+      "panda reset settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRIVACY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "privacy settings",
+      "open privacy settings",
+      "data privacy settings",
+      "permission manager",
+      "panda privacy settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_LOCATION",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location settings",
+      "open location settings",
+      "gps settings",
+      "location permissions",
+      "panda location settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_PERMISSIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "permission settings",
+      "app permissions",
+      "manage permissions",
+      "all permissions",
+      "panda permission settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_BIOMETRICS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "biometric settings",
+      "biometrics and security",
+      "open biometric settings",
+      "face and fingerprint",
+      "panda biometric settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_CAST",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast settings",
+      "screen mirroring settings",
+      "wireless display settings",
+      "chromecast settings",
+      "panda cast settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRINTING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "printing settings",
+      "open printing settings",
+      "print services",
+      "manage printers",
+      "panda printing settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_EMERGENCY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency settings",
+      "emergency information",
+      "medical id settings",
+      "sos settings",
+      "panda emergency settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_DIGITAL_WELLBEING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "digital wellbeing",
+      "screen time",
+      "usage stats",
+      "app timers",
+      "wellbeing settings",
+      "focus mode settings"
+    ]
+  },
+  {
+    "id": "SETTINGS_PARENTAL_CONTROLS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "parental controls",
+      "family link",
+      "child account settings",
+      "manage child account",
+      "panda parental controls"
+    ]
+  },
+  {
+    "id": "SETTINGS_WORK_PROFILE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "work profile settings",
+      "managed profile",
+      "work apps settings",
+      "corporate settings",
+      "panda work profile settings"
+    ]
+  },
+  {
+    "id": "RESTART_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "restart phone",
+      "reboot phone",
+      "restart device",
+      "reboot",
+      "restart my phone",
+      "reboot my device"
+    ]
+  },
+  {
+    "id": "POWER_OFF",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power off",
+      "shut down",
+      "turn off phone",
+      "switch off phone",
+      "power down"
+    ]
+  },
+  {
+    "id": "POWER_MENU",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power menu",
+      "open power menu",
+      "hold power button",
+      "shutdown menu",
+      "restart menu"
+    ]
+  },
+  {
+    "id": "LOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock phone",
+      "lock screen",
+      "lock my phone",
+      "screen lock",
+      "lock device",
+      "secure phone"
+    ]
+  },
+  {
+    "id": "UNLOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unlock phone",
+      "unlock screen",
+      "wake up phone",
+      "turn on screen",
+      "wake phone"
+    ]
+  },
+  {
+    "id": "EMERGENCY_SOS",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency sos",
+      "sos",
+      "call emergency services",
+      "send sos",
+      "emergency help",
+      "trigger sos"
+    ]
+  },
+  {
+    "id": "FIND_MY_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "find my phone",
+      "ring my phone",
+      "where is my phone",
+      "locate my phone",
+      "find device",
+      "lost phone"
+    ]
+  },
+  {
+    "id": "RAM_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clean ram",
+      "clear memory",
+      "free up ram",
+      "optimize memory",
+      "clean background",
+      "boost phone",
+      "speed up phone",
+      "clear background apps"
+    ]
+  },
+  {
+    "id": "STORAGE_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clean storage",
+      "free up storage",
+      "clear storage",
+      "optimize storage",
+      "storage cleanup",
+      "free up space"
+    ]
+  },
+  {
+    "id": "SYSTEM_UPDATE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "check for update",
+      "system update",
+      "update my phone",
+      "software update",
+      "install update",
+      "check updates"
+    ]
+  },
+  {
+    "id": "CHANGE_WALLPAPER",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change wallpaper",
+      "set wallpaper",
+      "new wallpaper",
+      "wallpaper please",
+      "home wallpaper",
+      "lock wallpaper"
+    ]
+  },
+  {
+    "id": "CHANGE_RINGTONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change ringtone",
+      "set ringtone",
+      "new ringtone",
+      "ringtone settings",
+      "pick ringtone"
+    ]
+  },
+  {
+    "id": "CHANGE_FONT",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change font",
+      "font settings",
+      "font style",
+      "different font",
+      "font type"
+    ]
+  },
+  {
+    "id": "PHONE_INFO",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "phone info",
+      "device info",
+      "about this phone",
+      "my phone details",
+      "imei number",
+      "serial number",
+      "android version",
+      "model number"
+    ]
+  },
+  {
+    "id": "CAST_SCREEN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast screen",
+      "screen mirror",
+      "cast to tv",
+      "mirror my screen",
+      "wireless display",
+      "chromecast",
+      "cast my phone",
+      "share screen to tv"
+    ]
+  },
+  {
+    "id": "OPEN_FILES",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open files",
+      "file manager",
+      "files",
+      "my files",
+      "file explorer",
+      "storage explorer",
+      "browse files"
+    ]
+  },
+  {
+    "id": "OPEN_DOWNLOADS",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open downloads",
+      "downloads",
+      "my downloads",
+      "download folder",
+      "show downloads"
+    ]
+  },
+  {
+    "id": "CREATE_FOLDER",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "create folder",
+      "new folder",
+      "make folder",
+      "create directory",
+      "add folder"
+    ]
+  },
+  {
+    "id": "DELETE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete file",
+      "remove file",
+      "trash file",
+      "delete this file",
+      "remove this file"
+    ]
+  },
+  {
+    "id": "RENAME_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rename file",
+      "rename this file",
+      "change file name",
+      "panda rename file",
+      "can you rename file"
+    ]
+  },
+  {
+    "id": "MOVE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "location",
+    "phrases": [
+      "move file",
+      "move this file to [location]",
+      "transfer file",
+      "relocate file",
+      "panda move file"
+    ]
+  },
+  {
+    "id": "COPY_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "copy file",
+      "copy this file",
+      "duplicate file",
+      "make a copy of this file",
+      "panda copy file"
+    ]
+  },
+  {
+    "id": "SHARE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share file",
+      "send file",
+      "share this file",
+      "share document",
+      "send document"
+    ]
+  },
+  {
+    "id": "ZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zip file",
+      "compress file",
+      "create archive",
+      "make zip",
+      "compress this"
+    ]
+  },
+  {
+    "id": "UNZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unzip",
+      "extract",
+      "unzip file",
+      "extract archive",
+      "decompress file",
+      "unzip this"
+    ]
+  },
+  {
+    "id": "PLAY_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "song",
+    "phrases": [
+      "play music",
+      "play song",
+      "play [song name]",
+      "music on",
+      "start music",
+      "play [artist]",
+      "play [playlist]"
+    ]
+  },
+  {
+    "id": "PAUSE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause music",
+      "pause song",
+      "music pause",
+      "stop music temporarily",
+      "pause the music"
+    ]
+  },
+  {
+    "id": "STOP_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop music",
+      "music off",
+      "stop playing",
+      "stop song",
+      "end music"
+    ]
+  },
+  {
+    "id": "NEXT_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "next song",
+      "skip song",
+      "skip",
+      "next track",
+      "forward song",
+      "next please",
+      "skip this song"
+    ]
+  },
+  {
+    "id": "PREVIOUS_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "previous song",
+      "go back song",
+      "back track",
+      "previous track",
+      "play previous",
+      "last song"
+    ]
+  },
+  {
+    "id": "SHUFFLE_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle on",
+      "enable shuffle",
+      "shuffle songs",
+      "random play",
+      "play randomly",
+      "shuffle music"
+    ]
+  },
+  {
+    "id": "SHUFFLE_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle off",
+      "disable shuffle",
+      "stop shuffling",
+      "sequential play",
+      "play in order"
+    ]
+  },
+  {
+    "id": "REPEAT_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat on",
+      "enable repeat",
+      "loop song",
+      "repeat this",
+      "play again and again",
+      "loop music"
+    ]
+  },
+  {
+    "id": "REPEAT_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat off",
+      "disable repeat",
+      "stop repeating",
+      "no repeat",
+      "play once"
+    ]
+  },
+  {
+    "id": "PLAY_PAUSE",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "play pause",
+      "toggle play",
+      "play or pause",
+      "toggle music",
+      "music toggle"
+    ]
+  },
+  {
+    "id": "OPEN_SPOTIFY",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open spotify",
+      "spotify",
+      "play spotify",
+      "music on spotify",
+      "panda open spotify"
+    ]
+  },
+  {
+    "id": "OPEN_YOUTUBE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open youtube music",
+      "youtube music",
+      "music on youtube",
+      "panda open youtube music",
+      "can you open youtube music"
+    ]
+  },
+  {
+    "id": "OPEN_GAANA",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gaana",
+      "gaana",
+      "play gaana",
+      "panda open gaana",
+      "can you open gaana"
+    ]
+  },
+  {
+    "id": "OPEN_JIO_SAAVN",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open jiosaavn",
+      "jiosaavn",
+      "jio saavn",
+      "play jiosaavn",
+      "panda open jiosaavn"
+    ]
+  },
+  {
+    "id": "MEDIA_FAST_FORWARD",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fast forward",
+      "forward ten seconds",
+      "skip ahead",
+      "jump forward",
+      "fast forward please"
+    ]
+  },
+  {
+    "id": "MEDIA_REWIND",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rewind",
+      "back ten seconds",
+      "go back in video",
+      "jump back",
+      "rewind please"
+    ]
+  },
+  {
+    "id": "SEARCH_WEB",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "query",
+    "phrases": [
+      "search [query]",
+      "search for [query]",
+      "google [query]",
+      "look up [query]",
+      "find [query]",
+      "web search [query]",
+      "search online [query]",
+      "browse [query]"
+    ]
+  },
+  {
+    "id": "WEATHER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "weather",
+      "weather today",
+      "weather forecast",
+      "how is the weather",
+      "what is the weather",
+      "will it rain today",
+      "temperature today",
+      "what is the temperature",
+      "weather in [location]"
+    ]
+  },
+  {
+    "id": "NEWS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "news",
+      "latest news",
+      "today news",
+      "current news",
+      "show me the news",
+      "what is happening",
+      "headlines",
+      "top news",
+      "news today"
+    ]
+  },
+  {
+    "id": "SPORTS_SCORES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "sports scores",
+      "cricket score",
+      "football score",
+      "ipl score",
+      "match score",
+      "live score",
+      "how did [team] do",
+      "[team] score today"
+    ]
+  },
+  {
+    "id": "CALCULATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "expression",
+    "phrases": [
+      "calculate [expression]",
+      "what is [expression]",
+      "calculator",
+      "compute [expression]",
+      "math [expression]",
+      "solve [expression]",
+      "what is [number] plus [number]"
+    ]
+  },
+  {
+    "id": "CONVERT_UNITS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "convert [amount] [unit] to [unit]",
+      "unit conversion",
+      "how many [unit] in [unit]",
+      "[amount] [unit] in [unit]",
+      "measurement conversion"
+    ]
+  },
+  {
+    "id": "CURRENCY_CONVERT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "convert [amount] [currency] to [currency]",
+      "exchange rate",
+      "how much is [currency] in [currency]",
+      "currency conversion",
+      "money conversion"
+    ]
+  },
+  {
+    "id": "TRANSLATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "translate [text]",
+      "translate to [language]",
+      "how do you say [text] in [language]",
+      "what is [text] in [language]",
+      "language translation"
+    ]
+  },
+  {
+    "id": "DEFINITION",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "word",
+    "phrases": [
+      "define [word]",
+      "what does [word] mean",
+      "definition of [word]",
+      "meaning of [word]",
+      "what is [word]",
+      "dictionary [word]"
+    ]
+  },
+  {
+    "id": "SET_REMINDER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "task",
+    "phrases": [
+      "remind me to [task]",
+      "set reminder",
+      "remind me at [time]",
+      "create reminder",
+      "add reminder",
+      "reminder for [task]"
+    ]
+  },
+  {
+    "id": "OPEN_CALENDAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open calendar",
+      "calendar",
+      "my schedule",
+      "my events",
+      "what is on my calendar",
+      "show my schedule",
+      "today events"
+    ]
+  },
+  {
+    "id": "CREATE_EVENT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "create event",
+      "add event",
+      "new event",
+      "calendar event",
+      "schedule event",
+      "add to calendar",
+      "create meeting"
+    ]
+  },
+  {
+    "id": "NAVIGATE_TO",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "navigate to [location]",
+      "directions to [location]",
+      "take me to [location]",
+      "how to get to [location]",
+      "route to [location]",
+      "map to [location]",
+      "go to [location]"
+    ]
+  },
+  {
+    "id": "NEARBY_PLACES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "place",
+    "phrases": [
+      "nearby [place]",
+      "find [place] near me",
+      "[place] near me",
+      "closest [place]",
+      "nearest [place]"
+    ]
+  },
+  {
+    "id": "CALL_BUSINESS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "business",
+    "phrases": [
+      "call [business]",
+      "phone [business]",
+      "ring [business]",
+      "contact [business]",
+      "dial [business]"
+    ]
+  },
+  {
+    "id": "PLAY_YOUTUBE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "video",
+    "phrases": [
+      "play [video] on youtube",
+      "youtube [video]",
+      "search youtube",
+      "find [video] on youtube",
+      "watch [video]"
+    ]
+  },
+  {
+    "id": "PLAY_NETFLIX",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "play [show] on netflix",
+      "netflix [show]",
+      "watch [show] on netflix",
+      "open [show] on netflix",
+      "panda play [show] on netflix"
+    ]
+  },
+  {
+    "id": "PLAY_HOTSTAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "play [show] on hotstar",
+      "hotstar [show]",
+      "watch on hotstar",
+      "open hotstar and play [show]",
+      "panda play [show] on hotstar"
+    ]
+  },
+  {
+    "id": "SEND_WHATSAPP",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "contact",
+    "phrases": [
+      "whatsapp [contact]",
+      "send whatsapp to [contact]",
+      "message [contact] on whatsapp",
+      "whatsapp message to [contact]",
+      "panda whatsapp [contact]"
+    ]
+  },
+  {
+    "id": "READ_NOTIFICATIONS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "read notifications",
+      "what are my notifications",
+      "read my notifications",
+      "show my alerts",
+      "pending notifications"
+    ]
+  },
+  {
+    "id": "OPEN_MAPS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open maps",
+      "google maps",
+      "maps",
+      "directions",
+      "open navigation",
+      "maps please"
+    ]
+  },
+  {
+    "id": "OPEN_PLAY_STORE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open play store",
+      "play store",
+      "app store",
+      "google play",
+      "install apps",
+      "open google play"
+    ]
+  },
+  {
+    "id": "OPEN_DRIVE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google drive",
+      "drive",
+      "google drive",
+      "my files on drive",
+      "cloud files"
+    ]
+  },
+  {
+    "id": "OPEN_PHOTOS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google photos",
+      "google photos",
+      "photos app",
+      "my photos",
+      "cloud photos"
+    ]
+  },
+  {
+    "id": "OPEN_DOCS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google docs",
+      "google docs",
+      "documents",
+      "my documents",
+      "word documents"
+    ]
+  },
+  {
+    "id": "OPEN_SHEETS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google sheets",
+      "google sheets",
+      "spreadsheets",
+      "my spreadsheets",
+      "open spreadsheet"
+    ]
+  },
+  {
+    "id": "OPEN_SLIDES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google slides",
+      "google slides",
+      "presentations",
+      "my presentations",
+      "open presentation"
+    ]
+  },
+  {
+    "id": "OPEN_MEET",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google meet",
+      "google meet",
+      "video call",
+      "meet app",
+      "start video meeting"
+    ]
+  },
+  {
+    "id": "OPEN_CLASSROOM",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open google classroom",
+      "classroom",
+      "my classes",
+      "google classroom",
+      "education app"
+    ]
+  },
+  {
+    "id": "SET_LANGUAGE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "change language to [language]",
+      "set language",
+      "switch to [language]",
+      "language [language]",
+      "speak in [language]"
+    ]
+  },
+  {
+    "id": "CLEAR_NOTIFICATIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear notifications",
+      "clear all notifications",
+      "dismiss notifications",
+      "remove all notifications",
+      "clear notification panel",
+      "wipe notifications"
+    ]
+  },
+  {
+    "id": "CLEAR_ONE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear this notification",
+      "dismiss this notification",
+      "remove this notification",
+      "delete this notification",
+      "panda clear this notification"
+    ]
+  },
+  {
+    "id": "OPEN_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open this notification",
+      "expand notification",
+      "tap notification",
+      "open this alert",
+      "panda open this notification"
+    ]
+  },
+  {
+    "id": "NOTIFICATION_HISTORY",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification history",
+      "recent notifications",
+      "past notifications",
+      "show notification history",
+      "panda notification history"
+    ]
+  },
+  {
+    "id": "SNOOZE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze notification",
+      "remind me later about this",
+      "notification snooze",
+      "delay notification",
+      "panda snooze notification"
+    ]
+  },
+  {
+    "id": "DO_NOT_DISTURB_EXCEPTIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd exceptions",
+      "do not disturb exceptions",
+      "allow exceptions in dnd",
+      "priority callers",
+      "panda dnd exceptions"
+    ]
+  },
+  {
+    "id": "TALKBACK_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback on",
+      "enable talkback",
+      "turn on talkback",
+      "screen reader on",
+      "enable screen reader",
+      "voice accessibility on"
+    ]
+  },
+  {
+    "id": "TALKBACK_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback off",
+      "disable talkback",
+      "turn off talkback",
+      "screen reader off",
+      "disable screen reader"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification on",
+      "zoom accessibility on",
+      "enable magnification",
+      "screen zoom on",
+      "accessibility zoom on"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification off",
+      "zoom accessibility off",
+      "disable magnification",
+      "screen zoom off",
+      "panda magnification off"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion on",
+      "invert colors",
+      "color invert",
+      "negative colors",
+      "invert display"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion off",
+      "normal colors",
+      "disable invert",
+      "restore colors",
+      "panda color inversion off"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction on",
+      "enable color correction",
+      "colorblind mode on",
+      "accessibility colors on",
+      "panda color correction on"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction off",
+      "disable color correction",
+      "colorblind mode off",
+      "normal color vision",
+      "panda color correction off"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast on",
+      "enable high contrast",
+      "high contrast text",
+      "bold contrast on",
+      "panda high contrast on"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast off",
+      "disable high contrast",
+      "normal contrast",
+      "high contrast text off",
+      "panda high contrast off"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bold text on",
+      "enable bold text",
+      "thicker text",
+      "bold fonts on",
+      "make text bold"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bold text off",
+      "disable bold text",
+      "normal text thickness",
+      "bold fonts off",
+      "panda bold text off"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access on",
+      "enable switch access",
+      "switch control on",
+      "assistive switch on",
+      "panda switch access on"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access off",
+      "disable switch access",
+      "switch control off",
+      "assistive switch off",
+      "panda switch access off"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode on",
+      "enable one handed mode",
+      "single hand mode on",
+      "one hand operation on",
+      "reach mode on"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode off",
+      "disable one handed mode",
+      "single hand mode off",
+      "two handed mode",
+      "reach mode off"
+    ]
+  },
+  {
+    "id": "CHANGE_PIN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pin",
+      "update pin",
+      "new pin",
+      "change my pin",
+      "set new pin",
+      "modify pin"
+    ]
+  },
+  {
+    "id": "CHANGE_PASSWORD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change password",
+      "update password",
+      "new password",
+      "set new password",
+      "modify password"
+    ]
+  },
+  {
+    "id": "CHANGE_PATTERN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pattern",
+      "update pattern",
+      "new unlock pattern",
+      "set new pattern",
+      "modify pattern"
+    ]
+  },
+  {
+    "id": "LOCK_NOW",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock now",
+      "lock immediately",
+      "lock the phone now",
+      "secure now",
+      "lock phone now"
+    ]
+  },
+  {
+    "id": "FACE_UNLOCK_SETUP",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set up face unlock",
+      "face id setup",
+      "face recognition setup",
+      "add face",
+      "configure face unlock"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_ADD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "add fingerprint",
+      "new fingerprint",
+      "register fingerprint",
+      "add finger",
+      "fingerprint setup"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_REMOVE",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "remove fingerprint",
+      "delete fingerprint",
+      "clear fingerprints",
+      "remove all fingerprints",
+      "panda remove fingerprint"
+    ]
+  },
+  {
+    "id": "APP_LOCK",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "lock [app]",
+      "app lock [app]",
+      "secure [app]",
+      "password protect [app]",
+      "lock this app"
+    ]
+  },
+  {
+    "id": "TWO_STEP_VERIFICATION",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "two step verification",
+      "2fa",
+      "two factor authentication",
+      "enable 2fa",
+      "setup two factor"
+    ]
+  },
+  {
+    "id": "PRIVATE_DNS",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "private dns settings",
+      "open private dns",
+      "dns settings",
+      "secure dns",
+      "panda private dns settings"
+    ]
+  },
+  {
+    "id": "TEACH_START",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach",
+      "learn this",
+      "remember this",
+      "teach me",
+      "teach panda",
+      "add command",
+      "new command",
+      "record this command",
+      "learn command",
+      "memorize this"
+    ]
+  },
+  {
+    "id": "TEACH_STOP",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "done",
+      "finish teaching",
+      "stop teaching",
+      "end recording",
+      "i am done teaching",
+      "that is all",
+      "save this command"
+    ]
+  },
+  {
+    "id": "TEACH_CANCEL",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel teaching",
+      "forget this",
+      "discard",
+      "cancel command",
+      "do not save",
+      "start over teaching"
+    ]
+  },
+  {
+    "id": "LIST_COMMANDS",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "what can you do",
+      "list commands",
+      "show commands",
+      "all commands",
+      "what commands",
+      "what do you know",
+      "what can panda do",
+      "capabilities"
+    ]
+  },
+  {
+    "id": "DELETE_COMMAND",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "name",
+    "phrases": [
+      "delete command [name]",
+      "forget command [name]",
+      "remove command [name]",
+      "delete this command",
+      "forget this command"
+    ]
+  },
+  {
+    "id": "WAKE",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panda",
+      "hey panda",
+      "ok panda",
+      "yo panda",
+      "panda wake up",
+      "panda listen",
+      "panda are you there",
+      "panda help"
+    ]
+  },
+  {
+    "id": "STOP_SESSION",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop",
+      "exit",
+      "done",
+      "that is all",
+      "finish",
+      "end",
+      "quit",
+      "close",
+      "i am done",
+      "nothing else",
+      "that is enough",
+      "stop now",
+      "ok done",
+      "end session",
+      "close session",
+      "goodbye panda",
+      "bye panda",
+      "see you panda"
+    ]
+  },
+  {
+    "id": "REPEAT_COMMAND",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat",
+      "say that again",
+      "do it again",
+      "repeat please",
+      "one more time",
+      "again"
+    ]
+  },
+  {
+    "id": "HELP",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "help",
+      "what can you do",
+      "i need help",
+      "panda help",
+      "list features",
+      "how do you work"
+    ]
+  }
+]

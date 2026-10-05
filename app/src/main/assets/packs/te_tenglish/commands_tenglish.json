@@ -1,217 +1,4682 @@
 [
   {
     "id": "FLASHLIGHT_ON",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "torch on chey",
-      "light on peyyi",
+      "torch on cheyyi",
       "flashlight on cheskorey",
-      "torch ni on cheyyi",
-      "light on cheyyavoy bhai",
-      "torch on chesi veliginchu",
-      "on cheyyi torch ni",
-      "torch on kar cheyyi",
-      "light start cheyyi",
-      "torch on chesi chupu bhai"
+      "torch on cheyyavoy",
+      "light on chesi chupu",
+      "torch switch on cheyyi bhai",
+      "flashlight on chey"
     ]
   },
   {
     "id": "FLASHLIGHT_OFF",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "torch off chey",
-      "light off peyyi",
+      "torch off cheyyi",
       "flashlight off cheskorey",
-      "torch ni off cheyyi",
-      "light off cheyyavoy bhai",
-      "torch off chesi aarapu",
-      "off cheyyi torch ni",
-      "torch band kar cheyyi",
-      "light stop cheyyi"
+      "torch off cheyyavoy",
+      "light off chesi chupu",
+      "torch switch off cheyyi bhai",
+      "flashlight close chey"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_TOGGLE",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "flashlight toggle cheyyi",
+      "torch toggle cheskorey",
+      "torch flip cheyyavoy",
+      "flashlight switch chesi chupu",
+      "torch toggle cheyyi bhai"
     ]
   },
   {
     "id": "VOLUME_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "volume penchu",
       "volume up cheyyi",
-      "sound ekkuva cheyyi bhai",
-      "volume raise cheyyi",
-      "volume increase cheyyi",
-      "volume up cheyyavoy",
-      "volume ni increase cheyyi",
-      "volume boost cheyyi",
-      "louder cheyyi",
-      "volume up cheskorey bhai"
+      "sound increase cheskorey",
+      "volume raise cheyyavoy",
+      "sound louder chesi chupu",
+      "volume penchu bhai",
+      "volume turn up chey"
     ]
   },
   {
     "id": "VOLUME_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "volume tagginchu",
       "volume down cheyyi",
-      "sound takkuva cheyyi bhai",
-      "volume decrease cheyyi",
-      "volume lower cheyyi",
-      "volume down cheyyavoy",
-      "volume ni decrease cheyyi",
-      "volume reduce cheyyi",
-      "quieter cheyyi",
-      "volume down cheskorey bhai"
+      "sound decrease cheskorey",
+      "volume lower cheyyavoy",
+      "sound quieter chesi chupu",
+      "volume tagginchu bhai",
+      "volume turn down chey"
+    ]
+  },
+  {
+    "id": "VOLUME_MAX",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max volume cheyyi",
+      "full sound cheskorey",
+      "volume max cheyyavoy",
+      "blast volume chesi chupu",
+      "volume full cheyyi bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_MIN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum volume cheyyi",
+      "volume zero cheskorey",
+      "volume min cheyyavoy",
+      "lowest volume chesi chupu",
+      "volume zero cheyyi bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume up cheyyi",
+      "music louder cheskorey",
+      "media volume raise cheyyavoy",
+      "music volume up chesi chupu",
+      "media sound penchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume down cheyyi",
+      "music quieter cheskorey",
+      "media volume lower cheyyavoy",
+      "music volume down chesi chupu",
+      "media sound tagginchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring volume up cheyyi",
+      "ringtone louder cheskorey",
+      "ring volume increase cheyyavoy",
+      "ringer louder chesi chupu",
+      "ringtone penchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring volume down cheyyi",
+      "ringtone quieter cheskorey",
+      "ring volume decrease cheyyavoy",
+      "ringer lower chesi chupu",
+      "ringtone tagginchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm volume up cheyyi",
+      "alarm louder cheskorey",
+      "alarm volume increase cheyyavoy",
+      "alarm volume higher chesi chupu",
+      "alarm penchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm volume down cheyyi",
+      "alarm quieter cheskorey",
+      "alarm volume decrease cheyyavoy",
+      "alarm volume lower chesi chupu",
+      "alarm tagginchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume up cheyyi",
+      "notification louder cheskorey",
+      "notification volume increase cheyyavoy",
+      "notification louder chesi chupu",
+      "notification sound penchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume down cheyyi",
+      "notification quieter cheskorey",
+      "notification volume decrease cheyyavoy",
+      "notification lower chesi chupu",
+      "notification sound tagginchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume up cheyyi",
+      "call volume increase cheskorey",
+      "earpiece louder cheyyavoy",
+      "call volume higher chesi chupu",
+      "call sound penchu bhai"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume down cheyyi",
+      "call volume decrease cheskorey",
+      "earpiece quieter cheyyavoy",
+      "call volume lower chesi chupu",
+      "call sound tagginchu bhai"
+    ]
+  },
+  {
+    "id": "MUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute cheyyi",
+      "silent mode cheskorey",
+      "phone mute cheyyavoy",
+      "sound off chesi chupu",
+      "silent pettu bhai"
+    ]
+  },
+  {
+    "id": "UNMUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute cheyyi",
+      "sound on cheskorey",
+      "phone unmute cheyyavoy",
+      "silent mode teeyi chesi chupu",
+      "unmute cheyyi bhai"
+    ]
+  },
+  {
+    "id": "VIBRATE_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vibrate mode cheyyi",
+      "vibrate pettu cheskorey",
+      "vibrate only cheyyavoy",
+      "vibrate mode switch chesi chupu",
+      "vibrate pettu bhai"
+    ]
+  },
+  {
+    "id": "RING_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring mode cheyyi",
+      "normal mode cheskorey",
+      "switch to ring cheyyavoy",
+      "ring mode set chesi chupu",
+      "ring pettu bhai"
+    ]
+  },
+  {
+    "id": "DND_ON",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd on cheyyi",
+      "do not disturb enable cheskorey",
+      "dnd turn on cheyyavoy",
+      "quiet mode on chesi chupu",
+      "dnd pettu bhai"
+    ]
+  },
+  {
+    "id": "DND_OFF",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd off cheyyi",
+      "do not disturb disable cheskorey",
+      "dnd turn off cheyyavoy",
+      "quiet mode off chesi chupu",
+      "dnd teeyi bhai"
+    ]
+  },
+  {
+    "id": "DND_PRIORITY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd priority cheyyi",
+      "priority only dnd cheskorey",
+      "dnd priority enable cheyyavoy",
+      "allow priority only chesi chupu",
+      "priority dnd pettu bhai"
+    ]
+  },
+  {
+    "id": "DND_ALARMS_ONLY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd alarms only cheyyi",
+      "alarms only mode cheskorey",
+      "dnd alarms enable cheyyavoy",
+      "only alarms please chesi chupu",
+      "alarms only dnd pettu bhai"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_UP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness up cheyyi",
+      "screen brighter cheskorey",
+      "brightness increase cheyyavoy",
+      "brightness raise chesi chupu",
+      "brightness penchu bhai"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_DOWN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness down cheyyi",
+      "screen dimmer cheskorey",
+      "brightness decrease cheyyavoy",
+      "brightness lower chesi chupu",
+      "brightness tagginchu bhai"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MAX",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max brightness cheyyi",
+      "full brightness cheskorey",
+      "brightness max cheyyavoy",
+      "brightest screen chesi chupu",
+      "brightness full cheyyi bhai"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum brightness cheyyi",
+      "dim screen cheskorey",
+      "brightness min cheyyavoy",
+      "darkest screen chesi chupu",
+      "brightness zero cheyyi bhai"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness on cheyyi",
+      "enable auto brightness cheskorey",
+      "adaptive brightness on cheyyavoy",
+      "auto brightness turn on chesi chupu",
+      "auto brightness pettu bhai"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness off cheyyi",
+      "disable auto brightness cheskorey",
+      "manual brightness switch cheyyavoy",
+      "auto brightness turn off chesi chupu",
+      "auto brightness teeyi bhai"
+    ]
+  },
+  {
+    "id": "DARK_MODE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode on cheyyi",
+      "enable dark theme cheskorey",
+      "switch to dark mode cheyyavoy",
+      "night mode on chesi chupu",
+      "dark mode pettu bhai"
+    ]
+  },
+  {
+    "id": "DARK_MODE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode off cheyyi",
+      "enable light theme cheskorey",
+      "switch to light mode cheyyavoy",
+      "night mode off chesi chupu",
+      "dark mode teeyi bhai"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light on cheyyi",
+      "reading mode enable cheskorey",
+      "blue light filter on cheyyavoy",
+      "eye comfort on chesi chupu",
+      "night light pettu bhai"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light off cheyyi",
+      "reading mode disable cheskorey",
+      "blue light filter off cheyyavoy",
+      "eye comfort off chesi chupu",
+      "night light teeyi bhai"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate on cheyyi",
+      "screen rotation enable cheskorey",
+      "auto rotate on cheyyavoy",
+      "rotate screen chesi chupu",
+      "auto rotate pettu bhai"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate off cheyyi",
+      "lock rotation cheskorey",
+      "screen rotation off cheyyavoy",
+      "portrait mode set chesi chupu",
+      "auto rotate teeyi bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_15",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 15 seconds cheyyi",
+      "sleep after 15 seconds cheskorey",
+      "set screen timeout 15 seconds cheyyavoy",
+      "display off 15 seconds chesi chupu",
+      "15 seconds timeout pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_30",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 30 seconds cheyyi",
+      "sleep after 30 seconds cheskorey",
+      "set screen timeout 30 seconds cheyyavoy",
+      "display off 30 seconds chesi chupu",
+      "30 seconds timeout pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_1MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 1 minute cheyyi",
+      "sleep after 1 minute cheskorey",
+      "set screen timeout 1 minute cheyyavoy",
+      "display off 1 minute chesi chupu",
+      "1 minute timeout pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_2MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 2 minutes cheyyi",
+      "sleep after 2 minutes cheskorey",
+      "set screen timeout 2 minutes cheyyavoy",
+      "display off 2 minutes chesi chupu",
+      "2 minutes timeout pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_5MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 5 minutes cheyyi",
+      "sleep after 5 minutes cheskorey",
+      "set screen timeout 5 minutes cheyyavoy",
+      "display off 5 minutes chesi chupu",
+      "5 minutes timeout pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_NEVER",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "keep screen on cheyyi",
+      "never turn off screen cheskorey",
+      "screen always on cheyyavoy",
+      "always on display chesi chupu",
+      "screen off cheయొద్దు bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn on screen cheyyi",
+      "wake up screen cheskorey",
+      "wake screen cheyyavoy",
+      "light up screen chesi chupu",
+      "screen on cheyyi bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn off screen cheyyi",
+      "screen sleep cheskorey",
+      "screen off cheyyavoy",
+      "lock screen chesi chupu",
+      "screen off cheyyi bhai"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small font cheyyi",
+      "decrease font size cheskorey",
+      "smaller text cheyyavoy",
+      "font size small chesi chupu",
+      "small font pettu bhai"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default font size cheyyi",
+      "normal font cheskorey",
+      "reset font size cheyyavoy",
+      "medium font size chesi chupu",
+      "normal font pettu bhai"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large font cheyyi",
+      "increase font size cheskorey",
+      "bigger text cheyyavoy",
+      "font size large chesi chupu",
+      "large font pettu bhai"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGEST",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "largest font cheyyi",
+      "maximum font size cheskorey",
+      "biggest text cheyyavoy",
+      "font size largest chesi chupu",
+      "biggest font pettu bhai"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small display size cheyyi",
+      "smaller icons cheskorey",
+      "decrease display size cheyyavoy",
+      "compact display chesi chupu",
+      "small display pettu bhai"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default display size cheyyi",
+      "normal display size cheskorey",
+      "reset display size cheyyavoy",
+      "normal icon size chesi chupu",
+      "normal display pettu bhai"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large display size cheyyi",
+      "bigger icons cheskorey",
+      "increase display size cheyyavoy",
+      "larger screen elements chesi chupu",
+      "large display pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREENSHOT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screenshot teyyi",
+      "take screenshot cheskorey",
+      "capture screen cheyyavoy",
+      "snap screen chesi chupu",
+      "screenshot teyyi bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_START",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "start screen recording cheyyi",
+      "record screen cheskorey",
+      "screen record start cheyyavoy",
+      "screen recording on chesi chupu",
+      "screen record pettu bhai"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_STOP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop screen recording cheyyi",
+      "screen recording stop cheskorey",
+      "screen record end cheyyavoy",
+      "screen recorder off chesi chupu",
+      "screen record aapu bhai"
+    ]
+  },
+  {
+    "id": "WIFI_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi on cheyyi",
+      "wifi on cheskorey",
+      "wifi on cheyyavoy",
+      "wifi on chesi chupu",
+      "wifi on pettu bhai"
+    ]
+  },
+  {
+    "id": "WIFI_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi off cheyyi",
+      "wifi off cheskorey",
+      "wifi off cheyyavoy",
+      "wifi off chesi chupu",
+      "wifi off pettu bhai"
+    ]
+  },
+  {
+    "id": "WIFI_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi toggle cheyyi",
+      "wifi toggle cheskorey",
+      "wifi toggle cheyyavoy",
+      "wifi toggle chesi chupu",
+      "wifi toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth on cheyyi",
+      "bluetooth on cheskorey",
+      "bluetooth on cheyyavoy",
+      "bluetooth on chesi chupu",
+      "bluetooth on pettu bhai"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth off cheyyi",
+      "bluetooth off cheskorey",
+      "bluetooth off cheyyavoy",
+      "bluetooth off chesi chupu",
+      "bluetooth off pettu bhai"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth toggle cheyyi",
+      "bluetooth toggle cheskorey",
+      "bluetooth toggle cheyyavoy",
+      "bluetooth toggle chesi chupu",
+      "bluetooth toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data on cheyyi",
+      "mobile data on cheskorey",
+      "mobile data on cheyyavoy",
+      "mobile data on chesi chupu",
+      "mobile data on pettu bhai"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data off cheyyi",
+      "mobile data off cheskorey",
+      "mobile data off cheyyavoy",
+      "mobile data off chesi chupu",
+      "mobile data off pettu bhai"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data toggle cheyyi",
+      "mobile data toggle cheskorey",
+      "mobile data toggle cheyyavoy",
+      "mobile data toggle chesi chupu",
+      "mobile data toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode on cheyyi",
+      "airplane mode on cheskorey",
+      "airplane mode on cheyyavoy",
+      "airplane mode on chesi chupu",
+      "airplane mode on pettu bhai"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode off cheyyi",
+      "airplane mode off cheskorey",
+      "airplane mode off cheyyavoy",
+      "airplane mode off chesi chupu",
+      "airplane mode off pettu bhai"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode toggle cheyyi",
+      "airplane mode toggle cheskorey",
+      "airplane mode toggle cheyyavoy",
+      "airplane mode toggle chesi chupu",
+      "airplane mode toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "HOTSPOT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot on cheyyi",
+      "hotspot on cheskorey",
+      "hotspot on cheyyavoy",
+      "hotspot on chesi chupu",
+      "hotspot on pettu bhai"
+    ]
+  },
+  {
+    "id": "HOTSPOT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot off cheyyi",
+      "hotspot off cheskorey",
+      "hotspot off cheyyavoy",
+      "hotspot off chesi chupu",
+      "hotspot off pettu bhai"
+    ]
+  },
+  {
+    "id": "HOTSPOT_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot toggle cheyyi",
+      "hotspot toggle cheskorey",
+      "hotspot toggle cheyyavoy",
+      "hotspot toggle chesi chupu",
+      "hotspot toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "NFC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc on cheyyi",
+      "nfc on cheskorey",
+      "nfc on cheyyavoy",
+      "nfc on chesi chupu",
+      "nfc on pettu bhai"
+    ]
+  },
+  {
+    "id": "NFC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc off cheyyi",
+      "nfc off cheskorey",
+      "nfc off cheyyavoy",
+      "nfc off chesi chupu",
+      "nfc off pettu bhai"
+    ]
+  },
+  {
+    "id": "NFC_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc toggle cheyyi",
+      "nfc toggle cheskorey",
+      "nfc toggle cheyyavoy",
+      "nfc toggle chesi chupu",
+      "nfc toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "LOCATION_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location on cheyyi",
+      "location on cheskorey",
+      "location on cheyyavoy",
+      "location on chesi chupu",
+      "location on pettu bhai"
+    ]
+  },
+  {
+    "id": "LOCATION_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location off cheyyi",
+      "location off cheskorey",
+      "location off cheyyavoy",
+      "location off chesi chupu",
+      "location off pettu bhai"
+    ]
+  },
+  {
+    "id": "LOCATION_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location toggle cheyyi",
+      "location toggle cheskorey",
+      "location toggle cheyyavoy",
+      "location toggle chesi chupu",
+      "location toggle pettu bhai"
+    ]
+  },
+  {
+    "id": "VPN_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn on cheyyi",
+      "vpn on cheskorey",
+      "vpn on cheyyavoy",
+      "vpn on chesi chupu",
+      "vpn on pettu bhai"
+    ]
+  },
+  {
+    "id": "VPN_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn off cheyyi",
+      "vpn off cheskorey",
+      "vpn off cheyyavoy",
+      "vpn off chesi chupu",
+      "vpn off pettu bhai"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering on cheyyi",
+      "usb tethering on cheskorey",
+      "usb tethering on cheyyavoy",
+      "usb tethering on chesi chupu",
+      "usb tethering on pettu bhai"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering off cheyyi",
+      "usb tethering off cheskorey",
+      "usb tethering off cheyyavoy",
+      "usb tethering off chesi chupu",
+      "usb tethering off pettu bhai"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering on cheyyi",
+      "bluetooth tethering on cheskorey",
+      "bluetooth tethering on cheyyavoy",
+      "bluetooth tethering on chesi chupu",
+      "bluetooth tethering on pettu bhai"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering off cheyyi",
+      "bluetooth tethering off cheskorey",
+      "bluetooth tethering off cheyyavoy",
+      "bluetooth tethering off chesi chupu",
+      "bluetooth tethering off pettu bhai"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct on cheyyi",
+      "wifi direct on cheskorey",
+      "wifi direct on cheyyavoy",
+      "wifi direct on chesi chupu",
+      "wifi direct on pettu bhai"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct off cheyyi",
+      "wifi direct off cheskorey",
+      "wifi direct off cheyyavoy",
+      "wifi direct off chesi chupu",
+      "wifi direct off pettu bhai"
+    ]
+  },
+  {
+    "id": "SYNC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync on cheyyi",
+      "sync on cheskorey",
+      "sync on cheyyavoy",
+      "sync on chesi chupu",
+      "sync on pettu bhai"
+    ]
+  },
+  {
+    "id": "SYNC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync off cheyyi",
+      "sync off cheskorey",
+      "sync off cheyyavoy",
+      "sync off chesi chupu",
+      "sync off pettu bhai"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver on cheyyi",
+      "battery saver on cheskorey",
+      "battery saver on cheyyavoy",
+      "battery saver on chesi chupu",
+      "battery saver on pettu bhai"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver off cheyyi",
+      "battery saver off cheskorey",
+      "battery saver off cheyyavoy",
+      "battery saver off chesi chupu",
+      "battery saver off pettu bhai"
+    ]
+  },
+  {
+    "id": "BATTERY_STATUS",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery status cheyyi",
+      "battery status cheskorey",
+      "battery status cheyyavoy",
+      "battery status chesi chupu",
+      "battery status pettu bhai"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery on cheyyi",
+      "adaptive battery on cheskorey",
+      "adaptive battery on cheyyavoy",
+      "adaptive battery on chesi chupu",
+      "adaptive battery on pettu bhai"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery off cheyyi",
+      "adaptive battery off cheskorey",
+      "adaptive battery off cheyyavoy",
+      "adaptive battery off chesi chupu",
+      "adaptive battery off pettu bhai"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_SHOW",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery percentage show cheyyi",
+      "battery percentage show cheskorey",
+      "battery percentage show cheyyavoy",
+      "battery percentage show chesi chupu",
+      "battery percentage show pettu bhai"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_HIDE",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery percentage hide cheyyi",
+      "battery percentage hide cheskorey",
+      "battery percentage hide cheyyavoy",
+      "battery percentage hide chesi chupu",
+      "battery percentage hide pettu bhai"
     ]
   },
   {
     "id": "OPEN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "[app] open chey",
-      "[app] open chesi eduv",
-      "[app] ni open cheyyi",
-      "[app] open cheskovavoy",
-      "[app] open cheskorey bhai",
-      "[app] open chesi chupu",
-      "[app] open chesi ivvu",
-      "aa app open chey",
-      "ahh app open cheskovavoy",
-      "[app] launch chesi chupu",
-      "[app] start chesi chupu",
-      "[app] open cheyyavoy anna"
+      "[app] open app cheyyi",
+      "[app] open app cheskorey",
+      "[app] open app cheyyavoy",
+      "[app] open app chesi chupu",
+      "[app] open app pettu bhai"
+    ]
+  },
+  {
+    "id": "CLOSE_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] close app cheyyi",
+      "[app] close app cheskorey",
+      "[app] close app cheyyavoy",
+      "[app] close app chesi chupu",
+      "[app] close app pettu bhai"
+    ]
+  },
+  {
+    "id": "FORCE_STOP_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] force stop app cheyyi",
+      "[app] force stop app cheskorey",
+      "[app] force stop app cheyyavoy",
+      "[app] force stop app chesi chupu",
+      "[app] force stop app pettu bhai"
     ]
   },
   {
     "id": "CLEAR_CACHE",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "cache clear chey",
-      "[app] cache clear cheskorey",
-      "cache delete cheyyi bhai",
-      "[app] cache clean cheyyi",
-      "cache ni clear cheyyi",
-      "storage clear cheyyi",
-      "[app] cache wipe cheyyi",
-      "cache free cheyyi",
-      "[app] cache clear chesi chupu",
-      "cache saaf cheyyi bhai"
+      "[app] clear cache cheyyi",
+      "[app] clear cache cheskorey",
+      "[app] clear cache cheyyavoy",
+      "[app] clear cache chesi chupu",
+      "[app] clear cache pettu bhai"
     ]
   },
   {
-    "id": "SET_ALARM",
+    "id": "CLEAR_DATA",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "alarm set chey",
-      "[time] ki alarm set cheyyi",
-      "alarm create cheyyi bhai",
-      "alarm add cheyyi",
-      "wake up alarm peyyi",
-      "alarm set cheskorey",
-      "[time] ki alarm set cheskorey bhai"
+      "[app] clear data cheyyi",
+      "[app] clear data cheskorey",
+      "[app] clear data cheyyavoy",
+      "[app] clear data chesi chupu",
+      "[app] clear data pettu bhai"
     ]
   },
   {
-    "id": "SET_TIMER",
+    "id": "UNINSTALL_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "timer set chey",
-      "[duration] timer set cheyyi",
-      "timer start cheyyi bhai",
-      "timer create cheyyi",
-      "timer set cheskorey",
-      "countdown cheyyi",
-      "[duration] ki timer set chesi chupu"
+      "[app] uninstall app cheyyi",
+      "[app] uninstall app cheskorey",
+      "[app] uninstall app cheyyavoy",
+      "[app] uninstall app chesi chupu",
+      "[app] uninstall app pettu bhai"
     ]
   },
   {
-    "id": "OPEN_SETTINGS",
+    "id": "DISABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "settings open chey",
-      "settings ki po bhai",
-      "settings open cheskorey",
-      "settings open cheyyavoy anna",
-      "settings launch cheyyi",
-      "settings open chesi chupu"
+      "[app] disable app cheyyi",
+      "[app] disable app cheskorey",
+      "[app] disable app cheyyavoy",
+      "[app] disable app chesi chupu",
+      "[app] disable app pettu bhai"
     ]
   },
   {
-    "id": "TAKE_SCREENSHOT",
+    "id": "ENABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "screenshot teyyi bhai",
-      "screenshot lo cheyyi",
-      "screen capture cheyyi macha",
-      "screenshot cheskorey",
-      "screen snap cheyyi",
-      "screenshot teesi chupu"
+      "[app] enable app cheyyi",
+      "[app] enable app cheskorey",
+      "[app] enable app cheyyavoy",
+      "[app] enable app chesi chupu",
+      "[app] enable app pettu bhai"
     ]
   },
   {
-    "id": "SCROLL_UP",
+    "id": "APP_INFO",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "paina scroll cheyyi bhai",
-      "paina po macha",
-      "scroll up cheskorey",
-      "paina swipe cheyyi",
-      "up scroll cheskorey bhai"
+      "[app] app info cheyyi",
+      "[app] app info cheskorey",
+      "[app] app info cheyyavoy",
+      "[app] app info chesi chupu",
+      "[app] app info pettu bhai"
     ]
   },
   {
-    "id": "SCROLL_DOWN",
+    "id": "APP_PERMISSIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      "kinda scroll cheyyi bhai",
-      "kinda po macha",
-      "scroll down cheskorey",
-      "kinda swipe cheyyi",
-      "down scroll cheskorey bhai"
+      "[app] app permissions cheyyi",
+      "[app] app permissions cheskorey",
+      "[app] app permissions cheyyavoy",
+      "[app] app permissions chesi chupu",
+      "[app] app permissions pettu bhai"
+    ]
+  },
+  {
+    "id": "APP_NOTIFICATIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app notifications cheyyi",
+      "[app] app notifications cheskorey",
+      "[app] app notifications cheyyavoy",
+      "[app] app notifications chesi chupu",
+      "[app] app notifications pettu bhai"
+    ]
+  },
+  {
+    "id": "UPDATE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] update app cheyyi",
+      "[app] update app cheskorey",
+      "[app] update app cheyyavoy",
+      "[app] update app chesi chupu",
+      "[app] update app pettu bhai"
+    ]
+  },
+  {
+    "id": "UPDATE_ALL_APPS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "update all apps cheyyi",
+      "update all apps cheskorey",
+      "update all apps cheyyavoy",
+      "update all apps chesi chupu",
+      "update all apps pettu bhai"
+    ]
+  },
+  {
+    "id": "PIN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] pin app cheyyi",
+      "[app] pin app cheskorey",
+      "[app] pin app cheyyavoy",
+      "[app] pin app chesi chupu",
+      "[app] pin app pettu bhai"
+    ]
+  },
+  {
+    "id": "UNPIN_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unpin app cheyyi",
+      "unpin app cheskorey",
+      "unpin app cheyyavoy",
+      "unpin app chesi chupu",
+      "unpin app pettu bhai"
+    ]
+  },
+  {
+    "id": "SWITCH_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] switch app cheyyi",
+      "[app] switch app cheskorey",
+      "[app] switch app cheyyavoy",
+      "[app] switch app chesi chupu",
+      "[app] switch app pettu bhai"
+    ]
+  },
+  {
+    "id": "RECENT_APPS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "recent apps cheyyi",
+      "recent apps cheskorey",
+      "recent apps cheyyavoy",
+      "recent apps chesi chupu",
+      "recent apps pettu bhai"
+    ]
+  },
+  {
+    "id": "CLEAR_RECENTS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear recents cheyyi",
+      "clear recents cheskorey",
+      "clear recents cheyyavoy",
+      "clear recents chesi chupu",
+      "clear recents pettu bhai"
+    ]
+  },
+  {
+    "id": "SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "split screen cheyyi",
+      "split screen cheskorey",
+      "split screen cheyyavoy",
+      "split screen chesi chupu",
+      "split screen pettu bhai"
+    ]
+  },
+  {
+    "id": "EXIT_SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "exit split screen cheyyi",
+      "exit split screen cheskorey",
+      "exit split screen cheyyavoy",
+      "exit split screen chesi chupu",
+      "exit split screen pettu bhai"
+    ]
+  },
+  {
+    "id": "PICTURE_IN_PICTURE",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "picture in picture cheyyi",
+      "picture in picture cheskorey",
+      "picture in picture cheyyavoy",
+      "picture in picture chesi chupu",
+      "picture in picture pettu bhai"
     ]
   },
   {
     "id": "GO_BACK",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "back po bhai",
-      "back cheyyi macha",
-      "back cheskorey",
       "go back cheyyi",
-      "back press cheyyi",
-      "back ki po cheskorey bhai"
+      "go back cheskorey",
+      "go back cheyyavoy",
+      "go back chesi chupu",
+      "go back pettu bhai"
     ]
   },
   {
     "id": "GO_HOME",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "home ki po bhai",
-      "home screen ki cheyyi macha",
-      "home cheskorey",
       "go home cheyyi",
-      "home screen ki po cheskorey bhai"
+      "go home cheskorey",
+      "go home cheyyavoy",
+      "go home chesi chupu",
+      "go home pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll up cheyyi",
+      "scroll up cheskorey",
+      "scroll up cheyyavoy",
+      "scroll up chesi chupu",
+      "scroll up pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll down cheyyi",
+      "scroll down cheskorey",
+      "scroll down cheyyavoy",
+      "scroll down chesi chupu",
+      "scroll down pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_LEFT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll left cheyyi",
+      "scroll left cheskorey",
+      "scroll left cheyyavoy",
+      "scroll left chesi chupu",
+      "scroll left pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_RIGHT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll right cheyyi",
+      "scroll right cheskorey",
+      "scroll right cheyyavoy",
+      "scroll right chesi chupu",
+      "scroll right pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_TOP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to top cheyyi",
+      "scroll to top cheskorey",
+      "scroll to top cheyyavoy",
+      "scroll to top chesi chupu",
+      "scroll to top pettu bhai"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_BOTTOM",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to bottom cheyyi",
+      "scroll to bottom cheskorey",
+      "scroll to bottom cheyyavoy",
+      "scroll to bottom chesi chupu",
+      "scroll to bottom pettu bhai"
+    ]
+  },
+  {
+    "id": "NOTIFICATIONS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notifications open cheyyi",
+      "notifications open cheskorey",
+      "notifications open cheyyavoy",
+      "notifications open chesi chupu",
+      "notifications open pettu bhai"
+    ]
+  },
+  {
+    "id": "QUICK_SETTINGS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "quick settings open cheyyi",
+      "quick settings open cheskorey",
+      "quick settings open cheyyavoy",
+      "quick settings open chesi chupu",
+      "quick settings open pettu bhai"
+    ]
+  },
+  {
+    "id": "STATUSBAR_EXPAND",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar expand cheyyi",
+      "statusbar expand cheskorey",
+      "statusbar expand cheyyavoy",
+      "statusbar expand chesi chupu",
+      "statusbar expand pettu bhai"
+    ]
+  },
+  {
+    "id": "STATUSBAR_COLLAPSE",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar collapse cheyyi",
+      "statusbar collapse cheskorey",
+      "statusbar collapse cheyyavoy",
+      "statusbar collapse chesi chupu",
+      "statusbar collapse pettu bhai"
     ]
   },
   {
     "id": "MAKE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      "[contact] ki call cheyyi bhai",
-      "[contact] ni call cheyyavoy",
-      "[contact] ki ring cheyyi macha",
-      "call cheyyi [contact] ki",
-      "[contact] ki call cheskorey bhai"
+      "[contact] make call cheyyi",
+      "[contact] make call cheskorey",
+      "[contact] make call cheyyavoy",
+      "[contact] make call chesi chupu",
+      "[contact] make call pettu bhai"
+    ]
+  },
+  {
+    "id": "CALL_BACK",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call back cheyyi",
+      "call back cheskorey",
+      "call back cheyyavoy",
+      "call back chesi chupu",
+      "call back pettu bhai"
+    ]
+  },
+  {
+    "id": "CALL_EMERGENCY",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call emergency cheyyi",
+      "call emergency cheskorey",
+      "call emergency cheyyavoy",
+      "call emergency chesi chupu",
+      "call emergency pettu bhai"
+    ]
+  },
+  {
+    "id": "ANSWER_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "answer call cheyyi",
+      "answer call cheskorey",
+      "answer call cheyyavoy",
+      "answer call chesi chupu",
+      "answer call pettu bhai"
+    ]
+  },
+  {
+    "id": "REJECT_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reject call cheyyi",
+      "reject call cheskorey",
+      "reject call cheyyavoy",
+      "reject call chesi chupu",
+      "reject call pettu bhai"
+    ]
+  },
+  {
+    "id": "END_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "end call cheyyi",
+      "end call cheskorey",
+      "end call cheyyavoy",
+      "end call chesi chupu",
+      "end call pettu bhai"
+    ]
+  },
+  {
+    "id": "MUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute call cheyyi",
+      "mute call cheskorey",
+      "mute call cheyyavoy",
+      "mute call chesi chupu",
+      "mute call pettu bhai"
+    ]
+  },
+  {
+    "id": "UNMUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute call cheyyi",
+      "unmute call cheskorey",
+      "unmute call cheyyavoy",
+      "unmute call chesi chupu",
+      "unmute call pettu bhai"
+    ]
+  },
+  {
+    "id": "SPEAKER_ON",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker on cheyyi",
+      "speaker on cheskorey",
+      "speaker on cheyyavoy",
+      "speaker on chesi chupu",
+      "speaker on pettu bhai"
+    ]
+  },
+  {
+    "id": "SPEAKER_OFF",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker off cheyyi",
+      "speaker off cheskorey",
+      "speaker off cheyyavoy",
+      "speaker off chesi chupu",
+      "speaker off pettu bhai"
+    ]
+  },
+  {
+    "id": "HOLD_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hold call cheyyi",
+      "hold call cheskorey",
+      "hold call cheyyavoy",
+      "hold call chesi chupu",
+      "hold call pettu bhai"
+    ]
+  },
+  {
+    "id": "RESUME_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume call cheyyi",
+      "resume call cheskorey",
+      "resume call cheyyavoy",
+      "resume call chesi chupu",
+      "resume call pettu bhai"
+    ]
+  },
+  {
+    "id": "CALL_LOGS",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call logs cheyyi",
+      "call logs cheskorey",
+      "call logs cheyyavoy",
+      "call logs chesi chupu",
+      "call logs pettu bhai"
+    ]
+  },
+  {
+    "id": "VOICEMAIL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "voicemail cheyyi",
+      "voicemail cheskorey",
+      "voicemail cheyyavoy",
+      "voicemail chesi chupu",
+      "voicemail pettu bhai"
     ]
   },
   {
     "id": "SEND_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      "[contact] ki message cheyyi bhai",
-      "[contact] ni msg cheyyavoy",
-      "[contact] ki text cheyyi macha",
-      "message cheyyi [contact] ki",
-      "[contact] ki whatsapp message cheyyi bhai"
+      "[contact] send message cheyyi",
+      "[contact] send message cheskorey",
+      "[contact] send message cheyyavoy",
+      "[contact] send message chesi chupu",
+      "[contact] send message pettu bhai"
+    ]
+  },
+  {
+    "id": "SEND_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send email cheyyi",
+      "[contact] send email cheskorey",
+      "[contact] send email cheyyavoy",
+      "[contact] send email chesi chupu",
+      "[contact] send email pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open messages cheyyi",
+      "open messages cheskorey",
+      "open messages cheyyavoy",
+      "open messages chesi chupu",
+      "open messages pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open email cheyyi",
+      "open email cheskorey",
+      "open email cheyyavoy",
+      "open email chesi chupu",
+      "open email pettu bhai"
+    ]
+  },
+  {
+    "id": "READ_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "read messages cheyyi",
+      "read messages cheskorey",
+      "read messages cheyyavoy",
+      "read messages chesi chupu",
+      "read messages pettu bhai"
+    ]
+  },
+  {
+    "id": "REPLY_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reply message cheyyi",
+      "reply message cheskorey",
+      "reply message cheyyavoy",
+      "reply message chesi chupu",
+      "reply message pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open camera cheyyi",
+      "open camera cheskorey",
+      "open camera cheyyavoy",
+      "open camera chesi chupu",
+      "open camera pettu bhai"
+    ]
+  },
+  {
+    "id": "TAKE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take photo cheyyi",
+      "take photo cheskorey",
+      "take photo cheyyavoy",
+      "take photo chesi chupu",
+      "take photo pettu bhai"
+    ]
+  },
+  {
+    "id": "TAKE_SELFIE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take selfie cheyyi",
+      "take selfie cheskorey",
+      "take selfie cheyyavoy",
+      "take selfie chesi chupu",
+      "take selfie pettu bhai"
+    ]
+  },
+  {
+    "id": "SWITCH_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch camera cheyyi",
+      "switch camera cheskorey",
+      "switch camera cheyyavoy",
+      "switch camera chesi chupu",
+      "switch camera pettu bhai"
+    ]
+  },
+  {
+    "id": "TAKE_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take video cheyyi",
+      "take video cheskorey",
+      "take video cheyyavoy",
+      "take video chesi chupu",
+      "take video pettu bhai"
+    ]
+  },
+  {
+    "id": "STOP_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop video cheyyi",
+      "stop video cheskorey",
+      "stop video cheyyavoy",
+      "stop video chesi chupu",
+      "stop video pettu bhai"
+    ]
+  },
+  {
+    "id": "PHOTO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "photo mode cheyyi",
+      "photo mode cheskorey",
+      "photo mode cheyyavoy",
+      "photo mode chesi chupu",
+      "photo mode pettu bhai"
+    ]
+  },
+  {
+    "id": "NIGHT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night mode cheyyi",
+      "night mode cheskorey",
+      "night mode cheyyavoy",
+      "night mode chesi chupu",
+      "night mode pettu bhai"
+    ]
+  },
+  {
+    "id": "PORTRAIT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "portrait mode cheyyi",
+      "portrait mode cheskorey",
+      "portrait mode cheyyavoy",
+      "portrait mode chesi chupu",
+      "portrait mode pettu bhai"
+    ]
+  },
+  {
+    "id": "PANORAMA_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panorama mode cheyyi",
+      "panorama mode cheskorey",
+      "panorama mode cheyyavoy",
+      "panorama mode chesi chupu",
+      "panorama mode pettu bhai"
+    ]
+  },
+  {
+    "id": "SLOW_MOTION",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "slow motion cheyyi",
+      "slow motion cheskorey",
+      "slow motion cheyyavoy",
+      "slow motion chesi chupu",
+      "slow motion pettu bhai"
+    ]
+  },
+  {
+    "id": "TIME_LAPSE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "time lapse cheyyi",
+      "time lapse cheskorey",
+      "time lapse cheyyavoy",
+      "time lapse chesi chupu",
+      "time lapse pettu bhai"
+    ]
+  },
+  {
+    "id": "PRO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pro mode cheyyi",
+      "pro mode cheskorey",
+      "pro mode cheyyavoy",
+      "pro mode chesi chupu",
+      "pro mode pettu bhai"
+    ]
+  },
+  {
+    "id": "QR_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "qr scan cheyyi",
+      "qr scan cheskorey",
+      "qr scan cheyyavoy",
+      "qr scan chesi chupu",
+      "qr scan pettu bhai"
+    ]
+  },
+  {
+    "id": "DOCUMENT_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "document scan cheyyi",
+      "document scan cheskorey",
+      "document scan cheyyavoy",
+      "document scan chesi chupu",
+      "document scan pettu bhai"
+    ]
+  },
+  {
+    "id": "ZOOM_IN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom in cheyyi",
+      "zoom in cheskorey",
+      "zoom in cheyyavoy",
+      "zoom in chesi chupu",
+      "zoom in pettu bhai"
+    ]
+  },
+  {
+    "id": "ZOOM_OUT",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom out cheyyi",
+      "zoom out cheskorey",
+      "zoom out cheyyavoy",
+      "zoom out chesi chupu",
+      "zoom out pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gallery cheyyi",
+      "open gallery cheskorey",
+      "open gallery cheyyavoy",
+      "open gallery chesi chupu",
+      "open gallery pettu bhai"
+    ]
+  },
+  {
+    "id": "DELETE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete photo cheyyi",
+      "delete photo cheskorey",
+      "delete photo cheyyavoy",
+      "delete photo chesi chupu",
+      "delete photo pettu bhai"
+    ]
+  },
+  {
+    "id": "SHARE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share photo cheyyi",
+      "share photo cheskorey",
+      "share photo cheyyavoy",
+      "share photo chesi chupu",
+      "share photo pettu bhai"
+    ]
+  },
+  {
+    "id": "SET_WALLPAPER",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set wallpaper cheyyi",
+      "set wallpaper cheskorey",
+      "set wallpaper cheyyavoy",
+      "set wallpaper chesi chupu",
+      "set wallpaper pettu bhai"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "time",
+    "phrases": [
+      "[time] set alarm cheyyi",
+      "[time] set alarm cheskorey",
+      "[time] set alarm cheyyavoy",
+      "[time] set alarm chesi chupu",
+      "[time] set alarm pettu bhai"
+    ]
+  },
+  {
+    "id": "CANCEL_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel alarm cheyyi",
+      "cancel alarm cheskorey",
+      "cancel alarm cheyyavoy",
+      "cancel alarm chesi chupu",
+      "cancel alarm pettu bhai"
+    ]
+  },
+  {
+    "id": "SNOOZE_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze alarm cheyyi",
+      "snooze alarm cheskorey",
+      "snooze alarm cheyyavoy",
+      "snooze alarm chesi chupu",
+      "snooze alarm pettu bhai"
+    ]
+  },
+  {
+    "id": "DISMISS_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dismiss alarm cheyyi",
+      "dismiss alarm cheskorey",
+      "dismiss alarm cheyyavoy",
+      "dismiss alarm chesi chupu",
+      "dismiss alarm pettu bhai"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "duration",
+    "phrases": [
+      "[duration] set timer cheyyi",
+      "[duration] set timer cheskorey",
+      "[duration] set timer cheyyavoy",
+      "[duration] set timer chesi chupu",
+      "[duration] set timer pettu bhai"
+    ]
+  },
+  {
+    "id": "PAUSE_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause timer cheyyi",
+      "pause timer cheskorey",
+      "pause timer cheyyavoy",
+      "pause timer chesi chupu",
+      "pause timer pettu bhai"
+    ]
+  },
+  {
+    "id": "RESUME_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume timer cheyyi",
+      "resume timer cheskorey",
+      "resume timer cheyyavoy",
+      "resume timer chesi chupu",
+      "resume timer pettu bhai"
+    ]
+  },
+  {
+    "id": "CANCEL_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel timer cheyyi",
+      "cancel timer cheskorey",
+      "cancel timer cheyyavoy",
+      "cancel timer chesi chupu",
+      "cancel timer pettu bhai"
+    ]
+  },
+  {
+    "id": "STOPWATCH_START",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch start cheyyi",
+      "stopwatch start cheskorey",
+      "stopwatch start cheyyavoy",
+      "stopwatch start chesi chupu",
+      "stopwatch start pettu bhai"
+    ]
+  },
+  {
+    "id": "STOPWATCH_STOP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch stop cheyyi",
+      "stopwatch stop cheskorey",
+      "stopwatch stop cheyyavoy",
+      "stopwatch stop chesi chupu",
+      "stopwatch stop pettu bhai"
+    ]
+  },
+  {
+    "id": "STOPWATCH_RESET",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch reset cheyyi",
+      "stopwatch reset cheskorey",
+      "stopwatch reset cheyyavoy",
+      "stopwatch reset chesi chupu",
+      "stopwatch reset pettu bhai"
+    ]
+  },
+  {
+    "id": "STOPWATCH_LAP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch lap cheyyi",
+      "stopwatch lap cheskorey",
+      "stopwatch lap cheyyavoy",
+      "stopwatch lap chesi chupu",
+      "stopwatch lap pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_CLOCK",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open clock cheyyi",
+      "open clock cheskorey",
+      "open clock cheyyavoy",
+      "open clock chesi chupu",
+      "open clock pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open settings cheyyi",
+      "open settings cheskorey",
+      "open settings cheyyavoy",
+      "open settings chesi chupu",
+      "open settings pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_WIFI",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings wifi cheyyi",
+      "settings wifi cheskorey",
+      "settings wifi cheyyavoy",
+      "settings wifi chesi chupu",
+      "settings wifi pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_BLUETOOTH",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings bluetooth cheyyi",
+      "settings bluetooth cheskorey",
+      "settings bluetooth cheyyavoy",
+      "settings bluetooth chesi chupu",
+      "settings bluetooth pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_MOBILE_NETWORK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings mobile network cheyyi",
+      "settings mobile network cheskorey",
+      "settings mobile network cheyyavoy",
+      "settings mobile network chesi chupu",
+      "settings mobile network pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_SIM",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sim cheyyi",
+      "settings sim cheskorey",
+      "settings sim cheyyavoy",
+      "settings sim chesi chupu",
+      "settings sim pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_HOTSPOT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings hotspot cheyyi",
+      "settings hotspot cheskorey",
+      "settings hotspot cheyyavoy",
+      "settings hotspot chesi chupu",
+      "settings hotspot pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_NFC",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings nfc cheyyi",
+      "settings nfc cheskorey",
+      "settings nfc cheyyavoy",
+      "settings nfc chesi chupu",
+      "settings nfc pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_VPN",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings vpn cheyyi",
+      "settings vpn cheskorey",
+      "settings vpn cheyyavoy",
+      "settings vpn chesi chupu",
+      "settings vpn pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DISPLAY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings display cheyyi",
+      "settings display cheskorey",
+      "settings display cheyyavoy",
+      "settings display chesi chupu",
+      "settings display pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_WALLPAPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings wallpaper cheyyi",
+      "settings wallpaper cheskorey",
+      "settings wallpaper cheyyavoy",
+      "settings wallpaper chesi chupu",
+      "settings wallpaper pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOUND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sound cheyyi",
+      "settings sound cheskorey",
+      "settings sound cheyyavoy",
+      "settings sound chesi chupu",
+      "settings sound pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_NOTIFICATIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings notifications cheyyi",
+      "settings notifications cheskorey",
+      "settings notifications cheyyavoy",
+      "settings notifications chesi chupu",
+      "settings notifications pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings dnd cheyyi",
+      "settings dnd cheskorey",
+      "settings dnd cheyyavoy",
+      "settings dnd chesi chupu",
+      "settings dnd pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings apps cheyyi",
+      "settings apps cheskorey",
+      "settings apps cheyyavoy",
+      "settings apps chesi chupu",
+      "settings apps pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEFAULT_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings default apps cheyyi",
+      "settings default apps cheskorey",
+      "settings default apps cheyyavoy",
+      "settings default apps chesi chupu",
+      "settings default apps pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_STORAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings storage cheyyi",
+      "settings storage cheskorey",
+      "settings storage cheyyavoy",
+      "settings storage chesi chupu",
+      "settings storage pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_BATTERY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings battery cheyyi",
+      "settings battery cheskorey",
+      "settings battery cheyyavoy",
+      "settings battery chesi chupu",
+      "settings battery pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_MEMORY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings memory cheyyi",
+      "settings memory cheskorey",
+      "settings memory cheyyavoy",
+      "settings memory chesi chupu",
+      "settings memory pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_SECURITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings security cheyyi",
+      "settings security cheskorey",
+      "settings security cheyyavoy",
+      "settings security chesi chupu",
+      "settings security pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_FINGERPRINT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings fingerprint cheyyi",
+      "settings fingerprint cheskorey",
+      "settings fingerprint cheyyavoy",
+      "settings fingerprint chesi chupu",
+      "settings fingerprint pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_FACE_UNLOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings face unlock cheyyi",
+      "settings face unlock cheskorey",
+      "settings face unlock cheyyavoy",
+      "settings face unlock chesi chupu",
+      "settings face unlock pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_SCREEN_LOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings screen lock cheyyi",
+      "settings screen lock cheskorey",
+      "settings screen lock cheyyavoy",
+      "settings screen lock chesi chupu",
+      "settings screen lock pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCOUNTS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings accounts cheyyi",
+      "settings accounts cheskorey",
+      "settings accounts cheyyavoy",
+      "settings accounts chesi chupu",
+      "settings accounts pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_GOOGLE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings google cheyyi",
+      "settings google cheskorey",
+      "settings google cheyyavoy",
+      "settings google chesi chupu",
+      "settings google pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_BACKUP",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings backup cheyyi",
+      "settings backup cheskorey",
+      "settings backup cheyyavoy",
+      "settings backup chesi chupu",
+      "settings backup pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_LANGUAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings language cheyyi",
+      "settings language cheskorey",
+      "settings language cheyyavoy",
+      "settings language chesi chupu",
+      "settings language pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DATE_TIME",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings date time cheyyi",
+      "settings date time cheskorey",
+      "settings date time cheyyavoy",
+      "settings date time chesi chupu",
+      "settings date time pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCESSIBILITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings accessibility cheyyi",
+      "settings accessibility cheskorey",
+      "settings accessibility cheyyavoy",
+      "settings accessibility chesi chupu",
+      "settings accessibility pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEVELOPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings developer cheyyi",
+      "settings developer cheskorey",
+      "settings developer cheyyavoy",
+      "settings developer chesi chupu",
+      "settings developer pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_ABOUT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings about cheyyi",
+      "settings about cheskorey",
+      "settings about cheyyavoy",
+      "settings about chesi chupu",
+      "settings about pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOFTWARE_UPDATE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings software update cheyyi",
+      "settings software update cheskorey",
+      "settings software update cheyyavoy",
+      "settings software update chesi chupu",
+      "settings software update pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_RESET",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings reset cheyyi",
+      "settings reset cheskorey",
+      "settings reset cheyyavoy",
+      "settings reset chesi chupu",
+      "settings reset pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRIVACY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings privacy cheyyi",
+      "settings privacy cheskorey",
+      "settings privacy cheyyavoy",
+      "settings privacy chesi chupu",
+      "settings privacy pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_LOCATION",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings location cheyyi",
+      "settings location cheskorey",
+      "settings location cheyyavoy",
+      "settings location chesi chupu",
+      "settings location pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_PERMISSIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings permissions cheyyi",
+      "settings permissions cheskorey",
+      "settings permissions cheyyavoy",
+      "settings permissions chesi chupu",
+      "settings permissions pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_BIOMETRICS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings biometrics cheyyi",
+      "settings biometrics cheskorey",
+      "settings biometrics cheyyavoy",
+      "settings biometrics chesi chupu",
+      "settings biometrics pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_CAST",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings cast cheyyi",
+      "settings cast cheskorey",
+      "settings cast cheyyavoy",
+      "settings cast chesi chupu",
+      "settings cast pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRINTING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings printing cheyyi",
+      "settings printing cheskorey",
+      "settings printing cheyyavoy",
+      "settings printing chesi chupu",
+      "settings printing pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_EMERGENCY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings emergency cheyyi",
+      "settings emergency cheskorey",
+      "settings emergency cheyyavoy",
+      "settings emergency chesi chupu",
+      "settings emergency pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_DIGITAL_WELLBEING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings digital wellbeing cheyyi",
+      "settings digital wellbeing cheskorey",
+      "settings digital wellbeing cheyyavoy",
+      "settings digital wellbeing chesi chupu",
+      "settings digital wellbeing pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_PARENTAL_CONTROLS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings parental controls cheyyi",
+      "settings parental controls cheskorey",
+      "settings parental controls cheyyavoy",
+      "settings parental controls chesi chupu",
+      "settings parental controls pettu bhai"
+    ]
+  },
+  {
+    "id": "SETTINGS_WORK_PROFILE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings work profile cheyyi",
+      "settings work profile cheskorey",
+      "settings work profile cheyyavoy",
+      "settings work profile chesi chupu",
+      "settings work profile pettu bhai"
+    ]
+  },
+  {
+    "id": "RESTART_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "restart phone cheyyi",
+      "restart phone cheskorey",
+      "restart phone cheyyavoy",
+      "restart phone chesi chupu",
+      "restart phone pettu bhai"
+    ]
+  },
+  {
+    "id": "POWER_OFF",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power off cheyyi",
+      "power off cheskorey",
+      "power off cheyyavoy",
+      "power off chesi chupu",
+      "power off pettu bhai"
+    ]
+  },
+  {
+    "id": "POWER_MENU",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power menu cheyyi",
+      "power menu cheskorey",
+      "power menu cheyyavoy",
+      "power menu chesi chupu",
+      "power menu pettu bhai"
+    ]
+  },
+  {
+    "id": "LOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock phone cheyyi",
+      "lock phone cheskorey",
+      "lock phone cheyyavoy",
+      "lock phone chesi chupu",
+      "lock phone pettu bhai"
+    ]
+  },
+  {
+    "id": "UNLOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unlock phone cheyyi",
+      "unlock phone cheskorey",
+      "unlock phone cheyyavoy",
+      "unlock phone chesi chupu",
+      "unlock phone pettu bhai"
+    ]
+  },
+  {
+    "id": "EMERGENCY_SOS",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency sos cheyyi",
+      "emergency sos cheskorey",
+      "emergency sos cheyyavoy",
+      "emergency sos chesi chupu",
+      "emergency sos pettu bhai"
+    ]
+  },
+  {
+    "id": "FIND_MY_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "find my phone cheyyi",
+      "find my phone cheskorey",
+      "find my phone cheyyavoy",
+      "find my phone chesi chupu",
+      "find my phone pettu bhai"
+    ]
+  },
+  {
+    "id": "RAM_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ram clean cheyyi",
+      "ram clean cheskorey",
+      "ram clean cheyyavoy",
+      "ram clean chesi chupu",
+      "ram clean pettu bhai"
+    ]
+  },
+  {
+    "id": "STORAGE_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "storage clean cheyyi",
+      "storage clean cheskorey",
+      "storage clean cheyyavoy",
+      "storage clean chesi chupu",
+      "storage clean pettu bhai"
+    ]
+  },
+  {
+    "id": "SYSTEM_UPDATE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "system update cheyyi",
+      "system update cheskorey",
+      "system update cheyyavoy",
+      "system update chesi chupu",
+      "system update pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_WALLPAPER",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change wallpaper cheyyi",
+      "change wallpaper cheskorey",
+      "change wallpaper cheyyavoy",
+      "change wallpaper chesi chupu",
+      "change wallpaper pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_RINGTONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change ringtone cheyyi",
+      "change ringtone cheskorey",
+      "change ringtone cheyyavoy",
+      "change ringtone chesi chupu",
+      "change ringtone pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_FONT",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change font cheyyi",
+      "change font cheskorey",
+      "change font cheyyavoy",
+      "change font chesi chupu",
+      "change font pettu bhai"
+    ]
+  },
+  {
+    "id": "PHONE_INFO",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "phone info cheyyi",
+      "phone info cheskorey",
+      "phone info cheyyavoy",
+      "phone info chesi chupu",
+      "phone info pettu bhai"
+    ]
+  },
+  {
+    "id": "CAST_SCREEN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast screen cheyyi",
+      "cast screen cheskorey",
+      "cast screen cheyyavoy",
+      "cast screen chesi chupu",
+      "cast screen pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_FILES",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open files cheyyi",
+      "open files cheskorey",
+      "open files cheyyavoy",
+      "open files chesi chupu",
+      "open files pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_DOWNLOADS",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open downloads cheyyi",
+      "open downloads cheskorey",
+      "open downloads cheyyavoy",
+      "open downloads chesi chupu",
+      "open downloads pettu bhai"
+    ]
+  },
+  {
+    "id": "CREATE_FOLDER",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "create folder cheyyi",
+      "create folder cheskorey",
+      "create folder cheyyavoy",
+      "create folder chesi chupu",
+      "create folder pettu bhai"
+    ]
+  },
+  {
+    "id": "DELETE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete file cheyyi",
+      "delete file cheskorey",
+      "delete file cheyyavoy",
+      "delete file chesi chupu",
+      "delete file pettu bhai"
+    ]
+  },
+  {
+    "id": "RENAME_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rename file cheyyi",
+      "rename file cheskorey",
+      "rename file cheyyavoy",
+      "rename file chesi chupu",
+      "rename file pettu bhai"
+    ]
+  },
+  {
+    "id": "MOVE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "location",
+    "phrases": [
+      "[location] move file cheyyi",
+      "[location] move file cheskorey",
+      "[location] move file cheyyavoy",
+      "[location] move file chesi chupu",
+      "[location] move file pettu bhai"
+    ]
+  },
+  {
+    "id": "COPY_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "copy file cheyyi",
+      "copy file cheskorey",
+      "copy file cheyyavoy",
+      "copy file chesi chupu",
+      "copy file pettu bhai"
+    ]
+  },
+  {
+    "id": "SHARE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share file cheyyi",
+      "share file cheskorey",
+      "share file cheyyavoy",
+      "share file chesi chupu",
+      "share file pettu bhai"
+    ]
+  },
+  {
+    "id": "ZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zip file cheyyi",
+      "zip file cheskorey",
+      "zip file cheyyavoy",
+      "zip file chesi chupu",
+      "zip file pettu bhai"
+    ]
+  },
+  {
+    "id": "UNZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unzip file cheyyi",
+      "unzip file cheskorey",
+      "unzip file cheyyavoy",
+      "unzip file chesi chupu",
+      "unzip file pettu bhai"
+    ]
+  },
+  {
+    "id": "PLAY_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "song",
+    "phrases": [
+      "[song] play music cheyyi",
+      "[song] play music cheskorey",
+      "[song] play music cheyyavoy",
+      "[song] play music chesi chupu",
+      "[song] play music pettu bhai"
+    ]
+  },
+  {
+    "id": "PAUSE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause music cheyyi",
+      "pause music cheskorey",
+      "pause music cheyyavoy",
+      "pause music chesi chupu",
+      "pause music pettu bhai"
+    ]
+  },
+  {
+    "id": "STOP_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop music cheyyi",
+      "stop music cheskorey",
+      "stop music cheyyavoy",
+      "stop music chesi chupu",
+      "stop music pettu bhai"
+    ]
+  },
+  {
+    "id": "NEXT_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "next song cheyyi",
+      "next song cheskorey",
+      "next song cheyyavoy",
+      "next song chesi chupu",
+      "next song pettu bhai"
+    ]
+  },
+  {
+    "id": "PREVIOUS_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "previous song cheyyi",
+      "previous song cheskorey",
+      "previous song cheyyavoy",
+      "previous song chesi chupu",
+      "previous song pettu bhai"
+    ]
+  },
+  {
+    "id": "SHUFFLE_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle on cheyyi",
+      "shuffle on cheskorey",
+      "shuffle on cheyyavoy",
+      "shuffle on chesi chupu",
+      "shuffle on pettu bhai"
+    ]
+  },
+  {
+    "id": "SHUFFLE_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle off cheyyi",
+      "shuffle off cheskorey",
+      "shuffle off cheyyavoy",
+      "shuffle off chesi chupu",
+      "shuffle off pettu bhai"
+    ]
+  },
+  {
+    "id": "REPEAT_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat on cheyyi",
+      "repeat on cheskorey",
+      "repeat on cheyyavoy",
+      "repeat on chesi chupu",
+      "repeat on pettu bhai"
+    ]
+  },
+  {
+    "id": "REPEAT_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat off cheyyi",
+      "repeat off cheskorey",
+      "repeat off cheyyavoy",
+      "repeat off chesi chupu",
+      "repeat off pettu bhai"
+    ]
+  },
+  {
+    "id": "PLAY_PAUSE",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "play pause cheyyi",
+      "play pause cheskorey",
+      "play pause cheyyavoy",
+      "play pause chesi chupu",
+      "play pause pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_SPOTIFY",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open spotify cheyyi",
+      "open spotify cheskorey",
+      "open spotify cheyyavoy",
+      "open spotify chesi chupu",
+      "open spotify pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_YOUTUBE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open youtube music cheyyi",
+      "open youtube music cheskorey",
+      "open youtube music cheyyavoy",
+      "open youtube music chesi chupu",
+      "open youtube music pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_GAANA",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gaana cheyyi",
+      "open gaana cheskorey",
+      "open gaana cheyyavoy",
+      "open gaana chesi chupu",
+      "open gaana pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_JIO_SAAVN",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open jio saavn cheyyi",
+      "open jio saavn cheskorey",
+      "open jio saavn cheyyavoy",
+      "open jio saavn chesi chupu",
+      "open jio saavn pettu bhai"
+    ]
+  },
+  {
+    "id": "MEDIA_FAST_FORWARD",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media fast forward cheyyi",
+      "media fast forward cheskorey",
+      "media fast forward cheyyavoy",
+      "media fast forward chesi chupu",
+      "media fast forward pettu bhai"
+    ]
+  },
+  {
+    "id": "MEDIA_REWIND",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media rewind cheyyi",
+      "media rewind cheskorey",
+      "media rewind cheyyavoy",
+      "media rewind chesi chupu",
+      "media rewind pettu bhai"
+    ]
+  },
+  {
+    "id": "SEARCH_WEB",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "query",
+    "phrases": [
+      "[query] search web cheyyi",
+      "[query] search web cheskorey",
+      "[query] search web cheyyavoy",
+      "[query] search web chesi chupu",
+      "[query] search web pettu bhai"
+    ]
+  },
+  {
+    "id": "WEATHER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] weather cheyyi",
+      "[location] weather cheskorey",
+      "[location] weather cheyyavoy",
+      "[location] weather chesi chupu",
+      "[location] weather pettu bhai"
+    ]
+  },
+  {
+    "id": "NEWS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "news cheyyi",
+      "news cheskorey",
+      "news cheyyavoy",
+      "news chesi chupu",
+      "news pettu bhai"
+    ]
+  },
+  {
+    "id": "SPORTS_SCORES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "sports scores cheyyi",
+      "sports scores cheskorey",
+      "sports scores cheyyavoy",
+      "sports scores chesi chupu",
+      "sports scores pettu bhai"
+    ]
+  },
+  {
+    "id": "CALCULATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "expression",
+    "phrases": [
+      "[expression] calculate cheyyi",
+      "[expression] calculate cheskorey",
+      "[expression] calculate cheyyavoy",
+      "[expression] calculate chesi chupu",
+      "[expression] calculate pettu bhai"
+    ]
+  },
+  {
+    "id": "CONVERT_UNITS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] convert units cheyyi",
+      "[unit] convert units cheskorey",
+      "[unit] convert units cheyyavoy",
+      "[unit] convert units chesi chupu",
+      "[unit] convert units pettu bhai"
+    ]
+  },
+  {
+    "id": "CURRENCY_CONVERT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] currency convert cheyyi",
+      "[unit] currency convert cheskorey",
+      "[unit] currency convert cheyyavoy",
+      "[unit] currency convert chesi chupu",
+      "[unit] currency convert pettu bhai"
+    ]
+  },
+  {
+    "id": "TRANSLATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] translate cheyyi",
+      "[text] translate cheskorey",
+      "[text] translate cheyyavoy",
+      "[text] translate chesi chupu",
+      "[text] translate pettu bhai"
+    ]
+  },
+  {
+    "id": "DEFINITION",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "word",
+    "phrases": [
+      "[word] definition cheyyi",
+      "[word] definition cheskorey",
+      "[word] definition cheyyavoy",
+      "[word] definition chesi chupu",
+      "[word] definition pettu bhai"
+    ]
+  },
+  {
+    "id": "SET_REMINDER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "task",
+    "phrases": [
+      "[task] set reminder cheyyi",
+      "[task] set reminder cheskorey",
+      "[task] set reminder cheyyavoy",
+      "[task] set reminder chesi chupu",
+      "[task] set reminder pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_CALENDAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open calendar cheyyi",
+      "open calendar cheskorey",
+      "open calendar cheyyavoy",
+      "open calendar chesi chupu",
+      "open calendar pettu bhai"
+    ]
+  },
+  {
+    "id": "CREATE_EVENT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "create event cheyyi",
+      "create event cheskorey",
+      "create event cheyyavoy",
+      "create event chesi chupu",
+      "create event pettu bhai"
+    ]
+  },
+  {
+    "id": "NAVIGATE_TO",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] navigate to cheyyi",
+      "[location] navigate to cheskorey",
+      "[location] navigate to cheyyavoy",
+      "[location] navigate to chesi chupu",
+      "[location] navigate to pettu bhai"
+    ]
+  },
+  {
+    "id": "NEARBY_PLACES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "place",
+    "phrases": [
+      "[place] nearby places cheyyi",
+      "[place] nearby places cheskorey",
+      "[place] nearby places cheyyavoy",
+      "[place] nearby places chesi chupu",
+      "[place] nearby places pettu bhai"
+    ]
+  },
+  {
+    "id": "CALL_BUSINESS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "business",
+    "phrases": [
+      "[business] call business cheyyi",
+      "[business] call business cheskorey",
+      "[business] call business cheyyavoy",
+      "[business] call business chesi chupu",
+      "[business] call business pettu bhai"
+    ]
+  },
+  {
+    "id": "PLAY_YOUTUBE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "video",
+    "phrases": [
+      "[video] play youtube cheyyi",
+      "[video] play youtube cheskorey",
+      "[video] play youtube cheyyavoy",
+      "[video] play youtube chesi chupu",
+      "[video] play youtube pettu bhai"
+    ]
+  },
+  {
+    "id": "PLAY_NETFLIX",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play netflix cheyyi",
+      "[show] play netflix cheskorey",
+      "[show] play netflix cheyyavoy",
+      "[show] play netflix chesi chupu",
+      "[show] play netflix pettu bhai"
+    ]
+  },
+  {
+    "id": "PLAY_HOTSTAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play hotstar cheyyi",
+      "[show] play hotstar cheskorey",
+      "[show] play hotstar cheyyavoy",
+      "[show] play hotstar chesi chupu",
+      "[show] play hotstar pettu bhai"
+    ]
+  },
+  {
+    "id": "SEND_WHATSAPP",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send whatsapp cheyyi",
+      "[contact] send whatsapp cheskorey",
+      "[contact] send whatsapp cheyyavoy",
+      "[contact] send whatsapp chesi chupu",
+      "[contact] send whatsapp pettu bhai"
+    ]
+  },
+  {
+    "id": "READ_NOTIFICATIONS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "read notifications cheyyi",
+      "read notifications cheskorey",
+      "read notifications cheyyavoy",
+      "read notifications chesi chupu",
+      "read notifications pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_MAPS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open maps cheyyi",
+      "open maps cheskorey",
+      "open maps cheyyavoy",
+      "open maps chesi chupu",
+      "open maps pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_PLAY_STORE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open play store cheyyi",
+      "open play store cheskorey",
+      "open play store cheyyavoy",
+      "open play store chesi chupu",
+      "open play store pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_DRIVE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open drive cheyyi",
+      "open drive cheskorey",
+      "open drive cheyyavoy",
+      "open drive chesi chupu",
+      "open drive pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_PHOTOS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open photos cheyyi",
+      "open photos cheskorey",
+      "open photos cheyyavoy",
+      "open photos chesi chupu",
+      "open photos pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_DOCS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open docs cheyyi",
+      "open docs cheskorey",
+      "open docs cheyyavoy",
+      "open docs chesi chupu",
+      "open docs pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_SHEETS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open sheets cheyyi",
+      "open sheets cheskorey",
+      "open sheets cheyyavoy",
+      "open sheets chesi chupu",
+      "open sheets pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_SLIDES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open slides cheyyi",
+      "open slides cheskorey",
+      "open slides cheyyavoy",
+      "open slides chesi chupu",
+      "open slides pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_MEET",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open meet cheyyi",
+      "open meet cheskorey",
+      "open meet cheyyavoy",
+      "open meet chesi chupu",
+      "open meet pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_CLASSROOM",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open classroom cheyyi",
+      "open classroom cheskorey",
+      "open classroom cheyyavoy",
+      "open classroom chesi chupu",
+      "open classroom pettu bhai"
+    ]
+  },
+  {
+    "id": "SET_LANGUAGE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] set language cheyyi",
+      "[text] set language cheskorey",
+      "[text] set language cheyyavoy",
+      "[text] set language chesi chupu",
+      "[text] set language pettu bhai"
+    ]
+  },
+  {
+    "id": "CLEAR_NOTIFICATIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear notifications cheyyi",
+      "clear notifications cheskorey",
+      "clear notifications cheyyavoy",
+      "clear notifications chesi chupu",
+      "clear notifications pettu bhai"
+    ]
+  },
+  {
+    "id": "CLEAR_ONE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear one notification cheyyi",
+      "clear one notification cheskorey",
+      "clear one notification cheyyavoy",
+      "clear one notification chesi chupu",
+      "clear one notification pettu bhai"
+    ]
+  },
+  {
+    "id": "OPEN_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open notification cheyyi",
+      "open notification cheskorey",
+      "open notification cheyyavoy",
+      "open notification chesi chupu",
+      "open notification pettu bhai"
+    ]
+  },
+  {
+    "id": "NOTIFICATION_HISTORY",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification history cheyyi",
+      "notification history cheskorey",
+      "notification history cheyyavoy",
+      "notification history chesi chupu",
+      "notification history pettu bhai"
+    ]
+  },
+  {
+    "id": "SNOOZE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze notification cheyyi",
+      "snooze notification cheskorey",
+      "snooze notification cheyyavoy",
+      "snooze notification chesi chupu",
+      "snooze notification pettu bhai"
+    ]
+  },
+  {
+    "id": "DO_NOT_DISTURB_EXCEPTIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb exceptions cheyyi",
+      "do not disturb exceptions cheskorey",
+      "do not disturb exceptions cheyyavoy",
+      "do not disturb exceptions chesi chupu",
+      "do not disturb exceptions pettu bhai"
+    ]
+  },
+  {
+    "id": "TALKBACK_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback on cheyyi",
+      "talkback on cheskorey",
+      "talkback on cheyyavoy",
+      "talkback on chesi chupu",
+      "talkback on pettu bhai"
+    ]
+  },
+  {
+    "id": "TALKBACK_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback off cheyyi",
+      "talkback off cheskorey",
+      "talkback off cheyyavoy",
+      "talkback off chesi chupu",
+      "talkback off pettu bhai"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification on cheyyi",
+      "magnification on cheskorey",
+      "magnification on cheyyavoy",
+      "magnification on chesi chupu",
+      "magnification on pettu bhai"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification off cheyyi",
+      "magnification off cheskorey",
+      "magnification off cheyyavoy",
+      "magnification off chesi chupu",
+      "magnification off pettu bhai"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion on cheyyi",
+      "color inversion on cheskorey",
+      "color inversion on cheyyavoy",
+      "color inversion on chesi chupu",
+      "color inversion on pettu bhai"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion off cheyyi",
+      "color inversion off cheskorey",
+      "color inversion off cheyyavoy",
+      "color inversion off chesi chupu",
+      "color inversion off pettu bhai"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction on cheyyi",
+      "color correction on cheskorey",
+      "color correction on cheyyavoy",
+      "color correction on chesi chupu",
+      "color correction on pettu bhai"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction off cheyyi",
+      "color correction off cheskorey",
+      "color correction off cheyyavoy",
+      "color correction off chesi chupu",
+      "color correction off pettu bhai"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast on cheyyi",
+      "high contrast on cheskorey",
+      "high contrast on cheyyavoy",
+      "high contrast on chesi chupu",
+      "high contrast on pettu bhai"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast off cheyyi",
+      "high contrast off cheskorey",
+      "high contrast off cheyyavoy",
+      "high contrast off chesi chupu",
+      "high contrast off pettu bhai"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "font bold on cheyyi",
+      "font bold on cheskorey",
+      "font bold on cheyyavoy",
+      "font bold on chesi chupu",
+      "font bold on pettu bhai"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "font bold off cheyyi",
+      "font bold off cheskorey",
+      "font bold off cheyyavoy",
+      "font bold off chesi chupu",
+      "font bold off pettu bhai"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access on cheyyi",
+      "switch access on cheskorey",
+      "switch access on cheyyavoy",
+      "switch access on chesi chupu",
+      "switch access on pettu bhai"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access off cheyyi",
+      "switch access off cheskorey",
+      "switch access off cheyyavoy",
+      "switch access off chesi chupu",
+      "switch access off pettu bhai"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode on cheyyi",
+      "one handed mode on cheskorey",
+      "one handed mode on cheyyavoy",
+      "one handed mode on chesi chupu",
+      "one handed mode on pettu bhai"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode off cheyyi",
+      "one handed mode off cheskorey",
+      "one handed mode off cheyyavoy",
+      "one handed mode off chesi chupu",
+      "one handed mode off pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_PIN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pin cheyyi",
+      "change pin cheskorey",
+      "change pin cheyyavoy",
+      "change pin chesi chupu",
+      "change pin pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_PASSWORD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change password cheyyi",
+      "change password cheskorey",
+      "change password cheyyavoy",
+      "change password chesi chupu",
+      "change password pettu bhai"
+    ]
+  },
+  {
+    "id": "CHANGE_PATTERN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pattern cheyyi",
+      "change pattern cheskorey",
+      "change pattern cheyyavoy",
+      "change pattern chesi chupu",
+      "change pattern pettu bhai"
+    ]
+  },
+  {
+    "id": "LOCK_NOW",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock now cheyyi",
+      "lock now cheskorey",
+      "lock now cheyyavoy",
+      "lock now chesi chupu",
+      "lock now pettu bhai"
+    ]
+  },
+  {
+    "id": "FACE_UNLOCK_SETUP",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "face unlock setup cheyyi",
+      "face unlock setup cheskorey",
+      "face unlock setup cheyyavoy",
+      "face unlock setup chesi chupu",
+      "face unlock setup pettu bhai"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_ADD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint add cheyyi",
+      "fingerprint add cheskorey",
+      "fingerprint add cheyyavoy",
+      "fingerprint add chesi chupu",
+      "fingerprint add pettu bhai"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_REMOVE",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint remove cheyyi",
+      "fingerprint remove cheskorey",
+      "fingerprint remove cheyyavoy",
+      "fingerprint remove chesi chupu",
+      "fingerprint remove pettu bhai"
+    ]
+  },
+  {
+    "id": "APP_LOCK",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app lock cheyyi",
+      "[app] app lock cheskorey",
+      "[app] app lock cheyyavoy",
+      "[app] app lock chesi chupu",
+      "[app] app lock pettu bhai"
+    ]
+  },
+  {
+    "id": "TWO_STEP_VERIFICATION",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "two step verification cheyyi",
+      "two step verification cheskorey",
+      "two step verification cheyyavoy",
+      "two step verification chesi chupu",
+      "two step verification pettu bhai"
+    ]
+  },
+  {
+    "id": "PRIVATE_DNS",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "private dns cheyyi",
+      "private dns cheskorey",
+      "private dns cheyyavoy",
+      "private dns chesi chupu",
+      "private dns pettu bhai"
+    ]
+  },
+  {
+    "id": "TEACH_START",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach start cheyyi",
+      "teach start cheskorey",
+      "teach start cheyyavoy",
+      "teach start chesi chupu",
+      "teach start pettu bhai"
+    ]
+  },
+  {
+    "id": "TEACH_STOP",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach stop cheyyi",
+      "teach stop cheskorey",
+      "teach stop cheyyavoy",
+      "teach stop chesi chupu",
+      "teach stop pettu bhai"
+    ]
+  },
+  {
+    "id": "TEACH_CANCEL",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach cancel cheyyi",
+      "teach cancel cheskorey",
+      "teach cancel cheyyavoy",
+      "teach cancel chesi chupu",
+      "teach cancel pettu bhai"
+    ]
+  },
+  {
+    "id": "LIST_COMMANDS",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "list commands cheyyi",
+      "list commands cheskorey",
+      "list commands cheyyavoy",
+      "list commands chesi chupu",
+      "list commands pettu bhai"
+    ]
+  },
+  {
+    "id": "DELETE_COMMAND",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "name",
+    "phrases": [
+      "[name] delete command cheyyi",
+      "[name] delete command cheskorey",
+      "[name] delete command cheyyavoy",
+      "[name] delete command chesi chupu",
+      "[name] delete command pettu bhai"
+    ]
+  },
+  {
+    "id": "WAKE",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wake cheyyi",
+      "wake cheskorey",
+      "wake cheyyavoy",
+      "wake chesi chupu",
+      "wake pettu bhai"
     ]
   },
   {
     "id": "STOP_SESSION",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      "stop chey",
-      "exit chey",
-      "bas ayindi",
-      "ok stop",
-      "done cheyyi",
-      "finish cheyyi",
-      "end cheyyi",
-      "chalu cheyyi",
-      "aapu cheyyi",
-      "bas bhai",
-      "ok done macha",
-      "stop cheskorey"
+      "stop session cheyyi",
+      "stop session cheskorey",
+      "stop session cheyyavoy",
+      "stop session chesi chupu",
+      "stop session pettu bhai"
+    ]
+  },
+  {
+    "id": "REPEAT_COMMAND",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat command cheyyi",
+      "repeat command cheskorey",
+      "repeat command cheyyavoy",
+      "repeat command chesi chupu",
+      "repeat command pettu bhai"
+    ]
+  },
+  {
+    "id": "HELP",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "help cheyyi",
+      "help cheskorey",
+      "help cheyyavoy",
+      "help chesi chupu",
+      "help pettu bhai"
     ]
   }
 ]

@@ -1,541 +1,5687 @@
 [
   {
     "id": "FLASHLIGHT_ON",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "torch on karo", "dialect": "STD" },
-      { "text": "torch jalao", "dialect": "STD" },
-      { "text": "light on karo", "dialect": "STD" },
-      { "text": "torch chalu karo", "dialect": "STD" },
-      { "text": "roshni karo", "dialect": "STD" },
-      { "text": "torch on kar do", "dialect": "STD" },
-      { "text": "torch on kar lo", "dialect": "STD" },
-      { "text": "torch on karo bhai", "dialect": "DL" },
-      { "text": "torch on kar yaar", "dialect": "DL" },
-      { "text": "light on kar do bhai", "dialect": "DL" },
-      { "text": "torch on kar de yaar", "dialect": "DL" },
-      { "text": "light chalu kar", "dialect": "DL" },
-      { "text": "torch on kar isko", "dialect": "DL" },
-      { "text": "bhai torch on kar", "dialect": "DL" },
-      { "text": "torch on kar na", "dialect": "MH" },
-      { "text": "torch on kar re", "dialect": "MH" },
-      { "text": "light on kar na yaar", "dialect": "MH" },
-      { "text": "torch chalu kar na", "dialect": "MH" },
-      { "text": "torch on kar dena", "dialect": "MH" },
-      { "text": "torch on karo ji", "dialect": "HYD" },
-      { "text": "torch on kariye", "dialect": "HYD" },
-      { "text": "roshni kar do bhai", "dialect": "HYD" },
-      { "text": "torch on kar do na", "dialect": "UP" },
-      { "text": "ujala karo", "dialect": "BH" },
-      { "text": "torch baro", "dialect": "BH" },
-      { "text": "torch on kara do", "dialect": "UP" }
+      "टॉर्च ऑन करो (STD)",
+      "फ्लैशलाइट जलाओ (STD)",
+      "टॉर्च चालू करो (DL)",
+      "लाइट ऑन कर दे (DL)",
+      "टॉर्च लगाओ जी (UP)",
+      "टॉर्च चालू करा (MH)",
+      "बत्ती जलाओ (BH)",
+      "टॉर्च ऑन कर बीडू (MH)",
+      "टॉर्च जला (HYD)",
+      "लाइट चालू करो (STD)"
     ]
   },
   {
     "id": "FLASHLIGHT_OFF",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "torch off karo", "dialect": "STD" },
-      { "text": "torch bujhao", "dialect": "STD" },
-      { "text": "light off karo", "dialect": "STD" },
-      { "text": "torch band karo", "dialect": "STD" },
-      { "text": "roshni band karo", "dialect": "STD" },
-      { "text": "torch off kar do", "dialect": "STD" },
-      { "text": "torch off kar lo", "dialect": "STD" },
-      { "text": "torch off karo bhai", "dialect": "DL" },
-      { "text": "torch off kar yaar", "dialect": "DL" },
-      { "text": "light off kar do bhai", "dialect": "DL" },
-      { "text": "torch off kar de yaar", "dialect": "DL" },
-      { "text": "light band karo", "dialect": "DL" },
-      { "text": "torch off kar isko", "dialect": "DL" },
-      { "text": "bhai torch band kar", "dialect": "DL" },
-      { "text": "torch off kar na", "dialect": "MH" },
-      { "text": "torch off kar re", "dialect": "MH" },
-      { "text": "light off kar na yaar", "dialect": "MH" },
-      { "text": "torch band kar na", "dialect": "MH" },
-      { "text": "torch off kar dena", "dialect": "MH" },
-      { "text": "torch off karo ji", "dialect": "HYD" },
-      { "text": "torch off kariye", "dialect": "HYD" },
-      { "text": "roshni band kar do bhai", "dialect": "HYD" },
-      { "text": "torch off kar do na", "dialect": "UP" },
-      { "text": "torch bujha do", "dialect": "BH" },
-      { "text": "torch off kara do", "dialect": "UP" }
+      "टॉर्च बंद करो (STD)",
+      "फ्लैशलाइट बुझाओ (STD)",
+      "टॉर्च ऑफ करो (DL)",
+      "लाइट बंद कर दे (DL)",
+      "टॉर्च बुझा दो जी (UP)",
+      "टॉर्च बंद करा (MH)",
+      "बत्ती बुझाओ (BH)",
+      "टॉर्च ऑफ कर बीडू (MH)",
+      "टॉर्च बंद कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_TOGGLE",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "टॉर्च टॉगल करो (STD)",
+      "फ्लैशलाइट बदलो (STD)",
+      "टॉर्च स्विच करो (DL)",
+      "लाइट पलटो (UP)",
+      "टॉर्च फ्लिप करा (MH)",
+      "बत्ती बदलो (BH)",
+      "टॉर्च टॉगल कर बीडू (MH)",
+      "टॉर्च उल्टा सीधा करो (DL)"
     ]
   },
   {
     "id": "VOLUME_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "volume badhao", "dialect": "STD" },
-      { "text": "awaaz badhao", "dialect": "STD" },
-      { "text": "volume upar karo", "dialect": "STD" },
-      { "text": "volume tez karo", "dialect": "STD" },
-      { "text": "thoda tez karo", "dialect": "STD" },
-      { "text": "volume utha", "dialect": "STD" },
-      { "text": "volume high karo", "dialect": "STD" },
-      { "text": "volume badhao bhai", "dialect": "DL" },
-      { "text": "awaaz badhao yaar", "dialect": "DL" },
-      { "text": "volume upar kar do bhai", "dialect": "DL" },
-      { "text": "volume increase karo", "dialect": "DL" },
-      { "text": "aur tez karo yaar", "dialect": "DL" },
-      { "text": "full volume karo", "dialect": "DL" },
-      { "text": "volume aur badhao", "dialect": "DL" },
-      { "text": "volume badhao na", "dialect": "MH" },
-      { "text": "thoda upar kar na", "dialect": "MH" },
-      { "text": "awaaz zyada karo", "dialect": "MH" },
-      { "text": "volume bada de na", "dialect": "MH" },
-      { "text": "volume badhao ji", "dialect": "HYD" },
-      { "text": "awaaz badhao ji", "dialect": "HYD" },
-      { "text": "volume upar karo na bhai", "dialect": "HYD" },
-      { "text": "volume badhao na bhaiya", "dialect": "UP" },
-      { "text": "awaaz ucha karo", "dialect": "BH" },
-      { "text": "volume badhawa do", "dialect": "BH" },
-      { "text": "volume badha do bhaiya", "dialect": "UP" }
+      "वॉल्यूम बढ़ाओ (STD)",
+      "आवाज बढ़ाओ (STD)",
+      "साउंड तेज करो (DL)",
+      "वॉल्यूम ऊपर करो (UP)",
+      "आवाज जोर से करा (MH)",
+      "आवाज तेज करा (MH)",
+      "आवाज बढ़ाई दो (BH)",
+      "साउंड बढ़ा बीडू (MH)",
+      "आवाज ऊंची करो (HYD)",
+      "वॉल्यूम तेज कर (DL)"
     ]
   },
   {
     "id": "VOLUME_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "volume kam karo", "dialect": "STD" },
-      { "text": "awaaz kam karo", "dialect": "STD" },
-      { "text": "volume neeche karo", "dialect": "STD" },
-      { "text": "volume dheema karo", "dialect": "STD" },
-      { "text": "thoda dheema karo", "dialect": "STD" },
-      { "text": "volume ghata", "dialect": "STD" },
-      { "text": "volume low karo", "dialect": "STD" },
-      { "text": "volume kam karo bhai", "dialect": "DL" },
-      { "text": "awaaz kam karo yaar", "dialect": "DL" },
-      { "text": "volume neeche kar do bhai", "dialect": "DL" },
-      { "text": "volume decrease karo", "dialect": "DL" },
-      { "text": "aur dheema karo yaar", "dialect": "DL" },
-      { "text": "ghata do awaaz", "dialect": "DL" },
-      { "text": "volume kam karo na", "dialect": "MH" },
-      { "text": "thoda neeche kar na", "dialect": "MH" },
-      { "text": "awaaz kam karo", "dialect": "MH" },
-      { "text": "volume chhota kar na", "dialect": "MH" },
-      { "text": "volume kam karo ji", "dialect": "HYD" },
-      { "text": "awaaz kam karo ji", "dialect": "HYD" },
-      { "text": "volume neeche karo na bhai", "dialect": "HYD" },
-      { "text": "volume kam karo na bhaiya", "dialect": "UP" },
-      { "text": "awaaz neechi karo", "dialect": "BH" },
-      { "text": "volume ghata do", "dialect": "BH" },
-      { "text": "volume ghata do bhaiya", "dialect": "UP" }
+      "वॉल्यूम कम करो (STD)",
+      "आवाज कम करो (STD)",
+      "साउंड धीमा करो (DL)",
+      "वॉल्यूम नीचे करो (UP)",
+      "आवाज कमी करा (MH)",
+      "आवाज धीमी करा (MH)",
+      "आवाज घटाई दो (BH)",
+      "साउंड कम कर बीडू (MH)",
+      "आवाज धीमी कर ना (HYD)",
+      "वॉल्यूम घटाओ (STD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MAX",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पूरी आवाज करो (STD)",
+      "फुल वॉल्यूम करो (STD)",
+      "मैक्सिमम वॉल्यूम करो (DL)",
+      "आवाज पूरी तेज करो (UP)",
+      "पूर्ण आवाज करा (MH)",
+      "आवाज पूरा बढ़ाओ (BH)",
+      "फुल साउंड कर बीडू (MH)",
+      "वॉल्यूम एकदम फुल कर (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MIN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "न्यूनतम वॉल्यूम करो (STD)",
+      "वॉल्यूम जीरो करो (STD)",
+      "आवाज एकदम कम करो (DL)",
+      "वॉल्यूम शून्य कर दो (UP)",
+      "कमीतकमी आवाज करा (MH)",
+      "आवाज सुन्ना करा (BH)",
+      "आवाज जीरो कर बीडू (MH)",
+      "वॉल्यूम मिनिमम कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मीडिया वॉल्यूम बढ़ाओ (STD)",
+      "गानों की आवाज बढ़ाओ (STD)",
+      "म्यूजिक तेज करो (DL)",
+      "मीडिया आवाज तेज करा (MH)",
+      "गाने की आवाज बढ़ाओ (UP)",
+      "म्यूजिक साउंड तेज कर (BH)",
+      "मीडिया आवाज बढ़ा बीडू (MH)",
+      "म्यूजिक वॉल्यूम तेज कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मीडिया वॉल्यूम कम करो (STD)",
+      "गानों की आवाज कम करो (STD)",
+      "म्यूजिक धीमा करो (DL)",
+      "मीडिया आवाज कमी करा (MH)",
+      "गाने की आवाज घटाओ (UP)",
+      "म्यूजिक साउंड कम कर (BH)",
+      "मीडिया आवाज घटा बीडू (MH)",
+      "म्यूजिक वॉल्यूम धीमा कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रिंगटोन वॉल्यूम बढ़ाओ (STD)",
+      "रिंगटोन की आवाज बढ़ाओ (STD)",
+      "रिंगर तेज करो (DL)",
+      "फोन की घंटी तेज करो (UP)",
+      "रिंगटोन आवाज वाढवा (MH)",
+      "घंटी के आवाज बढ़ाओ (BH)",
+      "रिंगटोन साउंड बढ़ा बीडू (MH)",
+      "रिंग वॉल्यूम तेज कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रिंगटोन वॉल्यूम कम करो (STD)",
+      "रिंगटोन की आवाज कम करो (STD)",
+      "रिंगर धीमा करो (DL)",
+      "फोन की घंटी धीमी करो (UP)",
+      "रिंगटोन आवाज कमी करा (MH)",
+      "घंटी के आवाज घटाओ (BH)",
+      "रिंगटोन साउंड घटा बीडू (MH)",
+      "रिंग वॉल्यूम धीमा कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अलार्म वॉल्यूम बढ़ाओ (STD)",
+      "अलार्म की आवाज बढ़ाओ (STD)",
+      "अलार्म तेज करो (DL)",
+      "अलार्म आवाज तेज करा (MH)",
+      "अलार्म के आवाज बढ़ाओ (BH)",
+      "अलार्म तेज कर दो (UP)",
+      "अलार्म साउंड बढ़ा बीडू (MH)",
+      "अलार्म वॉल्यूम तेज कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अलार्म वॉल्यूम कम करो (STD)",
+      "अलार्म की आवाज कम करो (STD)",
+      "अलार्म धीमा करो (DL)",
+      "अलार्म आवाज कमी करा (MH)",
+      "अलार्म के आवाज घटाओ (BH)",
+      "अलार्म धीमा कर दो (UP)",
+      "अलार्म साउंड घटा बीडू (MH)",
+      "अलार्म वॉल्यूम धीमा कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नोटिफिकेशन वॉल्यूम बढ़ाओ (STD)",
+      "नोटिफिकेशन की आवाज बढ़ाओ (STD)",
+      "नोटिफिकेशन तेज करो (DL)",
+      "नोटिफिकेशन आवाज वाढवा (MH)",
+      "नोटिफिकेशन के आवाज बढ़ाओ (BH)",
+      "नोटिफिकेशन तेज कर दो (UP)",
+      "नोटिफिकेशन साउंड बढ़ा बीडू (MH)",
+      "नोटिफिकेशन वॉल्यूम तेज कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नोटिफिकेशन वॉल्यूम कम करो (STD)",
+      "नोटिफिकेशन की आवाज कम करो (STD)",
+      "नोटिफिकेशन धीमा करो (DL)",
+      "नोटिफिकेशन आवाज कमी करा (MH)",
+      "नोटिफिकेशन के आवाज घटाओ (BH)",
+      "नोटिफिकेशन धीमा कर दो (UP)",
+      "नोटिफिकेशन साउंड घटा बीडू (MH)",
+      "नोटिफिकेशन वॉल्यूम धीमा कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "कॉल वॉल्यूम बढ़ाओ (STD)",
+      "कॉल की आवाज बढ़ाओ (STD)",
+      "कॉल आवाज तेज करो (DL)",
+      "कॉल आवाज वाढवा (MH)",
+      "कॉल के आवाज बढ़ाओ (BH)",
+      "कॉल आवाज तेज कर दो (UP)",
+      "कॉल साउंड बढ़ा बीडू (MH)",
+      "कॉल वॉल्यूम तेज कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "कॉल वॉल्यूम कम करो (STD)",
+      "कॉल की आवाज कम करो (STD)",
+      "कॉल आवाज धीमी करो (DL)",
+      "कॉल आवाज कमी करा (MH)",
+      "कॉल के आवाज घटाओ (BH)",
+      "कॉल आवाज धीमी कर दो (UP)",
+      "कॉल साउंड घटा बीडू (MH)",
+      "कॉल वॉल्यूम धीमा कर ना (HYD)"
     ]
   },
   {
     "id": "MUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "mute karo", "dialect": "STD" },
-      { "text": "silent karo", "dialect": "STD" },
-      { "text": "awaaz band karo", "dialect": "STD" },
-      { "text": "phone silent karo", "dialect": "STD" },
-      { "text": "chup karo phone ko", "dialect": "STD" },
-      { "text": "ring band karo", "dialect": "STD" },
-      { "text": "silent mode on karo", "dialect": "STD" },
-      { "text": "mute kar do bhai", "dialect": "DL" },
-      { "text": "silent kar yaar", "dialect": "DL" },
-      { "text": "awaaz band kar do", "dialect": "DL" },
-      { "text": "phone chup kar", "dialect": "DL" },
-      { "text": "do not disturb on karo", "dialect": "DL" },
-      { "text": "silent rakh", "dialect": "DL" },
-      { "text": "chup rakh phone ko", "dialect": "DL" },
-      { "text": "mute kar na", "dialect": "MH" },
-      { "text": "silent kar na re", "dialect": "MH" },
-      { "text": "phone band kar na awaaz", "dialect": "MH" },
-      { "text": "mute karo ji", "dialect": "HYD" },
-      { "text": "silent karo ji", "dialect": "HYD" },
-      { "text": "awaaz band karo na bhai", "dialect": "HYD" },
-      { "text": "mute karo na bhaiya", "dialect": "UP" },
-      { "text": "chup kara do", "dialect": "BH" },
-      { "text": "awaaz mat aane do", "dialect": "BH" },
-      { "text": "phone chup kara do bhaiya", "dialect": "UP" }
+      "म्यूट करो (STD)",
+      "फोन साइलेंट करो (STD)",
+      "साइलेंट मोड ऑन करो (DL)",
+      "आवाज बंद कर दो (UP)",
+      "फोन म्यूट करा (MH)",
+      "साइलेंट पर लगाओ (BH)",
+      "म्यूट कर बीडू (MH)",
+      "फोन साइलेंट कर ना (HYD)"
     ]
   },
   {
     "id": "UNMUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "unmute karo", "dialect": "STD" },
-      { "text": "sound on karo", "dialect": "STD" },
-      { "text": "awaaz chalu karo", "dialect": "STD" },
-      { "text": "silent mode off karo", "dialect": "STD" },
-      { "text": "ring chalu karo", "dialect": "STD" },
-      { "text": "awaaz wapas lao", "dialect": "STD" },
-      { "text": "unmute kar do bhai", "dialect": "DL" },
-      { "text": "sound on kar yaar", "dialect": "DL" },
-      { "text": "awaaz wapas kar do", "dialect": "DL" },
-      { "text": "phone ki awaaz on karo", "dialect": "DL" },
-      { "text": "dnd off karo", "dialect": "DL" },
-      { "text": "unmute kar na", "dialect": "MH" },
-      { "text": "sound on kar na re", "dialect": "MH" },
-      { "text": "awaaz dobara on karo", "dialect": "MH" },
-      { "text": "unmute karo ji", "dialect": "HYD" },
-      { "text": "awaaz chalu karo ji", "dialect": "HYD" },
-      { "text": "unmute karo na bhaiya", "dialect": "UP" },
-      { "text": "awaaz chalu kara do", "dialect": "BH" },
-      { "text": "sound wapas karo", "dialect": "BH" }
+      "अनम्यूट करो (STD)",
+      "साउंड ऑन करो (STD)",
+      "साइलेंट मोड हटाओ (DL)",
+      "आवाज चालू करो (UP)",
+      "अनम्यूट करा (MH)",
+      "साइलेंट हटाओ (BH)",
+      "अनम्यूट कर बीडू (MH)",
+      "फोन अनम्यूट कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VIBRATE_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाइब्रेट मोड ऑन करो (STD)",
+      "फोन वाइब्रेट पर लगाओ (STD)",
+      "वाइब्रेशन चालू करो (DL)",
+      "वाइब्रेट पर रखो (UP)",
+      "वाइब्रेट करा (MH)",
+      "कंपन मोड लगाओ (BH)",
+      "वाइब्रेट कर बीडू (MH)",
+      "वाइब्रेशन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RING_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रिंग मोड चालू करो (STD)",
+      "सामान्य मोड लगाओ (STD)",
+      "रिंगिंग ऑन करो (DL)",
+      "घंटी मोड पर रखो (UP)",
+      "रिंग मोड करा (MH)",
+      "नॉर्मल मोड लगाओ (BH)",
+      "रिंग मोड कर बीडू (MH)",
+      "फोन रिंग पर डाल ना (HYD)"
+    ]
+  },
+  {
+    "id": "DND_ON",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डू नॉट डिस्टर्ब ऑन करो (STD)",
+      "डीएनडी चालू करो (STD)",
+      "परेशान न करें मोड लगाओ (DL)",
+      "डीएनडी लगाओ (UP)",
+      "शांत मोड करा (MH)",
+      "डीएनडी ऑन करा (BH)",
+      "डीएनडी चालू कर बीडू (MH)",
+      "डू नॉट डिस्टर्ब लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DND_OFF",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डू नॉट डिस्टर्ब बंद करो (STD)",
+      "डीएनडी ऑफ करो (STD)",
+      "शांत मोड बंद करो (DL)",
+      "डीएनडी हटाओ (UP)",
+      "डीएनडी बंद करा (MH)",
+      "डीएनडी हटाव (BH)",
+      "डीएनडी बंद कर बीडू (MH)",
+      "डू नॉट डिस्टर्ब हटा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DND_PRIORITY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डीएनडी प्रायोरिटी केवल चालू करो (STD)",
+      "केवल जरूरी सूचनाएं आने दो (STD)",
+      "प्रायोरिटी डीएनडी लगाओ (DL)",
+      "खास कॉल आने दो (UP)",
+      "फक्त महत्वाचे करा (MH)",
+      "जरूरी वाला डीएनडी लगाओ (BH)",
+      "प्रायोरिटी डीएनडी कर बीडू (MH)",
+      "सिर्फ जरूरी आने दे ना (HYD)"
+    ]
+  },
+  {
+    "id": "DND_ALARMS_ONLY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डीएनडी सिर्फ अलार्म चालू करो (STD)",
+      "केवल अलार्म बजने दो (STD)",
+      "अलार्म्स ओनली मोड लगाओ (DL)",
+      "सिर्फ अलार्म आने दो (UP)",
+      "फक्त गजर चालू करा (MH)",
+      "सिर्फ अलार्म बजे दो (BH)",
+      "अलार्म ओनली डीएनडी कर बीडू (MH)",
+      "सिर्फ अलार्म बजने दे ना (HYD)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_UP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्राइटनेस बढ़ाओ (STD)",
+      "स्क्रीन की चमक बढ़ाओ (STD)",
+      "ब्राइटनेस तेज करो (DL)",
+      "रोशनी तेज करो (UP)",
+      "उजेड वाढवा (MH)",
+      "स्क्रीन के रोशनी बढ़ाओ (BH)",
+      "ब्राइटनेस बढ़ा बीडू (MH)",
+      "स्क्रीन ब्राइट कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_DOWN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्राइटनेस कम करो (STD)",
+      "स्क्रीन की चमक कम करो (STD)",
+      "ब्राइटनेस धीमी करो (DL)",
+      "रोशनी धीमी करो (UP)",
+      "उजेड कमी करा (MH)",
+      "स्क्रीन के रोशनी घटाओ (BH)",
+      "ब्राइटनेस घटा बीडू (MH)",
+      "स्क्रीन डिम कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MAX",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पूरी ब्राइटनेस करो (STD)",
+      "फुल ब्राइटनेस करो (STD)",
+      "स्क्रीन पूरी चमकाओ (DL)",
+      "पूरी रोशनी करो (UP)",
+      "पूर्ण उजेड करा (MH)",
+      "पूरा लाइट बढ़ाओ (BH)",
+      "फुल ब्राइटनेस कर बीडू (MH)",
+      "ब्राइटनेस एकदम फुल कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "न्यूनतम ब्राइटनेस करो (STD)",
+      "स्क्रीन पूरी डिम करो (STD)",
+      "ब्राइटनेस एकदम कम करो (DL)",
+      "पूरी रोशनी घटाओ (UP)",
+      "कमीत कमी उजेड करा (MH)",
+      "एकदम कम लाइट करा (BH)",
+      "ब्राइटनेस मिनिमम कर बीडू (MH)",
+      "स्क्रीन एकदम डिम कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ऑटो ब्राइटनेस ऑन करो (STD)",
+      "स्वचालित ब्राइटनेस चालू करो (STD)",
+      "अडैप्टिव ब्राइटनेस लगाओ (DL)",
+      "ऑटो ब्राइटनेस ऑन कर दो (UP)",
+      "ऑटो उजेड चालू करा (MH)",
+      "ऑटो ब्राइटनेस चालू करा (BH)",
+      "ऑटो ब्राइटनेस ऑन कर बीडू (MH)",
+      "ऑटो ब्राइटनेस लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ऑटो ब्राइटनेस ऑफ करो (STD)",
+      "स्वचालित ब्राइटनेस बंद करो (STD)",
+      "मैन्युअल ब्राइटनेस लगाओ (DL)",
+      "ऑटो ब्राइटनेस हटाओ (UP)",
+      "ऑटो उजेड बंद करा (MH)",
+      "ऑटो ब्राइटनेस बंद करा (BH)",
+      "ऑटो ब्राइटनेस ऑफ कर बीडू (MH)",
+      "ऑटो ब्राइटनेस हटा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DARK_MODE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डार्क मोड ऑन करो (STD)",
+      "डार्क थीम लगाओ (STD)",
+      "नाइट मोड चालू करो (DL)",
+      "काला थीम लगाओ (UP)",
+      "डार्क मोड चालू करा (MH)",
+      "डार्क थीम करा (BH)",
+      "डार्क मोड ऑन कर बीडू (MH)",
+      "डार्क मोड लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DARK_MODE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डार्क मोड ऑफ करो (STD)",
+      "लाइट थीम लगाओ (STD)",
+      "नाइट मोड बंद करो (DL)",
+      "सफेद थीम लगाओ (UP)",
+      "डार्क मोड बंद करा (MH)",
+      "लाइट थीम करा (BH)",
+      "डार्क मोड ऑफ कर बीडू (MH)",
+      "डार्क मोड हटा ना (HYD)"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नाइट लाइट ऑन करो (STD)",
+      "रीडिंग मोड चालू करो (STD)",
+      "ब्लू लाइट फिल्टर लगाओ (DL)",
+      "आंखों के आराम वाला मोड लगाओ (UP)",
+      "नाइट लाइट चालू करा (MH)",
+      "रीडिंग मोड लगाओ (BH)",
+      "नाइट लाइट ऑन कर बीडू (MH)",
+      "नाइट लाइट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नाइट लाइट ऑफ करो (STD)",
+      "रीडिंग मोड बंद करो (STD)",
+      "ब्लू लाइट फिल्टर हटाओ (DL)",
+      "आंखों का आराम मोड हटाओ (UP)",
+      "नाइट लाइट बंद करा (MH)",
+      "रीडिंग मोड हटाओ (BH)",
+      "नाइट लाइट ऑफ कर बीडू (MH)",
+      "नाइट लाइट हटा ना (HYD)"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ऑटो रोटेट ऑन करो (STD)",
+      "स्क्रीन घुमाना चालू करो (STD)",
+      "ऑटो रोटेशन लगाओ (DL)",
+      "स्क्रीन रोटेट चालू करो (UP)",
+      "ऑटो रोटेट चालू करा (MH)",
+      "स्क्रीन घुमाव मोड लगाओ (BH)",
+      "ऑटो रोटेट ऑन कर बीडू (MH)",
+      "स्क्रीन रोटेट ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ऑटो रोटेट ऑफ करो (STD)",
+      "स्क्रीन घुमाना बंद करो (STD)",
+      "रोटेशन लॉक करो (DL)",
+      "पोर्ट्रेट मोड लगाओ (UP)",
+      "ऑटो रोटेट बंद करा (MH)",
+      "स्क्रीन घुमाव बंद करा (BH)",
+      "ऑटो रोटेट ऑफ कर बीडू (MH)",
+      "स्क्रीन रोटेशन लॉक कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_15",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन टाइमआउट 15 सेकंड करो (STD)",
+      "15 सेकंड में स्क्रीन बंद करो (STD)",
+      "15 सेकंड का स्लीप टाइम लगाओ (DL)",
+      "15 सेकंड टाइमआउट सेट करो (UP)",
+      "15 सेकंद स्क्रीन टाइमआउट करा (MH)",
+      "15 सेकंड में बन्द होखे (BH)",
+      "स्क्रीन टाइमआउट 15 सेकंड कर बीडू (MH)",
+      "15 सेकंड का टाइमआउट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_30",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन टाइमआउट 30 सेकंड करो (STD)",
+      "30 सेकंड में स्क्रीन बंद करो (STD)",
+      "30 सेकंड का स्लीप टाइम लगाओ (DL)",
+      "30 सेकंड टाइमआउट सेट करो (UP)",
+      "30 सेकंद स्क्रीन टाइमआउट करा (MH)",
+      "30 सेकंड में बन्द होखे (BH)",
+      "स्क्रीन टाइमआउट 30 सेकंड कर बीडू (MH)",
+      "30 सेकंड का टाइमआउट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_1MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन टाइमआउट 1 मिनट करो (STD)",
+      "1 मिनट में स्क्रीन बंद करो (STD)",
+      "1 मिनट का स्लीप टाइम लगाओ (DL)",
+      "1 मिनट टाइमआउट सेट करो (UP)",
+      "1 मिनिट स्क्रीन टाइमआउट करा (MH)",
+      "1 मिनट में बन्द होखे (BH)",
+      "स्क्रीन टाइमआउट 1 मिनट कर बीडू (MH)",
+      "1 मिनट का टाइमआउट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_2MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन टाइमआउट 2 मिनट करो (STD)",
+      "2 मिनट में स्क्रीन बंद करो (STD)",
+      "2 मिनट का स्लीप टाइम लगाओ (DL)",
+      "2 मिनट टाइमआउट सेट करो (UP)",
+      "2 मिनिट स्क्रीन टाइमआउट करा (MH)",
+      "2 मिनट में बन्द होखे (BH)",
+      "स्क्रीन टाइमआउट 2 मिनट कर बीडू (MH)",
+      "2 मिनट का टाइमआउट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_5MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन टाइमआउट 5 मिनट करो (STD)",
+      "5 मिनट में स्क्रीन बंद करो (STD)",
+      "5 मिनट का स्लीप टाइम लगाओ (DL)",
+      "5 मिनट टाइमआउट सेट करो (UP)",
+      "5 मिनिट स्क्रीन टाइमआउट करा (MH)",
+      "5 मिनट में बन्द होखे (BH)",
+      "स्क्रीन टाइमआउट 5 मिनट कर बीडू (MH)",
+      "5 मिनट का टाइमआउट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_NEVER",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन कभी बंद मत करो (STD)",
+      "हमेशा स्क्रीन ऑन रखो (STD)",
+      "ऑलवेज ऑन डिस्प्ले लगाओ (DL)",
+      "स्क्रीन चालू ही रखो (UP)",
+      "स्क्रीन कधीही बंद करू नका (MH)",
+      "स्क्रीन हमेशा चालू रहे (BH)",
+      "स्क्रीन कभी बंद मत कर बीडू (MH)",
+      "स्क्रीन हमेशा ऑन रख ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन ऑन करो (STD)",
+      "स्क्रीन चालू करो (STD)",
+      "स्क्रीन जगाओ (DL)",
+      "डिस्प्ले ऑन करो (UP)",
+      "स्क्रीन चालू करा (MH)",
+      "स्क्रीन ऑन करा (BH)",
+      "स्क्रीन चालू कर बीडू (MH)",
+      "स्क्रीन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन ऑफ करो (STD)",
+      "स्क्रीन बंद करो (STD)",
+      "स्क्रीन सुलाओ (DL)",
+      "डिस्प्ले बंद करो (UP)",
+      "स्क्रीन बंद करा (MH)",
+      "स्क्रीन ऑफ करा (BH)",
+      "स्क्रीन बंद कर बीडू (MH)",
+      "स्क्रीन ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "छोटे अक्षर करो (STD)",
+      "फॉन्ट साइज कम करो (STD)",
+      "अक्षर छोटे करो (DL)",
+      "फॉन्ट छोटा करो (UP)",
+      "फॉन्ट आकार लहान करा (MH)",
+      "अक्षर छोटा करा (BH)",
+      "फॉन्ट साइज छोटा कर बीडू (MH)",
+      "छोटे फॉन्ट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सामान्य फॉन्ट साइज करो (STD)",
+      "डिफ़ॉल्ट फॉन्ट साइज लगाओ (STD)",
+      "अक्षर सामान्य करो (DL)",
+      "फॉन्ट रीसेट करो (UP)",
+      "सामान्य फॉन्ट आकार करा (MH)",
+      "साधारण अक्षर करा (BH)",
+      "डिफ़ॉल्ट फॉन्ट कर बीडू (MH)",
+      "नॉर्मल फॉन्ट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बड़े अक्षर करो (STD)",
+      "फॉन्ट साइज बढ़ाओ (STD)",
+      "अक्षर बड़े करो (DL)",
+      "फॉन्ट बड़ा करो (UP)",
+      "फॉन्ट आकार मोठा करा (MH)",
+      "अक्षर बड़ा करा (BH)",
+      "फॉन्ट साइज बड़ा कर बीडू (MH)",
+      "बड़े फॉन्ट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGEST",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सबसे बड़े अक्षर करो (STD)",
+      "अधिकतम फॉन्ट साइज लगाओ (STD)",
+      "अक्षर एकदम बड़े करो (DL)",
+      "फॉन्ट सबसे बड़ा करो (UP)",
+      "सर्वात मोठा फॉन्ट आकार करा (MH)",
+      "सबले बड़ा अक्षर करा (BH)",
+      "फॉन्ट साइज सबसे बड़ा कर बीडू (MH)",
+      "सबसे बड़े फॉन्ट लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "छोटा डिस्प्ले साइज करो (STD)",
+      "आइकन छोटे करो (STD)",
+      "डिस्प्ले साइज कम करो (DL)",
+      "स्क्रीन एलिमेंट्स छोटे करो (UP)",
+      "लहान डिस्प्ले आकार करा (MH)",
+      "डिस्प्ले छोटा करा (BH)",
+      "डिस्प्ले साइज छोटा कर बीडू (MH)",
+      "छोटे आइकन लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सामान्य डिस्प्ले साइज करो (STD)",
+      "डिफ़ॉल्ट डिस्प्ले साइज लगाओ (STD)",
+      "आइकन सामान्य करो (DL)",
+      "डिस्प्ले साइज रीसेट करो (UP)",
+      "सामान्य डिस्प्ले आकार करा (MH)",
+      "साधारण डिस्प्ले करा (BH)",
+      "डिफ़ॉल्ट डिस्प्ले साइज कर बीडू (MH)",
+      "नॉर्मल डिस्प्ले लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बड़ा डिस्प्ले साइज करो (STD)",
+      "आइकन बड़े करो (STD)",
+      "डिस्प्ले साइज बढ़ाओ (DL)",
+      "स्क्रीन एलिमेंट्स बड़े करो (UP)",
+      "मोठा डिस्प्ले आकार करा (MH)",
+      "डिस्प्ले बड़ा करा (BH)",
+      "डिस्प्ले साइज बड़ा कर बीडू (MH)",
+      "बड़े आइकन लगा ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREENSHOT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीनशॉट लो (STD)",
+      "स्क्रीन कैप्चर करो (STD)",
+      "स्क्रीनशॉट खींचो (DL)",
+      "स्क्रीन का फोटो लो (UP)",
+      "स्क्रीनशॉट घ्या (MH)",
+      "स्क्रीनशॉट लेव (BH)",
+      "स्क्रीनशॉट खींच बीडू (MH)",
+      "स्क्रीनशॉट ले ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_START",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन रिकॉर्डिंग शुरू करो (STD)",
+      "स्क्रीन रिकॉर्ड करो (STD)",
+      "स्क्रीन रिकॉर्डर चालू करो (DL)",
+      "स्क्रीन का वीडियो बनाओ (UP)",
+      "स्क्रीन रेकॉर्डिंग सुरू करा (MH)",
+      "स्क्रीन रिकॉर्डिंग चालू करा (BH)",
+      "स्क्रीन रिकॉर्डिंग चालू कर बीडू (MH)",
+      "स्क्रीन रिकॉर्ड कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_STOP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन रिकॉर्डिंग बंद करो (STD)",
+      "स्क्रीन रिकॉर्डिंग रोको (STD)",
+      "स्क्रीन रिकॉर्डर ऑफ करो (DL)",
+      "स्क्रीन का वीडियो बंद करो (UP)",
+      "स्क्रीन रेकॉर्डिंग थांबवा (MH)",
+      "स्क्रीन रिकॉर्डिंग रोक देब (BH)",
+      "स्क्रीन रिकॉर्डिंग बंद कर बीडू (MH)",
+      "स्क्रीन रिकॉर्डिंग रोक ना (HYD)"
+    ]
+  },
+  {
+    "id": "WIFI_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई चालू करो (STD)",
+      "वाईफाई ऑन करो (STD)",
+      "वाईफाई शुरू करो (DL)",
+      "वाईफाई लगाओ जी (UP)",
+      "वाईफाई सुरू करा (MH)",
+      "वाईफाई चालू करऽ (BH)",
+      "वाईफाई चालू कर बीडू (MH)",
+      "वाईफाई ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WIFI_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई बंद करो (STD)",
+      "वाईफाई ऑफ करो (STD)",
+      "वाईफाई हटाओ (DL)",
+      "वाईफाई रोक दो जी (UP)",
+      "वाईफाई बंद करा (MH)",
+      "वाईफाई बंद करऽ (BH)",
+      "वाईफाई बंद कर बीडू (MH)",
+      "वाईफाई ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WIFI_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई बदलो (STD)",
+      "वाईफाई टॉगल करो (STD)",
+      "वाईफाई स्विच करो (DL)",
+      "वाईफाई उल्टा सीधा करो (UP)",
+      "वाईफाई बदला (MH)",
+      "वाईफाई बदलऽ (BH)",
+      "वाईफाई टॉगल कर बीडू (MH)",
+      "वाईफाई स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ चालू करो (STD)",
+      "ब्लूटूथ ऑन करो (STD)",
+      "ब्लूटूथ शुरू करो (DL)",
+      "ब्लूटूथ लगाओ जी (UP)",
+      "ब्लूटूथ सुरू करा (MH)",
+      "ब्लूटूथ चालू करऽ (BH)",
+      "ब्लूटूथ चालू कर बीडू (MH)",
+      "ब्लूटूथ ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ बंद करो (STD)",
+      "ब्लूटूथ ऑफ करो (STD)",
+      "ब्लूटूथ हटाओ (DL)",
+      "ब्लूटूथ रोक दो जी (UP)",
+      "ब्लूटूथ बंद करा (MH)",
+      "ब्लूटूथ बंद करऽ (BH)",
+      "ब्लूटूथ बंद कर बीडू (MH)",
+      "ब्लूटूथ ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ बदलो (STD)",
+      "ब्लूटूथ टॉगल करो (STD)",
+      "ब्लूटूथ स्विच करो (DL)",
+      "ब्लूटूथ उल्टा सीधा करो (UP)",
+      "ब्लूटूथ बदला (MH)",
+      "ब्लूटूथ बदलऽ (BH)",
+      "ब्लूटूथ टॉगल कर बीडू (MH)",
+      "ब्लूटूथ स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मोबाइल डेटा चालू करो (STD)",
+      "मोबाइल डेटा ऑन करो (STD)",
+      "मोबाइल डेटा शुरू करो (DL)",
+      "मोबाइल डेटा लगाओ जी (UP)",
+      "मोबाइल डेटा सुरू करा (MH)",
+      "मोबाइल डेटा चालू करऽ (BH)",
+      "मोबाइल डेटा चालू कर बीडू (MH)",
+      "मोबाइल डेटा ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मोबाइल डेटा बंद करो (STD)",
+      "मोबाइल डेटा ऑफ करो (STD)",
+      "मोबाइल डेटा हटाओ (DL)",
+      "मोबाइल डेटा रोक दो जी (UP)",
+      "मोबाइल डेटा बंद करा (MH)",
+      "मोबाइल डेटा बंद करऽ (BH)",
+      "मोबाइल डेटा बंद कर बीडू (MH)",
+      "मोबाइल डेटा ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मोबाइल डेटा बदलो (STD)",
+      "मोबाइल डेटा टॉगल करो (STD)",
+      "मोबाइल डेटा स्विच करो (DL)",
+      "मोबाइल डेटा उल्टा सीधा करो (UP)",
+      "मोबाइल डेटा बदला (MH)",
+      "मोबाइल डेटा बदलऽ (BH)",
+      "मोबाइल डेटा टॉगल कर बीडू (MH)",
+      "मोबाइल डेटा स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एरोप्लेन मोड चालू करो (STD)",
+      "एरोप्लेन मोड ऑन करो (STD)",
+      "एरोप्लेन मोड शुरू करो (DL)",
+      "एरोप्लेन मोड लगाओ जी (UP)",
+      "एरोप्लेन मोड सुरू करा (MH)",
+      "एरोप्लेन मोड चालू करऽ (BH)",
+      "एरोप्लेन मोड चालू कर बीडू (MH)",
+      "एरोप्लेन मोड ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एरोप्लेन मोड बंद करो (STD)",
+      "एरोप्लेन मोड ऑफ करो (STD)",
+      "एरोप्लेन मोड हटाओ (DL)",
+      "एरोप्लेन मोड रोक दो जी (UP)",
+      "एरोप्लेन मोड बंद करा (MH)",
+      "एरोप्लेन मोड बंद करऽ (BH)",
+      "एरोप्लेन मोड बंद कर बीडू (MH)",
+      "एरोप्लेन मोड ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एरोप्लेन मोड बदलो (STD)",
+      "एरोप्लेन मोड टॉगल करो (STD)",
+      "एरोप्लेन मोड स्विच करो (DL)",
+      "एरोप्लेन मोड उल्टा सीधा करो (UP)",
+      "एरोप्लेन मोड बदला (MH)",
+      "एरोप्लेन मोड बदलऽ (BH)",
+      "एरोप्लेन मोड टॉगल कर बीडू (MH)",
+      "एरोप्लेन मोड स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हॉटस्पॉट चालू करो (STD)",
+      "हॉटस्पॉट ऑन करो (STD)",
+      "हॉटस्पॉट शुरू करो (DL)",
+      "हॉटस्पॉट लगाओ जी (UP)",
+      "हॉटस्पॉट सुरू करा (MH)",
+      "हॉटस्पॉट चालू करऽ (BH)",
+      "हॉटस्पॉट चालू कर बीडू (MH)",
+      "हॉटस्पॉट ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हॉटस्पॉट बंद करो (STD)",
+      "हॉटस्पॉट ऑफ करो (STD)",
+      "हॉटस्पॉट हटाओ (DL)",
+      "हॉटस्पॉट रोक दो जी (UP)",
+      "हॉटस्पॉट बंद करा (MH)",
+      "हॉटस्पॉट बंद करऽ (BH)",
+      "हॉटस्पॉट बंद कर बीडू (MH)",
+      "हॉटस्पॉट ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HOTSPOT_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हॉटस्पॉट बदलो (STD)",
+      "हॉटस्पॉट टॉगल करो (STD)",
+      "हॉटस्पॉट स्विच करो (DL)",
+      "हॉटस्पॉट उल्टा सीधा करो (UP)",
+      "हॉटस्पॉट बदला (MH)",
+      "हॉटस्पॉट बदलऽ (BH)",
+      "हॉटस्पॉट टॉगल कर बीडू (MH)",
+      "हॉटस्पॉट स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NFC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एनएफसी चालू करो (STD)",
+      "एनएफसी ऑन करो (STD)",
+      "एनएफसी शुरू करो (DL)",
+      "एनएफसी लगाओ जी (UP)",
+      "एनएफसी सुरू करा (MH)",
+      "एनएफसी चालू करऽ (BH)",
+      "एनएफसी चालू कर बीडू (MH)",
+      "एनएफसी ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NFC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एनएफसी बंद करो (STD)",
+      "एनएफसी ऑफ करो (STD)",
+      "एनएफसी हटाओ (DL)",
+      "एनएफसी रोक दो जी (UP)",
+      "एनएफसी बंद करा (MH)",
+      "एनएफसी बंद करऽ (BH)",
+      "एनएफसी बंद कर बीडू (MH)",
+      "एनएफसी ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NFC_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एनएफसी बदलो (STD)",
+      "एनएफसी टॉगल करो (STD)",
+      "एनएफसी स्विच करो (DL)",
+      "एनएफसी उल्टा सीधा करो (UP)",
+      "एनएफसी बदला (MH)",
+      "एनएफसी बदलऽ (BH)",
+      "एनएफसी टॉगल कर बीडू (MH)",
+      "एनएफसी स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LOCATION_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "लोकेशन चालू करो (STD)",
+      "लोकेशन ऑन करो (STD)",
+      "लोकेशन शुरू करो (DL)",
+      "लोकेशन लगाओ जी (UP)",
+      "लोकेशन सुरू करा (MH)",
+      "लोकेशन चालू करऽ (BH)",
+      "लोकेशन चालू कर बीडू (MH)",
+      "लोकेशन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LOCATION_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "लोकेशन बंद करो (STD)",
+      "लोकेशन ऑफ करो (STD)",
+      "लोकेशन हटाओ (DL)",
+      "लोकेशन रोक दो जी (UP)",
+      "लोकेशन बंद करा (MH)",
+      "लोकेशन बंद करऽ (BH)",
+      "लोकेशन बंद कर बीडू (MH)",
+      "लोकेशन ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LOCATION_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "लोकेशन बदलो (STD)",
+      "लोकेशन टॉगल करो (STD)",
+      "लोकेशन स्विच करो (DL)",
+      "लोकेशन उल्टा सीधा करो (UP)",
+      "लोकेशन बदला (MH)",
+      "लोकेशन बदलऽ (BH)",
+      "लोकेशन टॉगल कर बीडू (MH)",
+      "लोकेशन स्विच कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VPN_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वीपीएन चालू करो (STD)",
+      "वीपीएन ऑन करो (STD)",
+      "वीपीएन शुरू करो (DL)",
+      "वीपीएन लगाओ जी (UP)",
+      "वीपीएन सुरू करा (MH)",
+      "वीपीएन चालू करऽ (BH)",
+      "वीपीएन चालू कर बीडू (MH)",
+      "वीपीएन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VPN_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वीपीएन बंद करो (STD)",
+      "वीपीएन ऑफ करो (STD)",
+      "वीपीएन हटाओ (DL)",
+      "वीपीएन रोक दो जी (UP)",
+      "वीपीएन बंद करा (MH)",
+      "वीपीएन बंद करऽ (BH)",
+      "वीपीएन बंद कर बीडू (MH)",
+      "वीपीएन ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "यूएसबी टेदरिंग चालू करो (STD)",
+      "यूएसबी टेदरिंग ऑन करो (STD)",
+      "यूएसबी टेदरिंग शुरू करो (DL)",
+      "यूएसबी टेदरिंग लगाओ जी (UP)",
+      "यूएसबी टेदरिंग सुरू करा (MH)",
+      "यूएसबी टेदरिंग चालू करऽ (BH)",
+      "यूएसबी टेदरिंग चालू कर बीडू (MH)",
+      "यूएसबी टेदरिंग ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "यूएसबी टेदरिंग बंद करो (STD)",
+      "यूएसबी टेदरिंग ऑफ करो (STD)",
+      "यूएसबी टेदरिंग हटाओ (DL)",
+      "यूएसबी टेदरिंग रोक दो जी (UP)",
+      "यूएसबी टेदरिंग बंद करा (MH)",
+      "यूएसबी टेदरिंग बंद करऽ (BH)",
+      "यूएसबी टेदरिंग बंद कर बीडू (MH)",
+      "यूएसबी टेदरिंग ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ टेदरिंग चालू करो (STD)",
+      "ब्लूटूथ टेदरिंग ऑन करो (STD)",
+      "ब्लूटूथ टेदरिंग शुरू करो (DL)",
+      "ब्लूटूथ टेदरिंग लगाओ जी (UP)",
+      "ब्लूटूथ टेदरिंग सुरू करा (MH)",
+      "ब्लूटूथ टेदरिंग चालू करऽ (BH)",
+      "ब्लूटूथ टेदरिंग चालू कर बीडू (MH)",
+      "ब्लूटूथ टेदरिंग ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ टेदरिंग बंद करो (STD)",
+      "ब्लूटूथ टेदरिंग ऑफ करो (STD)",
+      "ब्लूटूथ टेदरिंग हटाओ (DL)",
+      "ब्लूटूथ टेदरिंग रोक दो जी (UP)",
+      "ब्लूटूथ टेदरिंग बंद करा (MH)",
+      "ब्लूटूथ टेदरिंग बंद करऽ (BH)",
+      "ब्लूटूथ टेदरिंग बंद कर बीडू (MH)",
+      "ब्लूटूथ टेदरिंग ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई डायरेक्ट चालू करो (STD)",
+      "वाईफाई डायरेक्ट ऑन करो (STD)",
+      "वाईफाई डायरेक्ट शुरू करो (DL)",
+      "वाईफाई डायरेक्ट लगाओ जी (UP)",
+      "वाईफाई डायरेक्ट सुरू करा (MH)",
+      "वाईफाई डायरेक्ट चालू करऽ (BH)",
+      "वाईफाई डायरेक्ट चालू कर बीडू (MH)",
+      "वाईफाई डायरेक्ट ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई डायरेक्ट बंद करो (STD)",
+      "वाईफाई डायरेक्ट ऑफ करो (STD)",
+      "वाईफाई डायरेक्ट हटाओ (DL)",
+      "वाईफाई डायरेक्ट रोक दो जी (UP)",
+      "वाईफाई डायरेक्ट बंद करा (MH)",
+      "वाईफाई डायरेक्ट बंद करऽ (BH)",
+      "वाईफाई डायरेक्ट बंद कर बीडू (MH)",
+      "वाईफाई डायरेक्ट ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SYNC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सिंक चालू करो (STD)",
+      "सिंक ऑन करो (STD)",
+      "सिंक शुरू करो (DL)",
+      "सिंक लगाओ जी (UP)",
+      "सिंक सुरू करा (MH)",
+      "सिंक चालू करऽ (BH)",
+      "सिंक चालू कर बीडू (MH)",
+      "सिंक ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SYNC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सिंक बंद करो (STD)",
+      "सिंक ऑफ करो (STD)",
+      "सिंक हटाओ (DL)",
+      "सिंक रोक दो जी (UP)",
+      "सिंक बंद करा (MH)",
+      "सिंक बंद करऽ (BH)",
+      "सिंक बंद कर बीडू (MH)",
+      "सिंक ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैटरी सेवर चालू करो (STD)",
+      "बैटरी सेवर ऑन करो (STD)",
+      "बैटरी सेवर शुरू करो (DL)",
+      "बैटरी सेवर लगाओ जी (UP)",
+      "बैटरी सेवर सुरू करा (MH)",
+      "बैटरी सेवर चालू करऽ (BH)",
+      "बैटरी सेवर चालू कर बीडू (MH)",
+      "बैटरी सेवर ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैटरी सेवर बंद करो (STD)",
+      "बैटरी सेवर ऑफ करो (STD)",
+      "बैटरी सेवर हटाओ (DL)",
+      "बैटरी सेवर रोक दो जी (UP)",
+      "बैटरी सेवर बंद करा (MH)",
+      "बैटरी सेवर बंद करऽ (BH)",
+      "बैटरी सेवर बंद कर बीडू (MH)",
+      "बैटरी सेवर ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BATTERY_STATUS",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery status करो (STD)",
+      "battery status खोलो (STD)",
+      "battery status चालू करो (DL)",
+      "battery status कर दो जी (UP)",
+      "battery status करा (MH)",
+      "battery status करऽ (BH)",
+      "battery status कर बीडू (MH)",
+      "battery status कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अडैप्टिव बैटरी चालू करो (STD)",
+      "अडैप्टिव बैटरी ऑन करो (STD)",
+      "अडैप्टिव बैटरी शुरू करो (DL)",
+      "अडैप्टिव बैटरी लगाओ जी (UP)",
+      "अडैप्टिव बैटरी सुरू करा (MH)",
+      "अडैप्टिव बैटरी चालू करऽ (BH)",
+      "अडैप्टिव बैटरी चालू कर बीडू (MH)",
+      "अडैप्टिव बैटरी ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अडैप्टिव बैटरी बंद करो (STD)",
+      "अडैप्टिव बैटरी ऑफ करो (STD)",
+      "अडैप्टिव बैटरी हटाओ (DL)",
+      "अडैप्टिव बैटरी रोक दो जी (UP)",
+      "अडैप्टिव बैटरी बंद करा (MH)",
+      "अडैप्टिव बैटरी बंद करऽ (BH)",
+      "अडैप्टिव बैटरी बंद कर बीडू (MH)",
+      "अडैप्टिव बैटरी ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_SHOW",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैटरी प्रतिशत चालू करो (STD)",
+      "बैटरी प्रतिशत ऑन करो (STD)",
+      "बैटरी प्रतिशत शुरू करो (DL)",
+      "बैटरी प्रतिशत लगाओ जी (UP)",
+      "बैटरी प्रतिशत सुरू करा (MH)",
+      "बैटरी प्रतिशत चालू करऽ (BH)",
+      "बैटरी प्रतिशत चालू कर बीडू (MH)",
+      "बैटरी प्रतिशत ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_HIDE",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैटरी प्रतिशत बंद करो (STD)",
+      "बैटरी प्रतिशत ऑफ करो (STD)",
+      "बैटरी प्रतिशत हटाओ (DL)",
+      "बैटरी प्रतिशत रोक दो जी (UP)",
+      "बैटरी प्रतिशत बंद करा (MH)",
+      "बैटरी प्रतिशत बंद करऽ (BH)",
+      "बैटरी प्रतिशत बंद कर बीडू (MH)",
+      "बैटरी प्रतिशत ऑफ कर ना (HYD)"
     ]
   },
   {
     "id": "OPEN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "[app] kholo", "dialect": "STD" },
-      { "text": "[app] open karo", "dialect": "STD" },
-      { "text": "[app] chalu karo", "dialect": "STD" },
-      { "text": "[app] start karo", "dialect": "STD" },
-      { "text": "[app] pe jao", "dialect": "STD" },
-      { "text": "[app] lao", "dialect": "STD" },
-      { "text": "[app] nikalo", "dialect": "STD" },
-      { "text": "woh [app] kholo", "dialect": "STD" },
-      { "text": "[app] kholo bhai", "dialect": "DL" },
-      { "text": "[app] open kar do", "dialect": "DL" },
-      { "text": "[app] kholo yaar", "dialect": "DL" },
-      { "text": "[app] open kar de yaar", "dialect": "DL" },
-      { "text": "[app] open kar bhai", "dialect": "DL" },
-      { "text": "[app] ki taraf jao", "dialect": "DL" },
-      { "text": "uss [app] ko kholo", "dialect": "DL" },
-      { "text": "[app] kholo na", "dialect": "MH" },
-      { "text": "[app] open kar na re", "dialect": "MH" },
-      { "text": "[app] khol de na", "dialect": "MH" },
-      { "text": "[app] open kar dena", "dialect": "MH" },
-      { "text": "[app] kholo ji", "dialect": "HYD" },
-      { "text": "[app] open karo ji", "dialect": "HYD" },
-      { "text": "[app] kholo bhaiya", "dialect": "UP" },
-      { "text": "[app] khola do bhaiya", "dialect": "UP" },
-      { "text": "woh [app] wala kholo", "dialect": "BH" },
-      { "text": "[app] chalu kar do", "dialect": "BH" }
+      "open app चालू करो (STD)",
+      "open app ऑन करो (STD)",
+      "open app शुरू करो (DL)",
+      "open app लगाओ जी (UP)",
+      "open app सुरू करा (MH)",
+      "open app चालू करऽ (BH)",
+      "open app चालू कर बीडू (MH)",
+      "open app ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CLOSE_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "close app बंद करो (STD)",
+      "close app ऑफ करो (STD)",
+      "close app हटाओ (DL)",
+      "close app रोक दो जी (UP)",
+      "close app बंद करा (MH)",
+      "close app बंद करऽ (BH)",
+      "close app बंद कर बीडू (MH)",
+      "close app ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FORCE_STOP_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "force stop app बंद करो (STD)",
+      "force stop app ऑफ करो (STD)",
+      "force stop app हटाओ (DL)",
+      "force stop app रोक दो जी (UP)",
+      "force stop app बंद करा (MH)",
+      "force stop app बंद करऽ (BH)",
+      "force stop app बंद कर बीडू (MH)",
+      "force stop app ऑफ कर ना (HYD)"
     ]
   },
   {
     "id": "CLEAR_CACHE",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "cache clear karo", "dialect": "STD" },
-      { "text": "cache saaf karo", "dialect": "STD" },
-      { "text": "cache delete karo", "dialect": "STD" },
-      { "text": "[app] ka cache clear karo", "dialect": "STD" },
-      { "text": "storage saaf karo", "dialect": "STD" },
-      { "text": "memory saaf karo", "dialect": "STD" },
-      { "text": "cache mita do", "dialect": "STD" },
-      { "text": "cache clear kar do bhai", "dialect": "DL" },
-      { "text": "cache saaf kar do yaar", "dialect": "DL" },
-      { "text": "[app] ka cache mita do", "dialect": "DL" },
-      { "text": "jaga khali karo", "dialect": "DL" },
-      { "text": "cache clear kar na", "dialect": "MH" },
-      { "text": "storage clean kar na re", "dialect": "MH" },
-      { "text": "cache saaf kar dena", "dialect": "MH" },
-      { "text": "cache clear karo ji", "dialect": "HYD" },
-      { "text": "memory saaf karo ji", "dialect": "HYD" },
-      { "text": "cache clear karo na bhaiya", "dialect": "UP" },
-      { "text": "cache saaf kara do", "dialect": "BH" },
-      { "text": "phone ki memory saaf karo", "dialect": "BH" },
-      { "text": "cache wipe karo", "dialect": "STD" },
-      { "text": "[app] cache hatao", "dialect": "STD" }
+      "[app] clear cache करो (STD)",
+      "[app] clear cache खोलो (STD)",
+      "[app] clear cache चालू करो (DL)",
+      "[app] clear cache कर दो जी (UP)",
+      "[app] clear cache करा (MH)",
+      "[app] clear cache करऽ (BH)",
+      "[app] clear cache कर बीडू (MH)",
+      "[app] clear cache कर ना (HYD)"
     ]
   },
   {
-    "id": "SET_ALARM",
+    "id": "CLEAR_DATA",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "alarm lagao", "dialect": "STD" },
-      { "text": "alarm set karo", "dialect": "STD" },
-      { "text": "[time] ka alarm lagao", "dialect": "STD" },
-      { "text": "jagao mujhe [time] baje", "dialect": "STD" },
-      { "text": "alarm laga do", "dialect": "STD" },
-      { "text": "alarm bana do", "dialect": "STD" },
-      { "text": "alarm lagao bhai", "dialect": "DL" },
-      { "text": "[time] baje ka alarm lagao yaar", "dialect": "DL" },
-      { "text": "alarm set kar do bhai", "dialect": "DL" },
-      { "text": "alarm laga de yaar", "dialect": "DL" },
-      { "text": "kal [time] baje uthana", "dialect": "DL" },
-      { "text": "alarm lagao na", "dialect": "MH" },
-      { "text": "subah uthana [time] baje", "dialect": "MH" },
-      { "text": "alarm laga dena", "dialect": "MH" },
-      { "text": "alarm lagao ji", "dialect": "HYD" },
-      { "text": "[time] ka alarm set karo ji", "dialect": "HYD" },
-      { "text": "alarm lagao na bhaiya", "dialect": "UP" },
-      { "text": "alarm laga do bhaiya", "dialect": "UP" },
-      { "text": "alarm bana do bhai", "dialect": "BH" },
-      { "text": "[time] ke liye alarm lagao", "dialect": "STD" }
+      "[app] clear data करो (STD)",
+      "[app] clear data खोलो (STD)",
+      "[app] clear data चालू करो (DL)",
+      "[app] clear data कर दो जी (UP)",
+      "[app] clear data करा (MH)",
+      "[app] clear data करऽ (BH)",
+      "[app] clear data कर बीडू (MH)",
+      "[app] clear data कर ना (HYD)"
     ]
   },
   {
-    "id": "SET_TIMER",
+    "id": "UNINSTALL_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "timer lagao", "dialect": "STD" },
-      { "text": "timer set karo", "dialect": "STD" },
-      { "text": "[duration] ka timer lagao", "dialect": "STD" },
-      { "text": "countdown chalu karo", "dialect": "STD" },
-      { "text": "timer chalu karo", "dialect": "STD" },
-      { "text": "timer laga do", "dialect": "STD" },
-      { "text": "timer lagao bhai", "dialect": "DL" },
-      { "text": "[duration] ka timer set karo yaar", "dialect": "DL" },
-      { "text": "timer laga de bhai", "dialect": "DL" },
-      { "text": "[duration] baad batao yaar", "dialect": "DL" },
-      { "text": "timer lagao na", "dialect": "MH" },
-      { "text": "[duration] mein reminder do", "dialect": "MH" },
-      { "text": "timer laga dena", "dialect": "MH" },
-      { "text": "timer lagao ji", "dialect": "HYD" },
-      { "text": "[duration] ka timer set karo ji", "dialect": "HYD" },
-      { "text": "timer lagao na bhaiya", "dialect": "UP" },
-      { "text": "timer laga do bhaiya", "dialect": "UP" },
-      { "text": "countdown lagao", "dialect": "BH" },
-      { "text": "[duration] ke baad batana", "dialect": "BH" }
+      "[app] uninstall app करो (STD)",
+      "[app] uninstall app खोलो (STD)",
+      "[app] uninstall app चालू करो (DL)",
+      "[app] uninstall app कर दो जी (UP)",
+      "[app] uninstall app करा (MH)",
+      "[app] uninstall app करऽ (BH)",
+      "[app] uninstall app कर बीडू (MH)",
+      "[app] uninstall app कर ना (HYD)"
     ]
   },
   {
-    "id": "OPEN_SETTINGS",
+    "id": "DISABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "settings kholo", "dialect": "STD" },
-      { "text": "settings open karo", "dialect": "STD" },
-      { "text": "settings pe jao", "dialect": "STD" },
-      { "text": "settings dikhao", "dialect": "STD" },
-      { "text": "settings mein jao", "dialect": "STD" },
-      { "text": "system settings kholo", "dialect": "STD" },
-      { "text": "settings kholo bhai", "dialect": "DL" },
-      { "text": "settings open kar do yaar", "dialect": "DL" },
-      { "text": "settings pe le jao bhai", "dialect": "DL" },
-      { "text": "settings wala kholo", "dialect": "DL" },
-      { "text": "settings khol de yaar", "dialect": "DL" },
-      { "text": "settings kholo na", "dialect": "MH" },
-      { "text": "settings open kar na re", "dialect": "MH" },
-      { "text": "settings pe ja na", "dialect": "MH" },
-      { "text": "settings kholo ji", "dialect": "HYD" },
-      { "text": "settings open karo ji", "dialect": "HYD" },
-      { "text": "settings kholo na bhaiya", "dialect": "UP" },
-      { "text": "settings khola do bhaiya", "dialect": "UP" },
-      { "text": "settings dikhao bhai", "dialect": "BH" },
-      { "text": "settings ki taraf jao", "dialect": "STD" }
+      "disable app बंद करो (STD)",
+      "disable app ऑफ करो (STD)",
+      "disable app हटाओ (DL)",
+      "disable app रोक दो जी (UP)",
+      "disable app बंद करा (MH)",
+      "disable app बंद करऽ (BH)",
+      "disable app बंद कर बीडू (MH)",
+      "disable app ऑफ कर ना (HYD)"
     ]
   },
   {
-    "id": "TAKE_SCREENSHOT",
+    "id": "ENABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "screenshot lo", "dialect": "STD" },
-      { "text": "screenshot lao", "dialect": "STD" },
-      { "text": "screen capture karo", "dialect": "STD" },
-      { "text": "screen ki photo lo", "dialect": "STD" },
-      { "text": "screen snap karo", "dialect": "STD" },
-      { "text": "abhi ka screenshot lo", "dialect": "STD" },
-      { "text": "screenshot le lo bhai", "dialect": "DL" },
-      { "text": "screenshot lo yaar", "dialect": "DL" },
-      { "text": "screenie lo bhai", "dialect": "DL" },
-      { "text": "screen shot lo yaar", "dialect": "DL" },
-      { "text": "screenshot lo na", "dialect": "MH" },
-      { "text": "screen snap kar na re", "dialect": "MH" },
-      { "text": "screenshot lelo", "dialect": "MH" },
-      { "text": "screenshot lo ji", "dialect": "HYD" },
-      { "text": "screen capture karo ji", "dialect": "HYD" },
-      { "text": "screenshot lo na bhaiya", "dialect": "UP" },
-      { "text": "screenshot lo bhaiya", "dialect": "UP" },
-      { "text": "capture karo screen", "dialect": "BH" },
-      { "text": "screen ka photo lo", "dialect": "BH" }
+      "enable app चालू करो (STD)",
+      "enable app ऑन करो (STD)",
+      "enable app शुरू करो (DL)",
+      "enable app लगाओ जी (UP)",
+      "enable app सुरू करा (MH)",
+      "enable app चालू करऽ (BH)",
+      "enable app चालू कर बीडू (MH)",
+      "enable app ऑन कर ना (HYD)"
     ]
   },
   {
-    "id": "SCROLL_UP",
+    "id": "APP_INFO",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "upar jao", "dialect": "STD" },
-      { "text": "upar scroll karo", "dialect": "STD" },
-      { "text": "upar karo", "dialect": "STD" },
-      { "text": "page upar karo", "dialect": "STD" },
-      { "text": "upar swipe karo", "dialect": "STD" },
-      { "text": "upar le jao", "dialect": "STD" },
-      { "text": "upar jao bhai", "dialect": "DL" },
-      { "text": "upar scroll kar do yaar", "dialect": "DL" },
-      { "text": "upar ki taraf jao bhai", "dialect": "DL" },
-      { "text": "upar karo na", "dialect": "MH" },
-      { "text": "upar le chalo na", "dialect": "MH" },
-      { "text": "upar jao ji", "dialect": "HYD" },
-      { "text": "upar karo na bhaiya", "dialect": "UP" },
-      { "text": "upar ja bhai", "dialect": "BH" },
-      { "text": "pura upar jao", "dialect": "BH" }
+      "[app] app info करो (STD)",
+      "[app] app info खोलो (STD)",
+      "[app] app info चालू करो (DL)",
+      "[app] app info कर दो जी (UP)",
+      "[app] app info करा (MH)",
+      "[app] app info करऽ (BH)",
+      "[app] app info कर बीडू (MH)",
+      "[app] app info कर ना (HYD)"
     ]
   },
   {
-    "id": "SCROLL_DOWN",
+    "id": "APP_PERMISSIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
     "phrases": [
-      { "text": "neeche jao", "dialect": "STD" },
-      { "text": "neeche scroll karo", "dialect": "STD" },
-      { "text": "neeche karo", "dialect": "STD" },
-      { "text": "page neeche karo", "dialect": "STD" },
-      { "text": "neeche swipe karo", "dialect": "STD" },
-      { "text": "neeche le jao", "dialect": "STD" },
-      { "text": "neeche jao bhai", "dialect": "DL" },
-      { "text": "neeche scroll kar do yaar", "dialect": "DL" },
-      { "text": "neeche ki taraf jao bhai", "dialect": "DL" },
-      { "text": "neeche karo na", "dialect": "MH" },
-      { "text": "neeche le chalo na", "dialect": "MH" },
-      { "text": "neeche jao ji", "dialect": "HYD" },
-      { "text": "neeche karo na bhaiya", "dialect": "UP" },
-      { "text": "neeche ja bhai", "dialect": "BH" },
-      { "text": "pura neeche jao", "dialect": "BH" }
+      "[app] app permissions करो (STD)",
+      "[app] app permissions खोलो (STD)",
+      "[app] app permissions चालू करो (DL)",
+      "[app] app permissions कर दो जी (UP)",
+      "[app] app permissions करा (MH)",
+      "[app] app permissions करऽ (BH)",
+      "[app] app permissions कर बीडू (MH)",
+      "[app] app permissions कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "APP_NOTIFICATIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app notifications करो (STD)",
+      "[app] app notifications खोलो (STD)",
+      "[app] app notifications चालू करो (DL)",
+      "[app] app notifications कर दो जी (UP)",
+      "[app] app notifications करा (MH)",
+      "[app] app notifications करऽ (BH)",
+      "[app] app notifications कर बीडू (MH)",
+      "[app] app notifications कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UPDATE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] update app करो (STD)",
+      "[app] update app खोलो (STD)",
+      "[app] update app चालू करो (DL)",
+      "[app] update app कर दो जी (UP)",
+      "[app] update app करा (MH)",
+      "[app] update app करऽ (BH)",
+      "[app] update app कर बीडू (MH)",
+      "[app] update app कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UPDATE_ALL_APPS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "update all apps करो (STD)",
+      "update all apps खोलो (STD)",
+      "update all apps चालू करो (DL)",
+      "update all apps कर दो जी (UP)",
+      "update all apps करा (MH)",
+      "update all apps करऽ (BH)",
+      "update all apps कर बीडू (MH)",
+      "update all apps कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PIN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] pin app करो (STD)",
+      "[app] pin app खोलो (STD)",
+      "[app] pin app चालू करो (DL)",
+      "[app] pin app कर दो जी (UP)",
+      "[app] pin app करा (MH)",
+      "[app] pin app करऽ (BH)",
+      "[app] pin app कर बीडू (MH)",
+      "[app] pin app कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UNPIN_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unpin app करो (STD)",
+      "unpin app खोलो (STD)",
+      "unpin app चालू करो (DL)",
+      "unpin app कर दो जी (UP)",
+      "unpin app करा (MH)",
+      "unpin app करऽ (BH)",
+      "unpin app कर बीडू (MH)",
+      "unpin app कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SWITCH_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] switch app करो (STD)",
+      "[app] switch app खोलो (STD)",
+      "[app] switch app चालू करो (DL)",
+      "[app] switch app कर दो जी (UP)",
+      "[app] switch app करा (MH)",
+      "[app] switch app करऽ (BH)",
+      "[app] switch app कर बीडू (MH)",
+      "[app] switch app कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RECENT_APPS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "recent apps करो (STD)",
+      "recent apps खोलो (STD)",
+      "recent apps चालू करो (DL)",
+      "recent apps कर दो जी (UP)",
+      "recent apps करा (MH)",
+      "recent apps करऽ (BH)",
+      "recent apps कर बीडू (MH)",
+      "recent apps कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CLEAR_RECENTS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear recents करो (STD)",
+      "clear recents खोलो (STD)",
+      "clear recents चालू करो (DL)",
+      "clear recents कर दो जी (UP)",
+      "clear recents करा (MH)",
+      "clear recents करऽ (BH)",
+      "clear recents कर बीडू (MH)",
+      "clear recents कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "split screen करो (STD)",
+      "split screen खोलो (STD)",
+      "split screen चालू करो (DL)",
+      "split screen कर दो जी (UP)",
+      "split screen करा (MH)",
+      "split screen करऽ (BH)",
+      "split screen कर बीडू (MH)",
+      "split screen कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "EXIT_SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "exit split screen करो (STD)",
+      "exit split screen खोलो (STD)",
+      "exit split screen चालू करो (DL)",
+      "exit split screen कर दो जी (UP)",
+      "exit split screen करा (MH)",
+      "exit split screen करऽ (BH)",
+      "exit split screen कर बीडू (MH)",
+      "exit split screen कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PICTURE_IN_PICTURE",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "picture in picture करो (STD)",
+      "picture in picture खोलो (STD)",
+      "picture in picture चालू करो (DL)",
+      "picture in picture कर दो जी (UP)",
+      "picture in picture करा (MH)",
+      "picture in picture करऽ (BH)",
+      "picture in picture कर बीडू (MH)",
+      "picture in picture कर ना (HYD)"
     ]
   },
   {
     "id": "GO_BACK",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "wapas jao", "dialect": "STD" },
-      { "text": "peeche jao", "dialect": "STD" },
-      { "text": "back karo", "dialect": "STD" },
-      { "text": "wapas karo", "dialect": "STD" },
-      { "text": "ek kadam peeche", "dialect": "STD" },
-      { "text": "peeche chale jao", "dialect": "STD" },
-      { "text": "wapas jao bhai", "dialect": "DL" },
-      { "text": "peeche jao yaar", "dialect": "DL" },
-      { "text": "back kar do bhai", "dialect": "DL" },
-      { "text": "wapas le jao yaar", "dialect": "DL" },
-      { "text": "wapas jao na", "dialect": "MH" },
-      { "text": "peeche ja na re", "dialect": "MH" },
-      { "text": "back ho ja na", "dialect": "MH" },
-      { "text": "wapas jao ji", "dialect": "HYD" },
-      { "text": "peeche jao na bhaiya", "dialect": "UP" },
-      { "text": "wapas ja bhaiya", "dialect": "UP" },
-      { "text": "peeche ja bhai", "dialect": "BH" },
-      { "text": "wapas button dabao", "dialect": "BH" }
+      "go back करो (STD)",
+      "go back खोलो (STD)",
+      "go back चालू करो (DL)",
+      "go back कर दो जी (UP)",
+      "go back करा (MH)",
+      "go back करऽ (BH)",
+      "go back कर बीडू (MH)",
+      "go back कर ना (HYD)"
     ]
   },
   {
     "id": "GO_HOME",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "home jao", "dialect": "STD" },
-      { "text": "home screen pe jao", "dialect": "STD" },
-      { "text": "home pe jao", "dialect": "STD" },
-      { "text": "home karo", "dialect": "STD" },
-      { "text": "mukhya prishth pe jao", "dialect": "STD" },
-      { "text": "home screen lao", "dialect": "STD" },
-      { "text": "home jao bhai", "dialect": "DL" },
-      { "text": "home pe le jao yaar", "dialect": "DL" },
-      { "text": "home screen dikhao bhai", "dialect": "DL" },
-      { "text": "home wala screen lao yaar", "dialect": "DL" },
-      { "text": "home jao na", "dialect": "MH" },
-      { "text": "home pe ja na re", "dialect": "MH" },
-      { "text": "home screen pe le chalo", "dialect": "MH" },
-      { "text": "home jao ji", "dialect": "HYD" },
-      { "text": "home screen pe jao na", "dialect": "HYD" },
-      { "text": "home jao na bhaiya", "dialect": "UP" },
-      { "text": "home ja bhaiya", "dialect": "UP" },
-      { "text": "home wala screen dikha", "dialect": "BH" },
-      { "text": "mukhya screen pe jao", "dialect": "BH" }
+      "go home करो (STD)",
+      "go home खोलो (STD)",
+      "go home चालू करो (DL)",
+      "go home कर दो जी (UP)",
+      "go home करा (MH)",
+      "go home करऽ (BH)",
+      "go home कर बीडू (MH)",
+      "go home कर ना (HYD)"
     ]
   },
   {
-    "id": "OPEN_CAMERA",
+    "id": "SCROLL_UP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "camera kholo", "dialect": "STD" },
-      { "text": "photo lo", "dialect": "STD" },
-      { "text": "selfie lo", "dialect": "STD" },
-      { "text": "camera chalu karo", "dialect": "STD" },
-      { "text": "photo kheencho", "dialect": "STD" },
-      { "text": "pic lo", "dialect": "STD" },
-      { "text": "camera kholo bhai", "dialect": "DL" },
-      { "text": "photo kheecho yaar", "dialect": "DL" },
-      { "text": "selfie le lo bhai", "dialect": "DL" },
-      { "text": "camera start karo yaar", "dialect": "DL" },
-      { "text": "camera kholo na", "dialect": "MH" },
-      { "text": "photo le na re", "dialect": "MH" },
-      { "text": "selfie kheencho na", "dialect": "MH" },
-      { "text": "camera kholo ji", "dialect": "HYD" },
-      { "text": "photo lo ji", "dialect": "HYD" },
-      { "text": "camera kholo na bhaiya", "dialect": "UP" },
-      { "text": "photo kheecho bhaiya", "dialect": "UP" },
-      { "text": "tasveer lo", "dialect": "BH" },
-      { "text": "camera chalu kara do", "dialect": "BH" }
+      "scroll up करो (STD)",
+      "scroll up खोलो (STD)",
+      "scroll up चालू करो (DL)",
+      "scroll up कर दो जी (UP)",
+      "scroll up करा (MH)",
+      "scroll up करऽ (BH)",
+      "scroll up कर बीडू (MH)",
+      "scroll up कर ना (HYD)"
     ]
   },
   {
-    "id": "OPEN_GALLERY",
+    "id": "SCROLL_DOWN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "gallery kholo", "dialect": "STD" },
-      { "text": "photos dikhao", "dialect": "STD" },
-      { "text": "meri photos dikhao", "dialect": "STD" },
-      { "text": "gallery open karo", "dialect": "STD" },
-      { "text": "apni pics dikhao", "dialect": "STD" },
-      { "text": "gallery chalu karo", "dialect": "STD" },
-      { "text": "gallery kholo bhai", "dialect": "DL" },
-      { "text": "photos dekho yaar", "dialect": "DL" },
-      { "text": "gallery lao bhai", "dialect": "DL" },
-      { "text": "meri pics dikhao yaar", "dialect": "DL" },
-      { "text": "gallery kholo na", "dialect": "MH" },
-      { "text": "photos dikhao na re", "dialect": "MH" },
-      { "text": "gallery open kar na", "dialect": "MH" },
-      { "text": "gallery kholo ji", "dialect": "HYD" },
-      { "text": "photos dikhao ji", "dialect": "HYD" },
-      { "text": "gallery kholo na bhaiya", "dialect": "UP" },
-      { "text": "gallery dikhao bhaiya", "dialect": "UP" },
-      { "text": "tasveerein dikhao", "dialect": "BH" },
-      { "text": "photos wala kholo", "dialect": "BH" }
+      "scroll down करो (STD)",
+      "scroll down खोलो (STD)",
+      "scroll down चालू करो (DL)",
+      "scroll down कर दो जी (UP)",
+      "scroll down करा (MH)",
+      "scroll down करऽ (BH)",
+      "scroll down कर बीडू (MH)",
+      "scroll down कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCROLL_LEFT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll left करो (STD)",
+      "scroll left खोलो (STD)",
+      "scroll left चालू करो (DL)",
+      "scroll left कर दो जी (UP)",
+      "scroll left करा (MH)",
+      "scroll left करऽ (BH)",
+      "scroll left कर बीडू (MH)",
+      "scroll left कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCROLL_RIGHT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll right करो (STD)",
+      "scroll right खोलो (STD)",
+      "scroll right चालू करो (DL)",
+      "scroll right कर दो जी (UP)",
+      "scroll right करा (MH)",
+      "scroll right करऽ (BH)",
+      "scroll right कर बीडू (MH)",
+      "scroll right कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_TOP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to top करो (STD)",
+      "scroll to top खोलो (STD)",
+      "scroll to top चालू करो (DL)",
+      "scroll to top कर दो जी (UP)",
+      "scroll to top करा (MH)",
+      "scroll to top करऽ (BH)",
+      "scroll to top कर बीडू (MH)",
+      "scroll to top कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_BOTTOM",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to bottom करो (STD)",
+      "scroll to bottom खोलो (STD)",
+      "scroll to bottom चालू करो (DL)",
+      "scroll to bottom कर दो जी (UP)",
+      "scroll to bottom करा (MH)",
+      "scroll to bottom करऽ (BH)",
+      "scroll to bottom कर बीडू (MH)",
+      "scroll to bottom कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NOTIFICATIONS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नोटिफिकेशन करो (STD)",
+      "नोटिफिकेशन खोलो (STD)",
+      "नोटिफिकेशन चालू करो (DL)",
+      "नोटिफिकेशन कर दो जी (UP)",
+      "नोटिफिकेशन करा (MH)",
+      "नोटिफिकेशन करऽ (BH)",
+      "नोटिफिकेशन कर बीडू (MH)",
+      "नोटिफिकेशन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "QUICK_SETTINGS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "त्वरित सेटिंग्स करो (STD)",
+      "त्वरित सेटिंग्स खोलो (STD)",
+      "त्वरित सेटिंग्स चालू करो (DL)",
+      "त्वरित सेटिंग्स कर दो जी (UP)",
+      "त्वरित सेटिंग्स करा (MH)",
+      "त्वरित सेटिंग्स करऽ (BH)",
+      "त्वरित सेटिंग्स कर बीडू (MH)",
+      "त्वरित सेटिंग्स कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STATUSBAR_EXPAND",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar expand करो (STD)",
+      "statusbar expand खोलो (STD)",
+      "statusbar expand चालू करो (DL)",
+      "statusbar expand कर दो जी (UP)",
+      "statusbar expand करा (MH)",
+      "statusbar expand करऽ (BH)",
+      "statusbar expand कर बीडू (MH)",
+      "statusbar expand कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STATUSBAR_COLLAPSE",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar collapse करो (STD)",
+      "statusbar collapse खोलो (STD)",
+      "statusbar collapse चालू करो (DL)",
+      "statusbar collapse कर दो जी (UP)",
+      "statusbar collapse करा (MH)",
+      "statusbar collapse करऽ (BH)",
+      "statusbar collapse कर बीडू (MH)",
+      "statusbar collapse कर ना (HYD)"
     ]
   },
   {
     "id": "MAKE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      { "text": "[contact] ko call karo", "dialect": "STD" },
-      { "text": "[contact] ko phone karo", "dialect": "STD" },
-      { "text": "[contact] ko dial karo", "dialect": "STD" },
-      { "text": "[contact] se baat karo", "dialect": "STD" },
-      { "text": "[contact] ko ring karo", "dialect": "STD" },
-      { "text": "[contact] ko call lagao", "dialect": "STD" },
-      { "text": "[contact] ko call kar do bhai", "dialect": "DL" },
-      { "text": "[contact] ko call karo yaar", "dialect": "DL" },
-      { "text": "[contact] ko phone kar do bhai", "dialect": "DL" },
-      { "text": "[contact] ko ring kar do yaar", "dialect": "DL" },
-      { "text": "[contact] ka number mila", "dialect": "DL" },
-      { "text": "[contact] ko call karo na", "dialect": "MH" },
-      { "text": "[contact] ko phone laga na re", "dialect": "MH" },
-      { "text": "[contact] se baat kara na", "dialect": "MH" },
-      { "text": "[contact] ko call karo ji", "dialect": "HYD" },
-      { "text": "[contact] ko phone karo ji", "dialect": "HYD" },
-      { "text": "[contact] ko call karo na bhaiya", "dialect": "UP" },
-      { "text": "[contact] ko call laga do bhaiya", "dialect": "UP" },
-      { "text": "[contact] ko bol baat karna hai", "dialect": "BH" },
-      { "text": "[contact] ko phone mila do", "dialect": "BH" }
+      "[contact] make call करो (STD)",
+      "[contact] make call खोलो (STD)",
+      "[contact] make call चालू करो (DL)",
+      "[contact] make call कर दो जी (UP)",
+      "[contact] make call करा (MH)",
+      "[contact] make call करऽ (BH)",
+      "[contact] make call कर बीडू (MH)",
+      "[contact] make call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CALL_BACK",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call back करो (STD)",
+      "call back खोलो (STD)",
+      "call back चालू करो (DL)",
+      "call back कर दो जी (UP)",
+      "call back करा (MH)",
+      "call back करऽ (BH)",
+      "call back कर बीडू (MH)",
+      "call back कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CALL_EMERGENCY",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call emergency करो (STD)",
+      "call emergency खोलो (STD)",
+      "call emergency चालू करो (DL)",
+      "call emergency कर दो जी (UP)",
+      "call emergency करा (MH)",
+      "call emergency करऽ (BH)",
+      "call emergency कर बीडू (MH)",
+      "call emergency कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ANSWER_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "answer call करो (STD)",
+      "answer call खोलो (STD)",
+      "answer call चालू करो (DL)",
+      "answer call कर दो जी (UP)",
+      "answer call करा (MH)",
+      "answer call करऽ (BH)",
+      "answer call कर बीडू (MH)",
+      "answer call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "REJECT_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reject call करो (STD)",
+      "reject call खोलो (STD)",
+      "reject call चालू करो (DL)",
+      "reject call कर दो जी (UP)",
+      "reject call करा (MH)",
+      "reject call करऽ (BH)",
+      "reject call कर बीडू (MH)",
+      "reject call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "END_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "end call करो (STD)",
+      "end call खोलो (STD)",
+      "end call चालू करो (DL)",
+      "end call कर दो जी (UP)",
+      "end call करा (MH)",
+      "end call करऽ (BH)",
+      "end call कर बीडू (MH)",
+      "end call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute call करो (STD)",
+      "mute call खोलो (STD)",
+      "mute call चालू करो (DL)",
+      "mute call कर दो जी (UP)",
+      "mute call करा (MH)",
+      "mute call करऽ (BH)",
+      "mute call कर बीडू (MH)",
+      "mute call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UNMUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute call करो (STD)",
+      "unmute call खोलो (STD)",
+      "unmute call चालू करो (DL)",
+      "unmute call कर दो जी (UP)",
+      "unmute call करा (MH)",
+      "unmute call करऽ (BH)",
+      "unmute call कर बीडू (MH)",
+      "unmute call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SPEAKER_ON",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker on चालू करो (STD)",
+      "speaker on ऑन करो (STD)",
+      "speaker on शुरू करो (DL)",
+      "speaker on लगाओ जी (UP)",
+      "speaker on सुरू करा (MH)",
+      "speaker on चालू करऽ (BH)",
+      "speaker on चालू कर बीडू (MH)",
+      "speaker on ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SPEAKER_OFF",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker off बंद करो (STD)",
+      "speaker off ऑफ करो (STD)",
+      "speaker off हटाओ (DL)",
+      "speaker off रोक दो जी (UP)",
+      "speaker off बंद करा (MH)",
+      "speaker off बंद करऽ (BH)",
+      "speaker off बंद कर बीडू (MH)",
+      "speaker off ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HOLD_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hold call करो (STD)",
+      "hold call खोलो (STD)",
+      "hold call चालू करो (DL)",
+      "hold call कर दो जी (UP)",
+      "hold call करा (MH)",
+      "hold call करऽ (BH)",
+      "hold call कर बीडू (MH)",
+      "hold call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RESUME_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume call करो (STD)",
+      "resume call खोलो (STD)",
+      "resume call चालू करो (DL)",
+      "resume call कर दो जी (UP)",
+      "resume call करा (MH)",
+      "resume call करऽ (BH)",
+      "resume call कर बीडू (MH)",
+      "resume call कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CALL_LOGS",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call logs करो (STD)",
+      "call logs खोलो (STD)",
+      "call logs चालू करो (DL)",
+      "call logs कर दो जी (UP)",
+      "call logs करा (MH)",
+      "call logs करऽ (BH)",
+      "call logs कर बीडू (MH)",
+      "call logs कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "VOICEMAIL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "voicemail करो (STD)",
+      "voicemail खोलो (STD)",
+      "voicemail चालू करो (DL)",
+      "voicemail कर दो जी (UP)",
+      "voicemail करा (MH)",
+      "voicemail करऽ (BH)",
+      "voicemail कर बीडू (MH)",
+      "voicemail कर ना (HYD)"
     ]
   },
   {
     "id": "SEND_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
     "phrases": [
-      { "text": "[contact] ko message karo", "dialect": "STD" },
-      { "text": "[contact] ko text karo", "dialect": "STD" },
-      { "text": "[contact] ko message bhejo", "dialect": "STD" },
-      { "text": "[contact] ko sms karo", "dialect": "STD" },
-      { "text": "[contact] ko whatsapp karo", "dialect": "STD" },
-      { "text": "[contact] ko msg bhejo", "dialect": "STD" },
-      { "text": "[contact] ko message kar do bhai", "dialect": "DL" },
-      { "text": "[contact] ko message karo yaar", "dialect": "DL" },
-      { "text": "[contact] ko whatsapp message karo bhai", "dialect": "DL" },
-      { "text": "[contact] ko msg bhej do yaar", "dialect": "DL" },
-      { "text": "[contact] ko message karo na", "dialect": "MH" },
-      { "text": "[contact] ko text kar na re", "dialect": "MH" },
-      { "text": "[contact] ko message bhejo na", "dialect": "MH" },
-      { "text": "[contact] ko message karo ji", "dialect": "HYD" },
-      { "text": "[contact] ko text karo ji", "dialect": "HYD" },
-      { "text": "[contact] ko message karo na bhaiya", "dialect": "UP" },
-      { "text": "[contact] ko message bhej do bhaiya", "dialect": "UP" },
-      { "text": "[contact] ko sandesh bhejo", "dialect": "BH" },
-      { "text": "[contact] ko msg kara do", "dialect": "BH" }
+      "[contact] send message करो (STD)",
+      "[contact] send message खोलो (STD)",
+      "[contact] send message चालू करो (DL)",
+      "[contact] send message कर दो जी (UP)",
+      "[contact] send message करा (MH)",
+      "[contact] send message करऽ (BH)",
+      "[contact] send message कर बीडू (MH)",
+      "[contact] send message कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SEND_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send email करो (STD)",
+      "[contact] send email खोलो (STD)",
+      "[contact] send email चालू करो (DL)",
+      "[contact] send email कर दो जी (UP)",
+      "[contact] send email करा (MH)",
+      "[contact] send email करऽ (BH)",
+      "[contact] send email कर बीडू (MH)",
+      "[contact] send email कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open messages चालू करो (STD)",
+      "open messages ऑन करो (STD)",
+      "open messages शुरू करो (DL)",
+      "open messages लगाओ जी (UP)",
+      "open messages सुरू करा (MH)",
+      "open messages चालू करऽ (BH)",
+      "open messages चालू कर बीडू (MH)",
+      "open messages ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open email चालू करो (STD)",
+      "open email ऑन करो (STD)",
+      "open email शुरू करो (DL)",
+      "open email लगाओ जी (UP)",
+      "open email सुरू करा (MH)",
+      "open email चालू करऽ (BH)",
+      "open email चालू कर बीडू (MH)",
+      "open email ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "READ_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "read messages करो (STD)",
+      "read messages खोलो (STD)",
+      "read messages चालू करो (DL)",
+      "read messages कर दो जी (UP)",
+      "read messages करा (MH)",
+      "read messages करऽ (BH)",
+      "read messages कर बीडू (MH)",
+      "read messages कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "REPLY_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reply message करो (STD)",
+      "reply message खोलो (STD)",
+      "reply message चालू करो (DL)",
+      "reply message कर दो जी (UP)",
+      "reply message करा (MH)",
+      "reply message करऽ (BH)",
+      "reply message कर बीडू (MH)",
+      "reply message कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open camera चालू करो (STD)",
+      "open camera ऑन करो (STD)",
+      "open camera शुरू करो (DL)",
+      "open camera लगाओ जी (UP)",
+      "open camera सुरू करा (MH)",
+      "open camera चालू करऽ (BH)",
+      "open camera चालू कर बीडू (MH)",
+      "open camera ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TAKE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take photo करो (STD)",
+      "take photo खोलो (STD)",
+      "take photo चालू करो (DL)",
+      "take photo कर दो जी (UP)",
+      "take photo करा (MH)",
+      "take photo करऽ (BH)",
+      "take photo कर बीडू (MH)",
+      "take photo कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TAKE_SELFIE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take selfie करो (STD)",
+      "take selfie खोलो (STD)",
+      "take selfie चालू करो (DL)",
+      "take selfie कर दो जी (UP)",
+      "take selfie करा (MH)",
+      "take selfie करऽ (BH)",
+      "take selfie कर बीडू (MH)",
+      "take selfie कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SWITCH_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch camera करो (STD)",
+      "switch camera खोलो (STD)",
+      "switch camera चालू करो (DL)",
+      "switch camera कर दो जी (UP)",
+      "switch camera करा (MH)",
+      "switch camera करऽ (BH)",
+      "switch camera कर बीडू (MH)",
+      "switch camera कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TAKE_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take video करो (STD)",
+      "take video खोलो (STD)",
+      "take video चालू करो (DL)",
+      "take video कर दो जी (UP)",
+      "take video करा (MH)",
+      "take video करऽ (BH)",
+      "take video कर बीडू (MH)",
+      "take video कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOP_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop video बंद करो (STD)",
+      "stop video ऑफ करो (STD)",
+      "stop video हटाओ (DL)",
+      "stop video रोक दो जी (UP)",
+      "stop video बंद करा (MH)",
+      "stop video बंद करऽ (BH)",
+      "stop video बंद कर बीडू (MH)",
+      "stop video ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PHOTO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "photo mode करो (STD)",
+      "photo mode खोलो (STD)",
+      "photo mode चालू करो (DL)",
+      "photo mode कर दो जी (UP)",
+      "photo mode करा (MH)",
+      "photo mode करऽ (BH)",
+      "photo mode कर बीडू (MH)",
+      "photo mode कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NIGHT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night mode करो (STD)",
+      "night mode खोलो (STD)",
+      "night mode चालू करो (DL)",
+      "night mode कर दो जी (UP)",
+      "night mode करा (MH)",
+      "night mode करऽ (BH)",
+      "night mode कर बीडू (MH)",
+      "night mode कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PORTRAIT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "portrait mode करो (STD)",
+      "portrait mode खोलो (STD)",
+      "portrait mode चालू करो (DL)",
+      "portrait mode कर दो जी (UP)",
+      "portrait mode करा (MH)",
+      "portrait mode करऽ (BH)",
+      "portrait mode कर बीडू (MH)",
+      "portrait mode कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PANORAMA_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panorama mode करो (STD)",
+      "panorama mode खोलो (STD)",
+      "panorama mode चालू करो (DL)",
+      "panorama mode कर दो जी (UP)",
+      "panorama mode करा (MH)",
+      "panorama mode करऽ (BH)",
+      "panorama mode कर बीडू (MH)",
+      "panorama mode कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SLOW_MOTION",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "slow motion करो (STD)",
+      "slow motion खोलो (STD)",
+      "slow motion चालू करो (DL)",
+      "slow motion कर दो जी (UP)",
+      "slow motion करा (MH)",
+      "slow motion करऽ (BH)",
+      "slow motion कर बीडू (MH)",
+      "slow motion कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TIME_LAPSE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "time lapse करो (STD)",
+      "time lapse खोलो (STD)",
+      "time lapse चालू करो (DL)",
+      "time lapse कर दो जी (UP)",
+      "time lapse करा (MH)",
+      "time lapse करऽ (BH)",
+      "time lapse कर बीडू (MH)",
+      "time lapse कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PRO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pro mode करो (STD)",
+      "pro mode खोलो (STD)",
+      "pro mode चालू करो (DL)",
+      "pro mode कर दो जी (UP)",
+      "pro mode करा (MH)",
+      "pro mode करऽ (BH)",
+      "pro mode कर बीडू (MH)",
+      "pro mode कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "QR_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "qr scan करो (STD)",
+      "qr scan खोलो (STD)",
+      "qr scan चालू करो (DL)",
+      "qr scan कर दो जी (UP)",
+      "qr scan करा (MH)",
+      "qr scan करऽ (BH)",
+      "qr scan कर बीडू (MH)",
+      "qr scan कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DOCUMENT_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "document scan करो (STD)",
+      "document scan खोलो (STD)",
+      "document scan चालू करो (DL)",
+      "document scan कर दो जी (UP)",
+      "document scan करा (MH)",
+      "document scan करऽ (BH)",
+      "document scan कर बीडू (MH)",
+      "document scan कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ZOOM_IN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom in करो (STD)",
+      "zoom in खोलो (STD)",
+      "zoom in चालू करो (DL)",
+      "zoom in कर दो जी (UP)",
+      "zoom in करा (MH)",
+      "zoom in करऽ (BH)",
+      "zoom in कर बीडू (MH)",
+      "zoom in कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ZOOM_OUT",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom out करो (STD)",
+      "zoom out खोलो (STD)",
+      "zoom out चालू करो (DL)",
+      "zoom out कर दो जी (UP)",
+      "zoom out करा (MH)",
+      "zoom out करऽ (BH)",
+      "zoom out कर बीडू (MH)",
+      "zoom out कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gallery चालू करो (STD)",
+      "open gallery ऑन करो (STD)",
+      "open gallery शुरू करो (DL)",
+      "open gallery लगाओ जी (UP)",
+      "open gallery सुरू करा (MH)",
+      "open gallery चालू करऽ (BH)",
+      "open gallery चालू कर बीडू (MH)",
+      "open gallery ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DELETE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete photo करो (STD)",
+      "delete photo खोलो (STD)",
+      "delete photo चालू करो (DL)",
+      "delete photo कर दो जी (UP)",
+      "delete photo करा (MH)",
+      "delete photo करऽ (BH)",
+      "delete photo कर बीडू (MH)",
+      "delete photo कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SHARE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share photo करो (STD)",
+      "share photo खोलो (STD)",
+      "share photo चालू करो (DL)",
+      "share photo कर दो जी (UP)",
+      "share photo करा (MH)",
+      "share photo करऽ (BH)",
+      "share photo कर बीडू (MH)",
+      "share photo कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SET_WALLPAPER",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set wallpaper करो (STD)",
+      "set wallpaper खोलो (STD)",
+      "set wallpaper चालू करो (DL)",
+      "set wallpaper कर दो जी (UP)",
+      "set wallpaper करा (MH)",
+      "set wallpaper करऽ (BH)",
+      "set wallpaper कर बीडू (MH)",
+      "set wallpaper कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "time",
+    "phrases": [
+      "[time] set alarm करो (STD)",
+      "[time] set alarm खोलो (STD)",
+      "[time] set alarm चालू करो (DL)",
+      "[time] set alarm कर दो जी (UP)",
+      "[time] set alarm करा (MH)",
+      "[time] set alarm करऽ (BH)",
+      "[time] set alarm कर बीडू (MH)",
+      "[time] set alarm कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CANCEL_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel alarm करो (STD)",
+      "cancel alarm खोलो (STD)",
+      "cancel alarm चालू करो (DL)",
+      "cancel alarm कर दो जी (UP)",
+      "cancel alarm करा (MH)",
+      "cancel alarm करऽ (BH)",
+      "cancel alarm कर बीडू (MH)",
+      "cancel alarm कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SNOOZE_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze alarm करो (STD)",
+      "snooze alarm खोलो (STD)",
+      "snooze alarm चालू करो (DL)",
+      "snooze alarm कर दो जी (UP)",
+      "snooze alarm करा (MH)",
+      "snooze alarm करऽ (BH)",
+      "snooze alarm कर बीडू (MH)",
+      "snooze alarm कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DISMISS_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dismiss alarm करो (STD)",
+      "dismiss alarm खोलो (STD)",
+      "dismiss alarm चालू करो (DL)",
+      "dismiss alarm कर दो जी (UP)",
+      "dismiss alarm करा (MH)",
+      "dismiss alarm करऽ (BH)",
+      "dismiss alarm कर बीडू (MH)",
+      "dismiss alarm कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "duration",
+    "phrases": [
+      "[duration] set timer करो (STD)",
+      "[duration] set timer खोलो (STD)",
+      "[duration] set timer चालू करो (DL)",
+      "[duration] set timer कर दो जी (UP)",
+      "[duration] set timer करा (MH)",
+      "[duration] set timer करऽ (BH)",
+      "[duration] set timer कर बीडू (MH)",
+      "[duration] set timer कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PAUSE_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause timer करो (STD)",
+      "pause timer खोलो (STD)",
+      "pause timer चालू करो (DL)",
+      "pause timer कर दो जी (UP)",
+      "pause timer करा (MH)",
+      "pause timer करऽ (BH)",
+      "pause timer कर बीडू (MH)",
+      "pause timer कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RESUME_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume timer करो (STD)",
+      "resume timer खोलो (STD)",
+      "resume timer चालू करो (DL)",
+      "resume timer कर दो जी (UP)",
+      "resume timer करा (MH)",
+      "resume timer करऽ (BH)",
+      "resume timer कर बीडू (MH)",
+      "resume timer कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CANCEL_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel timer करो (STD)",
+      "cancel timer खोलो (STD)",
+      "cancel timer चालू करो (DL)",
+      "cancel timer कर दो जी (UP)",
+      "cancel timer करा (MH)",
+      "cancel timer करऽ (BH)",
+      "cancel timer कर बीडू (MH)",
+      "cancel timer कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_START",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्टॉपवॉच चालू करो (STD)",
+      "स्टॉपवॉच ऑन करो (STD)",
+      "स्टॉपवॉच शुरू करो (DL)",
+      "स्टॉपवॉच लगाओ जी (UP)",
+      "स्टॉपवॉच सुरू करा (MH)",
+      "स्टॉपवॉच चालू करऽ (BH)",
+      "स्टॉपवॉच चालू कर बीडू (MH)",
+      "स्टॉपवॉच ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_STOP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्टॉपवॉच बंद करो (STD)",
+      "स्टॉपवॉच ऑफ करो (STD)",
+      "स्टॉपवॉच हटाओ (DL)",
+      "स्टॉपवॉच रोक दो जी (UP)",
+      "स्टॉपवॉच बंद करा (MH)",
+      "स्टॉपवॉच बंद करऽ (BH)",
+      "स्टॉपवॉच बंद कर बीडू (MH)",
+      "स्टॉपवॉच ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_RESET",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्टॉपवॉच बंद करो (STD)",
+      "स्टॉपवॉच ऑफ करो (STD)",
+      "स्टॉपवॉच हटाओ (DL)",
+      "स्टॉपवॉच रोक दो जी (UP)",
+      "स्टॉपवॉच बंद करा (MH)",
+      "स्टॉपवॉच बंद करऽ (BH)",
+      "स्टॉपवॉच बंद कर बीडू (MH)",
+      "स्टॉपवॉच ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOPWATCH_LAP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्टॉपवॉच बंद करो (STD)",
+      "स्टॉपवॉच ऑफ करो (STD)",
+      "स्टॉपवॉच हटाओ (DL)",
+      "स्टॉपवॉच रोक दो जी (UP)",
+      "स्टॉपवॉच बंद करा (MH)",
+      "स्टॉपवॉच बंद करऽ (BH)",
+      "स्टॉपवॉच बंद कर बीडू (MH)",
+      "स्टॉपवॉच ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_CLOCK",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open clock चालू करो (STD)",
+      "open clock ऑन करो (STD)",
+      "open clock शुरू करो (DL)",
+      "open clock लगाओ जी (UP)",
+      "open clock सुरू करा (MH)",
+      "open clock चालू करऽ (BH)",
+      "open clock चालू कर बीडू (MH)",
+      "open clock ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open settings चालू करो (STD)",
+      "open settings ऑन करो (STD)",
+      "open settings शुरू करो (DL)",
+      "open settings लगाओ जी (UP)",
+      "open settings सुरू करा (MH)",
+      "open settings चालू करऽ (BH)",
+      "open settings चालू कर बीडू (MH)",
+      "open settings ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WIFI",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वाईफाई सेटिंग्स खोलो (STD)",
+      "वाईफाई सेटिंग्स पर जाओ (STD)",
+      "वाईफाई सेटिंग्स ओपन करो (DL)",
+      "वाईफाई सेटिंग्स दिखाओ (UP)",
+      "वाईफाई सेटिंग्स उघडा (MH)",
+      "वाईफाई सेटिंग्स खोलऽ (BH)",
+      "वाईफाई सेटिंग्स खोल बीडू (MH)",
+      "वाईफाई सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BLUETOOTH",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ब्लूटूथ सेटिंग्स खोलो (STD)",
+      "ब्लूटूथ सेटिंग्स पर जाओ (STD)",
+      "ब्लूटूथ सेटिंग्स ओपन करो (DL)",
+      "ब्लूटूथ सेटिंग्स दिखाओ (UP)",
+      "ब्लूटूथ सेटिंग्स उघडा (MH)",
+      "ब्लूटूथ सेटिंग्स खोलऽ (BH)",
+      "ब्लूटूथ सेटिंग्स खोल बीडू (MH)",
+      "ब्लूटूथ सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_MOBILE_NETWORK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings mobile network सेटिंग्स खोलो (STD)",
+      "settings mobile network सेटिंग्स पर जाओ (STD)",
+      "settings mobile network सेटिंग्स ओपन करो (DL)",
+      "settings mobile network सेटिंग्स दिखाओ (UP)",
+      "settings mobile network सेटिंग्स उघडा (MH)",
+      "settings mobile network सेटिंग्स खोलऽ (BH)",
+      "settings mobile network सेटिंग्स खोल बीडू (MH)",
+      "settings mobile network सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SIM",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sim सेटिंग्स खोलो (STD)",
+      "settings sim सेटिंग्स पर जाओ (STD)",
+      "settings sim सेटिंग्स ओपन करो (DL)",
+      "settings sim सेटिंग्स दिखाओ (UP)",
+      "settings sim सेटिंग्स उघडा (MH)",
+      "settings sim सेटिंग्स खोलऽ (BH)",
+      "settings sim सेटिंग्स खोल बीडू (MH)",
+      "settings sim सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_HOTSPOT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हॉटस्पॉट सेटिंग्स खोलो (STD)",
+      "हॉटस्पॉट सेटिंग्स पर जाओ (STD)",
+      "हॉटस्पॉट सेटिंग्स ओपन करो (DL)",
+      "हॉटस्पॉट सेटिंग्स दिखाओ (UP)",
+      "हॉटस्पॉट सेटिंग्स उघडा (MH)",
+      "हॉटस्पॉट सेटिंग्स खोलऽ (BH)",
+      "हॉटस्पॉट सेटिंग्स खोल बीडू (MH)",
+      "हॉटस्पॉट सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_NFC",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एनएफसी सेटिंग्स खोलो (STD)",
+      "एनएफसी सेटिंग्स पर जाओ (STD)",
+      "एनएफसी सेटिंग्स ओपन करो (DL)",
+      "एनएफसी सेटिंग्स दिखाओ (UP)",
+      "एनएफसी सेटिंग्स उघडा (MH)",
+      "एनएफसी सेटिंग्स खोलऽ (BH)",
+      "एनएफसी सेटिंग्स खोल बीडू (MH)",
+      "एनएफसी सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_VPN",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वीपीएन सेटिंग्स खोलो (STD)",
+      "वीपीएन सेटिंग्स पर जाओ (STD)",
+      "वीपीएन सेटिंग्स ओपन करो (DL)",
+      "वीपीएन सेटिंग्स दिखाओ (UP)",
+      "वीपीएन सेटिंग्स उघडा (MH)",
+      "वीपीएन सेटिंग्स खोलऽ (BH)",
+      "वीपीएन सेटिंग्स खोल बीडू (MH)",
+      "वीपीएन सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DISPLAY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings display सेटिंग्स खोलो (STD)",
+      "settings display सेटिंग्स पर जाओ (STD)",
+      "settings display सेटिंग्स ओपन करो (DL)",
+      "settings display सेटिंग्स दिखाओ (UP)",
+      "settings display सेटिंग्स उघडा (MH)",
+      "settings display सेटिंग्स खोलऽ (BH)",
+      "settings display सेटिंग्स खोल बीडू (MH)",
+      "settings display सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WALLPAPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वॉलपेपर सेटिंग्स खोलो (STD)",
+      "वॉलपेपर सेटिंग्स पर जाओ (STD)",
+      "वॉलपेपर सेटिंग्स ओपन करो (DL)",
+      "वॉलपेपर सेटिंग्स दिखाओ (UP)",
+      "वॉलपेपर सेटिंग्स उघडा (MH)",
+      "वॉलपेपर सेटिंग्स खोलऽ (BH)",
+      "वॉलपेपर सेटिंग्स खोल बीडू (MH)",
+      "वॉलपेपर सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOUND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "साउंड सेटिंग्स खोलो (STD)",
+      "साउंड सेटिंग्स पर जाओ (STD)",
+      "साउंड सेटिंग्स ओपन करो (DL)",
+      "साउंड सेटिंग्स दिखाओ (UP)",
+      "साउंड सेटिंग्स उघडा (MH)",
+      "साउंड सेटिंग्स खोलऽ (BH)",
+      "साउंड सेटिंग्स खोल बीडू (MH)",
+      "साउंड सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_NOTIFICATIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "नोटिफिकेशन सेटिंग्स खोलो (STD)",
+      "नोटिफिकेशन सेटिंग्स पर जाओ (STD)",
+      "नोटिफिकेशन सेटिंग्स ओपन करो (DL)",
+      "नोटिफिकेशन सेटिंग्स दिखाओ (UP)",
+      "नोटिफिकेशन सेटिंग्स उघडा (MH)",
+      "नोटिफिकेशन सेटिंग्स खोलऽ (BH)",
+      "नोटिफिकेशन सेटिंग्स खोल बीडू (MH)",
+      "नोटिफिकेशन सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डू नॉट डिस्टर्ब सेटिंग्स खोलो (STD)",
+      "डू नॉट डिस्टर्ब सेटिंग्स पर जाओ (STD)",
+      "डू नॉट डिस्टर्ब सेटिंग्स ओपन करो (DL)",
+      "डू नॉट डिस्टर्ब सेटिंग्स दिखाओ (UP)",
+      "डू नॉट डिस्टर्ब सेटिंग्स उघडा (MH)",
+      "डू नॉट डिस्टर्ब सेटिंग्स खोलऽ (BH)",
+      "डू नॉट डिस्टर्ब सेटिंग्स खोल बीडू (MH)",
+      "डू नॉट डिस्टर्ब सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ऐप्स सेटिंग्स खोलो (STD)",
+      "ऐप्स सेटिंग्स पर जाओ (STD)",
+      "ऐप्स सेटिंग्स ओपन करो (DL)",
+      "ऐप्स सेटिंग्स दिखाओ (UP)",
+      "ऐप्स सेटिंग्स उघडा (MH)",
+      "ऐप्स सेटिंग्स खोलऽ (BH)",
+      "ऐप्स सेटिंग्स खोल बीडू (MH)",
+      "ऐप्स सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEFAULT_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings default apps सेटिंग्स खोलो (STD)",
+      "settings default apps सेटिंग्स पर जाओ (STD)",
+      "settings default apps सेटिंग्स ओपन करो (DL)",
+      "settings default apps सेटिंग्स दिखाओ (UP)",
+      "settings default apps सेटिंग्स उघडा (MH)",
+      "settings default apps सेटिंग्स खोलऽ (BH)",
+      "settings default apps सेटिंग्स खोल बीडू (MH)",
+      "settings default apps सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_STORAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्टोरेज सेटिंग्स खोलो (STD)",
+      "स्टोरेज सेटिंग्स पर जाओ (STD)",
+      "स्टोरेज सेटिंग्स ओपन करो (DL)",
+      "स्टोरेज सेटिंग्स दिखाओ (UP)",
+      "स्टोरेज सेटिंग्स उघडा (MH)",
+      "स्टोरेज सेटिंग्स खोलऽ (BH)",
+      "स्टोरेज सेटिंग्स खोल बीडू (MH)",
+      "स्टोरेज सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BATTERY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैटरी सेटिंग्स खोलो (STD)",
+      "बैटरी सेटिंग्स पर जाओ (STD)",
+      "बैटरी सेटिंग्स ओपन करो (DL)",
+      "बैटरी सेटिंग्स दिखाओ (UP)",
+      "बैटरी सेटिंग्स उघडा (MH)",
+      "बैटरी सेटिंग्स खोलऽ (BH)",
+      "बैटरी सेटिंग्स खोल बीडू (MH)",
+      "बैटरी सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_MEMORY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रैम मेमोरी सेटिंग्स खोलो (STD)",
+      "रैम मेमोरी सेटिंग्स पर जाओ (STD)",
+      "रैम मेमोरी सेटिंग्स ओपन करो (DL)",
+      "रैम मेमोरी सेटिंग्स दिखाओ (UP)",
+      "रैम मेमोरी सेटिंग्स उघडा (MH)",
+      "रैम मेमोरी सेटिंग्स खोलऽ (BH)",
+      "रैम मेमोरी सेटिंग्स खोल बीडू (MH)",
+      "रैम मेमोरी सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SECURITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सुरक्षा सेटिंग्स खोलो (STD)",
+      "सुरक्षा सेटिंग्स पर जाओ (STD)",
+      "सुरक्षा सेटिंग्स ओपन करो (DL)",
+      "सुरक्षा सेटिंग्स दिखाओ (UP)",
+      "सुरक्षा सेटिंग्स उघडा (MH)",
+      "सुरक्षा सेटिंग्स खोलऽ (BH)",
+      "सुरक्षा सेटिंग्स खोल बीडू (MH)",
+      "सुरक्षा सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_FINGERPRINT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "फिंगरप्रिंट सेटिंग्स खोलो (STD)",
+      "फिंगरप्रिंट सेटिंग्स पर जाओ (STD)",
+      "फिंगरप्रिंट सेटिंग्स ओपन करो (DL)",
+      "फिंगरप्रिंट सेटिंग्स दिखाओ (UP)",
+      "फिंगरप्रिंट सेटिंग्स उघडा (MH)",
+      "फिंगरप्रिंट सेटिंग्स खोलऽ (BH)",
+      "फिंगरप्रिंट सेटिंग्स खोल बीडू (MH)",
+      "फिंगरप्रिंट सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_FACE_UNLOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "फेस अनलॉक सेटिंग्स खोलो (STD)",
+      "फेस अनलॉक सेटिंग्स पर जाओ (STD)",
+      "फेस अनलॉक सेटिंग्स ओपन करो (DL)",
+      "फेस अनलॉक सेटिंग्स दिखाओ (UP)",
+      "फेस अनलॉक सेटिंग्स उघडा (MH)",
+      "फेस अनलॉक सेटिंग्स खोलऽ (BH)",
+      "फेस अनलॉक सेटिंग्स खोल बीडू (MH)",
+      "फेस अनलॉक सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SCREEN_LOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन लॉक सेटिंग्स खोलो (STD)",
+      "स्क्रीन लॉक सेटिंग्स पर जाओ (STD)",
+      "स्क्रीन लॉक सेटिंग्स ओपन करो (DL)",
+      "स्क्रीन लॉक सेटिंग्स दिखाओ (UP)",
+      "स्क्रीन लॉक सेटिंग्स उघडा (MH)",
+      "स्क्रीन लॉक सेटिंग्स खोलऽ (BH)",
+      "स्क्रीन लॉक सेटिंग्स खोल बीडू (MH)",
+      "स्क्रीन लॉक सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCOUNTS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अकाउंट्स सेटिंग्स खोलो (STD)",
+      "अकाउंट्स सेटिंग्स पर जाओ (STD)",
+      "अकाउंट्स सेटिंग्स ओपन करो (DL)",
+      "अकाउंट्स सेटिंग्स दिखाओ (UP)",
+      "अकाउंट्स सेटिंग्स उघडा (MH)",
+      "अकाउंट्स सेटिंग्स खोलऽ (BH)",
+      "अकाउंट्स सेटिंग्स खोल बीडू (MH)",
+      "अकाउंट्स सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_GOOGLE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "गूगल सेटिंग्स खोलो (STD)",
+      "गूगल सेटिंग्स पर जाओ (STD)",
+      "गूगल सेटिंग्स ओपन करो (DL)",
+      "गूगल सेटिंग्स दिखाओ (UP)",
+      "गूगल सेटिंग्स उघडा (MH)",
+      "गूगल सेटिंग्स खोलऽ (BH)",
+      "गूगल सेटिंग्स खोल बीडू (MH)",
+      "गूगल सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BACKUP",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बैकअप सेटिंग्स खोलो (STD)",
+      "बैकअप सेटिंग्स पर जाओ (STD)",
+      "बैकअप सेटिंग्स ओपन करो (DL)",
+      "बैकअप सेटिंग्स दिखाओ (UP)",
+      "बैकअप सेटिंग्स उघडा (MH)",
+      "बैकअप सेटिंग्स खोलऽ (BH)",
+      "बैकअप सेटिंग्स खोल बीडू (MH)",
+      "बैकअप सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_LANGUAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "भाषा सेटिंग्स खोलो (STD)",
+      "भाषा सेटिंग्स पर जाओ (STD)",
+      "भाषा सेटिंग्स ओपन करो (DL)",
+      "भाषा सेटिंग्स दिखाओ (UP)",
+      "भाषा सेटिंग्स उघडा (MH)",
+      "भाषा सेटिंग्स खोलऽ (BH)",
+      "भाषा सेटिंग्स खोल बीडू (MH)",
+      "भाषा सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DATE_TIME",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "समय और तारीख सेटिंग्स खोलो (STD)",
+      "समय और तारीख सेटिंग्स पर जाओ (STD)",
+      "समय और तारीख सेटिंग्स ओपन करो (DL)",
+      "समय और तारीख सेटिंग्स दिखाओ (UP)",
+      "समय और तारीख सेटिंग्स उघडा (MH)",
+      "समय और तारीख सेटिंग्स खोलऽ (BH)",
+      "समय और तारीख सेटिंग्स खोल बीडू (MH)",
+      "समय और तारीख सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCESSIBILITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एक्सेसिबिलिटी सेटिंग्स खोलो (STD)",
+      "एक्सेसिबिलिटी सेटिंग्स पर जाओ (STD)",
+      "एक्सेसिबिलिटी सेटिंग्स ओपन करो (DL)",
+      "एक्सेसिबिलिटी सेटिंग्स दिखाओ (UP)",
+      "एक्सेसिबिलिटी सेटिंग्स उघडा (MH)",
+      "एक्सेसिबिलिटी सेटिंग्स खोलऽ (BH)",
+      "एक्सेसिबिलिटी सेटिंग्स खोल बीडू (MH)",
+      "एक्सेसिबिलिटी सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEVELOPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डेवलपर विकल्प सेटिंग्स खोलो (STD)",
+      "डेवलपर विकल्प सेटिंग्स पर जाओ (STD)",
+      "डेवलपर विकल्प सेटिंग्स ओपन करो (DL)",
+      "डेवलपर विकल्प सेटिंग्स दिखाओ (UP)",
+      "डेवलपर विकल्प सेटिंग्स उघडा (MH)",
+      "डेवलपर विकल्प सेटिंग्स खोलऽ (BH)",
+      "डेवलपर विकल्प सेटिंग्स खोल बीडू (MH)",
+      "डेवलपर विकल्प सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_ABOUT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "फ़ोन के बारे में सेटिंग्स खोलो (STD)",
+      "फ़ोन के बारे में सेटिंग्स पर जाओ (STD)",
+      "फ़ोन के बारे में सेटिंग्स ओपन करो (DL)",
+      "फ़ोन के बारे में सेटिंग्स दिखाओ (UP)",
+      "फ़ोन के बारे में सेटिंग्स उघडा (MH)",
+      "फ़ोन के बारे में सेटिंग्स खोलऽ (BH)",
+      "फ़ोन के बारे में सेटिंग्स खोल बीडू (MH)",
+      "फ़ोन के बारे में सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOFTWARE_UPDATE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "सॉफ्टवेयर अपडेट सेटिंग्स खोलो (STD)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स पर जाओ (STD)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स ओपन करो (DL)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स दिखाओ (UP)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स उघडा (MH)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स खोलऽ (BH)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स खोल बीडू (MH)",
+      "सॉफ्टवेयर अपडेट सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_RESET",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रीसेट सेटिंग्स सेटिंग्स खोलो (STD)",
+      "रीसेट सेटिंग्स सेटिंग्स पर जाओ (STD)",
+      "रीसेट सेटिंग्स सेटिंग्स ओपन करो (DL)",
+      "रीसेट सेटिंग्स सेटिंग्स दिखाओ (UP)",
+      "रीसेट सेटिंग्स सेटिंग्स उघडा (MH)",
+      "रीसेट सेटिंग्स सेटिंग्स खोलऽ (BH)",
+      "रीसेट सेटिंग्स सेटिंग्स खोल बीडू (MH)",
+      "रीसेट सेटिंग्स सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRIVACY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "प्राइवेसी सेटिंग्स खोलो (STD)",
+      "प्राइवेसी सेटिंग्स पर जाओ (STD)",
+      "प्राइवेसी सेटिंग्स ओपन करो (DL)",
+      "प्राइवेसी सेटिंग्स दिखाओ (UP)",
+      "प्राइवेसी सेटिंग्स उघडा (MH)",
+      "प्राइवेसी सेटिंग्स खोलऽ (BH)",
+      "प्राइवेसी सेटिंग्स खोल बीडू (MH)",
+      "प्राइवेसी सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_LOCATION",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "लोकेशन सेटिंग्स खोलो (STD)",
+      "लोकेशन सेटिंग्स पर जाओ (STD)",
+      "लोकेशन सेटिंग्स ओपन करो (DL)",
+      "लोकेशन सेटिंग्स दिखाओ (UP)",
+      "लोकेशन सेटिंग्स उघडा (MH)",
+      "लोकेशन सेटिंग्स खोलऽ (BH)",
+      "लोकेशन सेटिंग्स खोल बीडू (MH)",
+      "लोकेशन सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PERMISSIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "अनुमतियाँ सेटिंग्स खोलो (STD)",
+      "अनुमतियाँ सेटिंग्स पर जाओ (STD)",
+      "अनुमतियाँ सेटिंग्स ओपन करो (DL)",
+      "अनुमतियाँ सेटिंग्स दिखाओ (UP)",
+      "अनुमतियाँ सेटिंग्स उघडा (MH)",
+      "अनुमतियाँ सेटिंग्स खोलऽ (BH)",
+      "अनुमतियाँ सेटिंग्स खोल बीडू (MH)",
+      "अनुमतियाँ सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_BIOMETRICS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बायोमेट्रिक्स सेटिंग्स खोलो (STD)",
+      "बायोमेट्रिक्स सेटिंग्स पर जाओ (STD)",
+      "बायोमेट्रिक्स सेटिंग्स ओपन करो (DL)",
+      "बायोमेट्रिक्स सेटिंग्स दिखाओ (UP)",
+      "बायोमेट्रिक्स सेटिंग्स उघडा (MH)",
+      "बायोमेट्रिक्स सेटिंग्स खोलऽ (BH)",
+      "बायोमेट्रिक्स सेटिंग्स खोल बीडू (MH)",
+      "बायोमेट्रिक्स सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_CAST",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्क्रीन कास्ट सेटिंग्स खोलो (STD)",
+      "स्क्रीन कास्ट सेटिंग्स पर जाओ (STD)",
+      "स्क्रीन कास्ट सेटिंग्स ओपन करो (DL)",
+      "स्क्रीन कास्ट सेटिंग्स दिखाओ (UP)",
+      "स्क्रीन कास्ट सेटिंग्स उघडा (MH)",
+      "स्क्रीन कास्ट सेटिंग्स खोलऽ (BH)",
+      "स्क्रीन कास्ट सेटिंग्स खोल बीडू (MH)",
+      "स्क्रीन कास्ट सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRINTING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "प्रिंटिंग सेटिंग्स खोलो (STD)",
+      "प्रिंटिंग सेटिंग्स पर जाओ (STD)",
+      "प्रिंटिंग सेटिंग्स ओपन करो (DL)",
+      "प्रिंटिंग सेटिंग्स दिखाओ (UP)",
+      "प्रिंटिंग सेटिंग्स उघडा (MH)",
+      "प्रिंटिंग सेटिंग्स खोलऽ (BH)",
+      "प्रिंटिंग सेटिंग्स खोल बीडू (MH)",
+      "प्रिंटिंग सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_EMERGENCY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "आपातकालीन सेटिंग्स खोलो (STD)",
+      "आपातकालीन सेटिंग्स पर जाओ (STD)",
+      "आपातकालीन सेटिंग्स ओपन करो (DL)",
+      "आपातकालीन सेटिंग्स दिखाओ (UP)",
+      "आपातकालीन सेटिंग्स उघडा (MH)",
+      "आपातकालीन सेटिंग्स खोलऽ (BH)",
+      "आपातकालीन सेटिंग्स खोल बीडू (MH)",
+      "आपातकालीन सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_DIGITAL_WELLBEING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "डिजिटल वेलबीइंग सेटिंग्स खोलो (STD)",
+      "डिजिटल वेलबीइंग सेटिंग्स पर जाओ (STD)",
+      "डिजिटल वेलबीइंग सेटिंग्स ओपन करो (DL)",
+      "डिजिटल वेलबीइंग सेटिंग्स दिखाओ (UP)",
+      "डिजिटल वेलबीइंग सेटिंग्स उघडा (MH)",
+      "डिजिटल वेलबीइंग सेटिंग्स खोलऽ (BH)",
+      "डिजिटल वेलबीइंग सेटिंग्स खोल बीडू (MH)",
+      "डिजिटल वेलबीइंग सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_PARENTAL_CONTROLS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पैरेंटल कंट्रोल सेटिंग्स खोलो (STD)",
+      "पैरेंटल कंट्रोल सेटिंग्स पर जाओ (STD)",
+      "पैरेंटल कंट्रोल सेटिंग्स ओपन करो (DL)",
+      "पैरेंटल कंट्रोल सेटिंग्स दिखाओ (UP)",
+      "पैरेंटल कंट्रोल सेटिंग्स उघडा (MH)",
+      "पैरेंटल कंट्रोल सेटिंग्स खोलऽ (BH)",
+      "पैरेंटल कंट्रोल सेटिंग्स खोल बीडू (MH)",
+      "पैरेंटल कंट्रोल सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "SETTINGS_WORK_PROFILE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वर्क प्रोफाइल सेटिंग्स खोलो (STD)",
+      "वर्क प्रोफाइल सेटिंग्स पर जाओ (STD)",
+      "वर्क प्रोफाइल सेटिंग्स ओपन करो (DL)",
+      "वर्क प्रोफाइल सेटिंग्स दिखाओ (UP)",
+      "वर्क प्रोफाइल सेटिंग्स उघडा (MH)",
+      "वर्क प्रोफाइल सेटिंग्स खोलऽ (BH)",
+      "वर्क प्रोफाइल सेटिंग्स खोल बीडू (MH)",
+      "वर्क प्रोफाइल सेटिंग्स पे चल (HYD)"
+    ]
+  },
+  {
+    "id": "RESTART_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "restart phone चालू करो (STD)",
+      "restart phone ऑन करो (STD)",
+      "restart phone शुरू करो (DL)",
+      "restart phone लगाओ जी (UP)",
+      "restart phone सुरू करा (MH)",
+      "restart phone चालू करऽ (BH)",
+      "restart phone चालू कर बीडू (MH)",
+      "restart phone ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "POWER_OFF",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power off बंद करो (STD)",
+      "power off ऑफ करो (STD)",
+      "power off हटाओ (DL)",
+      "power off रोक दो जी (UP)",
+      "power off बंद करा (MH)",
+      "power off बंद करऽ (BH)",
+      "power off बंद कर बीडू (MH)",
+      "power off ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "POWER_MENU",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power menu करो (STD)",
+      "power menu खोलो (STD)",
+      "power menu चालू करो (DL)",
+      "power menu कर दो जी (UP)",
+      "power menu करा (MH)",
+      "power menu करऽ (BH)",
+      "power menu कर बीडू (MH)",
+      "power menu कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock phone करो (STD)",
+      "lock phone खोलो (STD)",
+      "lock phone चालू करो (DL)",
+      "lock phone कर दो जी (UP)",
+      "lock phone करा (MH)",
+      "lock phone करऽ (BH)",
+      "lock phone कर बीडू (MH)",
+      "lock phone कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UNLOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unlock phone करो (STD)",
+      "unlock phone खोलो (STD)",
+      "unlock phone चालू करो (DL)",
+      "unlock phone कर दो जी (UP)",
+      "unlock phone करा (MH)",
+      "unlock phone करऽ (BH)",
+      "unlock phone कर बीडू (MH)",
+      "unlock phone कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "EMERGENCY_SOS",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency sos करो (STD)",
+      "emergency sos खोलो (STD)",
+      "emergency sos चालू करो (DL)",
+      "emergency sos कर दो जी (UP)",
+      "emergency sos करा (MH)",
+      "emergency sos करऽ (BH)",
+      "emergency sos कर बीडू (MH)",
+      "emergency sos कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FIND_MY_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "find my phone करो (STD)",
+      "find my phone खोलो (STD)",
+      "find my phone चालू करो (DL)",
+      "find my phone कर दो जी (UP)",
+      "find my phone करा (MH)",
+      "find my phone करऽ (BH)",
+      "find my phone कर बीडू (MH)",
+      "find my phone कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RAM_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ram clean करो (STD)",
+      "ram clean खोलो (STD)",
+      "ram clean चालू करो (DL)",
+      "ram clean कर दो जी (UP)",
+      "ram clean करा (MH)",
+      "ram clean करऽ (BH)",
+      "ram clean कर बीडू (MH)",
+      "ram clean कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STORAGE_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "storage clean करो (STD)",
+      "storage clean खोलो (STD)",
+      "storage clean चालू करो (DL)",
+      "storage clean कर दो जी (UP)",
+      "storage clean करा (MH)",
+      "storage clean करऽ (BH)",
+      "storage clean कर बीडू (MH)",
+      "storage clean कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SYSTEM_UPDATE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "system update करो (STD)",
+      "system update खोलो (STD)",
+      "system update चालू करो (DL)",
+      "system update कर दो जी (UP)",
+      "system update करा (MH)",
+      "system update करऽ (BH)",
+      "system update कर बीडू (MH)",
+      "system update कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_WALLPAPER",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "वॉलपेपर करो (STD)",
+      "वॉलपेपर खोलो (STD)",
+      "वॉलपेपर चालू करो (DL)",
+      "वॉलपेपर कर दो जी (UP)",
+      "वॉलपेपर करा (MH)",
+      "वॉलपेपर करऽ (BH)",
+      "वॉलपेपर कर बीडू (MH)",
+      "वॉलपेपर कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_RINGTONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रिंगटोन करो (STD)",
+      "रिंगटोन खोलो (STD)",
+      "रिंगटोन चालू करो (DL)",
+      "रिंगटोन कर दो जी (UP)",
+      "रिंगटोन करा (MH)",
+      "रिंगटोन करऽ (BH)",
+      "रिंगटोन कर बीडू (MH)",
+      "रिंगटोन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_FONT",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change font करो (STD)",
+      "change font खोलो (STD)",
+      "change font चालू करो (DL)",
+      "change font कर दो जी (UP)",
+      "change font करा (MH)",
+      "change font करऽ (BH)",
+      "change font कर बीडू (MH)",
+      "change font कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PHONE_INFO",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "phone info करो (STD)",
+      "phone info खोलो (STD)",
+      "phone info चालू करो (DL)",
+      "phone info कर दो जी (UP)",
+      "phone info करा (MH)",
+      "phone info करऽ (BH)",
+      "phone info कर बीडू (MH)",
+      "phone info कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CAST_SCREEN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast screen करो (STD)",
+      "cast screen खोलो (STD)",
+      "cast screen चालू करो (DL)",
+      "cast screen कर दो जी (UP)",
+      "cast screen करा (MH)",
+      "cast screen करऽ (BH)",
+      "cast screen कर बीडू (MH)",
+      "cast screen कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_FILES",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open files चालू करो (STD)",
+      "open files ऑन करो (STD)",
+      "open files शुरू करो (DL)",
+      "open files लगाओ जी (UP)",
+      "open files सुरू करा (MH)",
+      "open files चालू करऽ (BH)",
+      "open files चालू कर बीडू (MH)",
+      "open files ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_DOWNLOADS",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open downloads चालू करो (STD)",
+      "open downloads ऑन करो (STD)",
+      "open downloads शुरू करो (DL)",
+      "open downloads लगाओ जी (UP)",
+      "open downloads सुरू करा (MH)",
+      "open downloads चालू करऽ (BH)",
+      "open downloads चालू कर बीडू (MH)",
+      "open downloads ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CREATE_FOLDER",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "create folder करो (STD)",
+      "create folder खोलो (STD)",
+      "create folder चालू करो (DL)",
+      "create folder कर दो जी (UP)",
+      "create folder करा (MH)",
+      "create folder करऽ (BH)",
+      "create folder कर बीडू (MH)",
+      "create folder कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DELETE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete file करो (STD)",
+      "delete file खोलो (STD)",
+      "delete file चालू करो (DL)",
+      "delete file कर दो जी (UP)",
+      "delete file करा (MH)",
+      "delete file करऽ (BH)",
+      "delete file कर बीडू (MH)",
+      "delete file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "RENAME_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rename file करो (STD)",
+      "rename file खोलो (STD)",
+      "rename file चालू करो (DL)",
+      "rename file कर दो जी (UP)",
+      "rename file करा (MH)",
+      "rename file करऽ (BH)",
+      "rename file कर बीडू (MH)",
+      "rename file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MOVE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "location",
+    "phrases": [
+      "[location] move file करो (STD)",
+      "[location] move file खोलो (STD)",
+      "[location] move file चालू करो (DL)",
+      "[location] move file कर दो जी (UP)",
+      "[location] move file करा (MH)",
+      "[location] move file करऽ (BH)",
+      "[location] move file कर बीडू (MH)",
+      "[location] move file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "COPY_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "copy file करो (STD)",
+      "copy file खोलो (STD)",
+      "copy file चालू करो (DL)",
+      "copy file कर दो जी (UP)",
+      "copy file करा (MH)",
+      "copy file करऽ (BH)",
+      "copy file कर बीडू (MH)",
+      "copy file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SHARE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share file करो (STD)",
+      "share file खोलो (STD)",
+      "share file चालू करो (DL)",
+      "share file कर दो जी (UP)",
+      "share file करा (MH)",
+      "share file करऽ (BH)",
+      "share file कर बीडू (MH)",
+      "share file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zip file करो (STD)",
+      "zip file खोलो (STD)",
+      "zip file चालू करो (DL)",
+      "zip file कर दो जी (UP)",
+      "zip file करा (MH)",
+      "zip file करऽ (BH)",
+      "zip file कर बीडू (MH)",
+      "zip file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "UNZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unzip file करो (STD)",
+      "unzip file खोलो (STD)",
+      "unzip file चालू करो (DL)",
+      "unzip file कर दो जी (UP)",
+      "unzip file करा (MH)",
+      "unzip file करऽ (BH)",
+      "unzip file कर बीडू (MH)",
+      "unzip file कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PLAY_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "song",
+    "phrases": [
+      "[song] play music करो (STD)",
+      "[song] play music खोलो (STD)",
+      "[song] play music चालू करो (DL)",
+      "[song] play music कर दो जी (UP)",
+      "[song] play music करा (MH)",
+      "[song] play music करऽ (BH)",
+      "[song] play music कर बीडू (MH)",
+      "[song] play music कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PAUSE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause music करो (STD)",
+      "pause music खोलो (STD)",
+      "pause music चालू करो (DL)",
+      "pause music कर दो जी (UP)",
+      "pause music करा (MH)",
+      "pause music करऽ (BH)",
+      "pause music कर बीडू (MH)",
+      "pause music कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "STOP_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop music बंद करो (STD)",
+      "stop music ऑफ करो (STD)",
+      "stop music हटाओ (DL)",
+      "stop music रोक दो जी (UP)",
+      "stop music बंद करा (MH)",
+      "stop music बंद करऽ (BH)",
+      "stop music बंद कर बीडू (MH)",
+      "stop music ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NEXT_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "next song करो (STD)",
+      "next song खोलो (STD)",
+      "next song चालू करो (DL)",
+      "next song कर दो जी (UP)",
+      "next song करा (MH)",
+      "next song करऽ (BH)",
+      "next song कर बीडू (MH)",
+      "next song कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PREVIOUS_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "previous song करो (STD)",
+      "previous song खोलो (STD)",
+      "previous song चालू करो (DL)",
+      "previous song कर दो जी (UP)",
+      "previous song करा (MH)",
+      "previous song करऽ (BH)",
+      "previous song कर बीडू (MH)",
+      "previous song कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SHUFFLE_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle on चालू करो (STD)",
+      "shuffle on ऑन करो (STD)",
+      "shuffle on शुरू करो (DL)",
+      "shuffle on लगाओ जी (UP)",
+      "shuffle on सुरू करा (MH)",
+      "shuffle on चालू करऽ (BH)",
+      "shuffle on चालू कर बीडू (MH)",
+      "shuffle on ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SHUFFLE_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle off बंद करो (STD)",
+      "shuffle off ऑफ करो (STD)",
+      "shuffle off हटाओ (DL)",
+      "shuffle off रोक दो जी (UP)",
+      "shuffle off बंद करा (MH)",
+      "shuffle off बंद करऽ (BH)",
+      "shuffle off बंद कर बीडू (MH)",
+      "shuffle off ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "REPEAT_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat on चालू करो (STD)",
+      "repeat on ऑन करो (STD)",
+      "repeat on शुरू करो (DL)",
+      "repeat on लगाओ जी (UP)",
+      "repeat on सुरू करा (MH)",
+      "repeat on चालू करऽ (BH)",
+      "repeat on चालू कर बीडू (MH)",
+      "repeat on ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "REPEAT_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat off बंद करो (STD)",
+      "repeat off ऑफ करो (STD)",
+      "repeat off हटाओ (DL)",
+      "repeat off रोक दो जी (UP)",
+      "repeat off बंद करा (MH)",
+      "repeat off बंद करऽ (BH)",
+      "repeat off बंद कर बीडू (MH)",
+      "repeat off ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PLAY_PAUSE",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "play pause करो (STD)",
+      "play pause खोलो (STD)",
+      "play pause चालू करो (DL)",
+      "play pause कर दो जी (UP)",
+      "play pause करा (MH)",
+      "play pause करऽ (BH)",
+      "play pause कर बीडू (MH)",
+      "play pause कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_SPOTIFY",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open spotify चालू करो (STD)",
+      "open spotify ऑन करो (STD)",
+      "open spotify शुरू करो (DL)",
+      "open spotify लगाओ जी (UP)",
+      "open spotify सुरू करा (MH)",
+      "open spotify चालू करऽ (BH)",
+      "open spotify चालू कर बीडू (MH)",
+      "open spotify ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_YOUTUBE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open youtube music चालू करो (STD)",
+      "open youtube music ऑन करो (STD)",
+      "open youtube music शुरू करो (DL)",
+      "open youtube music लगाओ जी (UP)",
+      "open youtube music सुरू करा (MH)",
+      "open youtube music चालू करऽ (BH)",
+      "open youtube music चालू कर बीडू (MH)",
+      "open youtube music ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_GAANA",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gaana चालू करो (STD)",
+      "open gaana ऑन करो (STD)",
+      "open gaana शुरू करो (DL)",
+      "open gaana लगाओ जी (UP)",
+      "open gaana सुरू करा (MH)",
+      "open gaana चालू करऽ (BH)",
+      "open gaana चालू कर बीडू (MH)",
+      "open gaana ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_JIO_SAAVN",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open jio saavn चालू करो (STD)",
+      "open jio saavn ऑन करो (STD)",
+      "open jio saavn शुरू करो (DL)",
+      "open jio saavn लगाओ जी (UP)",
+      "open jio saavn सुरू करा (MH)",
+      "open jio saavn चालू करऽ (BH)",
+      "open jio saavn चालू कर बीडू (MH)",
+      "open jio saavn ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MEDIA_FAST_FORWARD",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media fast forward करो (STD)",
+      "media fast forward खोलो (STD)",
+      "media fast forward चालू करो (DL)",
+      "media fast forward कर दो जी (UP)",
+      "media fast forward करा (MH)",
+      "media fast forward करऽ (BH)",
+      "media fast forward कर बीडू (MH)",
+      "media fast forward कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MEDIA_REWIND",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media rewind करो (STD)",
+      "media rewind खोलो (STD)",
+      "media rewind चालू करो (DL)",
+      "media rewind कर दो जी (UP)",
+      "media rewind करा (MH)",
+      "media rewind करऽ (BH)",
+      "media rewind कर बीडू (MH)",
+      "media rewind कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SEARCH_WEB",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "query",
+    "phrases": [
+      "[query] search web करो (STD)",
+      "[query] search web खोलो (STD)",
+      "[query] search web चालू करो (DL)",
+      "[query] search web कर दो जी (UP)",
+      "[query] search web करा (MH)",
+      "[query] search web करऽ (BH)",
+      "[query] search web कर बीडू (MH)",
+      "[query] search web कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WEATHER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] weather करो (STD)",
+      "[location] weather खोलो (STD)",
+      "[location] weather चालू करो (DL)",
+      "[location] weather कर दो जी (UP)",
+      "[location] weather करा (MH)",
+      "[location] weather करऽ (BH)",
+      "[location] weather कर बीडू (MH)",
+      "[location] weather कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NEWS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "news करो (STD)",
+      "news खोलो (STD)",
+      "news चालू करो (DL)",
+      "news कर दो जी (UP)",
+      "news करा (MH)",
+      "news करऽ (BH)",
+      "news कर बीडू (MH)",
+      "news कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SPORTS_SCORES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "sports scores करो (STD)",
+      "sports scores खोलो (STD)",
+      "sports scores चालू करो (DL)",
+      "sports scores कर दो जी (UP)",
+      "sports scores करा (MH)",
+      "sports scores करऽ (BH)",
+      "sports scores कर बीडू (MH)",
+      "sports scores कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CALCULATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "expression",
+    "phrases": [
+      "[expression] calculate करो (STD)",
+      "[expression] calculate खोलो (STD)",
+      "[expression] calculate चालू करो (DL)",
+      "[expression] calculate कर दो जी (UP)",
+      "[expression] calculate करा (MH)",
+      "[expression] calculate करऽ (BH)",
+      "[expression] calculate कर बीडू (MH)",
+      "[expression] calculate कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CONVERT_UNITS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] convert units करो (STD)",
+      "[unit] convert units खोलो (STD)",
+      "[unit] convert units चालू करो (DL)",
+      "[unit] convert units कर दो जी (UP)",
+      "[unit] convert units करा (MH)",
+      "[unit] convert units करऽ (BH)",
+      "[unit] convert units कर बीडू (MH)",
+      "[unit] convert units कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CURRENCY_CONVERT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] currency convert करो (STD)",
+      "[unit] currency convert खोलो (STD)",
+      "[unit] currency convert चालू करो (DL)",
+      "[unit] currency convert कर दो जी (UP)",
+      "[unit] currency convert करा (MH)",
+      "[unit] currency convert करऽ (BH)",
+      "[unit] currency convert कर बीडू (MH)",
+      "[unit] currency convert कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TRANSLATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] translate करो (STD)",
+      "[text] translate खोलो (STD)",
+      "[text] translate चालू करो (DL)",
+      "[text] translate कर दो जी (UP)",
+      "[text] translate करा (MH)",
+      "[text] translate करऽ (BH)",
+      "[text] translate कर बीडू (MH)",
+      "[text] translate कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DEFINITION",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "word",
+    "phrases": [
+      "[word] definition करो (STD)",
+      "[word] definition खोलो (STD)",
+      "[word] definition चालू करो (DL)",
+      "[word] definition कर दो जी (UP)",
+      "[word] definition करा (MH)",
+      "[word] definition करऽ (BH)",
+      "[word] definition कर बीडू (MH)",
+      "[word] definition कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SET_REMINDER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "task",
+    "phrases": [
+      "[task] set reminder करो (STD)",
+      "[task] set reminder खोलो (STD)",
+      "[task] set reminder चालू करो (DL)",
+      "[task] set reminder कर दो जी (UP)",
+      "[task] set reminder करा (MH)",
+      "[task] set reminder करऽ (BH)",
+      "[task] set reminder कर बीडू (MH)",
+      "[task] set reminder कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_CALENDAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open calendar चालू करो (STD)",
+      "open calendar ऑन करो (STD)",
+      "open calendar शुरू करो (DL)",
+      "open calendar लगाओ जी (UP)",
+      "open calendar सुरू करा (MH)",
+      "open calendar चालू करऽ (BH)",
+      "open calendar चालू कर बीडू (MH)",
+      "open calendar ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CREATE_EVENT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "create event करो (STD)",
+      "create event खोलो (STD)",
+      "create event चालू करो (DL)",
+      "create event कर दो जी (UP)",
+      "create event करा (MH)",
+      "create event करऽ (BH)",
+      "create event कर बीडू (MH)",
+      "create event कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NAVIGATE_TO",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] navigate to करो (STD)",
+      "[location] navigate to खोलो (STD)",
+      "[location] navigate to चालू करो (DL)",
+      "[location] navigate to कर दो जी (UP)",
+      "[location] navigate to करा (MH)",
+      "[location] navigate to करऽ (BH)",
+      "[location] navigate to कर बीडू (MH)",
+      "[location] navigate to कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NEARBY_PLACES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "place",
+    "phrases": [
+      "[place] nearby places करो (STD)",
+      "[place] nearby places खोलो (STD)",
+      "[place] nearby places चालू करो (DL)",
+      "[place] nearby places कर दो जी (UP)",
+      "[place] nearby places करा (MH)",
+      "[place] nearby places करऽ (BH)",
+      "[place] nearby places कर बीडू (MH)",
+      "[place] nearby places कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CALL_BUSINESS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "business",
+    "phrases": [
+      "[business] call business करो (STD)",
+      "[business] call business खोलो (STD)",
+      "[business] call business चालू करो (DL)",
+      "[business] call business कर दो जी (UP)",
+      "[business] call business करा (MH)",
+      "[business] call business करऽ (BH)",
+      "[business] call business कर बीडू (MH)",
+      "[business] call business कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PLAY_YOUTUBE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "video",
+    "phrases": [
+      "[video] play youtube करो (STD)",
+      "[video] play youtube खोलो (STD)",
+      "[video] play youtube चालू करो (DL)",
+      "[video] play youtube कर दो जी (UP)",
+      "[video] play youtube करा (MH)",
+      "[video] play youtube करऽ (BH)",
+      "[video] play youtube कर बीडू (MH)",
+      "[video] play youtube कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PLAY_NETFLIX",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play netflix करो (STD)",
+      "[show] play netflix खोलो (STD)",
+      "[show] play netflix चालू करो (DL)",
+      "[show] play netflix कर दो जी (UP)",
+      "[show] play netflix करा (MH)",
+      "[show] play netflix करऽ (BH)",
+      "[show] play netflix कर बीडू (MH)",
+      "[show] play netflix कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PLAY_HOTSTAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play hotstar करो (STD)",
+      "[show] play hotstar खोलो (STD)",
+      "[show] play hotstar चालू करो (DL)",
+      "[show] play hotstar कर दो जी (UP)",
+      "[show] play hotstar करा (MH)",
+      "[show] play hotstar करऽ (BH)",
+      "[show] play hotstar कर बीडू (MH)",
+      "[show] play hotstar कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SEND_WHATSAPP",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send whatsapp करो (STD)",
+      "[contact] send whatsapp खोलो (STD)",
+      "[contact] send whatsapp चालू करो (DL)",
+      "[contact] send whatsapp कर दो जी (UP)",
+      "[contact] send whatsapp करा (MH)",
+      "[contact] send whatsapp करऽ (BH)",
+      "[contact] send whatsapp कर बीडू (MH)",
+      "[contact] send whatsapp कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "READ_NOTIFICATIONS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "read notifications करो (STD)",
+      "read notifications खोलो (STD)",
+      "read notifications चालू करो (DL)",
+      "read notifications कर दो जी (UP)",
+      "read notifications करा (MH)",
+      "read notifications करऽ (BH)",
+      "read notifications कर बीडू (MH)",
+      "read notifications कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_MAPS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open maps चालू करो (STD)",
+      "open maps ऑन करो (STD)",
+      "open maps शुरू करो (DL)",
+      "open maps लगाओ जी (UP)",
+      "open maps सुरू करा (MH)",
+      "open maps चालू करऽ (BH)",
+      "open maps चालू कर बीडू (MH)",
+      "open maps ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_PLAY_STORE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open play store चालू करो (STD)",
+      "open play store ऑन करो (STD)",
+      "open play store शुरू करो (DL)",
+      "open play store लगाओ जी (UP)",
+      "open play store सुरू करा (MH)",
+      "open play store चालू करऽ (BH)",
+      "open play store चालू कर बीडू (MH)",
+      "open play store ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_DRIVE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open drive चालू करो (STD)",
+      "open drive ऑन करो (STD)",
+      "open drive शुरू करो (DL)",
+      "open drive लगाओ जी (UP)",
+      "open drive सुरू करा (MH)",
+      "open drive चालू करऽ (BH)",
+      "open drive चालू कर बीडू (MH)",
+      "open drive ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_PHOTOS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open photos चालू करो (STD)",
+      "open photos ऑन करो (STD)",
+      "open photos शुरू करो (DL)",
+      "open photos लगाओ जी (UP)",
+      "open photos सुरू करा (MH)",
+      "open photos चालू करऽ (BH)",
+      "open photos चालू कर बीडू (MH)",
+      "open photos ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_DOCS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open docs चालू करो (STD)",
+      "open docs ऑन करो (STD)",
+      "open docs शुरू करो (DL)",
+      "open docs लगाओ जी (UP)",
+      "open docs सुरू करा (MH)",
+      "open docs चालू करऽ (BH)",
+      "open docs चालू कर बीडू (MH)",
+      "open docs ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_SHEETS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open sheets चालू करो (STD)",
+      "open sheets ऑन करो (STD)",
+      "open sheets शुरू करो (DL)",
+      "open sheets लगाओ जी (UP)",
+      "open sheets सुरू करा (MH)",
+      "open sheets चालू करऽ (BH)",
+      "open sheets चालू कर बीडू (MH)",
+      "open sheets ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_SLIDES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open slides चालू करो (STD)",
+      "open slides ऑन करो (STD)",
+      "open slides शुरू करो (DL)",
+      "open slides लगाओ जी (UP)",
+      "open slides सुरू करा (MH)",
+      "open slides चालू करऽ (BH)",
+      "open slides चालू कर बीडू (MH)",
+      "open slides ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_MEET",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open meet चालू करो (STD)",
+      "open meet ऑन करो (STD)",
+      "open meet शुरू करो (DL)",
+      "open meet लगाओ जी (UP)",
+      "open meet सुरू करा (MH)",
+      "open meet चालू करऽ (BH)",
+      "open meet चालू कर बीडू (MH)",
+      "open meet ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_CLASSROOM",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open classroom चालू करो (STD)",
+      "open classroom ऑन करो (STD)",
+      "open classroom शुरू करो (DL)",
+      "open classroom लगाओ जी (UP)",
+      "open classroom सुरू करा (MH)",
+      "open classroom चालू करऽ (BH)",
+      "open classroom चालू कर बीडू (MH)",
+      "open classroom ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SET_LANGUAGE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] set language करो (STD)",
+      "[text] set language खोलो (STD)",
+      "[text] set language चालू करो (DL)",
+      "[text] set language कर दो जी (UP)",
+      "[text] set language करा (MH)",
+      "[text] set language करऽ (BH)",
+      "[text] set language कर बीडू (MH)",
+      "[text] set language कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CLEAR_NOTIFICATIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear notifications करो (STD)",
+      "clear notifications खोलो (STD)",
+      "clear notifications चालू करो (DL)",
+      "clear notifications कर दो जी (UP)",
+      "clear notifications करा (MH)",
+      "clear notifications करऽ (BH)",
+      "clear notifications कर बीडू (MH)",
+      "clear notifications कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CLEAR_ONE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear one notification करो (STD)",
+      "clear one notification खोलो (STD)",
+      "clear one notification चालू करो (DL)",
+      "clear one notification कर दो जी (UP)",
+      "clear one notification करा (MH)",
+      "clear one notification करऽ (BH)",
+      "clear one notification कर बीडू (MH)",
+      "clear one notification कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "OPEN_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open notification चालू करो (STD)",
+      "open notification ऑन करो (STD)",
+      "open notification शुरू करो (DL)",
+      "open notification लगाओ जी (UP)",
+      "open notification सुरू करा (MH)",
+      "open notification चालू करऽ (BH)",
+      "open notification चालू कर बीडू (MH)",
+      "open notification ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "NOTIFICATION_HISTORY",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification history करो (STD)",
+      "notification history खोलो (STD)",
+      "notification history चालू करो (DL)",
+      "notification history कर दो जी (UP)",
+      "notification history करा (MH)",
+      "notification history करऽ (BH)",
+      "notification history कर बीडू (MH)",
+      "notification history कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SNOOZE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze notification करो (STD)",
+      "snooze notification खोलो (STD)",
+      "snooze notification चालू करो (DL)",
+      "snooze notification कर दो जी (UP)",
+      "snooze notification करा (MH)",
+      "snooze notification करऽ (BH)",
+      "snooze notification कर बीडू (MH)",
+      "snooze notification कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DO_NOT_DISTURB_EXCEPTIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb exceptions करो (STD)",
+      "do not disturb exceptions खोलो (STD)",
+      "do not disturb exceptions चालू करो (DL)",
+      "do not disturb exceptions कर दो जी (UP)",
+      "do not disturb exceptions करा (MH)",
+      "do not disturb exceptions करऽ (BH)",
+      "do not disturb exceptions कर बीडू (MH)",
+      "do not disturb exceptions कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TALKBACK_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "टॉकबैक चालू करो (STD)",
+      "टॉकबैक ऑन करो (STD)",
+      "टॉकबैक शुरू करो (DL)",
+      "टॉकबैक लगाओ जी (UP)",
+      "टॉकबैक सुरू करा (MH)",
+      "टॉकबैक चालू करऽ (BH)",
+      "टॉकबैक चालू कर बीडू (MH)",
+      "टॉकबैक ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TALKBACK_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "टॉकबैक बंद करो (STD)",
+      "टॉकबैक ऑफ करो (STD)",
+      "टॉकबैक हटाओ (DL)",
+      "टॉकबैक रोक दो जी (UP)",
+      "टॉकबैक बंद करा (MH)",
+      "टॉकबैक बंद करऽ (BH)",
+      "टॉकबैक बंद कर बीडू (MH)",
+      "टॉकबैक ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मैग्निफिकेशन चालू करो (STD)",
+      "मैग्निफिकेशन ऑन करो (STD)",
+      "मैग्निफिकेशन शुरू करो (DL)",
+      "मैग्निफिकेशन लगाओ जी (UP)",
+      "मैग्निफिकेशन सुरू करा (MH)",
+      "मैग्निफिकेशन चालू करऽ (BH)",
+      "मैग्निफिकेशन चालू कर बीडू (MH)",
+      "मैग्निफिकेशन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "मैग्निफिकेशन बंद करो (STD)",
+      "मैग्निफिकेशन ऑफ करो (STD)",
+      "मैग्निफिकेशन हटाओ (DL)",
+      "मैग्निफिकेशन रोक दो जी (UP)",
+      "मैग्निफिकेशन बंद करा (MH)",
+      "मैग्निफिकेशन बंद करऽ (BH)",
+      "मैग्निफिकेशन बंद कर बीडू (MH)",
+      "मैग्निफिकेशन ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रंग उलटना चालू करो (STD)",
+      "रंग उलटना ऑन करो (STD)",
+      "रंग उलटना शुरू करो (DL)",
+      "रंग उलटना लगाओ जी (UP)",
+      "रंग उलटना सुरू करा (MH)",
+      "रंग उलटना चालू करऽ (BH)",
+      "रंग उलटना चालू कर बीडू (MH)",
+      "रंग उलटना ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "रंग उलटना बंद करो (STD)",
+      "रंग उलटना ऑफ करो (STD)",
+      "रंग उलटना हटाओ (DL)",
+      "रंग उलटना रोक दो जी (UP)",
+      "रंग उलटना बंद करा (MH)",
+      "रंग उलटना बंद करऽ (BH)",
+      "रंग उलटना बंद कर बीडू (MH)",
+      "रंग उलटना ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "कलर करेक्शन चालू करो (STD)",
+      "कलर करेक्शन ऑन करो (STD)",
+      "कलर करेक्शन शुरू करो (DL)",
+      "कलर करेक्शन लगाओ जी (UP)",
+      "कलर करेक्शन सुरू करा (MH)",
+      "कलर करेक्शन चालू करऽ (BH)",
+      "कलर करेक्शन चालू कर बीडू (MH)",
+      "कलर करेक्शन ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "कलर करेक्शन बंद करो (STD)",
+      "कलर करेक्शन ऑफ करो (STD)",
+      "कलर करेक्शन हटाओ (DL)",
+      "कलर करेक्शन रोक दो जी (UP)",
+      "कलर करेक्शन बंद करा (MH)",
+      "कलर करेक्शन बंद करऽ (BH)",
+      "कलर करेक्शन बंद कर बीडू (MH)",
+      "कलर करेक्शन ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हाई कंट्रास्ट चालू करो (STD)",
+      "हाई कंट्रास्ट ऑन करो (STD)",
+      "हाई कंट्रास्ट शुरू करो (DL)",
+      "हाई कंट्रास्ट लगाओ जी (UP)",
+      "हाई कंट्रास्ट सुरू करा (MH)",
+      "हाई कंट्रास्ट चालू करऽ (BH)",
+      "हाई कंट्रास्ट चालू कर बीडू (MH)",
+      "हाई कंट्रास्ट ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "हाई कंट्रास्ट बंद करो (STD)",
+      "हाई कंट्रास्ट ऑफ करो (STD)",
+      "हाई कंट्रास्ट हटाओ (DL)",
+      "हाई कंट्रास्ट रोक दो जी (UP)",
+      "हाई कंट्रास्ट बंद करा (MH)",
+      "हाई कंट्रास्ट बंद करऽ (BH)",
+      "हाई कंट्रास्ट बंद कर बीडू (MH)",
+      "हाई कंट्रास्ट ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बोल्ड टेक्स्ट चालू करो (STD)",
+      "बोल्ड टेक्स्ट ऑन करो (STD)",
+      "बोल्ड टेक्स्ट शुरू करो (DL)",
+      "बोल्ड टेक्स्ट लगाओ जी (UP)",
+      "बोल्ड टेक्स्ट सुरू करा (MH)",
+      "बोल्ड टेक्स्ट चालू करऽ (BH)",
+      "बोल्ड टेक्स्ट चालू कर बीडू (MH)",
+      "बोल्ड टेक्स्ट ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "बोल्ड टेक्स्ट बंद करो (STD)",
+      "बोल्ड टेक्स्ट ऑफ करो (STD)",
+      "बोल्ड टेक्स्ट हटाओ (DL)",
+      "बोल्ड टेक्स्ट रोक दो जी (UP)",
+      "बोल्ड टेक्स्ट बंद करा (MH)",
+      "बोल्ड टेक्स्ट बंद करऽ (BH)",
+      "बोल्ड टेक्स्ट बंद कर बीडू (MH)",
+      "बोल्ड टेक्स्ट ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्विच एक्सेस चालू करो (STD)",
+      "स्विच एक्सेस ऑन करो (STD)",
+      "स्विच एक्सेस शुरू करो (DL)",
+      "स्विच एक्सेस लगाओ जी (UP)",
+      "स्विच एक्सेस सुरू करा (MH)",
+      "स्विच एक्सेस चालू करऽ (BH)",
+      "स्विच एक्सेस चालू कर बीडू (MH)",
+      "स्विच एक्सेस ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "स्विच एक्सेस बंद करो (STD)",
+      "स्विच एक्सेस ऑफ करो (STD)",
+      "स्विच एक्सेस हटाओ (DL)",
+      "स्विच एक्सेस रोक दो जी (UP)",
+      "स्विच एक्सेस बंद करा (MH)",
+      "स्विच एक्सेस बंद करऽ (BH)",
+      "स्विच एक्सेस बंद कर बीडू (MH)",
+      "स्विच एक्सेस ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एक हाथ वाला मोड चालू करो (STD)",
+      "एक हाथ वाला मोड ऑन करो (STD)",
+      "एक हाथ वाला मोड शुरू करो (DL)",
+      "एक हाथ वाला मोड लगाओ जी (UP)",
+      "एक हाथ वाला मोड सुरू करा (MH)",
+      "एक हाथ वाला मोड चालू करऽ (BH)",
+      "एक हाथ वाला मोड चालू कर बीडू (MH)",
+      "एक हाथ वाला मोड ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "एक हाथ वाला मोड बंद करो (STD)",
+      "एक हाथ वाला मोड ऑफ करो (STD)",
+      "एक हाथ वाला मोड हटाओ (DL)",
+      "एक हाथ वाला मोड रोक दो जी (UP)",
+      "एक हाथ वाला मोड बंद करा (MH)",
+      "एक हाथ वाला मोड बंद करऽ (BH)",
+      "एक हाथ वाला मोड बंद कर बीडू (MH)",
+      "एक हाथ वाला मोड ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_PIN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पिन करो (STD)",
+      "पिन खोलो (STD)",
+      "पिन चालू करो (DL)",
+      "पिन कर दो जी (UP)",
+      "पिन करा (MH)",
+      "पिन करऽ (BH)",
+      "पिन कर बीडू (MH)",
+      "पिन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_PASSWORD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पासवर्ड करो (STD)",
+      "पासवर्ड खोलो (STD)",
+      "पासवर्ड चालू करो (DL)",
+      "पासवर्ड कर दो जी (UP)",
+      "पासवर्ड करा (MH)",
+      "पासवर्ड करऽ (BH)",
+      "पासवर्ड कर बीडू (MH)",
+      "पासवर्ड कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "CHANGE_PATTERN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "पैटर्न करो (STD)",
+      "पैटर्न खोलो (STD)",
+      "पैटर्न चालू करो (DL)",
+      "पैटर्न कर दो जी (UP)",
+      "पैटर्न करा (MH)",
+      "पैटर्न करऽ (BH)",
+      "पैटर्न कर बीडू (MH)",
+      "पैटर्न कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LOCK_NOW",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock now करो (STD)",
+      "lock now खोलो (STD)",
+      "lock now चालू करो (DL)",
+      "lock now कर दो जी (UP)",
+      "lock now करा (MH)",
+      "lock now करऽ (BH)",
+      "lock now कर बीडू (MH)",
+      "lock now कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FACE_UNLOCK_SETUP",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "face unlock setup करो (STD)",
+      "face unlock setup खोलो (STD)",
+      "face unlock setup चालू करो (DL)",
+      "face unlock setup कर दो जी (UP)",
+      "face unlock setup करा (MH)",
+      "face unlock setup करऽ (BH)",
+      "face unlock setup कर बीडू (MH)",
+      "face unlock setup कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_ADD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint add करो (STD)",
+      "fingerprint add खोलो (STD)",
+      "fingerprint add चालू करो (DL)",
+      "fingerprint add कर दो जी (UP)",
+      "fingerprint add करा (MH)",
+      "fingerprint add करऽ (BH)",
+      "fingerprint add कर बीडू (MH)",
+      "fingerprint add कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_REMOVE",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint remove करो (STD)",
+      "fingerprint remove खोलो (STD)",
+      "fingerprint remove चालू करो (DL)",
+      "fingerprint remove कर दो जी (UP)",
+      "fingerprint remove करा (MH)",
+      "fingerprint remove करऽ (BH)",
+      "fingerprint remove कर बीडू (MH)",
+      "fingerprint remove कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "APP_LOCK",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app lock करो (STD)",
+      "[app] app lock खोलो (STD)",
+      "[app] app lock चालू करो (DL)",
+      "[app] app lock कर दो जी (UP)",
+      "[app] app lock करा (MH)",
+      "[app] app lock करऽ (BH)",
+      "[app] app lock कर बीडू (MH)",
+      "[app] app lock कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TWO_STEP_VERIFICATION",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "two step verification करो (STD)",
+      "two step verification खोलो (STD)",
+      "two step verification चालू करो (DL)",
+      "two step verification कर दो जी (UP)",
+      "two step verification करा (MH)",
+      "two step verification करऽ (BH)",
+      "two step verification कर बीडू (MH)",
+      "two step verification कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "PRIVATE_DNS",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "प्राइवेट डीएनएस करो (STD)",
+      "प्राइवेट डीएनएस खोलो (STD)",
+      "प्राइवेट डीएनएस चालू करो (DL)",
+      "प्राइवेट डीएनएस कर दो जी (UP)",
+      "प्राइवेट डीएनएस करा (MH)",
+      "प्राइवेट डीएनएस करऽ (BH)",
+      "प्राइवेट डीएनएस कर बीडू (MH)",
+      "प्राइवेट डीएनएस कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TEACH_START",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach start चालू करो (STD)",
+      "teach start ऑन करो (STD)",
+      "teach start शुरू करो (DL)",
+      "teach start लगाओ जी (UP)",
+      "teach start सुरू करा (MH)",
+      "teach start चालू करऽ (BH)",
+      "teach start चालू कर बीडू (MH)",
+      "teach start ऑन कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TEACH_STOP",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach stop बंद करो (STD)",
+      "teach stop ऑफ करो (STD)",
+      "teach stop हटाओ (DL)",
+      "teach stop रोक दो जी (UP)",
+      "teach stop बंद करा (MH)",
+      "teach stop बंद करऽ (BH)",
+      "teach stop बंद कर बीडू (MH)",
+      "teach stop ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "TEACH_CANCEL",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach cancel करो (STD)",
+      "teach cancel खोलो (STD)",
+      "teach cancel चालू करो (DL)",
+      "teach cancel कर दो जी (UP)",
+      "teach cancel करा (MH)",
+      "teach cancel करऽ (BH)",
+      "teach cancel कर बीडू (MH)",
+      "teach cancel कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "LIST_COMMANDS",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "list commands करो (STD)",
+      "list commands खोलो (STD)",
+      "list commands चालू करो (DL)",
+      "list commands कर दो जी (UP)",
+      "list commands करा (MH)",
+      "list commands करऽ (BH)",
+      "list commands कर बीडू (MH)",
+      "list commands कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "DELETE_COMMAND",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "name",
+    "phrases": [
+      "[name] delete command करो (STD)",
+      "[name] delete command खोलो (STD)",
+      "[name] delete command चालू करो (DL)",
+      "[name] delete command कर दो जी (UP)",
+      "[name] delete command करा (MH)",
+      "[name] delete command करऽ (BH)",
+      "[name] delete command कर बीडू (MH)",
+      "[name] delete command कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "WAKE",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wake करो (STD)",
+      "wake खोलो (STD)",
+      "wake चालू करो (DL)",
+      "wake कर दो जी (UP)",
+      "wake करा (MH)",
+      "wake करऽ (BH)",
+      "wake कर बीडू (MH)",
+      "wake कर ना (HYD)"
     ]
   },
   {
     "id": "STOP_SESSION",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
     "phrases": [
-      { "text": "bas", "dialect": "STD" },
-      { "text": "ruko", "dialect": "STD" },
-      { "text": "band karo", "dialect": "STD" },
-      { "text": "bas karo", "dialect": "STD" },
-      { "text": "theek hai bas", "dialect": "STD" },
-      { "text": "khatam karo", "dialect": "STD" },
-      { "text": "ab bas", "dialect": "STD" },
-      { "text": "yahi tak", "dialect": "STD" },
-      { "text": "itna hi", "dialect": "STD" },
-      { "text": "band kar do bhai", "dialect": "DL" },
-      { "text": "ruk jao yaar", "dialect": "DL" },
-      { "text": "bas ho gaya yaar", "dialect": "DL" },
-      { "text": "ok done bhai", "dialect": "DL" },
-      { "text": "bas bhai", "dialect": "DL" },
-      { "text": "band kar na re", "dialect": "MH" },
-      { "text": "ruk ja na", "dialect": "MH" },
-      { "text": "bas ho gaya na", "dialect": "MH" },
-      { "text": "bas karo ji", "dialect": "HYD" },
-      { "text": "khatam karo ji", "dialect": "HYD" },
-      { "text": "bas karo na bhaiya", "dialect": "UP" },
-      { "text": "ab band karo bhaiya", "dialect": "UP" },
-      { "text": "ruk ja bhai", "dialect": "BH" },
-      { "text": "bas kar do", "dialect": "BH" }
+      "stop session बंद करो (STD)",
+      "stop session ऑफ करो (STD)",
+      "stop session हटाओ (DL)",
+      "stop session रोक दो जी (UP)",
+      "stop session बंद करा (MH)",
+      "stop session बंद करऽ (BH)",
+      "stop session बंद कर बीडू (MH)",
+      "stop session ऑफ कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "REPEAT_COMMAND",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat command करो (STD)",
+      "repeat command खोलो (STD)",
+      "repeat command चालू करो (DL)",
+      "repeat command कर दो जी (UP)",
+      "repeat command करा (MH)",
+      "repeat command करऽ (BH)",
+      "repeat command कर बीडू (MH)",
+      "repeat command कर ना (HYD)"
+    ]
+  },
+  {
+    "id": "HELP",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "help करो (STD)",
+      "help खोलो (STD)",
+      "help चालू करो (DL)",
+      "help कर दो जी (UP)",
+      "help करा (MH)",
+      "help करऽ (BH)",
+      "help कर बीडू (MH)",
+      "help कर ना (HYD)"
     ]
   }
 ]

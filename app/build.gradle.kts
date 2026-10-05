@@ -145,3 +145,66 @@ tasks.register("verifyOffline") {
         println("==================================================")
     }
 }
+
+tasks.register("validatePacks") {
+    group = "verification"
+    description = "Validates syntax, required fields, non-empty phrases, and uniqueness of IDs across all command JSON packs."
+
+    doLast {
+        println("==================================================")
+        println(" P.A.N.D.A COMMAND PACK VALIDATION")
+        println("==================================================")
+
+        val packFiles = listOf(
+            file("src/main/assets/packs/en/commands_en.json"),
+            file("src/main/assets/packs/te/commands_te.json"),
+            file("src/main/assets/packs/te_tenglish/commands_tenglish.json"),
+            file("src/main/assets/packs/hi/commands_hi.json"),
+            file("src/main/assets/packs/hi_hinglish/commands_hinglish.json")
+        )
+
+        for (packFile in packFiles) {
+            if (!packFile.exists()) {
+                throw GradleException("Missing required command pack file: ${packFile.absolutePath}")
+            }
+            val content = packFile.readText().trim()
+            val jsonArray = org.json.JSONArray(content)
+            val seenIds = mutableSetOf<String>()
+
+            for (i in 0 until jsonArray.length()) {
+                val item = jsonArray.getJSONObject(i)
+                if (!item.has("id") || item.getString("id").isBlank()) {
+                    throw GradleException("Entry $i in ${packFile.name} missing 'id'")
+                }
+                val id = item.getString("id")
+                if (seenIds.contains(id)) {
+                    throw GradleException("Duplicate command ID '$id' found in ${packFile.name}")
+                }
+                seenIds.add(id)
+
+                if (!item.has("category") || item.getString("category").isBlank()) {
+                    throw GradleException("Command '$id' in ${packFile.name} missing 'category'")
+                }
+                if (!item.has("requires_accessibility")) {
+                    throw GradleException("Command '$id' in ${packFile.name} missing 'requires_accessibility'")
+                }
+                if (!item.has("requires_internet")) {
+                    throw GradleException("Command '$id' in ${packFile.name} missing 'requires_internet'")
+                }
+                if (!item.has("slot")) {
+                    throw GradleException("Command '$id' in ${packFile.name} missing 'slot'")
+                }
+                if (!item.has("phrases")) {
+                    throw GradleException("Command '$id' in ${packFile.name} missing 'phrases'")
+                }
+
+                val phrasesArr = item.getJSONArray("phrases")
+                if (phrasesArr.length() == 0) {
+                    throw GradleException("Command '$id' in ${packFile.name} has empty phrase list")
+                }
+            }
+            println("✓ ${packFile.name} valid: ${seenIds.size} command IDs verified.")
+        }
+        println("All command pack files validated successfully.")
+    }
+}

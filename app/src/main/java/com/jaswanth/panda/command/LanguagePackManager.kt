@@ -36,16 +36,43 @@ class LanguagePackManager(private val context: Context) {
     }
 
     private fun scanAvailablePacks() {
+        val knownLangs = listOf(
+            LanguageInfo("en", "English"),
+            LanguageInfo("te", "Telugu"),
+            LanguageInfo("te_tenglish", "Tenglish"),
+            LanguageInfo("te-tenglish", "Telugu (Tenglish)"),
+            LanguageInfo("hi", "Hindi"),
+            LanguageInfo("hi_hinglish", "Hinglish")
+        )
         try {
             val packDirs = context.assets.list("packs") ?: emptyArray()
             for (dir in packDirs) {
                 try {
-                    val cmdFile = "packs/$dir/commands.json"
-                    val jsonStr = context.assets.open(cmdFile).bufferedReader().use { it.readText() }
-                    val root = JSONObject(jsonStr)
-                    val langId = root.optString("language", dir)
-                    val langName = root.optString("name", dir.replaceFirstChar { it.uppercase() })
-                    availablePacks.add(LanguageInfo(langId, langName))
+                    val paths = listOf("packs/$dir/commands_$dir.json", "packs/$dir/commands.json")
+                    var loaded = false
+                    for (cmdFile in paths) {
+                        try {
+                            val jsonStr = context.assets.open(cmdFile).bufferedReader().use { it.readText().trim() }
+                            if (jsonStr.startsWith("{")) {
+                                val root = JSONObject(jsonStr)
+                                val langId = root.optString("language", dir)
+                                val langName = root.optString("name", dir.replaceFirstChar { it.uppercase() })
+                                if (availablePacks.none { it.id == langId }) {
+                                    availablePacks.add(LanguageInfo(langId, langName))
+                                }
+                                loaded = true
+                                break
+                            } else if (jsonStr.startsWith("[")) {
+                                val match = knownLangs.find { it.id == dir }
+                                val langName = match?.displayName ?: dir.replaceFirstChar { it.uppercase() }
+                                if (availablePacks.none { it.id == dir }) {
+                                    availablePacks.add(LanguageInfo(dir, langName))
+                                }
+                                loaded = true
+                                break
+                            }
+                        } catch (_: Exception) {}
+                    }
                 } catch (_: Exception) {
                 }
             }
@@ -53,7 +80,7 @@ class LanguagePackManager(private val context: Context) {
         }
 
         if (availablePacks.isEmpty()) {
-            availablePacks.add(LanguageInfo("en", "English"))
+            availablePacks.addAll(knownLangs)
         }
     }
 
@@ -72,58 +99,102 @@ class LanguagePackManager(private val context: Context) {
 
     fun loadCommands(languageId: String): List<CommandDefinition> {
         val list = mutableListOf<CommandDefinition>()
-        val pathsToTry = listOf("packs/$languageId/commands.json", "commands.json")
+        val pathsToTry = listOf(
+            "packs/$languageId/commands_$languageId.json",
+            "packs/$languageId/commands.json",
+            "commands.json"
+        )
 
         for (path in pathsToTry) {
             try {
-                val jsonStr = context.assets.open(path).bufferedReader().use { it.readText() }
-                val root = JSONObject(jsonStr)
-                val commandsArr = root.optJSONArray("commands") ?: continue
-
-                for (i in 0 until commandsArr.length()) {
-                    val item = commandsArr.getJSONObject(i)
-                    val id = item.getString("id")
-                    val action = item.getString("action")
-                    val hasArg = item.optBoolean("has_argument", false)
-                    val argPrefix = if (item.has("argument_prefix")) item.getString("argument_prefix") else null
-
-                    val phrasesMap = mutableMapOf<String, List<String>>()
-                    if (item.has("phrases")) {
-                        val phrasesObj = item.optJSONObject("phrases")
-                        if (phrasesObj != null) {
-                            val keys = phrasesObj.keys()
-                            while (keys.hasNext()) {
-                                val lang = keys.next()
-                                val arr = phrasesObj.getJSONArray(lang)
-                                val pList = mutableListOf<String>()
-                                for (j in 0 until arr.length()) {
-                                    pList.add(arr.getString(j).lowercase().trim())
-                                }
-                                phrasesMap[lang] = pList
-                            }
-                        } else {
-                            val phrasesArr = item.optJSONArray("phrases")
-                            if (phrasesArr != null) {
-                                val pList = mutableListOf<String>()
-                                for (j in 0 until phrasesArr.length()) {
+                val jsonStr = context.assets.open(path).bufferedReader().use { it.readText().trim() }
+                if (jsonStr.startsWith("[")) {
+                    val rootArray = org.json.JSONArray(jsonStr)
+                    for (i in 0 until rootArray.length()) {
+                        val item = rootArray.getJSONObject(i)
+                        val id = item.getString("id")
+                        val action = id
+                        val slot = if (item.has("slot") && !item.isNull("slot")) item.getString("slot") else null
+                        val hasArg = slot != null
+                        val phrasesMap = mutableMapOf<String, List<String>>()
+                        val phrasesArr = item.optJSONArray("phrases")
+                        if (phrasesArr != null) {
+                            val pList = mutableListOf<String>()
+                            for (j in 0 until phrasesArr.length()) {
+                                val pObj = phrasesArr.optJSONObject(j)
+                                if (pObj != null) {
+                                    pList.add(pObj.optString("text", "").lowercase().trim())
+                                } else {
                                     pList.add(phrasesArr.getString(j).lowercase().trim())
                                 }
-                                phrasesMap[languageId] = pList
+                            }
+                            phrasesMap[languageId] = pList
+                        }
+                        list.add(
+                            CommandDefinition(
+                                id = id,
+                                action = action,
+                                hasArgument = hasArg,
+                                argumentPrefix = slot,
+                                phrases = phrasesMap
+                            )
+                        )
+                    }
+                    if (list.isNotEmpty()) break
+                } else if (jsonStr.startsWith("{")) {
+                    val root = JSONObject(jsonStr)
+                    val commandsArr = root.optJSONArray("commands") ?: continue
+
+                    for (i in 0 until commandsArr.length()) {
+                        val item = commandsArr.getJSONObject(i)
+                        val id = item.getString("id")
+                        val action = item.optString("action", id)
+                        val hasArg = item.optBoolean("has_argument", false)
+                        val argPrefix = if (item.has("argument_prefix")) item.getString("argument_prefix") else null
+
+                        val phrasesMap = mutableMapOf<String, List<String>>()
+                        if (item.has("phrases")) {
+                            val phrasesObj = item.optJSONObject("phrases")
+                            if (phrasesObj != null) {
+                                val keys = phrasesObj.keys()
+                                while (keys.hasNext()) {
+                                    val lang = keys.next()
+                                    val arr = phrasesObj.getJSONArray(lang)
+                                    val pList = mutableListOf<String>()
+                                    for (j in 0 until arr.length()) {
+                                        pList.add(arr.getString(j).lowercase().trim())
+                                    }
+                                    phrasesMap[lang] = pList
+                                }
+                            } else {
+                                val phrasesArr = item.optJSONArray("phrases")
+                                if (phrasesArr != null) {
+                                    val pList = mutableListOf<String>()
+                                    for (j in 0 until phrasesArr.length()) {
+                                        val pObj = phrasesArr.optJSONObject(j)
+                                        if (pObj != null) {
+                                            pList.add(pObj.optString("text", "").lowercase().trim())
+                                        } else {
+                                            pList.add(phrasesArr.getString(j).lowercase().trim())
+                                        }
+                                    }
+                                    phrasesMap[languageId] = pList
+                                }
                             }
                         }
-                    }
 
-                    list.add(
-                        CommandDefinition(
-                            id = id,
-                            action = action,
-                            hasArgument = hasArg,
-                            argumentPrefix = argPrefix,
-                            phrases = phrasesMap
+                        list.add(
+                            CommandDefinition(
+                                id = id,
+                                action = action,
+                                hasArgument = hasArg,
+                                argumentPrefix = argPrefix,
+                                phrases = phrasesMap
+                            )
                         )
-                    )
+                    }
+                    if (list.isNotEmpty()) break
                 }
-                if (list.isNotEmpty()) break
             } catch (_: Exception) {
             }
         }

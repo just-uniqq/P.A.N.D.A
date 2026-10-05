@@ -116,6 +116,13 @@ sealed interface ParsedCommand {
     data class FailureFeedback(val detectedLanguage: String) : ParsedCommand {
         override val commandId: String = "failure_feedback"
     }
+    data class GenericCommand(
+        val actionId: String,
+        val argument: String? = null,
+        val rawInput: String = ""
+    ) : ParsedCommand {
+        override val commandId: String = actionId
+    }
     data class Unknown(val rawText: String) : ParsedCommand {
         override val commandId: String = "unknown"
     }

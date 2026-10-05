@@ -62,6 +62,10 @@ class PandaAccessibilityService : AccessibilityService() {
         fun performTakeScreenshot(): Boolean = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
             instance?.performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT) ?: false
         } else false
+        fun performLockScreen(): Boolean = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            instance?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) ?: false
+        } else false
+        fun performPowerDialog(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG) ?: false
 
         fun tapLabel(label: String, onResult: (Boolean, String) -> Unit) {
             val service = instance

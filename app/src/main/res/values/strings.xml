@@ -193,5 +193,8 @@
     <string name="status_alarm_set">Alarm set for %1$s</string>
     <string name="status_session_stopped">Session stopped</string>
     <string name="status_confirmation_needed">Did you mean %1$s? Say yes to confirm.</string>
+    <string name="status_action_executed">Executed %1$s</string>
+    <string name="status_action_failed">Failed to execute %1$s</string>
+    <string name="status_todo_stub">%1$s is restricted by Android security policy</string>
 </resources>
 

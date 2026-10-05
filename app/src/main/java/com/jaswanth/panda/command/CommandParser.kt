@@ -379,6 +379,7 @@ class CommandParser {
                         }
                         if (app.isNotBlank()) return ParsedCommand.ClearCache(app)
                     }
+                    else -> return mapAction(classification.commandId, classification.matchedSlots.values.firstOrNull(), clean)
                 }
             }
         }
@@ -503,7 +504,16 @@ class CommandParser {
                 val seconds = arg?.let { parseTimerSeconds(it) } ?: parseTimerSeconds(raw)
                 if (seconds > 0) ParsedCommand.SetTimer(seconds) else ParsedCommand.Unknown(raw)
             }
-            else -> ParsedCommand.Unknown(raw)
+            "MAKE_CALL" -> if (!arg.isNullOrBlank()) ParsedCommand.MakeCall(arg) else ParsedCommand.GenericCommand(action, arg, raw)
+            "SEND_MESSAGE" -> if (!arg.isNullOrBlank()) ParsedCommand.SendMessage(arg) else ParsedCommand.GenericCommand(action, arg, raw)
+            "SET_ALARM" -> if (!arg.isNullOrBlank()) ParsedCommand.SetAlarm(arg) else ParsedCommand.GenericCommand(action, arg, raw)
+            "STOP_SESSION" -> ParsedCommand.StopSession
+            "MUTE" -> ParsedCommand.Mute
+            "UNMUTE" -> ParsedCommand.Unmute
+            "OPEN_CAMERA" -> ParsedCommand.OpenCamera
+            "OPEN_GALLERY" -> ParsedCommand.OpenGallery
+            "TAKE_SCREENSHOT", "SCREENSHOT" -> ParsedCommand.TakeScreenshot
+            else -> ParsedCommand.GenericCommand(action, arg, raw)
         }
     }
 

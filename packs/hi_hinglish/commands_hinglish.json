@@ -1,0 +1,4678 @@
+[
+  {
+    "id": "FLASHLIGHT_ON",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "torch on kar",
+      "flashlight on kar do bhai",
+      "torch on karo yaar",
+      "light switch on kar na",
+      "flashlight on kar de"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_OFF",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "torch off kar",
+      "flashlight off kar do bhai",
+      "torch off karo yaar",
+      "light switch off kar na",
+      "flashlight close kar de"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_TOGGLE",
+    "category": "FLASHLIGHT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "torch toggle kar",
+      "flashlight toggle kar do bhai",
+      "torch switch karo yaar",
+      "torch flip kar na",
+      "flashlight toggle kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "volume up kar",
+      "sound increase kar do bhai",
+      "volume badhao yaar",
+      "volume louder kar na",
+      "sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "volume down kar",
+      "sound decrease kar do bhai",
+      "volume kam karo yaar",
+      "volume quieter kar na",
+      "sound down kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_MAX",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max volume kar",
+      "volume full kar do bhai",
+      "full volume karo yaar",
+      "volume blast kar na",
+      "sound full kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_MIN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum volume kar",
+      "volume zero kar do bhai",
+      "volume min karo yaar",
+      "sound zero kar na",
+      "lowest volume kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume up kar",
+      "music louder kar do bhai",
+      "media sound badhao yaar",
+      "music volume increase kar na",
+      "media sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_MEDIA_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media volume down kar",
+      "music quieter kar do bhai",
+      "media sound kam karo yaar",
+      "music volume decrease kar na",
+      "media sound down kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring volume up kar",
+      "ringtone louder kar do bhai",
+      "ringtone volume badhao yaar",
+      "ring volume increase kar na",
+      "ringer sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_RING_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring volume down kar",
+      "ringtone quieter kar do bhai",
+      "ringtone volume kam karo yaar",
+      "ring volume decrease kar na",
+      "ringer sound down kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm volume up kar",
+      "alarm louder kar do bhai",
+      "alarm volume badhao yaar",
+      "alarm sound increase kar na",
+      "alarm sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_ALARM_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "alarm volume down kar",
+      "alarm quieter kar do bhai",
+      "alarm volume kam karo yaar",
+      "alarm sound decrease kar na",
+      "alarm sound down kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume up kar",
+      "notification louder kar do bhai",
+      "notification volume badhao yaar",
+      "notification sound increase kar na",
+      "notification sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_NOTIFICATION_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification volume down kar",
+      "notification quieter kar do bhai",
+      "notification volume kam karo yaar",
+      "notification sound decrease kar na",
+      "notification sound down kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_UP",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume up kar",
+      "call louder kar do bhai",
+      "call volume badhao yaar",
+      "earpiece volume increase kar na",
+      "call sound up kar de"
+    ]
+  },
+  {
+    "id": "VOLUME_CALL_DOWN",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call volume down kar",
+      "call quieter kar do bhai",
+      "call volume kam karo yaar",
+      "earpiece volume decrease kar na",
+      "call sound down kar de"
+    ]
+  },
+  {
+    "id": "MUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute kar",
+      "phone silent kar do bhai",
+      "silent mode karo yaar",
+      "sound off kar na",
+      "mute pettu kar de"
+    ]
+  },
+  {
+    "id": "UNMUTE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute kar",
+      "sound on kar do bhai",
+      "unmute karo yaar",
+      "silent mode hatao kar na",
+      "sound wapas chalu kar de"
+    ]
+  },
+  {
+    "id": "VIBRATE_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vibrate mode kar",
+      "phone vibrate par kar do bhai",
+      "vibrate karo yaar",
+      "vibrate switch kar na",
+      "phone vibrate kar de"
+    ]
+  },
+  {
+    "id": "RING_MODE",
+    "category": "VOLUME",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ring mode kar",
+      "phone ring par kar do bhai",
+      "normal mode karo yaar",
+      "ring switch kar na",
+      "phone ring kar de"
+    ]
+  },
+  {
+    "id": "DND_ON",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd on kar",
+      "do not disturb turn on kar do bhai",
+      "dnd karo yaar",
+      "quiet mode on kar na",
+      "dnd laga de"
+    ]
+  },
+  {
+    "id": "DND_OFF",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd off kar",
+      "do not disturb turn off kar do bhai",
+      "dnd off karo yaar",
+      "quiet mode off kar na",
+      "dnd hata de"
+    ]
+  },
+  {
+    "id": "DND_PRIORITY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd priority kar",
+      "priority only kar do bhai",
+      "dnd priority karo yaar",
+      "priority interruptions allow kar na",
+      "priority dnd set kar de"
+    ]
+  },
+  {
+    "id": "DND_ALARMS_ONLY",
+    "category": "DO NOT DISTURB",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dnd alarms only kar",
+      "alarms only mode kar do bhai",
+      "dnd alarms karo yaar",
+      "only alarms allow kar na",
+      "alarms only dnd laga de"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_UP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness up kar",
+      "screen brighter kar do bhai",
+      "brightness badhao yaar",
+      "brightness increase kar na",
+      "screen light up kar de"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_DOWN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "brightness down kar",
+      "screen dimmer kar do bhai",
+      "brightness kam karo yaar",
+      "brightness decrease kar na",
+      "screen light down kar de"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MAX",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "max brightness kar",
+      "brightness full kar do bhai",
+      "full brightness karo yaar",
+      "maximum brightness kar na",
+      "screen full light kar de"
+    ]
+  },
+  {
+    "id": "BRIGHTNESS_MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "minimum brightness kar",
+      "dim screen kar do bhai",
+      "brightness min karo yaar",
+      "lowest brightness kar na",
+      "screen light zero kar de"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness on kar",
+      "auto brightness enable kar do bhai",
+      "auto brightness karo yaar",
+      "adaptive brightness on kar na",
+      "auto brightness laga de"
+    ]
+  },
+  {
+    "id": "AUTO_BRIGHTNESS_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto brightness off kar",
+      "auto brightness disable kar do bhai",
+      "manual brightness karo yaar",
+      "adaptive brightness off kar na",
+      "auto brightness hata de"
+    ]
+  },
+  {
+    "id": "DARK_MODE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode on kar",
+      "dark theme enable kar do bhai",
+      "dark mode karo yaar",
+      "switch to dark mode kar na",
+      "dark mode laga de"
+    ]
+  },
+  {
+    "id": "DARK_MODE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dark mode off kar",
+      "light theme enable kar do bhai",
+      "dark mode off karo yaar",
+      "switch to light mode kar na",
+      "dark mode hata de"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light on kar",
+      "reading mode enable kar do bhai",
+      "blue light filter karo yaar",
+      "eye comfort on kar na",
+      "night light laga de"
+    ]
+  },
+  {
+    "id": "NIGHT_LIGHT_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night light off kar",
+      "reading mode disable kar do bhai",
+      "blue light filter off karo yaar",
+      "eye comfort off kar na",
+      "night light hata de"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate on kar",
+      "screen rotation enable kar do bhai",
+      "auto rotate karo yaar",
+      "rotate screen kar na",
+      "auto rotate laga de"
+    ]
+  },
+  {
+    "id": "AUTO_ROTATE_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "auto rotate off kar",
+      "lock rotation kar do bhai",
+      "auto rotate off karo yaar",
+      "portrait mode kar na",
+      "rotation lock kar de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_15",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 15 seconds kar",
+      "sleep after 15 seconds kar do bhai",
+      "timeout 15 seconds karo yaar",
+      "display off 15 seconds kar na",
+      "15 seconds timeout laga de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_30",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 30 seconds kar",
+      "sleep after 30 seconds kar do bhai",
+      "timeout 30 seconds karo yaar",
+      "display off 30 seconds kar na",
+      "30 seconds timeout laga de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_1MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 1 minute kar",
+      "sleep after 1 minute kar do bhai",
+      "timeout 1 minute karo yaar",
+      "display off 1 minute kar na",
+      "1 minute timeout laga de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_2MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 2 minutes kar",
+      "sleep after 2 minutes kar do bhai",
+      "timeout 2 minutes karo yaar",
+      "display off 2 minutes kar na",
+      "2 minutes timeout laga de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_5MIN",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screen timeout 5 minutes kar",
+      "sleep after 5 minutes kar do bhai",
+      "timeout 5 minutes karo yaar",
+      "display off 5 minutes kar na",
+      "5 minutes timeout laga de"
+    ]
+  },
+  {
+    "id": "SCREEN_TIMEOUT_NEVER",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "keep screen on kar",
+      "never turn off screen kar do bhai",
+      "screen always on karo yaar",
+      "always on display kar na",
+      "screen band mat kar de"
+    ]
+  },
+  {
+    "id": "SCREEN_ON",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn on screen kar",
+      "wake screen kar do bhai",
+      "screen on karo yaar",
+      "light up screen kar na",
+      "display on kar de"
+    ]
+  },
+  {
+    "id": "SCREEN_OFF",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "turn off screen kar",
+      "screen sleep kar do bhai",
+      "screen off karo yaar",
+      "lock screen kar na",
+      "display off kar de"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small font kar",
+      "decrease font size kar do bhai",
+      "small font karo yaar",
+      "smaller text kar na",
+      "font size small kar de"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default font size kar",
+      "normal font kar do bhai",
+      "reset font size karo yaar",
+      "medium font size kar na",
+      "normal text size kar de"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large font kar",
+      "increase font size kar do bhai",
+      "large font karo yaar",
+      "bigger text kar na",
+      "font size large kar de"
+    ]
+  },
+  {
+    "id": "FONT_SIZE_LARGEST",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "largest font kar",
+      "maximum font size kar do bhai",
+      "biggest text karo yaar",
+      "font size largest kar na",
+      "maximum font kar de"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_SMALL",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "small display size kar",
+      "smaller icons kar do bhai",
+      "decrease display size karo yaar",
+      "compact display kar na",
+      "display size small kar de"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_DEFAULT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "default display size kar",
+      "normal display size kar do bhai",
+      "reset display size karo yaar",
+      "normal icon size kar na",
+      "display size normal kar de"
+    ]
+  },
+  {
+    "id": "DISPLAY_SIZE_LARGE",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "large display size kar",
+      "bigger icons kar do bhai",
+      "increase display size karo yaar",
+      "larger screen elements kar na",
+      "display size large kar de"
+    ]
+  },
+  {
+    "id": "SCREENSHOT",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "screenshot le",
+      "take screenshot kar do bhai",
+      "screen capture karo yaar",
+      "snap screen kar na",
+      "screenshot kheench de"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_START",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "start screen recording kar",
+      "record screen kar do bhai",
+      "screen record karo yaar",
+      "screen recorder on kar na",
+      "screen video recording shuru kar de"
+    ]
+  },
+  {
+    "id": "SCREEN_RECORD_STOP",
+    "category": "DISPLAY AND BRIGHTNESS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop screen recording kar",
+      "record screen stop kar do bhai",
+      "screen record band karo yaar",
+      "screen recorder off kar na",
+      "screen recording band kar de"
+    ]
+  },
+  {
+    "id": "WIFI_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi on kar",
+      "wifi on kar do bhai",
+      "wifi on karo yaar",
+      "wifi on kar na",
+      "wifi on kar de"
+    ]
+  },
+  {
+    "id": "WIFI_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi off kar",
+      "wifi off kar do bhai",
+      "wifi off karo yaar",
+      "wifi off kar na",
+      "wifi off kar de"
+    ]
+  },
+  {
+    "id": "WIFI_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi toggle kar",
+      "wifi toggle kar do bhai",
+      "wifi toggle karo yaar",
+      "wifi toggle kar na",
+      "wifi toggle kar de"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth on kar",
+      "bluetooth on kar do bhai",
+      "bluetooth on karo yaar",
+      "bluetooth on kar na",
+      "bluetooth on kar de"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth off kar",
+      "bluetooth off kar do bhai",
+      "bluetooth off karo yaar",
+      "bluetooth off kar na",
+      "bluetooth off kar de"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth toggle kar",
+      "bluetooth toggle kar do bhai",
+      "bluetooth toggle karo yaar",
+      "bluetooth toggle kar na",
+      "bluetooth toggle kar de"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data on kar",
+      "mobile data on kar do bhai",
+      "mobile data on karo yaar",
+      "mobile data on kar na",
+      "mobile data on kar de"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data off kar",
+      "mobile data off kar do bhai",
+      "mobile data off karo yaar",
+      "mobile data off kar na",
+      "mobile data off kar de"
+    ]
+  },
+  {
+    "id": "MOBILE_DATA_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mobile data toggle kar",
+      "mobile data toggle kar do bhai",
+      "mobile data toggle karo yaar",
+      "mobile data toggle kar na",
+      "mobile data toggle kar de"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode on kar",
+      "airplane mode on kar do bhai",
+      "airplane mode on karo yaar",
+      "airplane mode on kar na",
+      "airplane mode on kar de"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode off kar",
+      "airplane mode off kar do bhai",
+      "airplane mode off karo yaar",
+      "airplane mode off kar na",
+      "airplane mode off kar de"
+    ]
+  },
+  {
+    "id": "AIRPLANE_MODE_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "airplane mode toggle kar",
+      "airplane mode toggle kar do bhai",
+      "airplane mode toggle karo yaar",
+      "airplane mode toggle kar na",
+      "airplane mode toggle kar de"
+    ]
+  },
+  {
+    "id": "HOTSPOT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot on kar",
+      "hotspot on kar do bhai",
+      "hotspot on karo yaar",
+      "hotspot on kar na",
+      "hotspot on kar de"
+    ]
+  },
+  {
+    "id": "HOTSPOT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot off kar",
+      "hotspot off kar do bhai",
+      "hotspot off karo yaar",
+      "hotspot off kar na",
+      "hotspot off kar de"
+    ]
+  },
+  {
+    "id": "HOTSPOT_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hotspot toggle kar",
+      "hotspot toggle kar do bhai",
+      "hotspot toggle karo yaar",
+      "hotspot toggle kar na",
+      "hotspot toggle kar de"
+    ]
+  },
+  {
+    "id": "NFC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc on kar",
+      "nfc on kar do bhai",
+      "nfc on karo yaar",
+      "nfc on kar na",
+      "nfc on kar de"
+    ]
+  },
+  {
+    "id": "NFC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc off kar",
+      "nfc off kar do bhai",
+      "nfc off karo yaar",
+      "nfc off kar na",
+      "nfc off kar de"
+    ]
+  },
+  {
+    "id": "NFC_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "nfc toggle kar",
+      "nfc toggle kar do bhai",
+      "nfc toggle karo yaar",
+      "nfc toggle kar na",
+      "nfc toggle kar de"
+    ]
+  },
+  {
+    "id": "LOCATION_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location on kar",
+      "location on kar do bhai",
+      "location on karo yaar",
+      "location on kar na",
+      "location on kar de"
+    ]
+  },
+  {
+    "id": "LOCATION_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location off kar",
+      "location off kar do bhai",
+      "location off karo yaar",
+      "location off kar na",
+      "location off kar de"
+    ]
+  },
+  {
+    "id": "LOCATION_TOGGLE",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "location toggle kar",
+      "location toggle kar do bhai",
+      "location toggle karo yaar",
+      "location toggle kar na",
+      "location toggle kar de"
+    ]
+  },
+  {
+    "id": "VPN_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn on kar",
+      "vpn on kar do bhai",
+      "vpn on karo yaar",
+      "vpn on kar na",
+      "vpn on kar de"
+    ]
+  },
+  {
+    "id": "VPN_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "vpn off kar",
+      "vpn off kar do bhai",
+      "vpn off karo yaar",
+      "vpn off kar na",
+      "vpn off kar de"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering on kar",
+      "usb tethering on kar do bhai",
+      "usb tethering on karo yaar",
+      "usb tethering on kar na",
+      "usb tethering on kar de"
+    ]
+  },
+  {
+    "id": "USB_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "usb tethering off kar",
+      "usb tethering off kar do bhai",
+      "usb tethering off karo yaar",
+      "usb tethering off kar na",
+      "usb tethering off kar de"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering on kar",
+      "bluetooth tethering on kar do bhai",
+      "bluetooth tethering on karo yaar",
+      "bluetooth tethering on kar na",
+      "bluetooth tethering on kar de"
+    ]
+  },
+  {
+    "id": "BLUETOOTH_TETHERING_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "bluetooth tethering off kar",
+      "bluetooth tethering off kar do bhai",
+      "bluetooth tethering off karo yaar",
+      "bluetooth tethering off kar na",
+      "bluetooth tethering off kar de"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct on kar",
+      "wifi direct on kar do bhai",
+      "wifi direct on karo yaar",
+      "wifi direct on kar na",
+      "wifi direct on kar de"
+    ]
+  },
+  {
+    "id": "WIFI_DIRECT_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wifi direct off kar",
+      "wifi direct off kar do bhai",
+      "wifi direct off karo yaar",
+      "wifi direct off kar na",
+      "wifi direct off kar de"
+    ]
+  },
+  {
+    "id": "SYNC_ON",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync on kar",
+      "sync on kar do bhai",
+      "sync on karo yaar",
+      "sync on kar na",
+      "sync on kar de"
+    ]
+  },
+  {
+    "id": "SYNC_OFF",
+    "category": "CONNECTIVITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "sync off kar",
+      "sync off kar do bhai",
+      "sync off karo yaar",
+      "sync off kar na",
+      "sync off kar de"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver on kar",
+      "battery saver on kar do bhai",
+      "battery saver on karo yaar",
+      "battery saver on kar na",
+      "battery saver on kar de"
+    ]
+  },
+  {
+    "id": "BATTERY_SAVER_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery saver off kar",
+      "battery saver off kar do bhai",
+      "battery saver off karo yaar",
+      "battery saver off kar na",
+      "battery saver off kar de"
+    ]
+  },
+  {
+    "id": "BATTERY_STATUS",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery status kar",
+      "battery status kar do bhai",
+      "battery status karo yaar",
+      "battery status kar na",
+      "battery status kar de"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_ON",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery on kar",
+      "adaptive battery on kar do bhai",
+      "adaptive battery on karo yaar",
+      "adaptive battery on kar na",
+      "adaptive battery on kar de"
+    ]
+  },
+  {
+    "id": "ADAPTIVE_BATTERY_OFF",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "adaptive battery off kar",
+      "adaptive battery off kar do bhai",
+      "adaptive battery off karo yaar",
+      "adaptive battery off kar na",
+      "adaptive battery off kar de"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_SHOW",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery percentage show kar",
+      "battery percentage show kar do bhai",
+      "battery percentage show karo yaar",
+      "battery percentage show kar na",
+      "battery percentage show kar de"
+    ]
+  },
+  {
+    "id": "BATTERY_PERCENTAGE_HIDE",
+    "category": "BATTERY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "battery percentage hide kar",
+      "battery percentage hide kar do bhai",
+      "battery percentage hide karo yaar",
+      "battery percentage hide kar na",
+      "battery percentage hide kar de"
+    ]
+  },
+  {
+    "id": "OPEN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] open app kar",
+      "[app] open app kar do bhai",
+      "[app] open app karo yaar",
+      "[app] open app kar na",
+      "[app] open app kar de"
+    ]
+  },
+  {
+    "id": "CLOSE_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] close app kar",
+      "[app] close app kar do bhai",
+      "[app] close app karo yaar",
+      "[app] close app kar na",
+      "[app] close app kar de"
+    ]
+  },
+  {
+    "id": "FORCE_STOP_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] force stop app kar",
+      "[app] force stop app kar do bhai",
+      "[app] force stop app karo yaar",
+      "[app] force stop app kar na",
+      "[app] force stop app kar de"
+    ]
+  },
+  {
+    "id": "CLEAR_CACHE",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] clear cache kar",
+      "[app] clear cache kar do bhai",
+      "[app] clear cache karo yaar",
+      "[app] clear cache kar na",
+      "[app] clear cache kar de"
+    ]
+  },
+  {
+    "id": "CLEAR_DATA",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] clear data kar",
+      "[app] clear data kar do bhai",
+      "[app] clear data karo yaar",
+      "[app] clear data kar na",
+      "[app] clear data kar de"
+    ]
+  },
+  {
+    "id": "UNINSTALL_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] uninstall app kar",
+      "[app] uninstall app kar do bhai",
+      "[app] uninstall app karo yaar",
+      "[app] uninstall app kar na",
+      "[app] uninstall app kar de"
+    ]
+  },
+  {
+    "id": "DISABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] disable app kar",
+      "[app] disable app kar do bhai",
+      "[app] disable app karo yaar",
+      "[app] disable app kar na",
+      "[app] disable app kar de"
+    ]
+  },
+  {
+    "id": "ENABLE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] enable app kar",
+      "[app] enable app kar do bhai",
+      "[app] enable app karo yaar",
+      "[app] enable app kar na",
+      "[app] enable app kar de"
+    ]
+  },
+  {
+    "id": "APP_INFO",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app info kar",
+      "[app] app info kar do bhai",
+      "[app] app info karo yaar",
+      "[app] app info kar na",
+      "[app] app info kar de"
+    ]
+  },
+  {
+    "id": "APP_PERMISSIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app permissions kar",
+      "[app] app permissions kar do bhai",
+      "[app] app permissions karo yaar",
+      "[app] app permissions kar na",
+      "[app] app permissions kar de"
+    ]
+  },
+  {
+    "id": "APP_NOTIFICATIONS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app notifications kar",
+      "[app] app notifications kar do bhai",
+      "[app] app notifications karo yaar",
+      "[app] app notifications kar na",
+      "[app] app notifications kar de"
+    ]
+  },
+  {
+    "id": "UPDATE_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] update app kar",
+      "[app] update app kar do bhai",
+      "[app] update app karo yaar",
+      "[app] update app kar na",
+      "[app] update app kar de"
+    ]
+  },
+  {
+    "id": "UPDATE_ALL_APPS",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "update all apps kar",
+      "update all apps kar do bhai",
+      "update all apps karo yaar",
+      "update all apps kar na",
+      "update all apps kar de"
+    ]
+  },
+  {
+    "id": "PIN_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] pin app kar",
+      "[app] pin app kar do bhai",
+      "[app] pin app karo yaar",
+      "[app] pin app kar na",
+      "[app] pin app kar de"
+    ]
+  },
+  {
+    "id": "UNPIN_APP",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unpin app kar",
+      "unpin app kar do bhai",
+      "unpin app karo yaar",
+      "unpin app kar na",
+      "unpin app kar de"
+    ]
+  },
+  {
+    "id": "SWITCH_APP",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] switch app kar",
+      "[app] switch app kar do bhai",
+      "[app] switch app karo yaar",
+      "[app] switch app kar na",
+      "[app] switch app kar de"
+    ]
+  },
+  {
+    "id": "RECENT_APPS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "recent apps kar",
+      "recent apps kar do bhai",
+      "recent apps karo yaar",
+      "recent apps kar na",
+      "recent apps kar de"
+    ]
+  },
+  {
+    "id": "CLEAR_RECENTS",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear recents kar",
+      "clear recents kar do bhai",
+      "clear recents karo yaar",
+      "clear recents kar na",
+      "clear recents kar de"
+    ]
+  },
+  {
+    "id": "SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "split screen kar",
+      "split screen kar do bhai",
+      "split screen karo yaar",
+      "split screen kar na",
+      "split screen kar de"
+    ]
+  },
+  {
+    "id": "EXIT_SPLIT_SCREEN",
+    "category": "APPS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "exit split screen kar",
+      "exit split screen kar do bhai",
+      "exit split screen karo yaar",
+      "exit split screen kar na",
+      "exit split screen kar de"
+    ]
+  },
+  {
+    "id": "PICTURE_IN_PICTURE",
+    "category": "APPS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "picture in picture kar",
+      "picture in picture kar do bhai",
+      "picture in picture karo yaar",
+      "picture in picture kar na",
+      "picture in picture kar de"
+    ]
+  },
+  {
+    "id": "GO_BACK",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "go back kar",
+      "go back kar do bhai",
+      "go back karo yaar",
+      "go back kar na",
+      "go back kar de"
+    ]
+  },
+  {
+    "id": "GO_HOME",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "go home kar",
+      "go home kar do bhai",
+      "go home karo yaar",
+      "go home kar na",
+      "go home kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_UP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll up kar",
+      "scroll up kar do bhai",
+      "scroll up karo yaar",
+      "scroll up kar na",
+      "scroll up kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_DOWN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll down kar",
+      "scroll down kar do bhai",
+      "scroll down karo yaar",
+      "scroll down kar na",
+      "scroll down kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_LEFT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll left kar",
+      "scroll left kar do bhai",
+      "scroll left karo yaar",
+      "scroll left kar na",
+      "scroll left kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_RIGHT",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll right kar",
+      "scroll right kar do bhai",
+      "scroll right karo yaar",
+      "scroll right kar na",
+      "scroll right kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_TOP",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to top kar",
+      "scroll to top kar do bhai",
+      "scroll to top karo yaar",
+      "scroll to top kar na",
+      "scroll to top kar de"
+    ]
+  },
+  {
+    "id": "SCROLL_TO_BOTTOM",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "scroll to bottom kar",
+      "scroll to bottom kar do bhai",
+      "scroll to bottom karo yaar",
+      "scroll to bottom kar na",
+      "scroll to bottom kar de"
+    ]
+  },
+  {
+    "id": "NOTIFICATIONS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notifications open kar",
+      "notifications open kar do bhai",
+      "notifications open karo yaar",
+      "notifications open kar na",
+      "notifications open kar de"
+    ]
+  },
+  {
+    "id": "QUICK_SETTINGS_OPEN",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "quick settings open kar",
+      "quick settings open kar do bhai",
+      "quick settings open karo yaar",
+      "quick settings open kar na",
+      "quick settings open kar de"
+    ]
+  },
+  {
+    "id": "STATUSBAR_EXPAND",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar expand kar",
+      "statusbar expand kar do bhai",
+      "statusbar expand karo yaar",
+      "statusbar expand kar na",
+      "statusbar expand kar de"
+    ]
+  },
+  {
+    "id": "STATUSBAR_COLLAPSE",
+    "category": "NAVIGATION",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "statusbar collapse kar",
+      "statusbar collapse kar do bhai",
+      "statusbar collapse karo yaar",
+      "statusbar collapse kar na",
+      "statusbar collapse kar de"
+    ]
+  },
+  {
+    "id": "MAKE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] make call kar",
+      "[contact] make call kar do bhai",
+      "[contact] make call karo yaar",
+      "[contact] make call kar na",
+      "[contact] make call kar de"
+    ]
+  },
+  {
+    "id": "CALL_BACK",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call back kar",
+      "call back kar do bhai",
+      "call back karo yaar",
+      "call back kar na",
+      "call back kar de"
+    ]
+  },
+  {
+    "id": "CALL_EMERGENCY",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call emergency kar",
+      "call emergency kar do bhai",
+      "call emergency karo yaar",
+      "call emergency kar na",
+      "call emergency kar de"
+    ]
+  },
+  {
+    "id": "ANSWER_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "answer call kar",
+      "answer call kar do bhai",
+      "answer call karo yaar",
+      "answer call kar na",
+      "answer call kar de"
+    ]
+  },
+  {
+    "id": "REJECT_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reject call kar",
+      "reject call kar do bhai",
+      "reject call karo yaar",
+      "reject call kar na",
+      "reject call kar de"
+    ]
+  },
+  {
+    "id": "END_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "end call kar",
+      "end call kar do bhai",
+      "end call karo yaar",
+      "end call kar na",
+      "end call kar de"
+    ]
+  },
+  {
+    "id": "MUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "mute call kar",
+      "mute call kar do bhai",
+      "mute call karo yaar",
+      "mute call kar na",
+      "mute call kar de"
+    ]
+  },
+  {
+    "id": "UNMUTE_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unmute call kar",
+      "unmute call kar do bhai",
+      "unmute call karo yaar",
+      "unmute call kar na",
+      "unmute call kar de"
+    ]
+  },
+  {
+    "id": "SPEAKER_ON",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker on kar",
+      "speaker on kar do bhai",
+      "speaker on karo yaar",
+      "speaker on kar na",
+      "speaker on kar de"
+    ]
+  },
+  {
+    "id": "SPEAKER_OFF",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "speaker off kar",
+      "speaker off kar do bhai",
+      "speaker off karo yaar",
+      "speaker off kar na",
+      "speaker off kar de"
+    ]
+  },
+  {
+    "id": "HOLD_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "hold call kar",
+      "hold call kar do bhai",
+      "hold call karo yaar",
+      "hold call kar na",
+      "hold call kar de"
+    ]
+  },
+  {
+    "id": "RESUME_CALL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume call kar",
+      "resume call kar do bhai",
+      "resume call karo yaar",
+      "resume call kar na",
+      "resume call kar de"
+    ]
+  },
+  {
+    "id": "CALL_LOGS",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "call logs kar",
+      "call logs kar do bhai",
+      "call logs karo yaar",
+      "call logs kar na",
+      "call logs kar de"
+    ]
+  },
+  {
+    "id": "VOICEMAIL",
+    "category": "CALLS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "voicemail kar",
+      "voicemail kar do bhai",
+      "voicemail karo yaar",
+      "voicemail kar na",
+      "voicemail kar de"
+    ]
+  },
+  {
+    "id": "SEND_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send message kar",
+      "[contact] send message kar do bhai",
+      "[contact] send message karo yaar",
+      "[contact] send message kar na",
+      "[contact] send message kar de"
+    ]
+  },
+  {
+    "id": "SEND_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send email kar",
+      "[contact] send email kar do bhai",
+      "[contact] send email karo yaar",
+      "[contact] send email kar na",
+      "[contact] send email kar de"
+    ]
+  },
+  {
+    "id": "OPEN_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open messages kar",
+      "open messages kar do bhai",
+      "open messages karo yaar",
+      "open messages kar na",
+      "open messages kar de"
+    ]
+  },
+  {
+    "id": "OPEN_EMAIL",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open email kar",
+      "open email kar do bhai",
+      "open email karo yaar",
+      "open email kar na",
+      "open email kar de"
+    ]
+  },
+  {
+    "id": "READ_MESSAGES",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "read messages kar",
+      "read messages kar do bhai",
+      "read messages karo yaar",
+      "read messages kar na",
+      "read messages kar de"
+    ]
+  },
+  {
+    "id": "REPLY_MESSAGE",
+    "category": "MESSAGING",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "reply message kar",
+      "reply message kar do bhai",
+      "reply message karo yaar",
+      "reply message kar na",
+      "reply message kar de"
+    ]
+  },
+  {
+    "id": "OPEN_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open camera kar",
+      "open camera kar do bhai",
+      "open camera karo yaar",
+      "open camera kar na",
+      "open camera kar de"
+    ]
+  },
+  {
+    "id": "TAKE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take photo kar",
+      "take photo kar do bhai",
+      "take photo karo yaar",
+      "take photo kar na",
+      "take photo kar de"
+    ]
+  },
+  {
+    "id": "TAKE_SELFIE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take selfie kar",
+      "take selfie kar do bhai",
+      "take selfie karo yaar",
+      "take selfie kar na",
+      "take selfie kar de"
+    ]
+  },
+  {
+    "id": "SWITCH_CAMERA",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch camera kar",
+      "switch camera kar do bhai",
+      "switch camera karo yaar",
+      "switch camera kar na",
+      "switch camera kar de"
+    ]
+  },
+  {
+    "id": "TAKE_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "take video kar",
+      "take video kar do bhai",
+      "take video karo yaar",
+      "take video kar na",
+      "take video kar de"
+    ]
+  },
+  {
+    "id": "STOP_VIDEO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop video kar",
+      "stop video kar do bhai",
+      "stop video karo yaar",
+      "stop video kar na",
+      "stop video kar de"
+    ]
+  },
+  {
+    "id": "PHOTO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "photo mode kar",
+      "photo mode kar do bhai",
+      "photo mode karo yaar",
+      "photo mode kar na",
+      "photo mode kar de"
+    ]
+  },
+  {
+    "id": "NIGHT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "night mode kar",
+      "night mode kar do bhai",
+      "night mode karo yaar",
+      "night mode kar na",
+      "night mode kar de"
+    ]
+  },
+  {
+    "id": "PORTRAIT_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "portrait mode kar",
+      "portrait mode kar do bhai",
+      "portrait mode karo yaar",
+      "portrait mode kar na",
+      "portrait mode kar de"
+    ]
+  },
+  {
+    "id": "PANORAMA_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "panorama mode kar",
+      "panorama mode kar do bhai",
+      "panorama mode karo yaar",
+      "panorama mode kar na",
+      "panorama mode kar de"
+    ]
+  },
+  {
+    "id": "SLOW_MOTION",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "slow motion kar",
+      "slow motion kar do bhai",
+      "slow motion karo yaar",
+      "slow motion kar na",
+      "slow motion kar de"
+    ]
+  },
+  {
+    "id": "TIME_LAPSE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "time lapse kar",
+      "time lapse kar do bhai",
+      "time lapse karo yaar",
+      "time lapse kar na",
+      "time lapse kar de"
+    ]
+  },
+  {
+    "id": "PRO_MODE",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pro mode kar",
+      "pro mode kar do bhai",
+      "pro mode karo yaar",
+      "pro mode kar na",
+      "pro mode kar de"
+    ]
+  },
+  {
+    "id": "QR_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "qr scan kar",
+      "qr scan kar do bhai",
+      "qr scan karo yaar",
+      "qr scan kar na",
+      "qr scan kar de"
+    ]
+  },
+  {
+    "id": "DOCUMENT_SCAN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "document scan kar",
+      "document scan kar do bhai",
+      "document scan karo yaar",
+      "document scan kar na",
+      "document scan kar de"
+    ]
+  },
+  {
+    "id": "ZOOM_IN",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom in kar",
+      "zoom in kar do bhai",
+      "zoom in karo yaar",
+      "zoom in kar na",
+      "zoom in kar de"
+    ]
+  },
+  {
+    "id": "ZOOM_OUT",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zoom out kar",
+      "zoom out kar do bhai",
+      "zoom out karo yaar",
+      "zoom out kar na",
+      "zoom out kar de"
+    ]
+  },
+  {
+    "id": "OPEN_GALLERY",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gallery kar",
+      "open gallery kar do bhai",
+      "open gallery karo yaar",
+      "open gallery kar na",
+      "open gallery kar de"
+    ]
+  },
+  {
+    "id": "DELETE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete photo kar",
+      "delete photo kar do bhai",
+      "delete photo karo yaar",
+      "delete photo kar na",
+      "delete photo kar de"
+    ]
+  },
+  {
+    "id": "SHARE_PHOTO",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share photo kar",
+      "share photo kar do bhai",
+      "share photo karo yaar",
+      "share photo kar na",
+      "share photo kar de"
+    ]
+  },
+  {
+    "id": "SET_WALLPAPER",
+    "category": "CAMERA",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "set wallpaper kar",
+      "set wallpaper kar do bhai",
+      "set wallpaper karo yaar",
+      "set wallpaper kar na",
+      "set wallpaper kar de"
+    ]
+  },
+  {
+    "id": "SET_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "time",
+    "phrases": [
+      "[time] set alarm kar",
+      "[time] set alarm kar do bhai",
+      "[time] set alarm karo yaar",
+      "[time] set alarm kar na",
+      "[time] set alarm kar de"
+    ]
+  },
+  {
+    "id": "CANCEL_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel alarm kar",
+      "cancel alarm kar do bhai",
+      "cancel alarm karo yaar",
+      "cancel alarm kar na",
+      "cancel alarm kar de"
+    ]
+  },
+  {
+    "id": "SNOOZE_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze alarm kar",
+      "snooze alarm kar do bhai",
+      "snooze alarm karo yaar",
+      "snooze alarm kar na",
+      "snooze alarm kar de"
+    ]
+  },
+  {
+    "id": "DISMISS_ALARM",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "dismiss alarm kar",
+      "dismiss alarm kar do bhai",
+      "dismiss alarm karo yaar",
+      "dismiss alarm kar na",
+      "dismiss alarm kar de"
+    ]
+  },
+  {
+    "id": "SET_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "duration",
+    "phrases": [
+      "[duration] set timer kar",
+      "[duration] set timer kar do bhai",
+      "[duration] set timer karo yaar",
+      "[duration] set timer kar na",
+      "[duration] set timer kar de"
+    ]
+  },
+  {
+    "id": "PAUSE_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause timer kar",
+      "pause timer kar do bhai",
+      "pause timer karo yaar",
+      "pause timer kar na",
+      "pause timer kar de"
+    ]
+  },
+  {
+    "id": "RESUME_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "resume timer kar",
+      "resume timer kar do bhai",
+      "resume timer karo yaar",
+      "resume timer kar na",
+      "resume timer kar de"
+    ]
+  },
+  {
+    "id": "CANCEL_TIMER",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cancel timer kar",
+      "cancel timer kar do bhai",
+      "cancel timer karo yaar",
+      "cancel timer kar na",
+      "cancel timer kar de"
+    ]
+  },
+  {
+    "id": "STOPWATCH_START",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch start kar",
+      "stopwatch start kar do bhai",
+      "stopwatch start karo yaar",
+      "stopwatch start kar na",
+      "stopwatch start kar de"
+    ]
+  },
+  {
+    "id": "STOPWATCH_STOP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch stop kar",
+      "stopwatch stop kar do bhai",
+      "stopwatch stop karo yaar",
+      "stopwatch stop kar na",
+      "stopwatch stop kar de"
+    ]
+  },
+  {
+    "id": "STOPWATCH_RESET",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch reset kar",
+      "stopwatch reset kar do bhai",
+      "stopwatch reset karo yaar",
+      "stopwatch reset kar na",
+      "stopwatch reset kar de"
+    ]
+  },
+  {
+    "id": "STOPWATCH_LAP",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stopwatch lap kar",
+      "stopwatch lap kar do bhai",
+      "stopwatch lap karo yaar",
+      "stopwatch lap kar na",
+      "stopwatch lap kar de"
+    ]
+  },
+  {
+    "id": "OPEN_CLOCK",
+    "category": "ALARMS AND TIMERS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open clock kar",
+      "open clock kar do bhai",
+      "open clock karo yaar",
+      "open clock kar na",
+      "open clock kar de"
+    ]
+  },
+  {
+    "id": "OPEN_SETTINGS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open settings kar",
+      "open settings kar do bhai",
+      "open settings karo yaar",
+      "open settings kar na",
+      "open settings kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_WIFI",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings wifi kar",
+      "settings wifi kar do bhai",
+      "settings wifi karo yaar",
+      "settings wifi kar na",
+      "settings wifi kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_BLUETOOTH",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings bluetooth kar",
+      "settings bluetooth kar do bhai",
+      "settings bluetooth karo yaar",
+      "settings bluetooth kar na",
+      "settings bluetooth kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_MOBILE_NETWORK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings mobile network kar",
+      "settings mobile network kar do bhai",
+      "settings mobile network karo yaar",
+      "settings mobile network kar na",
+      "settings mobile network kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_SIM",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sim kar",
+      "settings sim kar do bhai",
+      "settings sim karo yaar",
+      "settings sim kar na",
+      "settings sim kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_HOTSPOT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings hotspot kar",
+      "settings hotspot kar do bhai",
+      "settings hotspot karo yaar",
+      "settings hotspot kar na",
+      "settings hotspot kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_NFC",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings nfc kar",
+      "settings nfc kar do bhai",
+      "settings nfc karo yaar",
+      "settings nfc kar na",
+      "settings nfc kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_VPN",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings vpn kar",
+      "settings vpn kar do bhai",
+      "settings vpn karo yaar",
+      "settings vpn kar na",
+      "settings vpn kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DISPLAY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings display kar",
+      "settings display kar do bhai",
+      "settings display karo yaar",
+      "settings display kar na",
+      "settings display kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_WALLPAPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings wallpaper kar",
+      "settings wallpaper kar do bhai",
+      "settings wallpaper karo yaar",
+      "settings wallpaper kar na",
+      "settings wallpaper kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOUND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings sound kar",
+      "settings sound kar do bhai",
+      "settings sound karo yaar",
+      "settings sound kar na",
+      "settings sound kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_NOTIFICATIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings notifications kar",
+      "settings notifications kar do bhai",
+      "settings notifications karo yaar",
+      "settings notifications kar na",
+      "settings notifications kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DND",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings dnd kar",
+      "settings dnd kar do bhai",
+      "settings dnd karo yaar",
+      "settings dnd kar na",
+      "settings dnd kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings apps kar",
+      "settings apps kar do bhai",
+      "settings apps karo yaar",
+      "settings apps kar na",
+      "settings apps kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEFAULT_APPS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings default apps kar",
+      "settings default apps kar do bhai",
+      "settings default apps karo yaar",
+      "settings default apps kar na",
+      "settings default apps kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_STORAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings storage kar",
+      "settings storage kar do bhai",
+      "settings storage karo yaar",
+      "settings storage kar na",
+      "settings storage kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_BATTERY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings battery kar",
+      "settings battery kar do bhai",
+      "settings battery karo yaar",
+      "settings battery kar na",
+      "settings battery kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_MEMORY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings memory kar",
+      "settings memory kar do bhai",
+      "settings memory karo yaar",
+      "settings memory kar na",
+      "settings memory kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_SECURITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings security kar",
+      "settings security kar do bhai",
+      "settings security karo yaar",
+      "settings security kar na",
+      "settings security kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_FINGERPRINT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings fingerprint kar",
+      "settings fingerprint kar do bhai",
+      "settings fingerprint karo yaar",
+      "settings fingerprint kar na",
+      "settings fingerprint kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_FACE_UNLOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings face unlock kar",
+      "settings face unlock kar do bhai",
+      "settings face unlock karo yaar",
+      "settings face unlock kar na",
+      "settings face unlock kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_SCREEN_LOCK",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings screen lock kar",
+      "settings screen lock kar do bhai",
+      "settings screen lock karo yaar",
+      "settings screen lock kar na",
+      "settings screen lock kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCOUNTS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings accounts kar",
+      "settings accounts kar do bhai",
+      "settings accounts karo yaar",
+      "settings accounts kar na",
+      "settings accounts kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_GOOGLE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings google kar",
+      "settings google kar do bhai",
+      "settings google karo yaar",
+      "settings google kar na",
+      "settings google kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_BACKUP",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings backup kar",
+      "settings backup kar do bhai",
+      "settings backup karo yaar",
+      "settings backup kar na",
+      "settings backup kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_LANGUAGE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings language kar",
+      "settings language kar do bhai",
+      "settings language karo yaar",
+      "settings language kar na",
+      "settings language kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DATE_TIME",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings date time kar",
+      "settings date time kar do bhai",
+      "settings date time karo yaar",
+      "settings date time kar na",
+      "settings date time kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_ACCESSIBILITY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings accessibility kar",
+      "settings accessibility kar do bhai",
+      "settings accessibility karo yaar",
+      "settings accessibility kar na",
+      "settings accessibility kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DEVELOPER",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings developer kar",
+      "settings developer kar do bhai",
+      "settings developer karo yaar",
+      "settings developer kar na",
+      "settings developer kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_ABOUT",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings about kar",
+      "settings about kar do bhai",
+      "settings about karo yaar",
+      "settings about kar na",
+      "settings about kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_SOFTWARE_UPDATE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings software update kar",
+      "settings software update kar do bhai",
+      "settings software update karo yaar",
+      "settings software update kar na",
+      "settings software update kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_RESET",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings reset kar",
+      "settings reset kar do bhai",
+      "settings reset karo yaar",
+      "settings reset kar na",
+      "settings reset kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRIVACY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings privacy kar",
+      "settings privacy kar do bhai",
+      "settings privacy karo yaar",
+      "settings privacy kar na",
+      "settings privacy kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_LOCATION",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings location kar",
+      "settings location kar do bhai",
+      "settings location karo yaar",
+      "settings location kar na",
+      "settings location kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_PERMISSIONS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings permissions kar",
+      "settings permissions kar do bhai",
+      "settings permissions karo yaar",
+      "settings permissions kar na",
+      "settings permissions kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_BIOMETRICS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings biometrics kar",
+      "settings biometrics kar do bhai",
+      "settings biometrics karo yaar",
+      "settings biometrics kar na",
+      "settings biometrics kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_CAST",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings cast kar",
+      "settings cast kar do bhai",
+      "settings cast karo yaar",
+      "settings cast kar na",
+      "settings cast kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_PRINTING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings printing kar",
+      "settings printing kar do bhai",
+      "settings printing karo yaar",
+      "settings printing kar na",
+      "settings printing kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_EMERGENCY",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings emergency kar",
+      "settings emergency kar do bhai",
+      "settings emergency karo yaar",
+      "settings emergency kar na",
+      "settings emergency kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_DIGITAL_WELLBEING",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings digital wellbeing kar",
+      "settings digital wellbeing kar do bhai",
+      "settings digital wellbeing karo yaar",
+      "settings digital wellbeing kar na",
+      "settings digital wellbeing kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_PARENTAL_CONTROLS",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings parental controls kar",
+      "settings parental controls kar do bhai",
+      "settings parental controls karo yaar",
+      "settings parental controls kar na",
+      "settings parental controls kar de"
+    ]
+  },
+  {
+    "id": "SETTINGS_WORK_PROFILE",
+    "category": "SETTINGS PAGES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "settings work profile kar",
+      "settings work profile kar do bhai",
+      "settings work profile karo yaar",
+      "settings work profile kar na",
+      "settings work profile kar de"
+    ]
+  },
+  {
+    "id": "RESTART_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "restart phone kar",
+      "restart phone kar do bhai",
+      "restart phone karo yaar",
+      "restart phone kar na",
+      "restart phone kar de"
+    ]
+  },
+  {
+    "id": "POWER_OFF",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power off kar",
+      "power off kar do bhai",
+      "power off karo yaar",
+      "power off kar na",
+      "power off kar de"
+    ]
+  },
+  {
+    "id": "POWER_MENU",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "power menu kar",
+      "power menu kar do bhai",
+      "power menu karo yaar",
+      "power menu kar na",
+      "power menu kar de"
+    ]
+  },
+  {
+    "id": "LOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock phone kar",
+      "lock phone kar do bhai",
+      "lock phone karo yaar",
+      "lock phone kar na",
+      "lock phone kar de"
+    ]
+  },
+  {
+    "id": "UNLOCK_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unlock phone kar",
+      "unlock phone kar do bhai",
+      "unlock phone karo yaar",
+      "unlock phone kar na",
+      "unlock phone kar de"
+    ]
+  },
+  {
+    "id": "EMERGENCY_SOS",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "emergency sos kar",
+      "emergency sos kar do bhai",
+      "emergency sos karo yaar",
+      "emergency sos kar na",
+      "emergency sos kar de"
+    ]
+  },
+  {
+    "id": "FIND_MY_PHONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "find my phone kar",
+      "find my phone kar do bhai",
+      "find my phone karo yaar",
+      "find my phone kar na",
+      "find my phone kar de"
+    ]
+  },
+  {
+    "id": "RAM_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "ram clean kar",
+      "ram clean kar do bhai",
+      "ram clean karo yaar",
+      "ram clean kar na",
+      "ram clean kar de"
+    ]
+  },
+  {
+    "id": "STORAGE_CLEAN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "storage clean kar",
+      "storage clean kar do bhai",
+      "storage clean karo yaar",
+      "storage clean kar na",
+      "storage clean kar de"
+    ]
+  },
+  {
+    "id": "SYSTEM_UPDATE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "system update kar",
+      "system update kar do bhai",
+      "system update karo yaar",
+      "system update kar na",
+      "system update kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_WALLPAPER",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change wallpaper kar",
+      "change wallpaper kar do bhai",
+      "change wallpaper karo yaar",
+      "change wallpaper kar na",
+      "change wallpaper kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_RINGTONE",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change ringtone kar",
+      "change ringtone kar do bhai",
+      "change ringtone karo yaar",
+      "change ringtone kar na",
+      "change ringtone kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_FONT",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change font kar",
+      "change font kar do bhai",
+      "change font karo yaar",
+      "change font kar na",
+      "change font kar de"
+    ]
+  },
+  {
+    "id": "PHONE_INFO",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "phone info kar",
+      "phone info kar do bhai",
+      "phone info karo yaar",
+      "phone info kar na",
+      "phone info kar de"
+    ]
+  },
+  {
+    "id": "CAST_SCREEN",
+    "category": "PHONE MANAGEMENT",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "cast screen kar",
+      "cast screen kar do bhai",
+      "cast screen karo yaar",
+      "cast screen kar na",
+      "cast screen kar de"
+    ]
+  },
+  {
+    "id": "OPEN_FILES",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open files kar",
+      "open files kar do bhai",
+      "open files karo yaar",
+      "open files kar na",
+      "open files kar de"
+    ]
+  },
+  {
+    "id": "OPEN_DOWNLOADS",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open downloads kar",
+      "open downloads kar do bhai",
+      "open downloads karo yaar",
+      "open downloads kar na",
+      "open downloads kar de"
+    ]
+  },
+  {
+    "id": "CREATE_FOLDER",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "create folder kar",
+      "create folder kar do bhai",
+      "create folder karo yaar",
+      "create folder kar na",
+      "create folder kar de"
+    ]
+  },
+  {
+    "id": "DELETE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "delete file kar",
+      "delete file kar do bhai",
+      "delete file karo yaar",
+      "delete file kar na",
+      "delete file kar de"
+    ]
+  },
+  {
+    "id": "RENAME_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "rename file kar",
+      "rename file kar do bhai",
+      "rename file karo yaar",
+      "rename file kar na",
+      "rename file kar de"
+    ]
+  },
+  {
+    "id": "MOVE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "location",
+    "phrases": [
+      "[location] move file kar",
+      "[location] move file kar do bhai",
+      "[location] move file karo yaar",
+      "[location] move file kar na",
+      "[location] move file kar de"
+    ]
+  },
+  {
+    "id": "COPY_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "copy file kar",
+      "copy file kar do bhai",
+      "copy file karo yaar",
+      "copy file kar na",
+      "copy file kar de"
+    ]
+  },
+  {
+    "id": "SHARE_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "share file kar",
+      "share file kar do bhai",
+      "share file karo yaar",
+      "share file kar na",
+      "share file kar de"
+    ]
+  },
+  {
+    "id": "ZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "zip file kar",
+      "zip file kar do bhai",
+      "zip file karo yaar",
+      "zip file kar na",
+      "zip file kar de"
+    ]
+  },
+  {
+    "id": "UNZIP_FILE",
+    "category": "FILES",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "unzip file kar",
+      "unzip file kar do bhai",
+      "unzip file karo yaar",
+      "unzip file kar na",
+      "unzip file kar de"
+    ]
+  },
+  {
+    "id": "PLAY_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "song",
+    "phrases": [
+      "[song] play music kar",
+      "[song] play music kar do bhai",
+      "[song] play music karo yaar",
+      "[song] play music kar na",
+      "[song] play music kar de"
+    ]
+  },
+  {
+    "id": "PAUSE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "pause music kar",
+      "pause music kar do bhai",
+      "pause music karo yaar",
+      "pause music kar na",
+      "pause music kar de"
+    ]
+  },
+  {
+    "id": "STOP_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop music kar",
+      "stop music kar do bhai",
+      "stop music karo yaar",
+      "stop music kar na",
+      "stop music kar de"
+    ]
+  },
+  {
+    "id": "NEXT_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "next song kar",
+      "next song kar do bhai",
+      "next song karo yaar",
+      "next song kar na",
+      "next song kar de"
+    ]
+  },
+  {
+    "id": "PREVIOUS_SONG",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "previous song kar",
+      "previous song kar do bhai",
+      "previous song karo yaar",
+      "previous song kar na",
+      "previous song kar de"
+    ]
+  },
+  {
+    "id": "SHUFFLE_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle on kar",
+      "shuffle on kar do bhai",
+      "shuffle on karo yaar",
+      "shuffle on kar na",
+      "shuffle on kar de"
+    ]
+  },
+  {
+    "id": "SHUFFLE_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "shuffle off kar",
+      "shuffle off kar do bhai",
+      "shuffle off karo yaar",
+      "shuffle off kar na",
+      "shuffle off kar de"
+    ]
+  },
+  {
+    "id": "REPEAT_ON",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat on kar",
+      "repeat on kar do bhai",
+      "repeat on karo yaar",
+      "repeat on kar na",
+      "repeat on kar de"
+    ]
+  },
+  {
+    "id": "REPEAT_OFF",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat off kar",
+      "repeat off kar do bhai",
+      "repeat off karo yaar",
+      "repeat off kar na",
+      "repeat off kar de"
+    ]
+  },
+  {
+    "id": "PLAY_PAUSE",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "play pause kar",
+      "play pause kar do bhai",
+      "play pause karo yaar",
+      "play pause kar na",
+      "play pause kar de"
+    ]
+  },
+  {
+    "id": "OPEN_SPOTIFY",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open spotify kar",
+      "open spotify kar do bhai",
+      "open spotify karo yaar",
+      "open spotify kar na",
+      "open spotify kar de"
+    ]
+  },
+  {
+    "id": "OPEN_YOUTUBE_MUSIC",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open youtube music kar",
+      "open youtube music kar do bhai",
+      "open youtube music karo yaar",
+      "open youtube music kar na",
+      "open youtube music kar de"
+    ]
+  },
+  {
+    "id": "OPEN_GAANA",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open gaana kar",
+      "open gaana kar do bhai",
+      "open gaana karo yaar",
+      "open gaana kar na",
+      "open gaana kar de"
+    ]
+  },
+  {
+    "id": "OPEN_JIO_SAAVN",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open jio saavn kar",
+      "open jio saavn kar do bhai",
+      "open jio saavn karo yaar",
+      "open jio saavn kar na",
+      "open jio saavn kar de"
+    ]
+  },
+  {
+    "id": "MEDIA_FAST_FORWARD",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media fast forward kar",
+      "media fast forward kar do bhai",
+      "media fast forward karo yaar",
+      "media fast forward kar na",
+      "media fast forward kar de"
+    ]
+  },
+  {
+    "id": "MEDIA_REWIND",
+    "category": "MEDIA PLAYBACK",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "media rewind kar",
+      "media rewind kar do bhai",
+      "media rewind karo yaar",
+      "media rewind kar na",
+      "media rewind kar de"
+    ]
+  },
+  {
+    "id": "SEARCH_WEB",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "query",
+    "phrases": [
+      "[query] search web kar",
+      "[query] search web kar do bhai",
+      "[query] search web karo yaar",
+      "[query] search web kar na",
+      "[query] search web kar de"
+    ]
+  },
+  {
+    "id": "WEATHER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] weather kar",
+      "[location] weather kar do bhai",
+      "[location] weather karo yaar",
+      "[location] weather kar na",
+      "[location] weather kar de"
+    ]
+  },
+  {
+    "id": "NEWS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "news kar",
+      "news kar do bhai",
+      "news karo yaar",
+      "news kar na",
+      "news kar de"
+    ]
+  },
+  {
+    "id": "SPORTS_SCORES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "sports scores kar",
+      "sports scores kar do bhai",
+      "sports scores karo yaar",
+      "sports scores kar na",
+      "sports scores kar de"
+    ]
+  },
+  {
+    "id": "CALCULATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "expression",
+    "phrases": [
+      "[expression] calculate kar",
+      "[expression] calculate kar do bhai",
+      "[expression] calculate karo yaar",
+      "[expression] calculate kar na",
+      "[expression] calculate kar de"
+    ]
+  },
+  {
+    "id": "CONVERT_UNITS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] convert units kar",
+      "[unit] convert units kar do bhai",
+      "[unit] convert units karo yaar",
+      "[unit] convert units kar na",
+      "[unit] convert units kar de"
+    ]
+  },
+  {
+    "id": "CURRENCY_CONVERT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "unit",
+    "phrases": [
+      "[unit] currency convert kar",
+      "[unit] currency convert kar do bhai",
+      "[unit] currency convert karo yaar",
+      "[unit] currency convert kar na",
+      "[unit] currency convert kar de"
+    ]
+  },
+  {
+    "id": "TRANSLATE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] translate kar",
+      "[text] translate kar do bhai",
+      "[text] translate karo yaar",
+      "[text] translate kar na",
+      "[text] translate kar de"
+    ]
+  },
+  {
+    "id": "DEFINITION",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "word",
+    "phrases": [
+      "[word] definition kar",
+      "[word] definition kar do bhai",
+      "[word] definition karo yaar",
+      "[word] definition kar na",
+      "[word] definition kar de"
+    ]
+  },
+  {
+    "id": "SET_REMINDER",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "task",
+    "phrases": [
+      "[task] set reminder kar",
+      "[task] set reminder kar do bhai",
+      "[task] set reminder karo yaar",
+      "[task] set reminder kar na",
+      "[task] set reminder kar de"
+    ]
+  },
+  {
+    "id": "OPEN_CALENDAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open calendar kar",
+      "open calendar kar do bhai",
+      "open calendar karo yaar",
+      "open calendar kar na",
+      "open calendar kar de"
+    ]
+  },
+  {
+    "id": "CREATE_EVENT",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "create event kar",
+      "create event kar do bhai",
+      "create event karo yaar",
+      "create event kar na",
+      "create event kar de"
+    ]
+  },
+  {
+    "id": "NAVIGATE_TO",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "location",
+    "phrases": [
+      "[location] navigate to kar",
+      "[location] navigate to kar do bhai",
+      "[location] navigate to karo yaar",
+      "[location] navigate to kar na",
+      "[location] navigate to kar de"
+    ]
+  },
+  {
+    "id": "NEARBY_PLACES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "place",
+    "phrases": [
+      "[place] nearby places kar",
+      "[place] nearby places kar do bhai",
+      "[place] nearby places karo yaar",
+      "[place] nearby places kar na",
+      "[place] nearby places kar de"
+    ]
+  },
+  {
+    "id": "CALL_BUSINESS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "business",
+    "phrases": [
+      "[business] call business kar",
+      "[business] call business kar do bhai",
+      "[business] call business karo yaar",
+      "[business] call business kar na",
+      "[business] call business kar de"
+    ]
+  },
+  {
+    "id": "PLAY_YOUTUBE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "video",
+    "phrases": [
+      "[video] play youtube kar",
+      "[video] play youtube kar do bhai",
+      "[video] play youtube karo yaar",
+      "[video] play youtube kar na",
+      "[video] play youtube kar de"
+    ]
+  },
+  {
+    "id": "PLAY_NETFLIX",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play netflix kar",
+      "[show] play netflix kar do bhai",
+      "[show] play netflix karo yaar",
+      "[show] play netflix kar na",
+      "[show] play netflix kar de"
+    ]
+  },
+  {
+    "id": "PLAY_HOTSTAR",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "show",
+    "phrases": [
+      "[show] play hotstar kar",
+      "[show] play hotstar kar do bhai",
+      "[show] play hotstar karo yaar",
+      "[show] play hotstar kar na",
+      "[show] play hotstar kar de"
+    ]
+  },
+  {
+    "id": "SEND_WHATSAPP",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "contact",
+    "phrases": [
+      "[contact] send whatsapp kar",
+      "[contact] send whatsapp kar do bhai",
+      "[contact] send whatsapp karo yaar",
+      "[contact] send whatsapp kar na",
+      "[contact] send whatsapp kar de"
+    ]
+  },
+  {
+    "id": "READ_NOTIFICATIONS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "read notifications kar",
+      "read notifications kar do bhai",
+      "read notifications karo yaar",
+      "read notifications kar na",
+      "read notifications kar de"
+    ]
+  },
+  {
+    "id": "OPEN_MAPS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open maps kar",
+      "open maps kar do bhai",
+      "open maps karo yaar",
+      "open maps kar na",
+      "open maps kar de"
+    ]
+  },
+  {
+    "id": "OPEN_PLAY_STORE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open play store kar",
+      "open play store kar do bhai",
+      "open play store karo yaar",
+      "open play store kar na",
+      "open play store kar de"
+    ]
+  },
+  {
+    "id": "OPEN_DRIVE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open drive kar",
+      "open drive kar do bhai",
+      "open drive karo yaar",
+      "open drive kar na",
+      "open drive kar de"
+    ]
+  },
+  {
+    "id": "OPEN_PHOTOS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open photos kar",
+      "open photos kar do bhai",
+      "open photos karo yaar",
+      "open photos kar na",
+      "open photos kar de"
+    ]
+  },
+  {
+    "id": "OPEN_DOCS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open docs kar",
+      "open docs kar do bhai",
+      "open docs karo yaar",
+      "open docs kar na",
+      "open docs kar de"
+    ]
+  },
+  {
+    "id": "OPEN_SHEETS",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open sheets kar",
+      "open sheets kar do bhai",
+      "open sheets karo yaar",
+      "open sheets kar na",
+      "open sheets kar de"
+    ]
+  },
+  {
+    "id": "OPEN_SLIDES",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open slides kar",
+      "open slides kar do bhai",
+      "open slides karo yaar",
+      "open slides kar na",
+      "open slides kar de"
+    ]
+  },
+  {
+    "id": "OPEN_MEET",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open meet kar",
+      "open meet kar do bhai",
+      "open meet karo yaar",
+      "open meet kar na",
+      "open meet kar de"
+    ]
+  },
+  {
+    "id": "OPEN_CLASSROOM",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": null,
+    "phrases": [
+      "open classroom kar",
+      "open classroom kar do bhai",
+      "open classroom karo yaar",
+      "open classroom kar na",
+      "open classroom kar de"
+    ]
+  },
+  {
+    "id": "SET_LANGUAGE",
+    "category": "GOOGLE ASSISTANT ONLINE COMMANDS",
+    "requires_accessibility": false,
+    "requires_internet": true,
+    "slot": "text",
+    "phrases": [
+      "[text] set language kar",
+      "[text] set language kar do bhai",
+      "[text] set language karo yaar",
+      "[text] set language kar na",
+      "[text] set language kar de"
+    ]
+  },
+  {
+    "id": "CLEAR_NOTIFICATIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear notifications kar",
+      "clear notifications kar do bhai",
+      "clear notifications karo yaar",
+      "clear notifications kar na",
+      "clear notifications kar de"
+    ]
+  },
+  {
+    "id": "CLEAR_ONE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "clear one notification kar",
+      "clear one notification kar do bhai",
+      "clear one notification karo yaar",
+      "clear one notification kar na",
+      "clear one notification kar de"
+    ]
+  },
+  {
+    "id": "OPEN_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "open notification kar",
+      "open notification kar do bhai",
+      "open notification karo yaar",
+      "open notification kar na",
+      "open notification kar de"
+    ]
+  },
+  {
+    "id": "NOTIFICATION_HISTORY",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "notification history kar",
+      "notification history kar do bhai",
+      "notification history karo yaar",
+      "notification history kar na",
+      "notification history kar de"
+    ]
+  },
+  {
+    "id": "SNOOZE_NOTIFICATION",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "snooze notification kar",
+      "snooze notification kar do bhai",
+      "snooze notification karo yaar",
+      "snooze notification kar na",
+      "snooze notification kar de"
+    ]
+  },
+  {
+    "id": "DO_NOT_DISTURB_EXCEPTIONS",
+    "category": "NOTIFICATIONS",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "do not disturb exceptions kar",
+      "do not disturb exceptions kar do bhai",
+      "do not disturb exceptions karo yaar",
+      "do not disturb exceptions kar na",
+      "do not disturb exceptions kar de"
+    ]
+  },
+  {
+    "id": "TALKBACK_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback on kar",
+      "talkback on kar do bhai",
+      "talkback on karo yaar",
+      "talkback on kar na",
+      "talkback on kar de"
+    ]
+  },
+  {
+    "id": "TALKBACK_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "talkback off kar",
+      "talkback off kar do bhai",
+      "talkback off karo yaar",
+      "talkback off kar na",
+      "talkback off kar de"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification on kar",
+      "magnification on kar do bhai",
+      "magnification on karo yaar",
+      "magnification on kar na",
+      "magnification on kar de"
+    ]
+  },
+  {
+    "id": "MAGNIFICATION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "magnification off kar",
+      "magnification off kar do bhai",
+      "magnification off karo yaar",
+      "magnification off kar na",
+      "magnification off kar de"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion on kar",
+      "color inversion on kar do bhai",
+      "color inversion on karo yaar",
+      "color inversion on kar na",
+      "color inversion on kar de"
+    ]
+  },
+  {
+    "id": "COLOR_INVERSION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color inversion off kar",
+      "color inversion off kar do bhai",
+      "color inversion off karo yaar",
+      "color inversion off kar na",
+      "color inversion off kar de"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction on kar",
+      "color correction on kar do bhai",
+      "color correction on karo yaar",
+      "color correction on kar na",
+      "color correction on kar de"
+    ]
+  },
+  {
+    "id": "COLOR_CORRECTION_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "color correction off kar",
+      "color correction off kar do bhai",
+      "color correction off karo yaar",
+      "color correction off kar na",
+      "color correction off kar de"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast on kar",
+      "high contrast on kar do bhai",
+      "high contrast on karo yaar",
+      "high contrast on kar na",
+      "high contrast on kar de"
+    ]
+  },
+  {
+    "id": "HIGH_CONTRAST_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "high contrast off kar",
+      "high contrast off kar do bhai",
+      "high contrast off karo yaar",
+      "high contrast off kar na",
+      "high contrast off kar de"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "font bold on kar",
+      "font bold on kar do bhai",
+      "font bold on karo yaar",
+      "font bold on kar na",
+      "font bold on kar de"
+    ]
+  },
+  {
+    "id": "FONT_BOLD_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "font bold off kar",
+      "font bold off kar do bhai",
+      "font bold off karo yaar",
+      "font bold off kar na",
+      "font bold off kar de"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access on kar",
+      "switch access on kar do bhai",
+      "switch access on karo yaar",
+      "switch access on kar na",
+      "switch access on kar de"
+    ]
+  },
+  {
+    "id": "SWITCH_ACCESS_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "switch access off kar",
+      "switch access off kar do bhai",
+      "switch access off karo yaar",
+      "switch access off kar na",
+      "switch access off kar de"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_ON",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode on kar",
+      "one handed mode on kar do bhai",
+      "one handed mode on karo yaar",
+      "one handed mode on kar na",
+      "one handed mode on kar de"
+    ]
+  },
+  {
+    "id": "ONE_HANDED_MODE_OFF",
+    "category": "ACCESSIBILITY",
+    "requires_accessibility": true,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "one handed mode off kar",
+      "one handed mode off kar do bhai",
+      "one handed mode off karo yaar",
+      "one handed mode off kar na",
+      "one handed mode off kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_PIN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pin kar",
+      "change pin kar do bhai",
+      "change pin karo yaar",
+      "change pin kar na",
+      "change pin kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_PASSWORD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change password kar",
+      "change password kar do bhai",
+      "change password karo yaar",
+      "change password kar na",
+      "change password kar de"
+    ]
+  },
+  {
+    "id": "CHANGE_PATTERN",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "change pattern kar",
+      "change pattern kar do bhai",
+      "change pattern karo yaar",
+      "change pattern kar na",
+      "change pattern kar de"
+    ]
+  },
+  {
+    "id": "LOCK_NOW",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "lock now kar",
+      "lock now kar do bhai",
+      "lock now karo yaar",
+      "lock now kar na",
+      "lock now kar de"
+    ]
+  },
+  {
+    "id": "FACE_UNLOCK_SETUP",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "face unlock setup kar",
+      "face unlock setup kar do bhai",
+      "face unlock setup karo yaar",
+      "face unlock setup kar na",
+      "face unlock setup kar de"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_ADD",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint add kar",
+      "fingerprint add kar do bhai",
+      "fingerprint add karo yaar",
+      "fingerprint add kar na",
+      "fingerprint add kar de"
+    ]
+  },
+  {
+    "id": "FINGERPRINT_REMOVE",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "fingerprint remove kar",
+      "fingerprint remove kar do bhai",
+      "fingerprint remove karo yaar",
+      "fingerprint remove kar na",
+      "fingerprint remove kar de"
+    ]
+  },
+  {
+    "id": "APP_LOCK",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "app",
+    "phrases": [
+      "[app] app lock kar",
+      "[app] app lock kar do bhai",
+      "[app] app lock karo yaar",
+      "[app] app lock kar na",
+      "[app] app lock kar de"
+    ]
+  },
+  {
+    "id": "TWO_STEP_VERIFICATION",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "two step verification kar",
+      "two step verification kar do bhai",
+      "two step verification karo yaar",
+      "two step verification kar na",
+      "two step verification kar de"
+    ]
+  },
+  {
+    "id": "PRIVATE_DNS",
+    "category": "PRIVACY AND SECURITY",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "private dns kar",
+      "private dns kar do bhai",
+      "private dns karo yaar",
+      "private dns kar na",
+      "private dns kar de"
+    ]
+  },
+  {
+    "id": "TEACH_START",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach start kar",
+      "teach start kar do bhai",
+      "teach start karo yaar",
+      "teach start kar na",
+      "teach start kar de"
+    ]
+  },
+  {
+    "id": "TEACH_STOP",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach stop kar",
+      "teach stop kar do bhai",
+      "teach stop karo yaar",
+      "teach stop kar na",
+      "teach stop kar de"
+    ]
+  },
+  {
+    "id": "TEACH_CANCEL",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "teach cancel kar",
+      "teach cancel kar do bhai",
+      "teach cancel karo yaar",
+      "teach cancel kar na",
+      "teach cancel kar de"
+    ]
+  },
+  {
+    "id": "LIST_COMMANDS",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "list commands kar",
+      "list commands kar do bhai",
+      "list commands karo yaar",
+      "list commands kar na",
+      "list commands kar de"
+    ]
+  },
+  {
+    "id": "DELETE_COMMAND",
+    "category": "TEACH AND LEARN",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": "name",
+    "phrases": [
+      "[name] delete command kar",
+      "[name] delete command kar do bhai",
+      "[name] delete command karo yaar",
+      "[name] delete command kar na",
+      "[name] delete command kar de"
+    ]
+  },
+  {
+    "id": "WAKE",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "wake kar",
+      "wake kar do bhai",
+      "wake karo yaar",
+      "wake kar na",
+      "wake kar de"
+    ]
+  },
+  {
+    "id": "STOP_SESSION",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "stop session kar",
+      "stop session kar do bhai",
+      "stop session karo yaar",
+      "stop session kar na",
+      "stop session kar de"
+    ]
+  },
+  {
+    "id": "REPEAT_COMMAND",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "repeat command kar",
+      "repeat command kar do bhai",
+      "repeat command karo yaar",
+      "repeat command kar na",
+      "repeat command kar de"
+    ]
+  },
+  {
+    "id": "HELP",
+    "category": "PANDA SESSION",
+    "requires_accessibility": false,
+    "requires_internet": false,
+    "slot": null,
+    "phrases": [
+      "help kar",
+      "help kar do bhai",
+      "help karo yaar",
+      "help kar na",
+      "help kar de"
+    ]
+  }
+]
