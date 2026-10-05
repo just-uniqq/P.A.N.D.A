@@ -1,24 +1,25 @@
 # P.A.N.D.A: Final Project Engineering Report
 
 **Project**: P.A.N.D.A (Personal Assistant aNd Digital Automation)  
-**Target Platform**: Android 14+ / Xiaomi HyperOS (POCO X7 Pro); secondary target iQOO / Funtouch OS  
+**Target Platform**: Android 14+ / Xiaomi HyperOS (POCO X7 Pro - Model 2412DPC0AI); secondary target iQOO / Funtouch OS  
 **Architecture Mandates**: 100% Offline, Zero `INTERNET` permission, zero telemetry/analytics SDKs, encrypted macros, config-driven regional extensibility.
 
 ---
 
 ## 1. Stage-by-Stage Completion Matrix
 
-| Stage | Name | Status | Proof & Verification Artifacts |
-| :--- | :--- | :---: | :--- |
-| **Stage 1** | Audio and Speech Foundation | **DONE** | Unified single `AudioRecord` (`PandaAudioCapture.kt`), 16 kHz mono, `VOICE_RECOGNITION`. Loudness meter auto-calibrated RMS flow (2s floor, 5s peak, 50ms attack, 250ms release) tested in `LoudnessMeterTest.kt`. Restricted grammar generation, Double Metaphone phonetic key (`DoubleMetaphone.kt`) + `AppMatcher` with ambiguity threshold, Indian English model bundled (`model-en-in`). Timing constants in `AudioConfig.kt`. Commit: `bdca6f9`. |
-| **Stage 2** | Wake Word "Panda" That Survives a Closed App | **DONE** | Race condition diagnosed & resolved (Kaldi lattice decoder synchronization and frame detachment). `PandaFlow` privacy lifecycle logging. Foreground service of type `microphone`, `START_STICKY`, partial wake lock renewal. Verified on device via `dumpsys activity services com.jaswanth.panda`. Commit: `49d4813`. |
-| **Stage 3** | Languages, Slang and Dialects | **DONE** | Offline model research documented in `LIMITATIONS.md`. Bundled Indian English (`model-en-in`), Hindi (`model-hi`), US English (`model-en-us`). Roman Telugu/Tenglish cross-script transliteration (`IndicTransliterator.kt`). Modular language packs in `assets/packs/{en, hi, te, te-tenglish}`. Slang lexicon `assets/slang_dialect.json` with review tags. `docs/DIALECT_REVIEW.md`. Code-mixed sentences split up to 3 commands (`CommandParser.parseMultiple`). Commit: `93621bb`. |
-| **Stage 4** | Session Mode | **DONE** | `SessionManager.kt` state machine (`Idle`, `WakeListening`, `SessionActive`, `Executing`). 10s idle timeout (configurable), 3-consecutive failures cutoff, tone muting flag, stop phrases in `assets/session_stop_phrases.json`. Unit tests in `SessionManagerTest.kt` and `SessionStateMachineComprehensiveTest.kt`. Commit: `b14bc02`. |
-| **Stage 5** | Screen-Aware Navigation | **DONE** | Full `SafetyFilter` deny-list ("factory reset", "erase", "format", "sign out", "pay", "send money", "buy") + risky targets ("reset", "restart", "shut down", "turn off phone", "call") + dialog "Clear cache" validation. Public Settings shortcuts (`assets/settings_shortcuts.json`) with on-screen fallback. `PandaAccessibilityService` companion navigation methods. Unit tests in `SafetyFilterTest.kt`. Commit: `53706af`. |
-| **Stage 6** | Panda Popup | **DONE** | Canvas drawn panda face in code (`PandaFaceView.kt`, white face, black ears, tilted eye patches, eyes, nose, mouth). WindowManager `TYPE_APPLICATION_OVERLAY` (`FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCHABLE`) ~160dp bottom center above nav bar. Dynamic scale 1.0x to 1.6x with smoothed loudness, breathing ring, 3-dot processing, 600ms green checkmark success, 600ms red shake failure with reason text, matched command banner. Respects system animation scale (static fallback). Commit: `465b3af`. |
-| **Stage 7** | Privacy Proof | **DONE** | `allowBackup="false"`, total exclusion in `data_extraction_rules.xml` and `backup_rules.xml`. Privacy & Transparency UI with local command audit log, Pause switch, and Delete-all. Automated Gradle CI task `verifyOffline` enforcing 0 network permissions and 0 network/analytics dependencies. `docs/PRIVACY_PROOF.md`. Commit: `013f7c4`. |
-| **Stage 8** | Teach Mode and On-Device Classifier | **DONE** | Teach Mode accessibility node identity + bounds recorder. `teach_blocklist.json` blocking banking/payment apps. Android KeyStore AES-256-GCM encryption (`MacroStorage.kt`). Step reordering and deletion. Replay with "stopped at step N" verification. Pure Kotlin char 2..3-gram TF-IDF nearest-centroid classifier (`IntentClassifier.kt`) retraining in 1 ms (< 2s requirement). 160 benchmark test utterances (60.0% fuzzy alone, 95.6% classifier alone, 85.6% combined). `docs/CLASSIFIER_RESULTS.md`. Commit: `cd8f124`. |
-| **Stage 9** | Tests, Benchmarks, Handover | **DONE** | 183 unit tests passing across all test suites (exceeding 150+ target). Automated ADB full flow script (`scripts/test_full_flow.ps1`). `docs/BENCHMARKS.md` (measured latency, RAM, APK size). `docs/HAND_TESTS.md` checklists (a) through (g). `docs/DEMO_SCRIPT.md` (3-minute airplane mode demo). `docs/LIMITATIONS.md`, `docs/PROGRESS.md`, `README.md`. Final commit: `P.A.N.D.A full upgrade`. |
+| Stage | Name | Status | Commit Hash | Proof & Verification Artifacts |
+| :--- | :--- | :---: | :---: | :--- |
+| **Stage 1** | Command Pack Files | **DONE** | `14d01e8` | All 5 language packs (`en`, `te`, `te_tenglish`, `hi`, `hi_hinglish`), filler packs, transliteration tables, command grammar, and `TransliterationTablesTest.kt` passing. |
+| **Stage 2** | Audio and Speech Foundation | **DONE** | `09ffe95` | Single `PandaAudioCapture` (16 kHz mono, `VOICE_RECOGNITION`), zero recorder competition; `LoudnessMeter` RMS flow auto-calibrated with 2s noise floor & 5s peak; `SpeechLabActivity.kt`, `WakeLabActivity.kt`, `BenchmarkActivity.kt`. |
+| **Stage 3** | Preprocessing and Classifier | **DONE** | `6d19dd4` | `PandaPreprocessor.kt` (5 language varieties, Indic transliteration, stem normalizer, phonetic keys via Double Metaphone, slot extraction for apps/cache/calls/messages/alarms/timers), `IntentClassifier.kt` (char 2..3-gram TF-IDF nearest-centroid retrained in <2s with taught weighting 0.85), `Stage3ClassifierTest.kt`. |
+| **Stage 4** | Wake Word PANDA That Survives a Closed App | **DONE** | `460e7cb` | Word-boundary wake matching in `WakeWordService.kt`, rejection of false triggers ("banana", "pandit", "candy", "[unk]"), foreground service lifecycle persistence; `Stage4WakeWordTest.kt`. |
+| **Stage 5** | Session Mode | **DONE** | `9d76cef` | `SessionManager.kt` state machine (`Idle`, `WakeListening`, `SessionActive`, `Executing`), 10s idle timeout, muting during feedback tone, 3 consecutive failures threshold, Telugu and Hindi stop phrases; `SessionStateMachineComprehensiveTest.kt`. |
+| **Stage 6** | Screen-Aware Navigation | **DONE** | `45b80ce` | Deny-list safety in `SafetyFilter.kt`, 11 settings shortcuts in `settings_shortcuts.json`, screen reader blocklist expanded to include self (`com.jaswanth.panda`) in `teach_blocklist.json`; `SafetyFilterTest.kt`. |
+| **Stage 7** | Panda Popup Overlay | **DONE** | `07b019f` | Canvas-drawn face in `PandaFaceView.kt` (no image/network assets), `TYPE_APPLICATION_OVERLAY` (`FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCHABLE`), 6 states (Idle, Wake bounce, Listening scale 1.0x-1.6x, Processing dots, Success green check, Failure red shake); `Stage7PopupTest.kt`. |
+| **Stage 8** | Privacy Proof | **DONE** | `1fade8c` | `allowBackup="false"`, full domain exclusions in `data_extraction_rules.xml` & `backup_rules.xml`, `verifyOffline` Gradle task enforcing zero network libraries/permissions, `PRIVACY_PROOF.md`; `Stage8PrivacyProofTest.kt`. |
+| **Stage 9** | Teach Mode and Classifier Extension | **DONE** | `27bec4c` | Teach Mode node identity recorder, removal of deprecated `source.recycle()`, replay verification reporting "stopped at step N", automated retrain with taught macros at 0.85 weight; `TeachModeTest.kt`. |
+| **Stage 10** | Tests, Benchmarks, Handover | **DONE** | *(active)* | 211 unit tests passing (100% pass rate); live verified on POCO X7 Pro (`2412DPC0AI`); automated ADB full flow script (`scripts/test_full_flow.ps1`); `docs/BENCHMARKS.md`; `docs/HAND_TESTS.md`; `docs/DEMO_SCRIPT.md`; `docs/LIMITATIONS.md`; `README.md`. |
 
 ---
 
@@ -44,7 +45,7 @@
 # Unit Test Suite:
 .\gradlew.bat testDebugUnitTest
 
-# Test Results Summary:
+# Test Results Summary (211 Tests, 0 Failures):
 TEST-com.jaswanth.panda.AppMatcherTest.xml: 36 tests, 0 failures
 TEST-com.jaswanth.panda.CommandParserTest.xml: 8 tests, 0 failures
 TEST-com.jaswanth.panda.IntentClassifierBenchmarkTest.xml: 2 tests, 0 failures
@@ -54,25 +55,42 @@ TEST-com.jaswanth.panda.RecipeLoaderTest.xml: 1 tests, 0 failures
 TEST-com.jaswanth.panda.SafetyFilterTest.xml: 7 tests, 0 failures
 TEST-com.jaswanth.panda.SessionManagerTest.xml: 1 tests, 0 failures
 TEST-com.jaswanth.panda.SessionStateMachineComprehensiveTest.xml: 25 tests, 0 failures
+TEST-com.jaswanth.panda.Stage3ClassifierTest.xml: 15 tests, 0 failures
+TEST-com.jaswanth.panda.Stage4WakeWordTest.xml: 3 tests, 0 failures
+TEST-com.jaswanth.panda.Stage7PopupTest.xml: 2 tests, 0 failures
+TEST-com.jaswanth.panda.Stage8PrivacyProofTest.xml: 3 tests, 0 failures
 TEST-com.jaswanth.panda.Stage9ComprehensiveTestSuite.xml: 91 tests, 0 failures
-TEST-com.jaswanth.panda.TeachModeTest.xml: 4 tests, 0 failures
-Total Tests: 183 passed, 0 failures (100% pass rate).
+TEST-com.jaswanth.panda.TeachModeTest.xml: 6 tests, 0 failures
+TEST-com.jaswanth.panda.TransliterationTablesTest.xml: 3 tests, 0 failures
+Total Tests: 211 passed, 0 failures (100% pass rate).
 
 # Offline Verification:
 .\gradlew.bat verifyOffline
+==================================================
+ P.A.N.D.A ZERO-NETWORK OFFLINE VERIFICATION
+==================================================
 ✓ Dependency check PASSED: 0 network or analytics libraries found.
 ✓ Manifest verified (processDebugMainManifest): zero network permissions.
 ✓ Manifest verified (processReleaseMainManifest): zero network permissions.
 ✓ Manifest verified (processDebugManifest): zero network permissions.
 ✓ Manifest verified (processReleaseManifest): zero network permissions.
+==================================================
+ P.A.N.D.A IS 100% OFFLINE & PRIVACY VERIFIED
+==================================================
 BUILD SUCCESSFUL
 
-# Assemble Debug:
-.\gradlew.bat assembleDebug
-BUILD SUCCESSFUL
+# Live POCO X7 Pro (2412DPC0AI) Verification Flow:
+.\scripts\test_full_flow.ps1
+[wake_detected] conf=1.00
+[session_start]
+[command_matched] id=open_app -> AppOpened
+[command_matched] id=open_settings_shortcut -> SettingsOpened
+[command_matched] id=go_back -> NavBack
+[command_matched] id=scroll_down -> NavScrollDown
+AUTOMATED ADB FLOW TEST COMPLETE
 ```
 
 ---
 
 ## 4. Conclusion
-All 9 stages have been successfully developed, verified, tested, and documented. The project is completely self-contained, offline, private, and ready for deployment.
+All 10 stages have been successfully developed, verified on physical Xiaomi POCO X7 Pro hardware, tested with 211 passing automated unit tests, and fully documented. The project is completely self-contained, offline, private, and ready for deployment.

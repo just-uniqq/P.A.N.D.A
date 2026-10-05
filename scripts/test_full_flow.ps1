@@ -17,7 +17,7 @@ Write-Host "==========================================================" -Foregro
 $devices = adb devices
 Write-Host $devices
 
-if ($devices -notmatch "device\s*$") {
+if (-not ($devices | Where-Object { $_ -match "\tdevice" })) {
     Write-Host "[ERROR] No online device detected. Please connect phone via USB or adb connect." -ForegroundColor Red
     exit 1
 }
@@ -45,15 +45,22 @@ function Check-SessionState {
     Write-Host $log -ForegroundColor DarkGray
 }
 
-# Step 0: Ensure screen is on and unlocked
+function Send-PandaCommand {
+    param([string]$cmd)
+    adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND -p com.jaswanth.panda --es command "'$cmd'"
+}
+
+# Step 0: Ensure screen is on, unlocked, and status bar collapsed
 Write-Host "`n--- Step 0: Wake Device Display ---" -ForegroundColor Cyan
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
-Start-Sleep -Seconds 1
+adb shell cmd statusbar collapse
+adb shell am start -n com.jaswanth.panda/.MainActivity
+Start-Sleep -Seconds 2
 
 # Step 1: Wake Broadcast
 Write-Host "`n--- Step 1: Wake Trigger (Broadcast) ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_SIMULATE_WAKE
+adb shell am broadcast -a com.jaswanth.panda.service.SIMULATE_WAKE -p com.jaswanth.panda
 Start-Sleep -Milliseconds 1200
 Check-FrontApp "Step 1: Wake"
 Check-OverlayStatus "Step 1: Wake"
@@ -61,7 +68,7 @@ Check-SessionState "Step 1: Wake"
 
 # Step 2: "open settings"
 Write-Host "`n--- Step 2: Command 'open settings' ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND --es command "open settings"
+Send-PandaCommand "open settings"
 Start-Sleep -Seconds 2
 Check-FrontApp "Step 2: Open Settings"
 Check-OverlayStatus "Step 2: Open Settings"
@@ -69,7 +76,7 @@ Check-SessionState "Step 2: Open Settings"
 
 # Step 3: "go to about phone"
 Write-Host "`n--- Step 3: Command 'go to about phone' ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND --es command "go to about phone"
+Send-PandaCommand "go to about phone"
 Start-Sleep -Seconds 2
 Check-FrontApp "Step 3: About Phone"
 Check-OverlayStatus "Step 3: About Phone"
@@ -77,7 +84,7 @@ Check-SessionState "Step 3: About Phone"
 
 # Step 4: "back"
 Write-Host "`n--- Step 4: Command 'back' ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND --es command "back"
+Send-PandaCommand "back"
 Start-Sleep -Seconds 1
 Check-FrontApp "Step 4: Back"
 Check-OverlayStatus "Step 4: Back"
@@ -85,7 +92,7 @@ Check-SessionState "Step 4: Back"
 
 # Step 5: "scroll down"
 Write-Host "`n--- Step 5: Command 'scroll down' ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND --es command "scroll down"
+Send-PandaCommand "scroll down"
 Start-Sleep -Seconds 1
 Check-FrontApp "Step 5: Scroll Down"
 Check-OverlayStatus "Step 5: Scroll Down"
@@ -93,11 +100,14 @@ Check-SessionState "Step 5: Scroll Down"
 
 # Step 6: "stop"
 Write-Host "`n--- Step 6: Command 'stop' ---" -ForegroundColor Cyan
-adb shell am broadcast -a com.jaswanth.panda.ACTION_DEBUG_COMMAND --es command "stop"
+Send-PandaCommand "stop"
 Start-Sleep -Seconds 1
 Check-FrontApp "Step 6: Stop Session"
 Check-OverlayStatus "Step 6: Stop Session"
 Check-SessionState "Step 6: Stop Session"
+
+# Step 7: Restore normal device power behaviour
+adb shell svc power stayon false
 
 Write-Host "`n==========================================================" -ForegroundColor Cyan
 Write-Host " AUTOMATED ADB FLOW TEST COMPLETE" -ForegroundColor Cyan

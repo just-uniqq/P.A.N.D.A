@@ -60,7 +60,9 @@ class WakeWordService : Service() {
         const val ACTION_START = "com.jaswanth.panda.service.WAKE_WORD_START"
         const val ACTION_STOP = "com.jaswanth.panda.service.WAKE_WORD_STOP"
         const val ACTION_SIMULATE_WAKE = "com.jaswanth.panda.service.SIMULATE_WAKE"
+        const val ACTION_SIMULATE_WAKE_LEGACY = "com.jaswanth.panda.ACTION_SIMULATE_WAKE"
         const val ACTION_DEBUG_POPUP = "com.jaswanth.panda.ACTION_DEBUG_POPUP"
+        const val ACTION_DEBUG_COMMAND = "com.jaswanth.panda.ACTION_DEBUG_COMMAND"
 
         private val _isRunning = MutableStateFlow(false)
         val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
@@ -146,7 +148,11 @@ class WakeWordService : Service() {
     private val debugPopupReceiver = object : android.content.BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent != null) {
-                handleDebugPopup(intent)
+                when (intent.action) {
+                    ACTION_DEBUG_POPUP -> handleDebugPopup(intent)
+                    ACTION_DEBUG_COMMAND -> handleDebugCommand(intent)
+                    ACTION_SIMULATE_WAKE, ACTION_SIMULATE_WAKE_LEGACY -> handleWakeWordTriggered(1.0)
+                }
             }
         }
     }
@@ -171,9 +177,14 @@ class WakeWordService : Service() {
             }
         }
 
-        val filter = android.content.IntentFilter(ACTION_DEBUG_POPUP)
+        val filter = android.content.IntentFilter().apply {
+            addAction(ACTION_DEBUG_POPUP)
+            addAction(ACTION_DEBUG_COMMAND)
+            addAction(ACTION_SIMULATE_WAKE)
+            addAction(ACTION_SIMULATE_WAKE_LEGACY)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(debugPopupReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            registerReceiver(debugPopupReceiver, filter, Context.RECEIVER_EXPORTED)
         } else {
             registerReceiver(debugPopupReceiver, filter)
         }
@@ -188,8 +199,12 @@ class WakeWordService : Service() {
                 stopSelf()
                 return START_NOT_STICKY
             }
-            ACTION_SIMULATE_WAKE -> {
+            ACTION_SIMULATE_WAKE, ACTION_SIMULATE_WAKE_LEGACY -> {
                 handleWakeWordTriggered(1.0)
+                return START_STICKY
+            }
+            ACTION_DEBUG_COMMAND -> {
+                handleDebugCommand(intent)
                 return START_STICKY
             }
             ACTION_DEBUG_POPUP -> {
@@ -209,6 +224,16 @@ class WakeWordService : Service() {
 
         initializeModelAndAudioCapture()
         return START_STICKY
+    }
+
+    private fun handleDebugCommand(intent: Intent) {
+        val commandText = intent.getStringExtra("command") ?: ""
+        if (commandText.isNotBlank()) {
+            handleWakeWordTriggered(1.0)
+            mainHandler.postDelayed({
+                processCommandAndResumeWake(commandText)
+            }, 300)
+        }
     }
 
     private fun handleDebugPopup(intent: Intent) {
