@@ -59,6 +59,9 @@ class PandaAccessibilityService : AccessibilityService() {
         fun performScroll(forward: Boolean): Boolean = instance?.executeScroll(forward) ?: false
         fun performScrollToTop(): Boolean = instance?.executeScrollToTop() ?: false
         fun performSwipe(swipeLeft: Boolean): Boolean = instance?.executeSwipe(swipeLeft) ?: false
+        fun performTakeScreenshot(): Boolean = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            instance?.performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT) ?: false
+        } else false
 
         fun tapLabel(label: String, onResult: (Boolean, String) -> Unit) {
             val service = instance

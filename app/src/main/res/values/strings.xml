@@ -179,4 +179,19 @@
     <string name="btn_grant_overlay">Grant Overlay Permission</string>
     <string name="onboarding_hyperos_popup_desc">HyperOS requires \'Display pop-up windows while running in the background\'. Tap below to configure.</string>
     <string name="btn_open_hyperos_popup">Open HyperOS Background Pop-up Settings</string>
+    <!-- Stage 3: Classifier Feedback & Command Strings -->
+    <string name="failure_feedback_en">Sorry, I didn\'t understand that. Please try again.</string>
+    <string name="failure_feedback_te">క్షమించండి, అర్థం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="failure_feedback_hi">माफ़ कीजिये, समझ नहीं आया। कृपया फिर से बोलें।</string>
+    <string name="status_muted">Device muted</string>
+    <string name="status_unmuted">Device unmuted</string>
+    <string name="status_camera_opened">Opened camera</string>
+    <string name="status_gallery_opened">Opened gallery</string>
+    <string name="status_screenshot_taken">Screenshot captured</string>
+    <string name="status_call_initiated">Calling %1$s</string>
+    <string name="status_message_initiated">Messaging %1$s</string>
+    <string name="status_alarm_set">Alarm set for %1$s</string>
+    <string name="status_session_stopped">Session stopped</string>
+    <string name="status_confirmation_needed">Did you mean %1$s? Say yes to confirm.</string>
 </resources>
+

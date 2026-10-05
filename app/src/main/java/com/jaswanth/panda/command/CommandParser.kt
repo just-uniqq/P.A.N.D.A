@@ -339,19 +339,41 @@ class CommandParser {
                     "SCROLL_DOWN" -> return ParsedCommand.ScrollDown
                     "SCROLL_UP" -> return ParsedCommand.ScrollUp
                     "SCROLL_TO_TOP" -> return ParsedCommand.ScrollToTop
+                    "MUTE" -> return ParsedCommand.Mute
+                    "UNMUTE" -> return ParsedCommand.Unmute
+                    "OPEN_CAMERA" -> return ParsedCommand.OpenCamera
+                    "OPEN_GALLERY" -> return ParsedCommand.OpenGallery
+                    "TAKE_SCREENSHOT" -> return ParsedCommand.TakeScreenshot
+                    "STOP_SESSION" -> return ParsedCommand.StopSession
+                    "MAKE_CALL" -> {
+                        val contact = classification.matchedSlots["contact"] ?: "contact"
+                        return ParsedCommand.MakeCall(contact)
+                    }
+                    "SEND_MESSAGE" -> {
+                        val contact = classification.matchedSlots["contact"] ?: "contact"
+                        return ParsedCommand.SendMessage(contact)
+                    }
+                    "SET_ALARM" -> {
+                        val timeStr = classification.matchedSlots["time"] ?: "7:00 AM"
+                        return ParsedCommand.SetAlarm(timeStr)
+                    }
                     "SET_TIMER" -> {
                         val s = parseTimerSeconds(clean)
                         return ParsedCommand.SetTimer(if (s > 0) s else 300)
                     }
                     "OPEN_APP" -> {
-                        val words = clean.split("\\s+".toRegex()).filter { it !in listOf("open", "launch", "chey", "cheyyi", "kholo", "karo", "start", "app") }
-                        val target = words.joinToString(" ").trim()
-                        if (target.isNotBlank()) return ParsedCommand.OpenApp(target)
+                        val app = classification.matchedSlots["app"] ?: run {
+                            val words = clean.split("\\s+".toRegex()).filter { it !in listOf("open", "launch", "chey", "cheyyi", "kholo", "karo", "start", "app") }
+                            words.joinToString(" ").trim()
+                        }
+                        if (app.isNotBlank()) return ParsedCommand.OpenApp(app)
                     }
                     "CLEAR_CACHE" -> {
-                        val words = clean.split("\\s+".toRegex()).filter { it !in listOf("clear", "cache", "clean", "saaf", "chey", "karo", "of") }
-                        val target = words.joinToString(" ").trim()
-                        if (target.isNotBlank()) return ParsedCommand.ClearCache(target)
+                        val app = classification.matchedSlots["app"] ?: run {
+                            val words = clean.split("\\s+".toRegex()).filter { it !in listOf("clear", "cache", "clean", "saaf", "chey", "karo", "of") }
+                            words.joinToString(" ").trim()
+                        }
+                        if (app.isNotBlank()) return ParsedCommand.ClearCache(app)
                     }
                 }
             }
@@ -416,6 +438,34 @@ class CommandParser {
         trainingData.getOrPut("SCROLL_UP") { mutableListOf() }.addAll(
             listOf("scroll up", "up", "upar scroll", "paiki")
         )
+        trainingData.getOrPut("MUTE") { mutableListOf() }.addAll(
+            listOf("mute", "silent mode", "phone silent karo", "mute cheyyi", "sound off", "silent the phone")
+        )
+        trainingData.getOrPut("UNMUTE") { mutableListOf() }.addAll(
+            listOf("unmute", "sound on", "awaaz chalu karo", "unmute cheyyi", "unsilence")
+        )
+        trainingData.getOrPut("OPEN_CAMERA") { mutableListOf() }.addAll(
+            listOf("camera", "open camera", "camera kholo", "camera open chey", "photo teeyyi", "take picture")
+        )
+        trainingData.getOrPut("OPEN_GALLERY") { mutableListOf() }.addAll(
+            listOf("gallery", "open gallery", "gallery kholo", "gallery open chey", "photos dikhao", "my photos")
+        )
+        trainingData.getOrPut("TAKE_SCREENSHOT") { mutableListOf() }.addAll(
+            listOf("screenshot", "take screenshot", "screenshot lo", "screenshot teyyi", "screen capture")
+        )
+        trainingData.getOrPut("MAKE_CALL") { mutableListOf() }.addAll(
+            listOf("call mom", "call dad", "dial john", "phone rahul", "rahul ko call karo", "amma ki call cheyyi")
+        )
+        trainingData.getOrPut("SEND_MESSAGE") { mutableListOf() }.addAll(
+            listOf("message mom", "text rahul", "send message to rahul", "rahul ko message karo", "amma ki message cheyyi")
+        )
+        trainingData.getOrPut("SET_ALARM") { mutableListOf() }.addAll(
+            listOf("set alarm 7 am", "set alarm for 6 am", "alarm 7 baje", "alarm lagao", "alarm set chey")
+        )
+        trainingData.getOrPut("STOP_SESSION") { mutableListOf() }.addAll(
+            listOf("stop", "exit", "done", "bas", "aapu", "chalu", "finish", "end session")
+        )
+
 
         // 4. From user taught macros
         for (macro in userMacros) {

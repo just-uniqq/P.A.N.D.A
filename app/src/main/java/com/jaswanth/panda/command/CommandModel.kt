@@ -83,6 +83,39 @@ sealed interface ParsedCommand {
     data class ScrollToLabel(val label: String) : ParsedCommand {
         override val commandId: String = "scroll_to_label"
     }
+    data object Mute : ParsedCommand {
+        override val commandId: String = "mute"
+    }
+    data object Unmute : ParsedCommand {
+        override val commandId: String = "unmute"
+    }
+    data object OpenCamera : ParsedCommand {
+        override val commandId: String = "open_camera"
+    }
+    data object OpenGallery : ParsedCommand {
+        override val commandId: String = "open_gallery"
+    }
+    data object TakeScreenshot : ParsedCommand {
+        override val commandId: String = "take_screenshot"
+    }
+    data class MakeCall(val contact: String) : ParsedCommand {
+        override val commandId: String = "make_call"
+    }
+    data class SendMessage(val contact: String) : ParsedCommand {
+        override val commandId: String = "send_message"
+    }
+    data class SetAlarm(val timeStr: String) : ParsedCommand {
+        override val commandId: String = "set_alarm"
+    }
+    data object StopSession : ParsedCommand {
+        override val commandId: String = "stop_session"
+    }
+    data class AskConfirmation(val command: ParsedCommand, val confidence: Float) : ParsedCommand {
+        override val commandId: String = "ask_confirmation"
+    }
+    data class FailureFeedback(val detectedLanguage: String) : ParsedCommand {
+        override val commandId: String = "failure_feedback"
+    }
     data class Unknown(val rawText: String) : ParsedCommand {
         override val commandId: String = "unknown"
     }

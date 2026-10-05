@@ -271,6 +271,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             is com.jaswanth.panda.command.ParsedCommand.ToggleSwitch -> "label=${command.label},enable=${command.enable}"
             is com.jaswanth.panda.command.ParsedCommand.ScrollToLabel -> "label=${command.label}"
             is com.jaswanth.panda.command.ParsedCommand.Unknown -> "unrecognized"
+            else -> "action"
         }
         privacyManager.logCommandExecution(actionName, details)
         refreshPrivacyLogs()

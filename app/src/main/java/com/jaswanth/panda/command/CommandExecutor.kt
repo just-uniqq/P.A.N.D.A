@@ -54,6 +54,16 @@ sealed class ExecutionResult(
     data class LabelAmbiguous(val label: String) : ExecutionResult(false, R.string.status_label_ambiguous, listOf(label))
     data object ActionBlockedSafety : ExecutionResult(false, R.string.status_action_blocked_safety)
     data class RiskyConfirmationNeeded(val action: String) : ExecutionResult(false, R.string.status_risky_confirmation_needed, listOf(action))
+    data object Muted : ExecutionResult(true, R.string.status_muted)
+    data object Unmuted : ExecutionResult(true, R.string.status_unmuted)
+    data object CameraOpened : ExecutionResult(true, R.string.status_camera_opened)
+    data object GalleryOpened : ExecutionResult(true, R.string.status_gallery_opened)
+    data object ScreenshotTaken : ExecutionResult(true, R.string.status_screenshot_taken)
+    data class CallInitiated(val contact: String) : ExecutionResult(true, R.string.status_call_initiated, listOf(contact))
+    data class MessageInitiated(val contact: String) : ExecutionResult(true, R.string.status_message_initiated, listOf(contact))
+    data class AlarmSet(val timeStr: String) : ExecutionResult(true, R.string.status_alarm_set, listOf(timeStr))
+    data object SessionStopped : ExecutionResult(true, R.string.status_session_stopped)
+    data class ConfirmationNeeded(val commandId: String, val confidence: Float) : ExecutionResult(false, R.string.status_confirmation_needed, listOf(commandId))
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
 }
 
@@ -131,6 +141,87 @@ class CommandExecutor(
             is ParsedCommand.TapLabel -> tapLabel(command.label, onAsyncResult)
             is ParsedCommand.ToggleSwitch -> toggleSwitch(command.label, command.enable, onAsyncResult)
             is ParsedCommand.ScrollToLabel -> scrollToLabel(command.label, onAsyncResult)
+            is ParsedCommand.Mute -> {
+                audioManager?.ringerMode = AudioManager.RINGER_MODE_SILENT
+                ExecutionResult.Muted
+            }
+            is ParsedCommand.Unmute -> {
+                audioManager?.ringerMode = AudioManager.RINGER_MODE_NORMAL
+                ExecutionResult.Unmuted
+            }
+            is ParsedCommand.OpenCamera -> {
+                try {
+                    val intent = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    context.startActivity(intent)
+                    ExecutionResult.CameraOpened
+                } catch (_: Exception) {
+                    ExecutionResult.Failure()
+                }
+            }
+            is ParsedCommand.OpenGallery -> {
+                try {
+                    val intent = Intent(Intent.ACTION_VIEW, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    context.startActivity(intent)
+                    ExecutionResult.GalleryOpened
+                } catch (_: Exception) {
+                    ExecutionResult.Failure()
+                }
+            }
+            is ParsedCommand.TakeScreenshot -> {
+                val success = PandaAccessibilityService.performTakeScreenshot()
+                if (success) ExecutionResult.ScreenshotTaken else ExecutionResult.Failure()
+            }
+            is ParsedCommand.MakeCall -> {
+                try {
+                    val intent = Intent(Intent.ACTION_DIAL).apply {
+                        data = Uri.parse("tel:${Uri.encode(command.contact)}")
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    context.startActivity(intent)
+                    ExecutionResult.CallInitiated(command.contact)
+                } catch (_: Exception) {
+                    ExecutionResult.Failure()
+                }
+            }
+            is ParsedCommand.SendMessage -> {
+                try {
+                    val intent = Intent(Intent.ACTION_SENDTO).apply {
+                        data = Uri.parse("smsto:${Uri.encode(command.contact)}")
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    context.startActivity(intent)
+                    ExecutionResult.MessageInitiated(command.contact)
+                } catch (_: Exception) {
+                    ExecutionResult.Failure()
+                }
+            }
+            is ParsedCommand.SetAlarm -> {
+                try {
+                    val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
+                        putExtra(AlarmClock.EXTRA_MESSAGE, "PANDA Alarm")
+                        putExtra(AlarmClock.EXTRA_SKIP_UI, false)
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    context.startActivity(intent)
+                    ExecutionResult.AlarmSet(command.timeStr)
+                } catch (_: Exception) {
+                    ExecutionResult.Failure()
+                }
+            }
+            is ParsedCommand.StopSession -> ExecutionResult.SessionStopped
+            is ParsedCommand.AskConfirmation -> ExecutionResult.ConfirmationNeeded(command.command.commandId, command.confidence)
+            is ParsedCommand.FailureFeedback -> {
+                val resId = when (command.detectedLanguage) {
+                    "te", "te_tenglish" -> R.string.failure_feedback_te
+                    "hi", "hi_hinglish" -> R.string.failure_feedback_hi
+                    else -> R.string.failure_feedback_en
+                }
+                ExecutionResult.Failure(resId)
+            }
             is ParsedCommand.Unknown -> ExecutionResult.Failure(R.string.status_unknown_command)
         }
 
