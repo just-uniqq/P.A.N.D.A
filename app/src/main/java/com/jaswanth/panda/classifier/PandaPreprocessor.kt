@@ -22,16 +22,20 @@ object PandaPreprocessor {
         "jara", "zara", "dobara", "phir se", "wapas", "again", "re"
     ).sortedByDescending { it.length }
 
+    private val fillerPatterns = allFillers.map { filler ->
+        Regex("(^|\\s+)${Regex.escape(filler)}(\\s+|$)", RegexOption.IGNORE_CASE)
+    }
+    private val whitespaceRegex = Regex("\\s+")
+
     /**
      * Step 1.a & 1.b: Lowercase and strip filler words from all 3 filler sets combined.
      */
     fun stripFillers(input: String): String {
         var clean = input.lowercase().trim()
-        for (filler in allFillers) {
-            val pattern = "(^|\\s+)${Regex.escape(filler)}(\\s+|$)"
-            clean = clean.replace(Regex(pattern), " ")
+        for (pattern in fillerPatterns) {
+            clean = clean.replace(pattern, " ")
         }
-        return clean.trim().replace(Regex("\\s+"), " ")
+        return clean.trim().replace(whitespaceRegex, " ")
     }
 
     /**
@@ -78,15 +82,18 @@ object PandaPreprocessor {
      * - "penchu", "penchinchu", "penchandi" produce the same root "penchu"
      * - "badhao", "badha", "badhana" produce the same root "badha"
      */
+    private val teluguStemRegex = Regex("(inchu|andi|avoy|ara)$")
+    private val hindiStemRegex = Regex("(ao|ana|iye|enge|oge)$")
+
     fun normalizeStem(word: String): String {
         var w = word.lowercase().trim()
         // Telugu verb inflections
         if (w.endsWith("inchu") || w.endsWith("andi") || w.endsWith("avoy") || w.endsWith("ara")) {
-            w = w.replace(Regex("(inchu|andi|avoy|ara)$"), "u")
+            w = w.replace(teluguStemRegex, "u")
         }
         // Hindi verb inflections
         if (w.endsWith("ao") || w.endsWith("ana") || w.endsWith("iye") || w.endsWith("enge") || w.endsWith("oge")) {
-            w = w.replace(Regex("(ao|ana|iye|enge|oge)$"), "a")
+            w = w.replace(hindiStemRegex, "a")
         }
         return w
     }
@@ -96,7 +103,7 @@ object PandaPreprocessor {
      */
     fun getPhoneticKey(text: String): String {
         val clean = transliterate(text).lowercase()
-        val words = clean.split("\\s+".toRegex()).filter { it.isNotBlank() }
+        val words = clean.split(whitespaceRegex).filter { it.isNotBlank() }
         val keys = words.map { word ->
             val stemmed = normalizeStem(normalizeSpelling(word))
             doubleMetaphone.encode(stemmed).primary

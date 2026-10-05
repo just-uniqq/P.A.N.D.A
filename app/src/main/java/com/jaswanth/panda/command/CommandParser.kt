@@ -390,13 +390,16 @@ class CommandParser {
     fun retrainClassifier() {
         val trainingData = mutableMapOf<String, MutableList<String>>()
 
-        // 1. From loaded language packs
+        // 1. From loaded language packs (take top 2 representative phrases per language per command)
         for ((_, commands) in loadedPackCommands) {
             for (cmd in commands) {
                 val list = trainingData.getOrPut(cmd.action) { mutableListOf() }
                 for ((_, phrases) in cmd.phrases) {
-                    for (p in phrases) {
-                        list.add(p.replace("{arg}", "app").trim())
+                    for (p in phrases.take(2)) {
+                        val cleaned = p.replace("{arg}", "app").trim()
+                        if (!list.contains(cleaned)) {
+                            list.add(cleaned)
+                        }
                     }
                 }
             }
@@ -406,8 +409,11 @@ class CommandParser {
         for (cmd in commandConfig.commands) {
             val list = trainingData.getOrPut(cmd.action) { mutableListOf() }
             for ((_, phrases) in cmd.phrases) {
-                for (p in phrases) {
-                    list.add(p.replace("{arg}", "app").trim())
+                for (p in phrases.take(2)) {
+                    val cleaned = p.replace("{arg}", "app").trim()
+                    if (!list.contains(cleaned)) {
+                        list.add(cleaned)
+                    }
                 }
             }
         }
