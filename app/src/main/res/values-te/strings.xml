@@ -168,4 +168,38 @@
     <string name="btn_grant_overlay">ఓవర్‌లే అనుమతి ఇవ్వండి</string>
     <string name="onboarding_hyperos_popup_desc">HyperOS లో \'నేపథ్యంలో నడుస్తున్నప్పుడు పాప్-అప్ విండోలను ప్రదర్శించు\' అవసరం. సెట్ చేయడానికి క్రింద నొక్కండి.</string>
     <string name="btn_open_hyperos_popup">HyperOS బ్యాక్‌గ్రౌండ్ పాప్-అప్ సెట్టింగ్‌లు తెరవండి</string>
+
+    <!-- PANDA Ember UI Redesign Strings -->
+    <string name="voice_setup_title">వాయిస్ సెటప్</string>
+    <string name="voice_setup_subtitle">ఆఫ్‌లైన్ మోడల్‌లు, వేక్ వర్డ్ మరియు పాప్-అప్‌ను కాన్ఫిగర్ చేయండి</string>
+    <string name="developer_tools_title">డెవలపర్ టూల్స్</string>
+    <string name="developer_tools_subtitle">స్పీచ్ ల్యాబ్, సిస్టమ్ బెంచ్‌మార్క్‌లు, వేక్ వర్డ్ ల్యాబ్</string>
+    <string name="accessibility_setup_title">యాక్సెసిబిలిటీ సెటప్</string>
+    <string name="cd_back">ప్రధాన స్క్రీన్‌కు వెనక్కి</string>
+    <string name="cd_mic_start">మాట్లాడటానికి నొక్కండి</string>
+    <string name="cd_mic_stop">వినడం ఆపండి</string>
+    <string name="cd_close_voice_setup">వాయిస్ సెటప్ మూసివేయి</string>
+    <string name="teach_how_it_works">ఇది ఎలా పనిచేస్తుంది</string>
+    <string name="teach_step_1">రికార్డింగ్ ప్రారంభించండి నొక్కి, లక్ష్య యాప్‌లో ట్యాప్‌లు చేయండి.</string>
+    <string name="teach_step_2">ఫ్లోటింగ్ P.A.N.D.A. ఓవర్‌లే నుండి రికార్డింగ్ ఆపండి లేదా ఇక్కడికి తిరిగి రండి.</string>
+    <string name="teach_step_3">మాక్రోను ఎప్పుడైనా మళ్ళీ నడపడానికి ఒక చిన్న వాయిస్ పదం ఇవ్వండి.</string>
+    <string name="teach_saved_macros_title">సేవ్ చేసిన వాయిస్ మాక్రోలు (%1$d)</string>
+    <string name="teach_macro_trigger_steps">చెప్పండి: \"%1$s\" • %2$d దశలు</string>
+    <string name="teach_btn_replay">మళ్ళీ నడుపు</string>
+    <string name="teach_cd_replay_macro">%1$s మాక్రో నడుపు</string>
+    <string name="teach_cd_delete_macro">%1$s మాక్రో తొలగించు</string>
+    <string name="teach_cd_move_up">దశను పైకి జరుపు</string>
+    <string name="teach_cd_move_down">దశను క్రిందికి జరుపు</string>
+    <string name="teach_cd_delete_step">దశను తొలగించు</string>
+    <string name="teach_local_macros_badge">లోకల్ మాక్రోలు</string>
+    <string name="debug_dropped_words_tap_view">%1$s (చూడటానికి నొక్కండి)</string>
+    <string name="debug_dropped_words_tap_hide">%1$s (దాచడానికి నొక్కండి)</string>
+    <string name="mic_listening_hint">కమాండ్ చెప్పండి. రద్దు చేయడానికి బటన్ నొక్కండి.</string>
+    <string name="status_grammar_restricted">పరిమిత గ్రామర్</string>
+    <string name="status_grammar_open">ఓపెన్ పదజాలం</string>
+    <string name="status_unsupported_platform">ఈ పరికరంలో %1$s అందుబాటులో లేదు</string>
+    <string name="status_missing_permission">%1$s కోసం అనుమతి అవసరం</string>
+    <string name="status_ambiguous_intent">కమాండ్ స్పష్టంగా లేదు; దయచేసి స్పష్టంగా చెప్పండి</string>
+    <string name="status_low_confidence">నమ్మకం తక్కువగా ఉంది; దయచేసి మళ్ళీ చెప్పండి</string>
+    <string name="status_non_actionable">ప్రశ్న లేదా వ్యతిరేక వాక్యం వల్ల చర్య తీసుకోలేదు</string>
 </resources>

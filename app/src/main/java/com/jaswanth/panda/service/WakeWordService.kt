@@ -88,7 +88,7 @@ class WakeWordService : Service() {
             context.startService(intent)
         }
 
-        val defaultWakePhrases = listOf("panda", "hey panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
+        val defaultWakePhrases = listOf("panda", "hey panda", "oye panda", "paanda", "hey paanda", "bhanda", "hey bhanda", "penda", "hey penda")
 
         fun matchesWakePhrase(text: String, phrases: List<String> = defaultWakePhrases): Boolean {
             val clean = text.lowercase().trim()

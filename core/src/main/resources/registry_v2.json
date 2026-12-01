@@ -1,0 +1,201 @@
+{
+  "schema_version": 2,
+  "model_version": "PANDA-v1",
+  "operations": [
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["android.hardware.camera.flash"], "permissions": [] },
+        "windows": { "supported": false, "reason": "No camera flash hardware API on desktop" }
+      }
+    },
+    {
+      "operation_id": "FLASHLIGHT_OFF",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["android.hardware.camera.flash"], "permissions": [] },
+        "windows": { "supported": false, "reason": "No camera flash hardware API on desktop" }
+      }
+    },
+    {
+      "operation_id": "VOLUME_UP",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": ["WScript.Shell"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "VOLUME_DOWN",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": ["WScript.Shell"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "MUTE",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": ["WScript.Shell"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "UNMUTE",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": ["WScript.Shell"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "OPEN_APP",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [
+        { "name": "app", "type": "string", "required": true }
+      ],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": ["QUERY_LAUNCHER_PACKAGES"] },
+        "windows": { "supported": true, "features": [], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "SET_TIMER",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [
+        { "name": "seconds", "type": "int", "required": true }
+      ],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": ["com.android.alarm.permission.SET_ALARM"] },
+        "windows": { "supported": false, "reason": "No offline Win32 Clock CLI" }
+      }
+    },
+    {
+      "operation_id": "CLEAR_CACHE",
+      "execution_mode": "offline",
+      "risk_level": "medium",
+      "requires_confirmation": true,
+      "slots": [
+        { "name": "app", "type": "string", "required": true }
+      ],
+      "platforms": {
+        "android": { "supported": true, "features": ["accessibility_service"], "permissions": ["BIND_ACCESSIBILITY_SERVICE"] },
+        "windows": { "supported": false, "reason": "Android App Info UI recipe only" }
+      }
+    },
+    {
+      "operation_id": "LOCK_SCREEN",
+      "execution_mode": "offline",
+      "risk_level": "medium",
+      "requires_confirmation": true,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["accessibility_service"], "permissions": ["BIND_ACCESSIBILITY_SERVICE"] },
+        "windows": { "supported": true, "features": ["user32.LockWorkStation"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "TAKE_SCREENSHOT",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["accessibility_service"], "permissions": ["BIND_ACCESSIBILITY_SERVICE"] },
+        "windows": { "supported": true, "features": ["ms-screenclip"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "OPEN_SETTINGS_SHORTCUT",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [
+        { "name": "section", "type": "string", "required": true }
+      ],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": ["ms-settings"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "NAV_BACK",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["accessibility_service"], "permissions": ["BIND_ACCESSIBILITY_SERVICE"] },
+        "windows": { "supported": false, "reason": "Android global navigation action" }
+      }
+    },
+    {
+      "operation_id": "NAV_HOME",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": ["accessibility_service"], "permissions": ["BIND_ACCESSIBILITY_SERVICE"] },
+        "windows": { "supported": false, "reason": "Android global navigation action" }
+      }
+    },
+    {
+      "operation_id": "MINIMIZE_ALL",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": false, "reason": "Use NAV_HOME on Android" },
+        "windows": { "supported": true, "features": ["Shell.Application"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "OPEN_TASK_MANAGER",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": false, "reason": "Windows Task Manager only" },
+        "windows": { "supported": true, "features": ["taskmgr.exe"], "permissions": [] }
+      }
+    },
+    {
+      "operation_id": "STOP_SESSION",
+      "execution_mode": "offline",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "slots": [],
+      "platforms": {
+        "android": { "supported": true, "features": [], "permissions": [] },
+        "windows": { "supported": true, "features": [], "permissions": [] }
+      }
+    }
+  ]
+}

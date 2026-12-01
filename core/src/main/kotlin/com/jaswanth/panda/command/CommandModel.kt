@@ -123,6 +123,15 @@ sealed interface ParsedCommand {
     ) : ParsedCommand {
         override val commandId: String = actionId
     }
+    data class NonActionable(val rawText: String) : ParsedCommand {
+        override val commandId: String = "non_actionable"
+    }
+    data class Ambiguous(val rawText: String, val candidates: List<String> = emptyList()) : ParsedCommand {
+        override val commandId: String = "ambiguous"
+    }
+    data class LowConfidence(val rawText: String, val confidence: Float = 0f) : ParsedCommand {
+        override val commandId: String = "low_confidence"
+    }
     data class Unknown(val rawText: String) : ParsedCommand {
         override val commandId: String = "unknown"
     }

@@ -3,6 +3,8 @@ package com.jaswanth.panda.command
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.camera2.CameraAccessException
+import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.net.Uri
@@ -67,12 +69,55 @@ sealed class ExecutionResult(
     data class ActionExecuted(val actionName: String) : ExecutionResult(true, R.string.status_action_executed, listOf(actionName))
     data class ActionFailed(val actionName: String) : ExecutionResult(false, R.string.status_action_failed, listOf(actionName))
     data class TodoStub(val actionName: String) : ExecutionResult(false, R.string.status_todo_stub, listOf(actionName))
+    data class UnsupportedPlatform(val actionName: String) : ExecutionResult(false, R.string.status_unsupported_platform, listOf(actionName))
+    data class MissingPermission(val permissionName: String) : ExecutionResult(false, R.string.status_missing_permission, listOf(permissionName))
+    data object AmbiguousIntent : ExecutionResult(false, R.string.status_ambiguous_intent)
+    data object LowConfidence : ExecutionResult(false, R.string.status_low_confidence)
+    data object NonActionable : ExecutionResult(false, R.string.status_non_actionable)
     data class Failure(val resId: Int = R.string.status_unknown_command) : ExecutionResult(false, resId)
+}
+
+enum class TorchOutcome {
+    SUCCESS,
+    UNSUPPORTED_HARDWARE,
+    MISSING_PERMISSION,
+    FAILED
+}
+
+interface TorchController {
+    fun setTorch(enabled: Boolean): TorchOutcome
+}
+
+class AndroidTorchController(private val context: Context) : TorchController {
+    private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
+
+    override fun setTorch(enabled: Boolean): TorchOutcome {
+        if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
+            return TorchOutcome.UNSUPPORTED_HARDWARE
+        }
+        val manager = cameraManager ?: return TorchOutcome.UNSUPPORTED_HARDWARE
+        return try {
+            val flashCameraId = manager.cameraIdList.firstOrNull { id ->
+                manager.getCameraCharacteristics(id)
+                    .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+            } ?: return TorchOutcome.UNSUPPORTED_HARDWARE
+
+            manager.setTorchMode(flashCameraId, enabled)
+            TorchOutcome.SUCCESS
+        } catch (_: SecurityException) {
+            TorchOutcome.MISSING_PERMISSION
+        } catch (_: CameraAccessException) {
+            TorchOutcome.FAILED
+        } catch (_: Exception) {
+            TorchOutcome.FAILED
+        }
+    }
 }
 
 class CommandExecutor(
     private val context: Context,
-    private val feedbackManager: FeedbackManager
+    private val feedbackManager: FeedbackManager,
+    private val torchController: TorchController = AndroidTorchController(context)
 ) {
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
@@ -226,6 +271,9 @@ class CommandExecutor(
                 ExecutionResult.Failure(resId)
             }
             is ParsedCommand.GenericCommand -> executeGenericCommand(command, onAsyncResult)
+            is ParsedCommand.NonActionable -> ExecutionResult.NonActionable
+            is ParsedCommand.Ambiguous -> ExecutionResult.AmbiguousIntent
+            is ParsedCommand.LowConfidence -> ExecutionResult.LowConfidence
             is ParsedCommand.Unknown -> ExecutionResult.Failure(R.string.status_unknown_command)
         }
 
@@ -265,12 +313,12 @@ class CommandExecutor(
     }
 
     private fun setTorch(enabled: Boolean): ExecutionResult {
-        return try {
-            val cameraId = cameraManager?.cameraIdList?.firstOrNull() ?: return ExecutionResult.Failure()
-            cameraManager.setTorchMode(cameraId, enabled)
-            if (enabled) ExecutionResult.FlashlightOn else ExecutionResult.FlashlightOff
-        } catch (_: Exception) {
-            ExecutionResult.Failure()
+        val actionId = if (enabled) "FLASHLIGHT_ON" else "FLASHLIGHT_OFF"
+        return when (torchController.setTorch(enabled)) {
+            TorchOutcome.SUCCESS -> if (enabled) ExecutionResult.FlashlightOn else ExecutionResult.FlashlightOff
+            TorchOutcome.UNSUPPORTED_HARDWARE -> ExecutionResult.UnsupportedPlatform(actionId)
+            TorchOutcome.MISSING_PERMISSION -> ExecutionResult.MissingPermission("CAMERA")
+            TorchOutcome.FAILED -> ExecutionResult.ActionFailed(actionId)
         }
     }
 
@@ -562,10 +610,7 @@ class CommandExecutor(
             // FLASHLIGHT
             "FLASHLIGHT_ON" -> setTorch(true)
             "FLASHLIGHT_OFF" -> setTorch(false)
-            "FLASHLIGHT_TOGGLE" -> {
-                // Toggle state
-                setTorch(true)
-            }
+            "FLASHLIGHT_TOGGLE" -> ExecutionResult.AmbiguousIntent
 
             // VOLUME
             "VOLUME_UP" -> adjustVolume(AudioManager.ADJUST_RAISE)
@@ -657,7 +702,7 @@ class CommandExecutor(
                 openSettingsIntent(Settings.ACTION_DISPLAY_SETTINGS, cid)
             }
             "SCREEN_ON", "UNLOCK_PHONE" -> {
-                ExecutionResult.ActionExecuted(cid)
+                ExecutionResult.UnsupportedPlatform(cid)
             }
             "SCREEN_OFF", "LOCK_PHONE", "LOCK_NOW" -> {
                 if (PandaAccessibilityService.performLockScreen()) ExecutionResult.ActionExecuted(cid)
@@ -939,7 +984,7 @@ class CommandExecutor(
             "STOP_SESSION" -> ExecutionResult.SessionStopped
             "REPEAT_COMMAND" -> ExecutionResult.ActionExecuted(cid)
 
-            else -> ExecutionResult.ActionExecuted(cid)
+            else -> ExecutionResult.UnsupportedPlatform(cid)
         }
     }
 
@@ -964,11 +1009,11 @@ class CommandExecutor(
             }
             if (intent.resolveActivity(context.packageManager) != null) {
                 context.startActivity(intent)
-                ExecutionResult.ActionExecuted(actionName)
+                ExecutionResult.SettingsOpened(actionName)
             } else {
                 val fallback = Intent(Settings.ACTION_SETTINGS).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
                 context.startActivity(fallback)
-                ExecutionResult.ActionExecuted(actionName)
+                ExecutionResult.SettingsOpened(actionName)
             }
         } catch (_: Exception) {
             ExecutionResult.ActionFailed(actionName)

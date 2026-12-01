@@ -14,14 +14,13 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import org.vosk.Model
 import org.vosk.Recognizer
-import org.vosk.android.RecognitionListener
-import org.vosk.android.SpeechService
 import java.io.File
 
 class VoskSpeechEngine(
     private val context: Context,
-    initialModelAsset: String = "model-en-us"
-) : SpeechEngine, RecognitionListener {
+    initialModelAsset: String = "model-en-us",
+    private val audioCapture: PandaAudioCapture = PandaAudioCapture()
+) : SpeechEngine {
 
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private val _state = MutableStateFlow<SpeechState>(SpeechState.Idle)
@@ -36,9 +35,13 @@ class VoskSpeechEngine(
     private val _isGrammarEnabled = MutableStateFlow(true)
     override val isGrammarEnabled: StateFlow<Boolean> = _isGrammarEnabled.asStateFlow()
 
+    val loudness: StateFlow<Float> = audioCapture.loudnessMeter.loudness
+
     private var model: Model? = null
     private var modelDir: File? = null
-    private var speechService: SpeechService? = null
+    private var recognizer: Recognizer? = null
+    private val recognizerLock = Any()
+
     private var resultCallback: ((String) -> Unit)? = null
     private var grammarJson: String? = null
 
@@ -79,7 +82,6 @@ class VoskSpeechEngine(
                 }
                 model = loadedModel
 
-                // Build grammar and compute dropped words
                 withContext(Dispatchers.IO) {
                     val result = GrammarManager.buildGrammar(context, targetDir, includeInstalledApps = true)
                     grammarJson = result.grammarJson
@@ -131,27 +133,74 @@ class VoskSpeechEngine(
         lastSpokenText = ""
 
         try {
-            val recognizer = if (_isGrammarEnabled.value && !grammarJson.isNullOrBlank()) {
+            val rec = if (_isGrammarEnabled.value && !grammarJson.isNullOrBlank()) {
                 Recognizer(currentModel, AudioConstants.SAMPLE_RATE_FLOAT, grammarJson)
             } else {
                 Recognizer(currentModel, AudioConstants.SAMPLE_RATE_FLOAT)
             }
 
-            val service = SpeechService(recognizer, AudioConstants.SAMPLE_RATE_FLOAT)
-            service.startListening(this)
-            speechService = service
+            synchronized(recognizerLock) {
+                recognizer = rec
+            }
+
+            audioCapture.setActiveSink { bytes, len ->
+                processAudioFrame(bytes, len)
+            }
+
+            if (!audioCapture.start()) {
+                synchronized(recognizerLock) {
+                    recognizer?.close()
+                    recognizer = null
+                }
+                audioCapture.setActiveSink(null)
+                _state.value = SpeechState.Error("Failed to start microphone capture")
+                return
+            }
+
             _state.value = SpeechState.Listening
 
-            // Cap listening at max duration
             maxDurationJob = scope.launch {
                 delay(AudioConstants.MAX_SPEECH_DURATION_MS)
-                if (_state.value is SpeechState.Listening) {
-                    finishWithText(lastSpokenText)
+                if (_state.value is SpeechState.Listening || _state.value is SpeechState.PartialResult) {
+                    val finalFallback = synchronized(recognizerLock) {
+                        recognizer?.finalResult?.let { extractText(it, "text") }.orEmpty()
+                    }
+                    finishWithText(finalFallback.ifBlank { lastSpokenText })
                 }
             }
         } catch (e: Exception) {
-            val err = e.localizedMessage ?: "Failed to start speech service"
+            val err = e.localizedMessage ?: "Failed to start offline speech capture"
             _state.value = SpeechState.Error(err)
+        }
+    }
+
+    private fun processAudioFrame(bytes: ByteArray, length: Int) {
+        var isFinal = false
+        var text = ""
+        synchronized(recognizerLock) {
+            val rec = recognizer ?: return
+            isFinal = rec.acceptWaveForm(bytes, length)
+            text = if (isFinal) {
+                extractText(rec.result, "text")
+            } else {
+                extractText(rec.partialResult, "partial")
+            }
+        }
+
+        if (text.isBlank()) return
+
+        if (isFinal) {
+            scope.launch {
+                finishWithText(text)
+            }
+        } else if (text != lastSpokenText) {
+            lastSpokenText = text
+            scope.launch {
+                if (_state.value is SpeechState.Listening || _state.value is SpeechState.PartialResult) {
+                    _state.value = SpeechState.PartialResult(text)
+                    resetSilenceTimer()
+                }
+            }
         }
     }
 
@@ -161,63 +210,41 @@ class VoskSpeechEngine(
         silenceTimeoutJob?.cancel()
         silenceTimeoutJob = null
 
-        try {
-            speechService?.stop()
-            speechService?.shutdown()
-        } catch (_: Exception) {
-        } finally {
-            speechService = null
-            if (_state.value is SpeechState.Listening) {
-                _state.value = SpeechState.Ready
+        audioCapture.setActiveSink(null)
+        audioCapture.stop()
+
+        synchronized(recognizerLock) {
+            try {
+                recognizer?.close()
+            } catch (_: Exception) {
+            } finally {
+                recognizer = null
             }
+        }
+
+        if (_state.value is SpeechState.Listening || _state.value is SpeechState.PartialResult) {
+            _state.value = SpeechState.Ready
         }
     }
 
     override fun destroy() {
         stopListening()
-        speechService = null
         model?.close()
         model = null
         _state.value = SpeechState.Idle
-    }
-
-    override fun onPartialResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "partial")
-            if (text.isNotBlank()) {
-                lastSpokenText = text
-                _state.value = SpeechState.PartialResult(text)
-                resetSilenceTimer()
-            }
-        }
-    }
-
-    override fun onResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "text")
-            if (text.isNotBlank()) {
-                finishWithText(text)
-            }
-        }
-    }
-
-    override fun onFinalResult(hypothesis: String?) {
-        hypothesis?.let {
-            val text = extractText(it, "text")
-            if (text.isNotBlank()) {
-                finishWithText(text)
-            } else if (lastSpokenText.isNotBlank()) {
-                finishWithText(lastSpokenText)
-            }
-        }
     }
 
     private fun resetSilenceTimer() {
         silenceTimeoutJob?.cancel()
         silenceTimeoutJob = scope.launch {
             delay(AudioConstants.END_OF_SPEECH_SILENCE_MS)
-            if (_state.value is SpeechState.Listening && lastSpokenText.isNotBlank()) {
-                finishWithText(lastSpokenText)
+            if ((_state.value is SpeechState.Listening || _state.value is SpeechState.PartialResult) &&
+                lastSpokenText.isNotBlank()
+            ) {
+                val finalFromRec = synchronized(recognizerLock) {
+                    recognizer?.finalResult?.let { extractText(it, "text") }.orEmpty()
+                }
+                finishWithText(finalFromRec.ifBlank { lastSpokenText })
             }
         }
     }
@@ -233,23 +260,11 @@ class VoskSpeechEngine(
         cb?.invoke(text)
     }
 
-    override fun onError(exception: Exception?) {
-        val err = exception?.localizedMessage ?: "Offline speech error"
-        _state.value = SpeechState.Error(err)
-        stopListening()
-    }
-
-    override fun onTimeout() {
-        if (lastSpokenText.isNotBlank()) {
-            finishWithText(lastSpokenText)
-        } else {
-            stopListening()
-        }
-    }
-
     private fun extractText(json: String, key: String): String {
         return try {
-            JSONObject(json).optString(key, "").trim()
+            val obj = JSONObject(json)
+            val raw = obj.optString(key, "").trim()
+            if (raw == "[unk]") "" else raw
         } catch (_: Exception) {
             ""
         }

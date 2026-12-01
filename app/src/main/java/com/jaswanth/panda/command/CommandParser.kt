@@ -13,7 +13,7 @@ class CommandParser {
     constructor(context: Context) {
         val lpm = LanguagePackManager(context)
         this.languagePackManager = lpm
-        this.classifier = com.jaswanth.panda.classifier.IntentClassifier(context)
+        this.classifier = com.jaswanth.panda.classifier.IntentClassifier(context.filesDir)
         this.commandConfig = try {
             val jsonString = context.assets.open("commands.json").bufferedReader().use { it.readText() }
             parseConfigJson(jsonString)
@@ -86,7 +86,48 @@ class CommandParser {
         }
     var enableClassifierFallback: Boolean = true
 
+    fun resolveAction(text: String, language: String = "en"): ActionRequest {
+        val detectedLang = com.jaswanth.panda.classifier.PandaPreprocessor.detectLanguage(text)
+        if (OperationGuard.isNonActionableUtterance(text)) {
+            return ActionRequest(
+                operationId = "NON_ACTIONABLE",
+                confidence = 1.0f,
+                sourceLanguage = detectedLang,
+                status = ResolutionStatus.NON_ACTIONABLE,
+                rawText = text
+            )
+        }
+        val cleanLower = text.lowercase().trim()
+        when (cleanLower) {
+            "open", "launch", "start" -> return ActionRequest("OPEN_APP", emptyMap(), 1.0f, detectedLang, ResolutionStatus.MISSING_ARGUMENT, text)
+            "set timer", "timer" -> return ActionRequest("SET_TIMER", emptyMap(), 1.0f, detectedLang, ResolutionStatus.MISSING_ARGUMENT, text)
+            "clear cache" -> return ActionRequest("CLEAR_CACHE", emptyMap(), 1.0f, detectedLang, ResolutionStatus.MISSING_ARGUMENT, text)
+        }
+        val parsed = parse(text, language)
+        return when (parsed) {
+            is ParsedCommand.NonActionable -> ActionRequest("NON_ACTIONABLE", emptyMap(), 1.0f, detectedLang, ResolutionStatus.NON_ACTIONABLE, text)
+            is ParsedCommand.Ambiguous -> ActionRequest("AMBIGUOUS", emptyMap(), 0.0f, detectedLang, ResolutionStatus.AMBIGUOUS, text)
+            is ParsedCommand.LowConfidence -> ActionRequest("LOW_CONFIDENCE", emptyMap(), parsed.confidence, detectedLang, ResolutionStatus.LOW_CONFIDENCE, text)
+            is ParsedCommand.Unknown -> ActionRequest("UNKNOWN", emptyMap(), 0.0f, detectedLang, ResolutionStatus.UNKNOWN, text)
+            is ParsedCommand.FlashlightOn -> ActionRequest("FLASHLIGHT_ON", emptyMap(), 1.0f, detectedLang, ResolutionStatus.RESOLVED, text)
+            is ParsedCommand.FlashlightOff -> ActionRequest("FLASHLIGHT_OFF", emptyMap(), 1.0f, detectedLang, ResolutionStatus.RESOLVED, text)
+            is ParsedCommand.OpenApp -> ActionRequest("OPEN_APP", mapOf("app" to parsed.appName), 1.0f, detectedLang, ResolutionStatus.RESOLVED, text)
+            is ParsedCommand.ClearCache -> ActionRequest("CLEAR_CACHE", mapOf("app" to parsed.appName), 1.0f, detectedLang, ResolutionStatus.RESOLVED, text)
+            is ParsedCommand.SetTimer -> ActionRequest("SET_TIMER", mapOf("seconds" to parsed.seconds.toString()), 1.0f, detectedLang, ResolutionStatus.RESOLVED, text)
+            else -> {
+                val opId = parsed.commandId.uppercase()
+                val status = if (OperationGuard.isAllowListed(opId)) ResolutionStatus.RESOLVED else ResolutionStatus.UNKNOWN
+                ActionRequest(opId, emptyMap(), 1.0f, detectedLang, status, text)
+            }
+        }
+    }
+
     fun parse(text: String, language: String = "en"): ParsedCommand {
+        // Step 0: Reject questions, negations, and quoted utterances before any action matching
+        if (OperationGuard.isNonActionableUtterance(text)) {
+            return ParsedCommand.Unknown(text)
+        }
+
         // Step 1: Strip politeness / filler words ("please", "garu", "anna", "amma", "ji", "chesi", "cheyyi", "cheyandi")
         val stripped = languagePackManager?.stripPoliteness(text) ?: text.lowercase().trim()
         val clean = stripped.ifBlank { text.lowercase().trim() }
@@ -420,7 +461,7 @@ class CommandParser {
 
         // 3. Common variants and acoustic mishearings
         trainingData.getOrPut("FLASHLIGHT_ON") { mutableListOf() }.addAll(
-            listOf("torch on", "light on", "flash light on", "flush light on", "torchon", "turch on", "torch on chey", "torch jalao", "turn on flashlight")
+            listOf("torch on", "light on", "flash light on", "flush light on", "torchon", "turch on", "torch on chey", "torch jalao", "turn on flashlight", "turn the light on", "switch on the torch")
         )
         trainingData.getOrPut("FLASHLIGHT_OFF") { mutableListOf() }.addAll(
             listOf("torch off", "light off", "flash light off", "torchoff", "turch off", "torch off chey", "torch aape", "torch aapey", "torch band karo", "turn off torch")

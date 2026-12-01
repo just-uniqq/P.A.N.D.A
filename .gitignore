@@ -17,3 +17,7 @@ app/build/
 .kotlin/
 __pycache__/
 *.pyc
+core/build/
+desktop-windows/build/
+inter.zip
+inter_extracted/

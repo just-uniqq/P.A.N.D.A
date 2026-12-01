@@ -533,20 +533,23 @@ class PandaAccessibilityService : AccessibilityService() {
     }
 
     private fun findMacroTargetNode(root: AccessibilityNodeInfo, step: com.jaswanth.panda.teach.MacroStep): AccessibilityNodeInfo? {
-        if (!step.viewId.isNullOrBlank()) {
-            val nodes = root.findAccessibilityNodeInfosByViewId(step.viewId)
+        val viewId = step.viewId
+        if (!viewId.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByViewId(viewId)
             for (node in nodes) {
                 if (nodeMatchesMacroStep(node, step)) return node
             }
         }
-        if (!step.text.isNullOrBlank()) {
-            val nodes = root.findAccessibilityNodeInfosByText(step.text)
+        val stepText = step.text
+        if (!stepText.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByText(stepText)
             for (node in nodes) {
                 if (nodeMatchesMacroStep(node, step)) return node
             }
         }
-        if (!step.contentDescription.isNullOrBlank()) {
-            val nodes = root.findAccessibilityNodeInfosByText(step.contentDescription)
+        val stepDesc = step.contentDescription
+        if (!stepDesc.isNullOrBlank()) {
+            val nodes = root.findAccessibilityNodeInfosByText(stepDesc)
             for (node in nodes) {
                 if (nodeMatchesMacroStep(node, step)) return node
             }

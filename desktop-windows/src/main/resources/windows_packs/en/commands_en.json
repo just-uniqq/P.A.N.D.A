@@ -1,0 +1,148 @@
+[
+  {
+    "id": "win_open_app",
+    "category": "apps",
+    "slot": "app",
+    "phrases": [
+      "open {arg}",
+      "launch {arg}",
+      "start {arg}"
+    ]
+  },
+  {
+    "id": "win_volume_up",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume up",
+      "increase volume",
+      "louder"
+    ]
+  },
+  {
+    "id": "win_volume_down",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume down",
+      "decrease volume",
+      "quieter"
+    ]
+  },
+  {
+    "id": "win_mute",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "mute",
+      "mute audio",
+      "mute volume"
+    ]
+  },
+  {
+    "id": "win_unmute",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "unmute",
+      "unmute audio"
+    ]
+  },
+  {
+    "id": "win_media_play_pause",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "play pause",
+      "pause media",
+      "resume media"
+    ]
+  },
+  {
+    "id": "win_media_next",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "next track",
+      "next song",
+      "skip track"
+    ]
+  },
+  {
+    "id": "win_media_prev",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "previous track",
+      "previous song"
+    ]
+  },
+  {
+    "id": "win_lock_screen",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "lock screen",
+      "lock pc",
+      "lock computer"
+    ]
+  },
+  {
+    "id": "win_open_settings",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "open settings",
+      "windows settings"
+    ]
+  },
+  {
+    "id": "win_open_task_manager",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "open task manager",
+      "task manager"
+    ]
+  },
+  {
+    "id": "win_minimize_all",
+    "category": "window",
+    "slot": null,
+    "phrases": [
+      "minimize all",
+      "show desktop"
+    ]
+  },
+  {
+    "id": "win_screenshot",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "take screenshot",
+      "screenshot"
+    ]
+  },
+  {
+    "id": "FLASHLIGHT_ON",
+    "category": "hardware",
+    "slot": null,
+    "phrases": [
+      "turn on flashlight",
+      "flashlight on",
+      "light on",
+      "turn the light on",
+      "switch on the torch"
+    ]
+  },
+  {
+    "id": "win_stop_session",
+    "category": "session",
+    "slot": null,
+    "phrases": [
+      "stop",
+      "cancel",
+      "exit"
+    ]
+  }
+]

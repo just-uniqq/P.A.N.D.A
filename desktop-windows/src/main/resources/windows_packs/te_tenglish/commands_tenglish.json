@@ -1,0 +1,38 @@
+[
+  {
+    "id": "win_open_app",
+    "category": "apps",
+    "slot": "app",
+    "phrases": [
+      "{arg} open chey",
+      "{arg} teruvu"
+    ]
+  },
+  {
+    "id": "win_volume_up",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume penchu",
+      "sound penchu"
+    ]
+  },
+  {
+    "id": "win_volume_down",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume tagginchu",
+      "sound tagginchu"
+    ]
+  },
+  {
+    "id": "win_lock_screen",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "pc lock chey",
+      "screen lock chey"
+    ]
+  }
+]

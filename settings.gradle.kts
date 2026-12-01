@@ -20,4 +20,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "panda"
+include(":core")
 include(":app")
+include(":desktop-windows")

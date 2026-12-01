@@ -196,5 +196,39 @@
     <string name="status_action_executed">Executed %1$s</string>
     <string name="status_action_failed">Failed to execute %1$s</string>
     <string name="status_todo_stub">%1$s is restricted by Android security policy</string>
+
+    <!-- PANDA Ember UI Redesign Strings -->
+    <string name="voice_setup_title">Voice setup</string>
+    <string name="voice_setup_subtitle">Configure offline models, wake word, and popup</string>
+    <string name="developer_tools_title">Developer tools</string>
+    <string name="developer_tools_subtitle">Speech Lab, System Benchmarks, Wake Word Lab</string>
+    <string name="accessibility_setup_title">Accessibility Setup</string>
+    <string name="cd_back">Back to main screen</string>
+    <string name="cd_mic_start">Tap to talk</string>
+    <string name="cd_mic_stop">Stop listening</string>
+    <string name="cd_close_voice_setup">Close voice setup</string>
+    <string name="teach_how_it_works">How it works</string>
+    <string name="teach_step_1">Tap Start Recording and perform the taps in your target app.</string>
+    <string name="teach_step_2">Stop recording from the floating P.A.N.D.A. overlay or return here.</string>
+    <string name="teach_step_3">Assign a short voice phrase to replay the macro anytime.</string>
+    <string name="teach_saved_macros_title">Saved voice macros (%1$d)</string>
+    <string name="teach_macro_trigger_steps">Say: \"%1$s\" • %2$d steps</string>
+    <string name="teach_btn_replay">Replay</string>
+    <string name="teach_cd_replay_macro">Run macro %1$s</string>
+    <string name="teach_cd_delete_macro">Delete macro %1$s</string>
+    <string name="teach_cd_move_up">Move step up</string>
+    <string name="teach_cd_move_down">Move step down</string>
+    <string name="teach_cd_delete_step">Delete step</string>
+    <string name="teach_local_macros_badge">Local macros</string>
+    <string name="debug_dropped_words_tap_view">%1$s (tap to view)</string>
+    <string name="debug_dropped_words_tap_hide">%1$s (tap to hide)</string>
+    <string name="mic_listening_hint">Speak a command. Tap button to cancel.</string>
+    <string name="status_grammar_restricted">Restricted grammar</string>
+    <string name="status_grammar_open">Open vocabulary</string>
+    <string name="status_unsupported_platform">%1$s is not supported on this device</string>
+    <string name="status_missing_permission">Permission required for %1$s</string>
+    <string name="status_ambiguous_intent">Command is ambiguous; please clarify</string>
+    <string name="status_low_confidence">Not confident enough to act; please repeat</string>
+    <string name="status_non_actionable">No action taken for question, negation, or quote</string>
 </resources>
 

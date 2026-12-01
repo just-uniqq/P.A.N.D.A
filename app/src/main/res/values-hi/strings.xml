@@ -168,4 +168,38 @@
     <string name="btn_grant_overlay">ओवरले अनुमति दें</string>
     <string name="onboarding_hyperos_popup_desc">HyperOS को \'पृष्ठभूमि में चलते समय पॉप-अप विंडो प्रदर्शित करें\' की आवश्यकता है। कॉन्फ़िगर करने के लिए नीचे टैप करें।</string>
     <string name="btn_open_hyperos_popup">HyperOS बैकग्राउंड पॉप-अप सेटिंग्स खोलें</string>
+
+    <!-- PANDA Ember UI Redesign Strings -->
+    <string name="voice_setup_title">वॉइस सेटअप</string>
+    <string name="voice_setup_subtitle">ऑफ़लाइन मॉडल, वेक वर्ड और पॉप-अप कॉन्फ़िगर करें</string>
+    <string name="developer_tools_title">डेवलपर टूल्स</string>
+    <string name="developer_tools_subtitle">स्पीच लैब, सिस्टम बेंचमार्क, वेक वर्ड लैब</string>
+    <string name="accessibility_setup_title">एक्सेसिबिलिटी सेटअप</string>
+    <string name="cd_back">मुख्य स्क्रीन पर वापस जाएं</string>
+    <string name="cd_mic_start">बोलने के लिए टैप करें</string>
+    <string name="cd_mic_stop">सुनना बंद करें</string>
+    <string name="cd_close_voice_setup">वॉइस सेटअप बंद करें</string>
+    <string name="teach_how_it_works">यह कैसे काम करता है</string>
+    <string name="teach_step_1">रिकॉर्डिंग शुरू करें पर टैप करें और अपने लक्ष्य ऐप में टैप करें।</string>
+    <string name="teach_step_2">फ़्लोटिंग P.A.N.D.A. ओवरले से रिकॉर्डिंग रोकें या यहाँ वापस आएं।</string>
+    <string name="teach_step_3">किसी भी समय मैक्रो दोहराने के लिए एक छोटा वॉइस वाक्यांश दें।</string>
+    <string name="teach_saved_macros_title">सहेजे गए वॉइस मैक्रो (%1$d)</string>
+    <string name="teach_macro_trigger_steps">बोलें: \"%1$s\" • %2$d चरण</string>
+    <string name="teach_btn_replay">दोहराएं</string>
+    <string name="teach_cd_replay_macro">मैक्रो %1$s चलाएं</string>
+    <string name="teach_cd_delete_macro">मैक्रो %1$s हटाएं</string>
+    <string name="teach_cd_move_up">चरण ऊपर ले जाएं</string>
+    <string name="teach_cd_move_down">चरण नीचे ले जाएं</string>
+    <string name="teach_cd_delete_step">चरण हटाएं</string>
+    <string name="teach_local_macros_badge">स्थानीय मैक्रो</string>
+    <string name="debug_dropped_words_tap_view">%1$s (देखने के लिए टैप करें)</string>
+    <string name="debug_dropped_words_tap_hide">%1$s (छिपाने के लिए टैप करें)</string>
+    <string name="mic_listening_hint">कमांड बोलें। रद्द करने के लिए बटन टैप करें।</string>
+    <string name="status_grammar_restricted">सीमित व्याकरण</string>
+    <string name="status_grammar_open">खुला शब्दकोश</string>
+    <string name="status_unsupported_platform">इस डिवाइस पर %1$s समर्थित नहीं है</string>
+    <string name="status_missing_permission">%1$s के लिए अनुमति आवश्यक है</string>
+    <string name="status_ambiguous_intent">कमांड अस्पष्ट है; कृपया स्पष्ट करें</string>
+    <string name="status_low_confidence">संदेह के कारण कोई कार्रवाई नहीं की गई; कृपया फिर बोलें</string>
+    <string name="status_non_actionable">प्रश्न, नकारात्मक या उद्धृत वाक्य पर कोई कार्रवाई नहीं की गई</string>
 </resources>

@@ -52,6 +52,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":core"))
+
     // AndroidX & Jetpack Compose (Local UI & Architecture, zero network behavior)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

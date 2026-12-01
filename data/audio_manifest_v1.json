@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_name": "panda_audio_manifest_v1",
+  "note": "Manifest for consented real audio and licensed ASR corpus references only. Raw audio is never bundled in APK/installer. Never populate with synthetic accents labeled as real speakers.",
+  "required_fields": [
+    "audio_ref",
+    "transcript",
+    "language",
+    "script",
+    "speaker_pseudonym",
+    "speech_variety",
+    "operation_id",
+    "arguments",
+    "source",
+    "license",
+    "consent_status",
+    "split"
+  ],
+  "entries": []
+}

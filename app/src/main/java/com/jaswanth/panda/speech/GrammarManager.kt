@@ -2,7 +2,6 @@ package com.jaswanth.panda.speech
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -20,6 +19,8 @@ object GrammarManager {
         "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
         "twenty", "thirty", "forty", "fifty", "sixty", "minute", "minutes", "second", "seconds", "hour", "hours"
     )
+
+    private val nonWordCharRegex = Regex("[^\\p{L}\\p{M}\\p{N}]")
 
     fun loadVocabulary(modelDir: File): Set<String> {
         val wordsFile = File(modelDir, "graph/words.txt")
@@ -46,47 +47,26 @@ object GrammarManager {
         includeInstalledApps: Boolean = true
     ): GrammarResult {
         val vocab = loadVocabulary(modelDir)
-        val candidateWords = LinkedHashSet<String>()
+        val jsonSources = mutableListOf<String>()
 
-        // 1. Words from commands.json
-        try {
-            val jsonStr = context.assets.open("commands.json").bufferedReader().use { it.readText() }
-            val root = JSONObject(jsonStr)
-            val commands = root.optJSONArray("commands") ?: JSONArray()
-            for (i in 0 until commands.length()) {
-                val cmd = commands.getJSONObject(i)
-                val phrasesObj = cmd.optJSONObject("phrases") ?: JSONObject()
-                val keys = phrasesObj.keys()
-                while (keys.hasNext()) {
-                    val lang = keys.next()
-                    val arr = phrasesObj.getJSONArray(lang)
-                    for (j in 0 until arr.length()) {
-                        val phrase = arr.getString(j)
-                        extractWords(phrase, candidateWords)
-                    }
-                }
+        val assetPaths = listOf(
+            "commands.json",
+            "aliases.json",
+            "packs/en/commands_en.json",
+            "packs/hi/commands_hi.json",
+            "packs/hi_hinglish/commands_hinglish.json",
+            "packs/te/commands_te.json",
+            "packs/te_tenglish/commands_tenglish.json",
+            "packs/te-tenglish/commands_tenglish.json"
+        )
+        for (path in assetPaths) {
+            try {
+                jsonSources.add(context.assets.open(path).bufferedReader().use { it.readText() })
+            } catch (_: Exception) {
             }
-        } catch (_: Exception) {
         }
 
-        // 2. Numbers & time units
-        candidateWords.addAll(numberWords)
-
-        // 3. Words from aliases.json
-        try {
-            val jsonStr = context.assets.open("aliases.json").bufferedReader().use { it.readText() }
-            val root = JSONObject(jsonStr)
-            val aliases = root.optJSONObject("aliases") ?: root
-            val keys = aliases.keys()
-            while (keys.hasNext()) {
-                val key = keys.next()
-                extractWords(key, candidateWords)
-                extractWords(aliases.getString(key), candidateWords)
-            }
-        } catch (_: Exception) {
-        }
-
-        // 4. Installed launcher app labels
+        val appWords = LinkedHashSet<String>()
         if (includeInstalledApps) {
             try {
                 val pm = context.packageManager
@@ -96,17 +76,67 @@ object GrammarManager {
                 val activities = pm.queryIntentActivities(intent, 0)
                 for (resolveInfo in activities) {
                     val label = resolveInfo.loadLabel(pm).toString()
-                    extractWords(label, candidateWords)
+                    extractWords(label, appWords)
                 }
             } catch (_: Exception) {
             }
+        }
+
+        return buildGrammarFromSources(
+            vocab = vocab,
+            jsonSources = jsonSources,
+            extraWords = appWords
+        )
+    }
+
+    /**
+     * Pure-JVM grammar builder for unit testing and cross-platform reuse.
+     * Supports root commands.json objects, aliases.json objects, and pack JSON arrays,
+     * preserving both ASCII and Indic Unicode letters (Devanagari, Telugu, etc.).
+     */
+    fun buildGrammarFromSources(
+        vocab: Set<String>,
+        jsonSources: List<String>,
+        extraWords: Collection<String> = emptyList()
+    ): GrammarResult {
+        val candidateWords = LinkedHashSet<String>()
+
+        for (raw in jsonSources) {
+            val trimmed = raw.trim()
+            if (trimmed.isEmpty()) continue
+            try {
+                if (trimmed.startsWith("[")) {
+                    val arr = JSONArray(trimmed)
+                    extractFromCommandArray(arr, candidateWords)
+                } else if (trimmed.startsWith("{")) {
+                    val root = JSONObject(trimmed)
+                    val commands = root.optJSONArray("commands")
+                    if (commands != null) {
+                        extractFromCommandArray(commands, candidateWords)
+                    } else {
+                        val aliases = root.optJSONObject("aliases") ?: root
+                        val keys = aliases.keys()
+                        while (keys.hasNext()) {
+                            val key = keys.next()
+                            extractWords(key, candidateWords)
+                            val value = aliases.optString(key, "")
+                            if (value.isNotBlank()) extractWords(value, candidateWords)
+                        }
+                    }
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        candidateWords.addAll(numberWords)
+        for (w in extraWords) {
+            extractWords(w, candidateWords)
         }
 
         val validWords = mutableListOf<String>()
         val droppedWords = mutableListOf<String>()
 
         if (vocab.isEmpty()) {
-            // If words.txt could not be read, include all candidates
             validWords.addAll(candidateWords)
         } else {
             for (w in candidateWords) {
@@ -118,7 +148,6 @@ object GrammarManager {
             }
         }
 
-        // Add "[unk]" token for out-of-vocabulary handling
         if (!validWords.contains("[unk]")) {
             validWords.add("[unk]")
         }
@@ -135,9 +164,38 @@ object GrammarManager {
         )
     }
 
-    private fun extractWords(text: String, out: MutableSet<String>) {
-        val clean = text.lowercase().replace(Regex("[{}]"), " ")
-        val parts = clean.split(Regex("[^a-z0-9]")).filter { it.isNotBlank() }
+    private fun extractFromCommandArray(commands: JSONArray, out: MutableSet<String>) {
+        for (i in 0 until commands.length()) {
+            val cmd = commands.optJSONObject(i) ?: continue
+            val phrasesObj = cmd.optJSONObject("phrases")
+            if (phrasesObj != null) {
+                val keys = phrasesObj.keys()
+                while (keys.hasNext()) {
+                    val lang = keys.next()
+                    val arr = phrasesObj.optJSONArray(lang) ?: continue
+                    for (j in 0 until arr.length()) {
+                        extractWords(arr.optString(j, ""), out)
+                    }
+                }
+            } else {
+                val phrasesArr = cmd.optJSONArray("phrases") ?: continue
+                for (j in 0 until phrasesArr.length()) {
+                    val obj = phrasesArr.optJSONObject(j)
+                    if (obj != null) {
+                        extractWords(obj.optString("text", ""), out)
+                    } else {
+                        extractWords(phrasesArr.optString(j, ""), out)
+                    }
+                }
+            }
+        }
+    }
+
+    fun extractWords(text: String, out: MutableSet<String>) {
+        val clean = text.lowercase()
+            .replace("{arg}", " ")
+            .replace(Regex("[{}]"), " ")
+        val parts = clean.split(nonWordCharRegex).filter { it.isNotBlank() }
         out.addAll(parts)
     }
 }

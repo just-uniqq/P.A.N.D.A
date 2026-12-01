@@ -1,6 +1,5 @@
 package com.jaswanth.panda.classifier
 
-import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -18,7 +17,7 @@ data class IntentResult(
 
 typealias ClassificationResult = IntentResult
 
-class IntentClassifier(private val context: Context? = null) {
+class IntentClassifier(private val modelStorageDir: File? = null) {
 
     private val vocabulary = mutableMapOf<String, Int>()
     private val idf = mutableMapOf<String, Double>()
@@ -32,7 +31,7 @@ class IntentClassifier(private val context: Context? = null) {
     }
 
     init {
-        context?.let { loadModel() }
+        modelStorageDir?.let { loadModel() }
     }
 
     /**
@@ -45,18 +44,15 @@ class IntentClassifier(private val context: Context? = null) {
         val features = mutableListOf<String>()
         val words = clean.split("\\s+".toRegex()).filter { it.isNotBlank() }
 
-        // Word tokens
         for (w in words) {
             features.add("W:$w")
         }
 
-        // Phonetic word tokens
         val phonetic = PandaPreprocessor.getPhoneticKey(clean)
         for (p in phonetic.split("\\s+".toRegex()).filter { it.isNotBlank() }) {
             features.add("P:$p")
         }
 
-        // Character n-grams across padded text
         val padded = "#$clean#"
         for (n in NGRAM_MIN..NGRAM_MAX) {
             if (padded.length >= n) {
@@ -70,8 +66,7 @@ class IntentClassifier(private val context: Context? = null) {
     }
 
     /**
-     * Retrains on-device from labeled phrase pairs in under 2 seconds.
-     * @param trainingData Map of intentId to list of training phrases
+     * Retrains on-device from labeled phrase pairs.
      */
     fun train(trainingData: Map<String, List<String>>) {
         trainWithTaught(trainingData, emptyMap())
@@ -85,16 +80,13 @@ class IntentClassifier(private val context: Context? = null) {
         packData: Map<String, List<String>>,
         taughtData: Map<String, List<String>> = emptyMap()
     ) {
-        val startTime = System.currentTimeMillis()
-
         vocabulary.clear()
         idf.clear()
         classCentroids.clear()
 
-        val allDocsFeatures = mutableListOf<Triple<String, Map<String, Double>, Double>>() // (intent, tfMap, weight)
+        val allDocsFeatures = mutableListOf<Triple<String, Map<String, Double>, Double>>()
         val docFrequency = mutableMapOf<String, Int>()
 
-        // 1. Process pack phrases (weight 1.0)
         for ((intent, phrases) in packData) {
             for (phrase in phrases) {
                 val feats = extractFeatures(phrase)
@@ -112,7 +104,6 @@ class IntentClassifier(private val context: Context? = null) {
             }
         }
 
-        // 2. Process taught phrases (weight 0.85)
         for ((intent, phrases) in taughtData) {
             for (phrase in phrases) {
                 val feats = extractFeatures(phrase)
@@ -133,12 +124,10 @@ class IntentClassifier(private val context: Context? = null) {
         val totalDocs = allDocsFeatures.size
         if (totalDocs == 0) return
 
-        // 3. Compute IDF: ln((1 + totalDocs) / (1 + df)) + 1
         for ((feat, df) in docFrequency) {
             idf[feat] = ln((1.0 + totalDocs) / (1.0 + df)) + 1.0
         }
 
-        // 4. Compute weighted class centroids
         val vocabSize = vocabulary.size
         val classSums = mutableMapOf<String, FloatArray>()
         val classWeightSums = mutableMapOf<String, Double>()
@@ -154,7 +143,6 @@ class IntentClassifier(private val context: Context? = null) {
                 normSq += tfIdf * tfIdf
             }
 
-            // L2 normalize document vector
             val norm = sqrt(normSq).toFloat()
             if (norm > 0f) {
                 for (i in 0 until vocabSize) {
@@ -169,7 +157,6 @@ class IntentClassifier(private val context: Context? = null) {
             classWeightSums[intent] = (classWeightSums[intent] ?: 0.0) + weight
         }
 
-        // Normalize centroids
         for ((intent, sumVec) in classSums) {
             val totalWeight = classWeightSums[intent] ?: 1.0
             var centroidNormSq = 0.0
@@ -187,18 +174,9 @@ class IntentClassifier(private val context: Context? = null) {
         }
 
         isTrained = true
-        val durationMs = System.currentTimeMillis() - startTime
-        try {
-            android.util.Log.d("PandaClassifier", "Trained on $totalDocs samples in ${durationMs}ms with vocab=${vocabulary.size}")
-        } catch (_: Throwable) {}
-
-        context?.let { saveModel() }
+        modelStorageDir?.let { saveModel() }
     }
 
-    /**
-     * Required Stage 3 Interface:
-     * fun classify(input: String): IntentResult
-     */
     fun classify(input: String): IntentResult {
         if (!isTrained || classCentroids.isEmpty()) {
             return IntentResult("unknown", 0f, emptyMap(), PandaPreprocessor.detectLanguage(input))
@@ -231,7 +209,6 @@ class IntentClassifier(private val context: Context? = null) {
             vec[i] /= norm
         }
 
-        // Cosine similarity against each centroid
         var bestIntent = "unknown"
         var bestScore = -1.0
 
@@ -259,9 +236,10 @@ class IntentClassifier(private val context: Context? = null) {
     }
 
     private fun saveModel() {
-        val ctx = context ?: return
+        val dir = modelStorageDir ?: return
         try {
-            val file = File(ctx.filesDir, MODEL_FILE)
+            if (!dir.exists()) dir.mkdirs()
+            val file = File(dir, MODEL_FILE)
             val json = JSONObject()
 
             val vocabObj = JSONObject()
@@ -285,8 +263,8 @@ class IntentClassifier(private val context: Context? = null) {
     }
 
     private fun loadModel() {
-        val ctx = context ?: return
-        val file = File(ctx.filesDir, MODEL_FILE)
+        val dir = modelStorageDir ?: return
+        val file = File(dir, MODEL_FILE)
         if (!file.exists()) return
 
         try {

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "win_open_app",
+    "category": "apps",
+    "slot": "app",
+    "phrases": [
+      "{arg} kholo",
+      "{arg} open karo"
+    ]
+  },
+  {
+    "id": "win_volume_up",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume badhao",
+      "aawaz badhao"
+    ]
+  },
+  {
+    "id": "win_volume_down",
+    "category": "media",
+    "slot": null,
+    "phrases": [
+      "volume kam karo",
+      "aawaz kam karo"
+    ]
+  },
+  {
+    "id": "win_lock_screen",
+    "category": "system",
+    "slot": null,
+    "phrases": [
+      "pc lock karo",
+      "screen lock karo"
+    ]
+  },
+  {
+    "id": "win_minimize_all",
+    "category": "window",
+    "slot": null,
+    "phrases": [
+      "desktop dikhao",
+      "sab minimize karo"
+    ]
+  }
+]

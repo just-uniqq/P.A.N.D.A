@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "dataset_name": "panda_paraphrases_v1",
+  "note": "Text-only intent classification paraphrases. Never treat text spelling variants as acoustic accent audio.",
+  "entries": [
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "en-in",
+      "script": "LATIN",
+      "phrase": "turn on flashlight",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "en-in",
+      "script": "LATIN",
+      "phrase": "flashlight on",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "en-in",
+      "script": "LATIN",
+      "phrase": "light on",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "en-gb",
+      "script": "LATIN",
+      "phrase": "switch on the torch",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "en-us",
+      "script": "LATIN",
+      "phrase": "turn the light on",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "te-tenglish",
+      "script": "LATIN_CODE_MIXED",
+      "phrase": "torch on chey",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "FLASHLIGHT_ON",
+      "language": "hi-hinglish",
+      "script": "LATIN_CODE_MIXED",
+      "phrase": "torch jalao",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "VOLUME_UP",
+      "language": "en-in",
+      "script": "LATIN",
+      "phrase": "increase volume",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "VOLUME_UP",
+      "language": "te-tenglish",
+      "script": "LATIN_CODE_MIXED",
+      "phrase": "volume penchu",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "VOLUME_UP",
+      "language": "hi-hinglish",
+      "script": "LATIN_CODE_MIXED",
+      "phrase": "volume badhao",
+      "arguments": {},
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "OPEN_APP",
+      "language": "en-in",
+      "script": "LATIN",
+      "phrase": "open chrome",
+      "arguments": { "app": "chrome" },
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    },
+    {
+      "operation_id": "OPEN_APP",
+      "language": "te-tenglish",
+      "script": "LATIN_CODE_MIXED",
+      "phrase": "youtube open chey",
+      "arguments": { "app": "youtube" },
+      "source": "panda_curated_seed",
+      "reviewer_status": "approved"
+    }
+  ]
+}

@@ -56,3 +56,9 @@ The following actions cannot be executed directly or silently via third-party ap
 2. **`FACTORY_RESET_CONFIRM`**:
    - *Limitation Reason*: Triggering an automated factory wipe without explicit user navigation requires `android.permission.MASTER_CLEAR`, which is signature/system-only and protected by SELinux. Third-party apps are prohibited from wiping storage or factory resetting the device. P.A.N.D.A safely opens `SETTINGS_RESET` (`Settings.ACTION_PRIVACY_SETTINGS` / Reset settings screen) and blocks automated wipe taps through the Accessibility safety deny-list.
    - *Status*: Labelled stub `TODO_IMPL` in `CommandExecutor.kt`.
+
+---
+
+## 7. Windows Desktop Module (`:desktop-windows`) Boundaries
+- **Offline Audio Capture vs. Desktop Vosk ASR**: `WindowsAudioCapture` captures live 16 kHz 16-bit mono PCM microphone input via standard JDK `javax.sound.sampled` and computes real RMS levels. To avoid adding an unapproved desktop native dependency (`com.alphacephei:vosk` for JVM/Windows), live Windows microphone-to-text transcription is not yet wired; commands are executed via the offline PANDA Ember Swing UI text input or `--cli` mode through `WindowsCommandParser` and `WindowsCommandExecutor`.
+- **Windows Action Execution**: `DefaultWindowsActionRunner` executes Windows operations via `cmd.exe`, `powershell.exe`, and `rundll32.exe` (`LockWorkStation`, `ms-settings:`, `taskmgr`, `ms-screenclip:`, `Shell.Application.MinimizeAll()`, and `WScript.Shell` virtual media/volume keys). Unit tests use `FakeWindowsRunner` to verify command dispatch without mutating the host PC.
