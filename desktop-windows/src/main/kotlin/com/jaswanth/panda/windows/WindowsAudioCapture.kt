@@ -24,6 +24,18 @@ class WindowsAudioCapture {
         return AudioSystem.isLineSupported(info)
     }
 
+    fun probeInputDevices(): List<String> {
+        val info = DataLine.Info(TargetDataLine::class.java, audioFormat)
+        return AudioSystem.getMixerInfo().mapNotNull { mixerInfo ->
+            try {
+                val mixer = AudioSystem.getMixer(mixerInfo)
+                if (mixer.isLineSupported(info)) mixerInfo.name else null
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+
     fun start(
         onAudioFrame: (bytes: ByteArray, rmsLevel: Float) -> Unit,
         onError: (String) -> Unit

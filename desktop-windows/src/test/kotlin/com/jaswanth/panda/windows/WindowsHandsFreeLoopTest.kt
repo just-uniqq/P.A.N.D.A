@@ -39,6 +39,7 @@ class WindowsHandsFreeLoopTest {
         val partials = mutableListOf<String>()
         val results = mutableListOf<Triple<String, String, Boolean>>()
         val events = mutableListOf<ConversationEvent>()
+        val diagnostics = mutableListOf<Pair<String, String>>()
 
         override fun onStateChanged(state: JarvisState, statusText: String) {
             states.add(state)
@@ -56,6 +57,10 @@ class WindowsHandsFreeLoopTest {
 
         override fun onConversationEvent(event: ConversationEvent) {
             events.add(event)
+        }
+
+        override fun onDiagnostic(stage: String, detail: String) {
+            diagnostics.add(stage to detail)
         }
     }
 
@@ -157,12 +162,13 @@ class WindowsHandsFreeLoopTest {
         val backend = FakeSpeechBackend()
         val listener = RecordingListener()
         val runner = FakeRunner(succeed = true)
+        val tts = FakeTts()
         val session = WindowsVoiceSession(
             parser = WindowsCommandParser(),
             executor = WindowsCommandExecutor(runner),
             listener = listener,
             speechBackend = backend,
-            ttsSpeaker = FakeTts(),
+            ttsSpeaker = tts,
             minAsrConfidence = 0.45f
         )
 
@@ -174,6 +180,9 @@ class WindowsHandsFreeLoopTest {
 
         assertTrue(runner.launchedApps.isEmpty())
         assertEquals(2, listener.results.count { it.first == "CLARIFY" })
+        assertTrue(listener.events.isEmpty())
+        assertTrue(tts.spoken.isEmpty())
+        assertTrue(listener.partials.any { it.contains("open notepad") && it.contains("0.20") })
         assertEquals(JarvisState.LISTENING, session.currentState)
     }
 
@@ -298,5 +307,130 @@ class WindowsHandsFreeLoopTest {
         assertTrue(listener.results.none { it.first == "CLARIFY" })
         assertTrue(listener.events.isEmpty())
         assertTrue(tts.spoken.isEmpty())
+    }
+
+    @Test
+    fun `hands-free recovers from repeated no-match and surfaces confidence and parser diagnostics`() {
+        val backend = FakeSpeechBackend()
+        val tts = FakeTts()
+        val listener = RecordingListener()
+        val runner = FakeRunner(succeed = true)
+        val session = WindowsVoiceSession(
+            parser = WindowsCommandParser(),
+            executor = WindowsCommandExecutor(runner),
+            listener = listener,
+            speechBackend = backend,
+            ttsSpeaker = tts
+        )
+
+        session.startHandsFreeSession()
+        backend.emit(SpeechBackendEvent.Diagnostic("MIC", "Detected: Microphone Array"))
+        backend.emit(SpeechBackendEvent.Ready("en-US"))
+
+        backend.emit(SpeechBackendEvent.NoMatch)
+        backend.emit(SpeechBackendEvent.NoMatch)
+        assertEquals(JarvisState.LISTENING, session.currentState)
+        assertTrue(tts.spoken.isEmpty())
+
+        backend.emit(SpeechBackendEvent.Final("open notepad", 0.87f))
+        assertEquals(listOf("notepad"), runner.launchedApps)
+        assertEquals(JarvisState.LISTENING, session.currentState)
+        assertTrue(listener.diagnostics.any { it.first == "MIC" && it.second.contains("Microphone Array") })
+        assertTrue(listener.diagnostics.any { it.first == "FINAL" && it.second.contains("0.87") })
+        assertTrue(listener.diagnostics.any { it.first == "PARSER" && it.second.contains("win_open_app") })
+    }
+
+    @Test
+    fun `partial transcript commits and executes once after silence gap without duplicate execution`() {
+        val backend = FakeSpeechBackend()
+        val listener = RecordingListener()
+        val runner = FakeRunner(succeed = true)
+        val session = WindowsVoiceSession(
+            parser = WindowsCommandParser(),
+            executor = WindowsCommandExecutor(runner),
+            listener = listener,
+            speechBackend = backend,
+            ttsSpeaker = FakeTts(),
+            silenceCommitMs = 120L
+        )
+
+        session.startHandsFreeSession()
+        backend.emit(SpeechBackendEvent.Ready("en-US"))
+
+        backend.emit(SpeechBackendEvent.Partial("open"))
+        Thread.sleep(60)
+        assertTrue(runner.launchedApps.isEmpty())
+
+        // New partial resets the silence gap timer
+        backend.emit(SpeechBackendEvent.Partial("open notepad"))
+        Thread.sleep(60)
+        assertTrue(runner.launchedApps.isEmpty())
+
+        // After >120ms silence gap, the partial commits and executes once
+        Thread.sleep(150)
+        assertEquals(listOf("notepad"), runner.launchedApps)
+        assertEquals(JarvisState.LISTENING, session.currentState)
+        assertTrue(listener.diagnostics.any { it.first == "SILENCE_COMMIT" && it.second.contains("open notepad") })
+    }
+
+    @Test
+    fun `low confidence final preserves pending sentence and executes after silence gap`() {
+        val backend = FakeSpeechBackend()
+        val listener = RecordingListener()
+        val runner = FakeRunner(succeed = true)
+        val session = WindowsVoiceSession(
+            parser = WindowsCommandParser(),
+            executor = WindowsCommandExecutor(runner),
+            listener = listener,
+            speechBackend = backend,
+            ttsSpeaker = FakeTts(),
+            minAsrConfidence = 0.45f,
+            silenceCommitMs = 120L
+        )
+
+        session.startHandsFreeSession()
+        backend.emit(SpeechBackendEvent.Ready("en-US"))
+
+        backend.emit(SpeechBackendEvent.Partial("open chrome"))
+        backend.emit(SpeechBackendEvent.Final("open chrome", 0.25f))
+        // Does not execute immediately on low confidence
+        assertTrue(runner.launchedApps.isEmpty())
+
+        // Executes once after the silence gap
+        Thread.sleep(200)
+        assertEquals(listOf("chrome"), runner.launchedApps)
+        assertEquals(JarvisState.LISTENING, session.currentState)
+    }
+
+    @Test
+    fun `silence commit of noise runs nothing speaks nothing and returns to LISTENING`() {
+        val backend = FakeSpeechBackend()
+        val tts = FakeTts()
+        val listener = RecordingListener()
+        val runner = FakeRunner(succeed = true)
+        val session = WindowsVoiceSession(
+            parser = WindowsCommandParser(),
+            executor = WindowsCommandExecutor(runner),
+            listener = listener,
+            speechBackend = backend,
+            ttsSpeaker = tts,
+            silenceCommitMs = 100L
+        )
+
+        session.startHandsFreeSession()
+        backend.emit(SpeechBackendEvent.Ready("en-US"))
+
+        backend.emit(SpeechBackendEvent.Partial("noise"))
+        Thread.sleep(180)
+
+        assertTrue(runner.launchedApps.isEmpty())
+        assertTrue(runner.sentKeys.isEmpty())
+        assertTrue(runner.runCmds.isEmpty())
+        assertTrue(tts.spoken.isEmpty())
+        assertTrue(listener.events.isEmpty())
+        assertEquals("", listener.partials.last())
+        assertTrue(listener.diagnostics.any { it.first == "SILENCE_COMMIT" && it.second == "dropped: not a command" })
+        assertEquals(JarvisState.LISTENING, session.currentState)
+        assertFalse(backend.paused)
     }
 }

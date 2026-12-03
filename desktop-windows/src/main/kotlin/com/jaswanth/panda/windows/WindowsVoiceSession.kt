@@ -1,6 +1,9 @@
 package com.jaswanth.panda.windows
 
 import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 
@@ -28,6 +31,7 @@ sealed interface SpeechBackendEvent {
     data class Final(val text: String, val confidence: Float = 1.0f) : SpeechBackendEvent
     /** Windows rejected a hypothesis; this is not a recognized utterance. */
     data object NoMatch : SpeechBackendEvent
+    data class Diagnostic(val stage: String, val detail: String) : SpeechBackendEvent
     data class Error(val message: String) : SpeechBackendEvent
 }
 
@@ -98,6 +102,17 @@ class WindowsSapiSpeechBackend : WindowsSpeechBackend {
         isStopped.set(false)
         isPaused.set(false)
 
+        val mics = try {
+            WindowsAudioCapture().probeInputDevices()
+        } catch (_: Exception) {
+            emptyList()
+        }
+        if (mics.isEmpty()) {
+            onEvent(SpeechBackendEvent.Diagnostic("MIC", "No 16kHz mono input device found by JVM AudioSystem (check Windows Mic Privacy & default recording device)"))
+        } else {
+            onEvent(SpeechBackendEvent.Diagnostic("MIC", "Detected: ${mics.first()} (${mics.size} input)"))
+        }
+
         val script = """
             ${'$'}ErrorActionPreference = 'Stop'
             ${'$'}code = @'
@@ -115,23 +130,54 @@ class WindowsSapiSpeechBackend : WindowsSpeechBackend {
                         Console.Out.Flush();
                         return;
                     }
+                    var available = string.Join(", ", recognizers.Select(r => r.Culture.Name));
+                    Console.WriteLine("DIAG:RECOGNIZERS|" + available);
+                    Console.Out.Flush();
+
                     var info = recognizers.FirstOrDefault(r => r.Culture.Name.StartsWith("en", StringComparison.OrdinalIgnoreCase))
                         ?? recognizers[0];
+                    Console.WriteLine("DIAG:CULTURE|" + info.Culture.Name + " (" + info.Name + ")");
+                    Console.Out.Flush();
 
                     using (var rec = new SpeechRecognitionEngine(info)) {
                         rec.SetInputToDefaultAudioDevice();
-                        // Use open dictation so natural command phrasings reach PANDA's
-                        // offline parser. A hard-coded Choices grammar rejects valid
-                        // paraphrases before PANDA can classify them.
+                        Console.WriteLine("DIAG:INPUT|Default Windows audio device opened");
+                        Console.Out.Flush();
+
+                        // Load both a PANDA command bias grammar and open DictationGrammar so
+                        // Windows SAPI recognizes short commands reliably while still accepting
+                        // natural paraphrases for PANDA's offline parser.
+                        var commandChoices = new Choices(new string[] {
+                            "hey panda", "oye panda", "panda",
+                            "stop", "stop listening", "go to sleep", "exit", "quit",
+                            "open chrome", "open browser", "open notepad", "open calculator",
+                            "open file explorer", "open explorer", "open settings", "open task manager",
+                            "open command prompt", "open terminal", "open paint", "open edge",
+                            "volume up", "increase volume", "turn up volume",
+                            "volume down", "decrease volume", "turn down volume",
+                            "mute", "unmute", "mute volume",
+                            "brightness up", "brightness down",
+                            "lock pc", "lock screen", "take screenshot", "screenshot",
+                            "what time is it", "tell me the time"
+                        });
+                        var cmdGrammar = new Grammar(new GrammarBuilder(commandChoices));
+                        cmdGrammar.Name = "PandaCommands";
+                        cmdGrammar.Weight = 1.0f;
+                        rec.LoadGrammar(cmdGrammar);
+
                         var dict = new DictationGrammar();
+                        dict.Name = "OpenDictation";
+                        dict.Weight = 0.25f;
                         rec.LoadGrammar(dict);
+                        Console.WriteLine("DIAG:GRAMMAR|PandaCommands + DictationGrammar (" + info.Culture.Name + ")");
+                        Console.Out.Flush();
 
                         rec.AudioLevelUpdated += (s, e) => {
                             Console.WriteLine("LEVEL:" + e.AudioLevel);
                             Console.Out.Flush();
                         };
                         rec.AudioStateChanged += (s, e) => {
-                            Console.WriteLine("DIAG:audio_state=" + e.AudioState);
+                            Console.WriteLine("DIAG:AUDIO_STATE|" + e.AudioState);
                             Console.Out.Flush();
                         };
                         rec.SpeechHypothesized += (s, e) => {
@@ -150,12 +196,20 @@ class WindowsSapiSpeechBackend : WindowsSpeechBackend {
                         rec.SpeechRecognitionRejected += (s, e) => {
                             // A rejected hypothesis is not a final transcript. Treating it
                             // as FINAL made the session repeatedly ask users to repeat.
-                            Console.WriteLine("NOMATCH:");
+                            var rejConf = e.Result != null ? e.Result.Confidence.ToString("0.00", CultureInfo.InvariantCulture) : "0.00";
+                            var rejText = (e.Result != null && !string.IsNullOrWhiteSpace(e.Result.Text)) ? e.Result.Text : "";
+                            Console.WriteLine("NOMATCH:" + rejConf + "|" + rejText);
                             Console.Out.Flush();
                         };
                         rec.RecognizeCompleted += (s, e) => {
                             if (e.Error != null) {
                                 Console.WriteLine("ERROR:" + e.Error.Message);
+                                Console.Out.Flush();
+                            } else if (e.Cancelled) {
+                                Console.WriteLine("DIAG:RECOGNIZER_STOPPED|Cancelled");
+                                Console.Out.Flush();
+                            } else {
+                                Console.WriteLine("DIAG:RECOGNIZER_STOPPED|Completed unexpectedly");
                                 Console.Out.Flush();
                             }
                         };
@@ -230,13 +284,30 @@ class WindowsSapiSpeechBackend : WindowsSpeechBackend {
                                 }
                             }
                             line.startsWith("NOMATCH:") -> {
-                                if (!isPaused.get()) onEvent(SpeechBackendEvent.NoMatch)
+                                if (!isPaused.get()) {
+                                    val payload = line.removePrefix("NOMATCH:").trim()
+                                    if (payload.isNotEmpty()) {
+                                        onEvent(SpeechBackendEvent.Diagnostic("NOMATCH", "Rejected ($payload)"))
+                                    }
+                                    onEvent(SpeechBackendEvent.NoMatch)
+                                }
                             }
                             line.startsWith("ERROR:") -> {
                                 onEvent(SpeechBackendEvent.Error(line.removePrefix("ERROR:").trim()))
                             }
                             line.startsWith("DIAG:") -> {
-                                // Sanitized audio state diagnostic (no audio samples or PII)
+                                val payload = line.removePrefix("DIAG:")
+                                val sep = payload.indexOf('|')
+                                if (sep > 0) {
+                                    onEvent(
+                                        SpeechBackendEvent.Diagnostic(
+                                            payload.substring(0, sep).trim(),
+                                            payload.substring(sep + 1).trim()
+                                        )
+                                    )
+                                } else {
+                                    onEvent(SpeechBackendEvent.Diagnostic("DIAG", payload.trim()))
+                                }
                             }
                             line.isNotBlank() -> {
                                 onEvent(SpeechBackendEvent.Error(line.trim()))
@@ -289,6 +360,7 @@ interface WindowsVoiceListener {
     fun onPartialTranscript(text: String)
     fun onLastResultChanged(operationId: String, summary: String, isSuccess: Boolean)
     fun onConversationEvent(event: ConversationEvent)
+    fun onDiagnostic(stage: String, detail: String) {}
 }
 
 /**
@@ -303,10 +375,14 @@ class WindowsVoiceSession(
     private val ttsSpeaker: WindowsTtsSpeaker = WindowsSapiTtsSpeaker(),
     private val duplicateWindowMs: Long = 1500L,
     private val minAsrConfidence: Float = 0.45f,
+    private val silenceCommitMs: Long = 3000L,
     private val clockMs: () -> Long = { System.currentTimeMillis() }
 ) {
     private val transitionLock = Any()
     private val isShuttingDown = AtomicBoolean(false)
+    private val silenceScheduler = Executors.newSingleThreadScheduledExecutor { r ->
+        Thread(r, "PandaSilenceCommit").apply { isDaemon = true }
+    }
 
     @Volatile
     var currentState: JarvisState = JarvisState.IDLE
@@ -326,6 +402,9 @@ class WindowsVoiceSession(
 
     private var lastFinalNormalized: String = ""
     private var lastFinalTimeMs: Long = 0L
+    private var pendingPartialText: String? = null
+    private var pendingPartialGeneration: Long = 0L
+    private var pendingSilenceTask: ScheduledFuture<*>? = null
 
     fun startAsync(@Suppress("UNUSED_PARAMETER") preferredModelName: String = "windows-sapi") {
         desiredMode = JarvisState.WAKE_LISTENING
@@ -353,6 +432,7 @@ class WindowsVoiceSession(
             handsFreeActive = false
             desiredMode = JarvisState.WAKE_LISTENING
             pendingConfirmationCommand = null
+            cancelPendingSilenceLocked()
         }
         if (!backendStarted) {
             ensureBackendStarted("Starting wake-word standby...")
@@ -369,6 +449,7 @@ class WindowsVoiceSession(
             pendingConfirmationCommand = null
             backendStarted = false
             backendReady = false
+            cancelPendingSilenceLocked()
         }
         speechBackend.stop()
         listener.onMicLevel(0f)
@@ -428,8 +509,13 @@ class WindowsVoiceSession(
             }
             is SpeechBackendEvent.MicLevel -> listener.onMicLevel(event.level)
             is SpeechBackendEvent.Partial -> {
-                if (currentState == JarvisState.LISTENING) {
+                if (currentState == JarvisState.LISTENING || currentState == JarvisState.WAKE_LISTENING) {
                     listener.onPartialTranscript(event.text)
+                    if (currentState == JarvisState.LISTENING && event.text.isNotBlank() && silenceCommitMs > 0L) {
+                        synchronized(transitionLock) {
+                            scheduleSilenceCommitLocked(event.text.trim())
+                        }
+                    }
                 }
             }
             is SpeechBackendEvent.NoMatch -> {
@@ -437,7 +523,11 @@ class WindowsVoiceSession(
                 // interrupting the hands-free session with repeated TTS clarifications.
                 if (currentState == JarvisState.LISTENING) {
                     listener.onPartialTranscript("")
+                    listener.onDiagnostic("ASR", "NoMatch (speech rejected — still listening)")
                 }
+            }
+            is SpeechBackendEvent.Diagnostic -> {
+                listener.onDiagnostic(event.stage, event.detail)
             }
             is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence)
             is SpeechBackendEvent.Error -> {
@@ -446,6 +536,7 @@ class WindowsVoiceSession(
                     backendStarted = false
                     backendReady = false
                     pendingConfirmationCommand = null
+                    cancelPendingSilenceLocked()
                 }
                 listener.onPartialTranscript("")
                 listener.onMicLevel(0f)
@@ -461,7 +552,9 @@ class WindowsVoiceSession(
             handsFreeActive = false
             backendStarted = false
             backendReady = false
+            cancelPendingSilenceLocked()
         }
+        silenceScheduler.shutdownNow()
         speechBackend.stop()
     }
 
@@ -481,18 +574,26 @@ class WindowsVoiceSession(
 
     private fun onFinalSpeech(rawText: String, confidence: Float) {
         val trimmed = rawText.trim()
+        val isLowConfOrEmpty = trimmed.isBlank() || trimmed == "[unk]" || confidence < minAsrConfidence
         val stateBefore = synchronized(transitionLock) {
             if (currentState != JarvisState.WAKE_LISTENING && currentState != JarvisState.LISTENING) {
                 return
             }
-            // Deduplicate identical final transcripts within duplicateWindowMs
-            val now = clockMs()
-            val norm = trimmed.lowercase()
-            if (norm.isNotEmpty() && norm == lastFinalNormalized && (now - lastFinalTimeMs) < duplicateWindowMs) {
-                return
+            if (currentState == JarvisState.WAKE_LISTENING || !isLowConfOrEmpty) {
+                cancelPendingSilenceLocked()
+                // Deduplicate identical accepted final transcripts within duplicateWindowMs
+                val now = clockMs()
+                val norm = trimmed.lowercase()
+                if (norm.isNotEmpty() && norm == lastFinalNormalized && (now - lastFinalTimeMs) < duplicateWindowMs) {
+                    return
+                }
+                lastFinalNormalized = norm
+                lastFinalTimeMs = now
+            } else if (trimmed.isNotBlank() && trimmed != "[unk]" && silenceCommitMs > 0L) {
+                // Keep any existing partial or low-confidence sentence armed for the silence-gap commit
+                val candidate = if (pendingPartialText.isNullOrBlank()) trimmed else pendingPartialText!!
+                scheduleSilenceCommitLocked(candidate)
             }
-            lastFinalNormalized = norm
-            lastFinalTimeMs = now
 
             if (currentState == JarvisState.LISTENING) {
                 currentState = JarvisState.FINALIZING
@@ -500,11 +601,10 @@ class WindowsVoiceSession(
             currentState
         }
 
-        listener.onPartialTranscript("")
-
         if (stateBefore == JarvisState.WAKE_LISTENING) {
             val (woke, remainder) = JarvisWakeMatcher.detectWakeAndRemainder(trimmed)
             if (woke) {
+                listener.onPartialTranscript("")
                 synchronized(transitionLock) {
                     handsFreeActive = true
                     desiredMode = JarvisState.LISTENING
@@ -515,20 +615,32 @@ class WindowsVoiceSession(
                 } else {
                     speakAndResume("Yes, I'm listening.", resumeHandsFree = true)
                 }
+            } else if (trimmed.isNotBlank()) {
+                listener.onPartialTranscript(trimmed)
+                listener.onDiagnostic("STANDBY", "Heard \"$trimmed\" (waiting for wake phrase)")
             }
             return
         }
 
         // stateBefore == LISTENING (now FINALIZING)
-        if (trimmed.isBlank() || trimmed == "[unk]" || confidence < minAsrConfidence) {
-            listener.onConversationEvent(
-                ConversationEvent("P.A.N.D.A", "Unclear speech. Please repeat your command.", "CLARIFY", false)
+        val confStr = String.format(java.util.Locale.US, "%.2f", confidence)
+        listener.onDiagnostic("FINAL", "\"$trimmed\" (conf=$confStr)")
+        if (isLowConfOrEmpty) {
+            if (trimmed.isNotBlank()) {
+                listener.onPartialTranscript("$trimmed (low conf $confStr)")
+            } else {
+                listener.onPartialTranscript("")
+            }
+            listener.onLastResultChanged(
+                "CLARIFY",
+                if (trimmed.isBlank()) "No speech captured — still listening" else "Low confidence ($confStr): \"$trimmed\"",
+                false
             )
-            listener.onLastResultChanged("CLARIFY", "Unclear speech — please repeat", false)
-            speakAndResume("Please repeat that.", resumeHandsFree = true)
+            resumeAfterTurn(resumeHandsFree = true)
             return
         }
 
+        listener.onPartialTranscript("")
         executeTextSynchronized(trimmed, fromVoice = true, resumeHandsFreeAfter = true)
     }
 
@@ -575,6 +687,7 @@ class WindowsVoiceSession(
         }
 
         val cmd = parser.parse(effectiveText, currentLanguage)
+        listener.onDiagnostic("PARSER", "Parsed -> ${cmd.commandId}")
         if (cmd is WindowsCommand.LockScreen) {
             synchronized(transitionLock) {
                 pendingConfirmationCommand = cmd
@@ -630,6 +743,72 @@ class WindowsVoiceSession(
         } else {
             updateState(JarvisState.IDLE, if (backendReady) "Ready." else "Voice engine not ready.")
         }
+    }
+
+    private fun scheduleSilenceCommitLocked(text: String) {
+        pendingPartialText = text
+        pendingPartialGeneration++
+        val gen = pendingPartialGeneration
+        pendingSilenceTask?.cancel(false)
+        pendingSilenceTask = silenceScheduler.schedule(
+            { commitPendingPartialOnSilence(gen) },
+            silenceCommitMs,
+            TimeUnit.MILLISECONDS
+        )
+    }
+
+    private fun cancelPendingSilenceLocked() {
+        pendingSilenceTask?.cancel(false)
+        pendingSilenceTask = null
+        pendingPartialText = null
+        pendingPartialGeneration++
+    }
+
+    private fun commitPendingPartialOnSilence(expectedGen: Long) {
+        val textToExecute = synchronized(transitionLock) {
+            if (isShuttingDown.get() || currentState != JarvisState.LISTENING || !handsFreeActive) {
+                return
+            }
+            if (expectedGen != pendingPartialGeneration) {
+                return
+            }
+            val text = pendingPartialText?.trim().orEmpty()
+            pendingPartialText = null
+            pendingSilenceTask = null
+            if (text.isBlank()) return
+
+            val now = clockMs()
+            val norm = text.lowercase()
+            if (norm == lastFinalNormalized && (now - lastFinalTimeMs) < duplicateWindowMs) {
+                return
+            }
+            lastFinalNormalized = norm
+            lastFinalTimeMs = now
+            currentState = JarvisState.FINALIZING
+            text
+        }
+
+        val isStop = JarvisWakeMatcher.isStopConversation(textToExecute)
+        if (!isStop) {
+            val (woke, remainder) = JarvisWakeMatcher.detectWakeAndRemainder(textToExecute)
+            val effectiveText = if (woke) remainder else textToExecute
+            if (effectiveText.isNotBlank()) {
+                val parsed = parser.parse(effectiveText, currentLanguage)
+                if (parsed is WindowsCommand.Unknown ||
+                    parsed is WindowsCommand.NonActionable ||
+                    parsed is WindowsCommand.UnsupportedPlatform
+                ) {
+                    listener.onDiagnostic("SILENCE_COMMIT", "dropped: not a command")
+                    listener.onPartialTranscript("")
+                    resumeAfterTurn(resumeHandsFree = true)
+                    return
+                }
+            }
+        }
+
+        listener.onDiagnostic("SILENCE_COMMIT", "\"$textToExecute\" (${silenceCommitMs}ms gap)")
+        listener.onPartialTranscript("")
+        executeTextSynchronized(textToExecute, fromVoice = true, resumeHandsFreeAfter = true)
     }
 
     private fun updateState(newState: JarvisState, status: String) {

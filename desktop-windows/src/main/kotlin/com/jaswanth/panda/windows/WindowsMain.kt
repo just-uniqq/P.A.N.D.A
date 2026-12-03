@@ -246,9 +246,19 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         foreground = EmberPalette.mutedInk
         font = Font("SansSerif", Font.PLAIN, 13)
     }
-    val liveTranscriptLabel = JLabel("No speech detected yet.", SwingConstants.LEFT).apply {
+    val liveTranscriptLabel = JLabel("<html><body style='width:380px'>No speech detected yet.</body></html>", SwingConstants.LEFT).apply {
         foreground = EmberPalette.ivoryInk
-        font = Font("SansSerif", Font.PLAIN, 15)
+        font = Font("SansSerif", Font.BOLD, 16)
+    }
+    val diagnosticLabel = JLabel("<html><body style='width:380px'>Mic: 0% | Engine: starting...</body></html>", SwingConstants.LEFT).apply {
+        foreground = EmberPalette.mutedInk
+        font = Font("SansSerif", Font.PLAIN, 11)
+    }
+    var diagMicPct = 0
+    var diagEngine = "starting..."
+    var diagDetail = "Waiting for audio"
+    fun refreshDiagnosticLabel() {
+        diagnosticLabel.text = "<html><body style='width:380px'>${escapeHtml("Mic: ${diagMicPct}% | $diagEngine | $diagDetail")}</body></html>"
     }
     val lastOpLabel = JLabel("READY", SwingConstants.LEFT).apply {
         foreground = EmberPalette.emberSoft
@@ -387,15 +397,31 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         }
 
         override fun onMicLevel(rms: Float) {
-            SwingUtilities.invokeLater { orbPanel.micLevel = rms }
+            SwingUtilities.invokeLater {
+                orbPanel.micLevel = rms
+                diagMicPct = (rms * 100f).toInt().coerceIn(0, 100)
+                refreshDiagnosticLabel()
+            }
+        }
+
+        override fun onDiagnostic(stage: String, detail: String) {
+            SwingUtilities.invokeLater {
+                when (stage) {
+                    "CULTURE", "RECOGNIZERS", "GRAMMAR" -> diagEngine = "$stage: $detail"
+                    else -> diagDetail = "$stage: $detail"
+                }
+                refreshDiagnosticLabel()
+            }
         }
 
         override fun onPartialTranscript(text: String) {
             SwingUtilities.invokeLater {
-                liveTranscriptLabel.text = if (text.isBlank()) {
-                    "Listening for command..."
+                if (text.isBlank()) {
+                    liveTranscriptLabel.foreground = EmberPalette.mutedInk
+                    liveTranscriptLabel.text = "<html><body style='width:380px'>Listening for command...</body></html>"
                 } else {
-                    "\"$text\""
+                    liveTranscriptLabel.foreground = EmberPalette.emberSoft
+                    liveTranscriptLabel.text = "<html><body style='width:380px'>&ldquo;${escapeHtml(text)}&rdquo;</body></html>"
                 }
             }
         }
@@ -411,7 +437,8 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         override fun onConversationEvent(event: ConversationEvent) {
             SwingUtilities.invokeLater {
                 if (event.speaker.startsWith("You")) {
-                    liveTranscriptLabel.text = "\"${event.text}\""
+                    liveTranscriptLabel.foreground = EmberPalette.ivoryInk
+                    liveTranscriptLabel.text = "<html><body style='width:380px'>&ldquo;${escapeHtml(event.text)}&rdquo;</body></html>"
                 }
                 appendHistoryItem(event)
             }
@@ -455,7 +482,7 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         background = EmberPalette.charcoalRaised
         border = BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(EmberPalette.outline, 1, true),
-            BorderFactory.createEmptyBorder(18, 18, 18, 18)
+            BorderFactory.createEmptyBorder(12, 18, 12, 18)
         )
     }
     orbPanel.alignmentX = Component.CENTER_ALIGNMENT
@@ -471,20 +498,26 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     heroCard.add(Box.createVerticalStrut(14))
     heroCard.add(primarySessionButton)
 
-    val statusCards = JPanel(GridLayout(2, 1, 0, 10)).apply { isOpaque = false }
+    val statusCards = JPanel().apply {
+        layout = BoxLayout(this, BoxLayout.Y_AXIS)
+        isOpaque = false
+    }
 
     val transcriptCard = JPanel(BorderLayout(0, 6)).apply {
         background = EmberPalette.charcoalRaised
         border = BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(EmberPalette.outline, 1, true),
-            BorderFactory.createEmptyBorder(12, 14, 12, 14)
+            BorderFactory.createEmptyBorder(10, 14, 10, 14)
         )
+        preferredSize = Dimension(0, 110)
+        minimumSize = Dimension(0, 96)
     }
     transcriptCard.add(JLabel("LIVE TRANSCRIPT").apply {
         foreground = EmberPalette.mutedInk
         font = Font("SansSerif", Font.BOLD, 11)
     }, BorderLayout.NORTH)
     transcriptCard.add(liveTranscriptLabel, BorderLayout.CENTER)
+    transcriptCard.add(diagnosticLabel, BorderLayout.SOUTH)
 
     val resultCard = JPanel(BorderLayout(0, 6)).apply {
         background = EmberPalette.charcoalRaised
@@ -504,6 +537,7 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     resultCard.add(confirmPanel, BorderLayout.SOUTH)
 
     statusCards.add(transcriptCard)
+    statusCards.add(Box.createVerticalStrut(10))
     statusCards.add(resultCard)
 
     val centerLeft = JPanel(BorderLayout(0, 12)).apply {
