@@ -2,7 +2,47 @@ package com.jaswanth.panda.windows
 
 import com.jaswanth.panda.classifier.PandaPreprocessor
 import com.jaswanth.panda.command.CommandDefinition
+import java.io.File
 import kotlin.math.max
+
+/**
+ * Discovers installed Windows app names from Start Menu shortcut (.lnk) files locally.
+ * Reads filenames only; zero network behavior.
+ */
+object InstalledAppDiscovery {
+    private val ignoredPrefixes = listOf("uninstall", "readme", "help", "documentation", "manual")
+
+    fun defaultStartMenuDirs(): List<File> {
+        val dirs = mutableListOf<File>()
+        System.getenv("ProgramData")?.takeIf { it.isNotBlank() }?.let {
+            dirs.add(File(it, "Microsoft\\Windows\\Start Menu\\Programs"))
+        }
+        System.getenv("AppData")?.takeIf { it.isNotBlank() }?.let {
+            dirs.add(File(it, "Microsoft\\Windows\\Start Menu\\Programs"))
+        }
+        return dirs
+    }
+
+    fun discoverShortcuts(dirs: List<File> = defaultStartMenuDirs()): Map<String, File> {
+        val result = linkedMapOf<String, File>()
+        for (dir in dirs) {
+            if (!dir.isDirectory) continue
+            dir.walkTopDown()
+                .filter { it.isFile && it.extension.equals("lnk", ignoreCase = true) }
+                .forEach { file ->
+                    val name = file.nameWithoutExtension.trim().lowercase()
+                    if (name.isNotBlank() && ignoredPrefixes.none { name.startsWith(it) }) {
+                        result.putIfAbsent(name, file)
+                    }
+                }
+        }
+        return result
+    }
+
+    fun discoverNames(dirs: List<File> = defaultStartMenuDirs()): List<String> {
+        return discoverShortcuts(dirs).keys.toList()
+    }
+}
 
 data class PhoneticMatchResult(
     val commandId: String,
@@ -17,10 +57,12 @@ data class PhoneticMatchResult(
  */
 class PhoneticCommandMatcher(
     private val similarityThreshold: Float = DEFAULT_SIMILARITY_THRESHOLD,
-    private val knownApps: List<String> = DEFAULT_KNOWN_APPS
+    private val marginThreshold: Float = DEFAULT_MARGIN_THRESHOLD,
+    private val knownApps: List<String> = (DEFAULT_KNOWN_APPS + InstalledAppDiscovery.discoverNames()).distinct()
 ) {
     companion object {
         const val DEFAULT_SIMILARITY_THRESHOLD = 0.72f
+        const val DEFAULT_MARGIN_THRESHOLD = 0.08f
         const val MIN_FUZZY_CHARS = 6
         const val MIN_FUZZY_WORDS = 2
 
@@ -132,22 +174,46 @@ class PhoneticCommandMatcher(
         return PhoneticMatchResult(commandId = commandId, argument = resolvedApp, similarity = combined)
     }
 
+    fun isExactOrMergedKnownApp(arg: String): String? {
+        val cleanArg = arg.lowercase().trim()
+        if (cleanArg.isBlank()) return null
+        val mergedArg = cleanArg.replace(Regex("\\s+"), "")
+        return knownApps.firstOrNull { app ->
+            val lower = app.lowercase().trim()
+            lower == cleanArg || lower.replace(Regex("\\s+"), "") == mergedArg
+        }
+    }
+
     fun resolveAppName(arg: String): String? {
         val cleanArg = arg.lowercase().trim()
         if (cleanArg.isBlank()) return null
 
-        knownApps.firstOrNull { it.equals(cleanArg, ignoreCase = true) }?.let { return it }
+        isExactOrMergedKnownApp(cleanArg)?.let { return it }
 
+        val mergedArg = cleanArg.replace(Regex("\\s+"), "")
         var bestApp: String? = null
         var bestSim = 0f
+        var secondBestSim = 0f
+
         for (app in knownApps) {
-            val sim = phoneticSimilarity(cleanArg, app)
+            val mergedApp = app.lowercase().replace(Regex("\\s+"), "")
+            val sim = max(
+                phoneticSimilarity(cleanArg, app),
+                phoneticSimilarity(mergedArg, mergedApp)
+            )
             if (sim > bestSim) {
+                secondBestSim = bestSim
                 bestSim = sim
                 bestApp = app
+            } else if (sim > secondBestSim) {
+                secondBestSim = sim
             }
         }
-        return if (bestApp != null && bestSim >= similarityThreshold) bestApp else null
+        return if (bestApp != null && bestSim >= similarityThreshold && (bestSim - secondBestSim) >= marginThreshold) {
+            bestApp
+        } else {
+            null
+        }
     }
 
     internal fun phoneticSimilarity(a: String, b: String): Float {

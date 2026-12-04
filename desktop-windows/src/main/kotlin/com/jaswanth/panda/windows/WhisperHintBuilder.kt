@@ -9,11 +9,23 @@ import org.json.JSONArray
  */
 class WhisperHintBuilder(
     private val packSource: CommandPackSource = ClasspathPackSource(),
-    private val maxChars: Int = DEFAULT_MAX_CHARS
+    private val maxChars: Int = DEFAULT_MAX_CHARS,
+    private val knownApps: List<String> = (MOST_USED_APPS + PhoneticCommandMatcher.DEFAULT_KNOWN_APPS + InstalledAppDiscovery.discoverNames()).distinct()
 ) {
     companion object {
         const val DEFAULT_MAX_CHARS = 220
-        const val DEFAULT_HINT = "open app, volume up, volume down, mute, lock screen, screenshot, stop"
+        const val DEFAULT_HINT = "open app, notepad, chrome, volume up, volume down, mute, lock screen, screenshot, stop"
+
+        private val MOST_USED_APPS = listOf(
+            "notepad",
+            "chrome",
+            "calculator",
+            "edge",
+            "file explorer",
+            "settings",
+            "task manager",
+            "terminal"
+        )
 
         private val PACK_FILES = mapOf(
             "en" to "windows_packs/en/commands_en.json",
@@ -74,17 +86,34 @@ class WhisperHintBuilder(
 
         val seen = HashSet<String>()
         val result = StringBuilder()
+
+        fun appendPhrase(phrase: String): Boolean {
+            val key = phrase.lowercase()
+            if (!seen.add(key)) return true
+            val separator = if (result.isEmpty()) "" else ", "
+            if (result.length + separator.length + phrase.length > maxChars) {
+                return false
+            }
+            result.append(separator).append(phrase)
+            return true
+        }
+
+        // 1. Primary phrase for each priority command first
+        for (id in PRIORITY_ORDER) {
+            val first = phrasesById[id]?.firstOrNull() ?: continue
+            if (!appendPhrase(first)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+        }
+
+        // 2. Known app names (most used first) so Whisper is biased toward them
+        for (app in knownApps) {
+            if (!appendPhrase(app)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+        }
+
+        // 3. Remaining pack phrases
         for (id in orderedIds) {
             val phrases = phrasesById[id] ?: continue
             for (phrase in phrases) {
-                val key = phrase.lowercase()
-                if (!seen.add(key)) continue
-
-                val separator = if (result.isEmpty()) "" else ", "
-                if (result.length + separator.length + phrase.length > maxChars) {
-                    return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
-                }
-                result.append(separator).append(phrase)
+                if (!appendPhrase(phrase)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
             }
         }
 

@@ -29,9 +29,21 @@ class DefaultWindowsActionRunner : WindowsActionRunner {
         "task manager" to "taskmgr"
     )
 
+    private val installedShortcuts: Map<String, java.io.File> by lazy {
+        InstalledAppDiscovery.discoverShortcuts()
+    }
+
     override fun launchApp(appName: String): Boolean {
-        val target = knownAppAliases[appName.lowercase().trim()] ?: appName.trim()
-        return runCommand("cmd.exe", "/c", "start", "", target)
+        val clean = appName.lowercase().trim()
+        val alias = knownAppAliases[clean]
+        if (alias != null) {
+            return runCommand("cmd.exe", "/c", "start", "", alias)
+        }
+        val shortcut = installedShortcuts[clean]
+        if (shortcut != null && shortcut.isFile) {
+            return runCommand("cmd.exe", "/c", "start", "", shortcut.absolutePath)
+        }
+        return false
     }
 
     override fun sendVirtualKey(keyCharCode: Int, repeat: Int): Boolean {
@@ -58,7 +70,8 @@ class DefaultWindowsActionRunner : WindowsActionRunner {
 }
 
 class WindowsCommandExecutor(
-    private val runner: WindowsActionRunner = DefaultWindowsActionRunner()
+    private val runner: WindowsActionRunner = DefaultWindowsActionRunner(),
+    private val appMatcher: PhoneticCommandMatcher = PhoneticCommandMatcher()
 ) {
     companion object {
         private const val VK_VOLUME_MUTE = 173
@@ -72,9 +85,14 @@ class WindowsCommandExecutor(
     fun execute(command: WindowsCommand): WindowsExecutionResult {
         return when (command) {
             is WindowsCommand.OpenApp -> {
-                val ok = runner.launchApp(command.appName)
-                if (ok) WindowsExecutionResult(true, "Opened ${command.appName}")
-                else WindowsExecutionResult(false, "Could not open ${command.appName}")
+                val resolved = appMatcher.isExactOrMergedKnownApp(command.appName)
+                if (resolved == null) {
+                    WindowsExecutionResult(false, "I don't know an app called ${command.appName}")
+                } else {
+                    val ok = runner.launchApp(resolved)
+                    if (ok) WindowsExecutionResult(true, "Opened $resolved")
+                    else WindowsExecutionResult(false, "Could not open $resolved")
+                }
             }
             WindowsCommand.VolumeUp -> {
                 val ok = runner.sendVirtualKey(VK_VOLUME_UP, repeat = 2)
