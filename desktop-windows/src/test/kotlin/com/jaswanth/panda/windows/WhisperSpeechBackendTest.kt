@@ -85,7 +85,7 @@ class WhisperSpeechBackendTest {
     }
 
     @Test
-    fun `energy vad prepends 400ms pre-roll ignores short burst and ends after 450ms silence`() {
+    fun `energy vad prepends 500ms pre-roll ignores short burst and ends after 900ms silence`() {
         val vad = EnergyVadSegmenter()
         val preRollFrame = ByteArray(3200) { 1 }
         val quietPreRollFrame = ByteArray(3200) { 2 }
@@ -96,17 +96,17 @@ class WhisperSpeechBackendTest {
         assertNull(vad.feedFrame(preRollFrame, 0.1f))
         assertNull(vad.feedFrame(quietPreRollFrame, 0.001f))
 
-        // 200ms loud (>=150ms hold) -> activates clip with 400ms pre-roll (incl. onset)
+        // 200ms loud (>=150ms hold) -> activates clip with 400ms accumulated pre-roll
         assertNull(vad.feedFrame(loudFrame, 0.1f))
         assertNull(vad.feedFrame(loudFrame, 0.1f))
         assertNull(vad.feedFrame(loudFrame, 0.1f))
-        repeat(4) {
-            assertNull(vad.feedFrame(silenceFrame, 0.001f)) // 400ms silence (< 450ms)
+        repeat(8) {
+            assertNull(vad.feedFrame(silenceFrame, 0.001f)) // 800ms silence (< 900ms)
         }
-        val clip = vad.feedFrame(silenceFrame, 0.001f) // 500ms silence (>= 450ms) -> emits
+        val clip = vad.feedFrame(silenceFrame, 0.001f) // 900ms silence -> emits
         assertNotNull(clip)
-        assertEquals(10 * 3200, clip!!.size)
-        assertEquals(1.toByte(), clip[0]) // 400ms pre-roll frame preserved at start
+        assertEquals(14 * 3200, clip!!.size)
+        assertEquals(1.toByte(), clip[0]) // pre-roll frame preserved at start
     }
 
     @Test
@@ -179,7 +179,7 @@ class WhisperSpeechBackendTest {
 
         // Trigger valid speech clip
         repeat(3) { audio.pushFrame(100, 0.1f) }
-        repeat(7) { audio.pushFrame(100, 0.001f) }
+        repeat(9) { audio.pushFrame(100, 0.001f) }
         assertTrue(latch.await(2, TimeUnit.SECONDS))
         assertTrue(events.any { it is SpeechBackendEvent.Final && it.text == "open notepad" && it.confidence == 1.0f })
         assertFalse(runner.lastWavFile!!.exists())
@@ -189,7 +189,7 @@ class WhisperSpeechBackendTest {
         latch = CountDownLatch(1)
         nextResult = WhisperRunResult("", timedOut = true, exitCode = -1)
         repeat(3) { audio.pushFrame(100, 0.1f) }
-        repeat(7) { audio.pushFrame(100, 0.001f) }
+        repeat(9) { audio.pushFrame(100, 0.001f) }
         assertTrue(latch.await(2, TimeUnit.SECONDS))
         assertTrue(events.any { it is SpeechBackendEvent.NoMatch })
         assertFalse(runner.lastWavFile!!.exists())
@@ -199,7 +199,7 @@ class WhisperSpeechBackendTest {
         latch = CountDownLatch(1)
         nextResult = WhisperRunResult("Thanks for watching.", timedOut = false, exitCode = 0)
         repeat(3) { audio.pushFrame(100, 0.1f) }
-        repeat(7) { audio.pushFrame(100, 0.001f) }
+        repeat(9) { audio.pushFrame(100, 0.001f) }
         assertTrue(latch.await(2, TimeUnit.SECONDS))
         assertTrue(events.any { it is SpeechBackendEvent.NoMatch })
         assertTrue(events.none { it is SpeechBackendEvent.Final })
@@ -266,7 +266,7 @@ class WhisperSpeechBackendTest {
         assertEquals(WhisperModelOption.SMALL, backend2.activeModel)
 
         repeat(3) { audio.pushFrame(100, 0.1f) }
-        repeat(5) { audio.pushFrame(100, 0.001f) }
+        repeat(9) { audio.pushFrame(100, 0.001f) }
         assertTrue(latch.await(2, TimeUnit.SECONDS))
         assertEquals(WhisperModelOption.BASE_EN, backend2.activeModel)
         assertTrue(events2.any {
@@ -274,5 +274,47 @@ class WhisperSpeechBackendTest {
                 it.fromModel == WhisperModelOption.SMALL &&
                 it.toModel == WhisperModelOption.BASE_EN
         })
+    }
+
+    @Test
+    fun `speech with 400ms middle pause stays one clip and long clip is not cut at 900ms`() {
+        val vad = EnergyVadSegmenter()
+        val preRollMarker = ByteArray(3200) { 9 }
+        val speechFrame = ByteArray(3200) { 5 }
+        val silenceFrame = ByteArray(3200) { 0 }
+
+        // 1s room noise calibration at 0.003 -> threshold = 0.009
+        assertNull(vad.feedFrame(preRollMarker, 0.003f))
+        repeat(9) { assertNull(vad.feedFrame(silenceFrame, 0.003f)) }
+        assertEquals(0.009f, vad.currentThreshold, 0.0005f)
+
+        // 500ms pre-roll test: push 3 silent frames then 2 loud frames -> 500ms pre-roll
+        // Speak 600ms, pause 400ms, speak 1200ms -> must stay ONE clip (> 2000ms)
+        repeat(6) { assertNull(vad.feedFrame(speechFrame, 0.05f)) }
+        repeat(4) { assertNull(vad.feedFrame(silenceFrame, 0.002f)) } // 400ms pause in middle
+        repeat(12) { assertNull(vad.feedFrame(speechFrame, 0.06f)) } // long speech continues past 900ms
+
+        // 800ms silence does not end yet
+        repeat(8) { assertNull(vad.feedFrame(silenceFrame, 0.002f)) }
+        // 900ms silence ends the single combined clip
+        val clip = vad.feedFrame(silenceFrame, 0.002f)
+        assertNotNull(clip)
+        assertTrue("Expected clip > 2000ms, got ${clip!!.size / 32}ms", clip.size > 2000 * 32)
+        assertEquals(0.06f, vad.lastClipPeakLevel, 0.0001f)
+    }
+
+    @Test
+    fun `default whisper model is base_en and small remains selectable`() {
+        val root = createDummyTools()
+        File(root, "desktop-windows/tools/whisper/ggml-small.bin").writeText("small")
+        val defaultBackend = WhisperSpeechBackend(audioSource = FakeAudioSource(), baseDir = root)
+        assertEquals(WhisperModelOption.BASE_EN, defaultBackend.activeModel)
+
+        val smallBackend = WhisperSpeechBackend(
+            audioSource = FakeAudioSource(),
+            baseDir = root,
+            initialModel = WhisperModelOption.SMALL
+        )
+        assertEquals(WhisperModelOption.SMALL, smallBackend.activeModel)
     }
 }

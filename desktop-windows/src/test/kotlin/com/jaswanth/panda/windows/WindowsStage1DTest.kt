@@ -123,8 +123,19 @@ class WindowsStage1DTest {
 
         session.startHandsFreeSession()
         backend.emit(SpeechBackendEvent.Ready("en-whisper"))
-        backend.emit(SpeechBackendEvent.Final("open notepad", 1.0f, clipMs = 1100L, whisperMs = 320L, modelId = "small"))
-        backend.emit(SpeechBackendEvent.Final("banana window", 1.0f, clipMs = 700L, whisperMs = 180L, modelId = "small"))
+        backend.emit(
+            SpeechBackendEvent.Final(
+                "open notepad",
+                1.0f,
+                clipMs = 1100L,
+                whisperMs = 320L,
+                modelId = "base.en",
+                peakLevel = 0.12f,
+                noiseFloor = 0.003f,
+                threshold = 0.009f
+            )
+        )
+        backend.emit(SpeechBackendEvent.Final("banana window", 1.0f, clipMs = 700L, whisperMs = 180L, modelId = "base.en"))
 
         val logFile = File(projDir, "logs/speech_lab.jsonl")
         assertTrue(logFile.isFile)
@@ -137,14 +148,17 @@ class WindowsStage1DTest {
         assertEquals("win_open_app", first.getString("matched_command"))
         assertEquals(1100L, first.getLong("clip_ms"))
         assertEquals(320L, first.getLong("whisper_ms"))
-        assertEquals("small", first.getString("model"))
+        assertEquals("base.en", first.getString("model"))
+        assertEquals(0.12, first.getDouble("peak_level"), 0.001)
+        assertEquals(0.003, first.getDouble("noise_floor"), 0.0005)
+        assertEquals(0.009, first.getDouble("threshold"), 0.0005)
 
         val second = JSONObject(lines[1])
         assertEquals("banana window", second.getString("raw_text"))
         assertEquals("none", second.getString("matched_command"))
         assertEquals(700L, second.getLong("clip_ms"))
         assertEquals(180L, second.getLong("whisper_ms"))
-        assertEquals("small", second.getString("model"))
+        assertEquals("base.en", second.getString("model"))
     }
 
     @Test

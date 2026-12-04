@@ -33,7 +33,10 @@ sealed interface SpeechBackendEvent {
         val confidence: Float = 1.0f,
         val clipMs: Long = 0L,
         val whisperMs: Long = 0L,
-        val modelId: String = ""
+        val modelId: String = "",
+        val peakLevel: Float = 0f,
+        val noiseFloor: Float = 0f,
+        val threshold: Float = 0f
     ) : SpeechBackendEvent
     /** Windows rejected a hypothesis; this is not a recognized utterance. */
     data object NoMatch : SpeechBackendEvent
@@ -409,7 +412,7 @@ class WindowsVoiceSession(
         private set
 
     @Volatile
-    var activeWhisperModel: WhisperModelOption = WhisperModelOption.SMALL
+    var activeWhisperModel: WhisperModelOption = WhisperModelOption.BASE_EN
         private set
 
     private fun createBackend(type: SpeechBackendType): WindowsSpeechBackend {
@@ -645,7 +648,16 @@ class WindowsVoiceSession(
                     )
                 )
             }
-            is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence, event.clipMs, event.whisperMs, event.modelId)
+            is SpeechBackendEvent.Final -> onFinalSpeech(
+                event.text,
+                event.confidence,
+                event.clipMs,
+                event.whisperMs,
+                event.modelId,
+                event.peakLevel,
+                event.noiseFloor,
+                event.threshold
+            )
             is SpeechBackendEvent.Error -> {
                 if (activeBackendType == SpeechBackendType.WHISPER &&
                     event.message.contains("Missing", ignoreCase = true) &&
@@ -712,7 +724,10 @@ class WindowsVoiceSession(
         confidence: Float,
         clipMs: Long = 0L,
         whisperMs: Long = 0L,
-        modelId: String = ""
+        modelId: String = "",
+        peakLevel: Float = 0f,
+        noiseFloor: Float = 0f,
+        threshold: Float = 0f
     ) {
         val trimmed = rawText.trim()
         val isLowConfOrEmpty = trimmed.isBlank() || trimmed == "[unk]" || confidence < minAsrConfidence
@@ -758,14 +773,17 @@ class WindowsVoiceSession(
                         resumeHandsFreeAfter = true,
                         clipMs = clipMs,
                         whisperMs = whisperMs,
-                        modelId = modelId
+                        modelId = modelId,
+                        peakLevel = peakLevel,
+                        noiseFloor = noiseFloor,
+                        threshold = threshold
                     )
                 } else {
-                    speechLabLogger.logTurn(trimmed, "wake", clipMs, whisperMs, resolvedModelLabel(modelId))
+                    speechLabLogger.logTurn(trimmed, "wake", clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
                     speakAndResume("Yes, I'm listening.", resumeHandsFree = true)
                 }
             } else if (trimmed.isNotBlank()) {
-                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId))
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
                 listener.onPartialTranscript(trimmed)
                 listener.onDiagnostic("STANDBY", "Heard \"$trimmed\" (waiting for wake phrase)")
             }
@@ -777,7 +795,7 @@ class WindowsVoiceSession(
         listener.onDiagnostic("FINAL", "\"$trimmed\" (conf=$confStr)")
         if (isLowConfOrEmpty) {
             if (trimmed.isNotBlank()) {
-                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId))
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
                 listener.onPartialTranscript("$trimmed (low conf $confStr)")
             } else {
                 listener.onPartialTranscript("")
@@ -798,7 +816,10 @@ class WindowsVoiceSession(
             resumeHandsFreeAfter = true,
             clipMs = clipMs,
             whisperMs = whisperMs,
-            modelId = modelId
+            modelId = modelId,
+            peakLevel = peakLevel,
+            noiseFloor = noiseFloor,
+            threshold = threshold
         )
     }
 
@@ -808,12 +829,15 @@ class WindowsVoiceSession(
         resumeHandsFreeAfter: Boolean,
         clipMs: Long = 0L,
         whisperMs: Long = 0L,
-        modelId: String = ""
+        modelId: String = "",
+        peakLevel: Float = 0f,
+        noiseFloor: Float = 0f,
+        threshold: Float = 0f
     ) {
         if (JarvisWakeMatcher.isStopConversation(text)) {
             if (fromVoice) {
                 listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-                speechLabLogger.logTurn(text, "win_stop_session", clipMs, whisperMs, resolvedModelLabel(modelId))
+                speechLabLogger.logTurn(text, "win_stop_session", clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
             } else {
                 listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
             }
@@ -845,7 +869,7 @@ class WindowsVoiceSession(
             if (remainder.isBlank()) {
                 if (fromVoice) {
                     listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-                    speechLabLogger.logTurn(text, "wake", clipMs, whisperMs, resolvedModelLabel(modelId))
+                    speechLabLogger.logTurn(text, "wake", clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
                 } else {
                     listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
                 }
@@ -862,7 +886,7 @@ class WindowsVoiceSession(
 
         // Voice input resolving to Unknown or NonActionable must NOT be spoken or show an error
         if (fromVoice && (cmd is WindowsCommand.Unknown || cmd is WindowsCommand.NonActionable)) {
-            speechLabLogger.logTurn(text, null, clipMs, whisperMs, resolvedModelLabel(modelId))
+            speechLabLogger.logTurn(text, null, clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
             listener.onDiagnostic("VOICE_NOISE", "Ignored ${cmd.commandId}: \"$effectiveText\"")
             resumeAfterTurn(resumeHandsFreeAfter)
             return
@@ -870,7 +894,7 @@ class WindowsVoiceSession(
 
         if (fromVoice) {
             listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-            speechLabLogger.logTurn(text, cmd.commandId, clipMs, whisperMs, resolvedModelLabel(modelId))
+            speechLabLogger.logTurn(text, cmd.commandId, clipMs, whisperMs, resolvedModelLabel(modelId), peakLevel, noiseFloor, threshold)
         } else {
             listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
         }

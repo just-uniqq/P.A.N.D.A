@@ -117,8 +117,9 @@ class WhisperHintBuilderTest {
         backend.currentPack = "hi_hinglish"
         backend.start { }
 
+        repeat(12) { frameCb?.invoke(ByteArray(3200), 0.001f) }
         repeat(3) { frameCb?.invoke(ByteArray(3200), 0.1f) }
-        repeat(7) { frameCb?.invoke(ByteArray(3200), 0.001f) }
+        repeat(9) { frameCb?.invoke(ByteArray(3200), 0.001f) }
 
         assertTrue(latch.await(2, TimeUnit.SECONDS))
         assertTrue(capturedPrompt.isNotBlank())

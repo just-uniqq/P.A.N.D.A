@@ -16,8 +16,8 @@ enum class WhisperModelOption(
     val label: String,
     val useFastGreedyFlags: Boolean
 ) {
-    SMALL("small", "ggml-small.bin", "small (default)", true),
-    BASE_EN("base.en", "ggml-base.en.bin", "base.en (fastest)", true),
+    BASE_EN("base.en", "ggml-base.en.bin", "base.en (default, fastest)", true),
+    SMALL("small", "ggml-small.bin", "small", true),
     LARGE_V3_TURBO(
         "large-v3-turbo-q5_0",
         "ggml-large-v3-turbo-q5_0.bin",
@@ -33,12 +33,20 @@ data class WhisperVadConfig(
     val silenceEndMs: Long = DEFAULT_SILENCE_END_MS,
     val minClipMs: Long = 300L,
     val maxClipMs: Long = 10_000L,
+    val noiseCalibrationMs: Long = DEFAULT_NOISE_CALIBRATION_MS,
+    val noiseMultiplier: Float = DEFAULT_NOISE_MULTIPLIER,
+    val minSpeechThreshold: Float = DEFAULT_MIN_SPEECH_THRESHOLD,
+    val maxSpeechThreshold: Float = DEFAULT_MAX_SPEECH_THRESHOLD,
     val sampleRateHz: Int = 16_000,
     val bytesPerMs: Int = 32
 ) {
     companion object {
-        const val DEFAULT_PRE_ROLL_MS = 400L
-        const val DEFAULT_SILENCE_END_MS = 450L
+        const val DEFAULT_PRE_ROLL_MS = 500L
+        const val DEFAULT_SILENCE_END_MS = 900L
+        const val DEFAULT_NOISE_CALIBRATION_MS = 1000L
+        const val DEFAULT_NOISE_MULTIPLIER = 3.0f
+        const val DEFAULT_MIN_SPEECH_THRESHOLD = 0.005f
+        const val DEFAULT_MAX_SPEECH_THRESHOLD = 0.08f
     }
 }
 
@@ -283,8 +291,21 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
     private var inSpeech = false
     private var activeDurationMs = 0L
     private var silenceDurationMs = 0L
+    private var activePeakLevel = 0f
 
-    fun reset() {
+    private var calibrationElapsedMs = 0L
+    private var calibrationRmsSum = 0.0
+    private var calibrationFrames = 0
+    private var calibrated = false
+
+    var noiseFloor: Float = 0f
+        private set
+    var currentThreshold: Float = config.speechStartRmsThreshold
+        private set
+    var lastClipPeakLevel: Float = 0f
+        private set
+
+    fun reset(resetCalibration: Boolean = false) {
         ringPreRoll.clear()
         ringPreRollMs = 0L
         speechHoldMs = 0L
@@ -292,12 +313,34 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
         inSpeech = false
         activeDurationMs = 0L
         silenceDurationMs = 0L
+        activePeakLevel = 0f
+        if (resetCalibration) {
+            calibrationElapsedMs = 0L
+            calibrationRmsSum = 0.0
+            calibrationFrames = 0
+            calibrated = false
+            noiseFloor = 0f
+            currentThreshold = config.speechStartRmsThreshold
+        }
     }
 
     fun feedFrame(pcmBytes: ByteArray, rmsLevel: Float): ByteArray? {
         if (pcmBytes.isEmpty()) return null
         val frameMs = (pcmBytes.size.toLong() / config.bytesPerMs).coerceAtLeast(1L)
-        val isSpeech = rmsLevel >= config.speechStartRmsThreshold
+
+        if (!calibrated && !inSpeech) {
+            calibrationElapsedMs += frameMs
+            calibrationRmsSum += rmsLevel.toDouble()
+            calibrationFrames++
+            if (calibrationElapsedMs >= config.noiseCalibrationMs && calibrationFrames > 0) {
+                noiseFloor = (calibrationRmsSum / calibrationFrames.toDouble()).toFloat()
+                currentThreshold = (noiseFloor * config.noiseMultiplier)
+                    .coerceIn(config.minSpeechThreshold, config.maxSpeechThreshold)
+                calibrated = true
+            }
+        }
+
+        val isSpeech = rmsLevel >= currentThreshold
 
         if (!inSpeech) {
             ringPreRoll.addLast(pcmBytes)
@@ -309,6 +352,7 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
 
             if (isSpeech) {
                 speechHoldMs += frameMs
+                if (rmsLevel > activePeakLevel) activePeakLevel = rmsLevel
                 if (speechHoldMs >= config.speechStartHoldMs) {
                     inSpeech = true
                     silenceDurationMs = 0L
@@ -324,6 +368,7 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
                 }
             } else {
                 speechHoldMs = 0L
+                activePeakLevel = 0f
             }
             return null
         }
@@ -331,6 +376,7 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
         // Currently in speech clip
         activeBuffer.write(pcmBytes)
         activeDurationMs += frameMs
+        if (rmsLevel > activePeakLevel) activePeakLevel = rmsLevel
 
         if (isSpeech) {
             silenceDurationMs = 0L
@@ -343,7 +389,8 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
         if (reachedMax || reachedSilenceEnd) {
             val clipBytes = activeBuffer.toByteArray()
             val clipDurationMs = activeDurationMs
-            reset()
+            lastClipPeakLevel = activePeakLevel
+            reset(resetCalibration = false)
             return if (clipDurationMs >= config.minClipMs) clipBytes else null
         }
         return null
@@ -415,7 +462,7 @@ class WhisperSpeechBackend(
     private val timeoutMs: Long = DEFAULT_TIMEOUT_MS,
     private val baseDir: File = File(System.getProperty("user.dir") ?: "."),
     private val speechLabLogger: SpeechLabLogger? = null,
-    initialModel: WhisperModelOption = WhisperModelOption.SMALL
+    initialModel: WhisperModelOption = WhisperModelOption.BASE_EN
 ) : WindowsSpeechBackend {
 
     companion object {
@@ -461,7 +508,7 @@ class WhisperSpeechBackend(
 
         isStopped.set(false)
         isPaused.set(false)
-        segmenter.reset()
+        segmenter.reset(resetCalibration = true)
 
         audioSource.start(
             onAudioFrame = { bytes, rms ->
@@ -474,9 +521,12 @@ class WhisperSpeechBackend(
                 if (clip != null) {
                     val currentOpt = activeModel
                     val currentFile = activeModelFile ?: modelFile
+                    val peakLevel = segmenter.lastClipPeakLevel
+                    val noiseFloor = segmenter.noiseFloor
+                    val threshold = segmenter.currentThreshold
                     onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Transcribing clip (${currentOpt.id})..."))
                     worker.execute {
-                        transcribeClip(exeFile, currentFile, currentOpt, clip, onEvent)
+                        transcribeClip(exeFile, currentFile, currentOpt, clip, peakLevel, noiseFloor, threshold, onEvent)
                     }
                 }
             },
@@ -497,6 +547,9 @@ class WhisperSpeechBackend(
         modelFile: File,
         modelOption: WhisperModelOption,
         pcmBytes: ByteArray,
+        peakLevel: Float,
+        noiseFloor: Float,
+        threshold: Float,
         onEvent: (SpeechBackendEvent) -> Unit
     ) {
         if (isStopped.get()) return
@@ -542,7 +595,10 @@ class WhisperSpeechBackend(
                         confidence = 1.0f,
                         clipMs = clipMs,
                         whisperMs = whisperMs,
-                        modelId = modelOption.id
+                        modelId = modelOption.id,
+                        peakLevel = peakLevel,
+                        noiseFloor = noiseFloor,
+                        threshold = threshold
                     )
                 )
             }

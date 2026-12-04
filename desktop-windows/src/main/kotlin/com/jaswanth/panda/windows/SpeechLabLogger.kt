@@ -48,7 +48,10 @@ class SpeechLabLogger(
         matchedCommandId: String?,
         clipMs: Long,
         whisperMs: Long,
-        model: String = "unknown"
+        model: String = "unknown",
+        peakLevel: Float = 0f,
+        noiseFloor: Float = 0f,
+        threshold: Float = 0f
     ) {
         try {
             val file = logFile
@@ -60,6 +63,9 @@ class SpeechLabLogger(
                 put("clip_ms", clipMs.coerceAtLeast(0L))
                 put("whisper_ms", whisperMs.coerceAtLeast(0L))
                 put("model", model.ifBlank { "unknown" })
+                put("peak_level", peakLevel.toDouble())
+                put("noise_floor", noiseFloor.toDouble())
+                put("threshold", threshold.toDouble())
             }
             file.appendText(entry.toString() + "\n", Charsets.UTF_8)
         } catch (_: Exception) {
