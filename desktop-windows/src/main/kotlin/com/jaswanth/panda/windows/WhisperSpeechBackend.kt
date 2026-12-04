@@ -305,7 +305,8 @@ class WhisperSpeechBackend(
     private val audioSource: WhisperAudioSource = DefaultWhisperAudioSource(),
     private val cliRunner: WhisperCliRunner = ProcessWhisperCliRunner(),
     private val hallucinationFilter: WhisperHallucinationFilter = WhisperHallucinationFilter(),
-    private val promptHintProvider: () -> String = { "" },
+    private val hintBuilder: WhisperHintBuilder = WhisperHintBuilder(),
+    private val promptHintProvider: (() -> String)? = null,
     private val timeoutMs: Long = DEFAULT_TIMEOUT_MS,
     private val baseDir: File = File(System.getProperty("user.dir") ?: ".")
 ) : WindowsSpeechBackend {
@@ -313,6 +314,9 @@ class WhisperSpeechBackend(
     companion object {
         const val DEFAULT_TIMEOUT_MS = 15_000L
     }
+
+    @Volatile
+    var currentPack: String = "en"
 
     private val isPaused = AtomicBoolean(false)
     private val isStopped = AtomicBoolean(true)
@@ -378,7 +382,7 @@ class WhisperSpeechBackend(
                 exeFile = exeFile,
                 modelFile = modelFile,
                 wavFile = tempWav,
-                promptHint = promptHintProvider(),
+                promptHint = promptHintProvider?.invoke() ?: hintBuilder.buildHint(currentPack),
                 timeoutMs = timeoutMs
             )
             deleteTempFileQuietly(tempWav)
