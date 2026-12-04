@@ -47,7 +47,8 @@ class SpeechLabLogger(
         rawText: String,
         matchedCommandId: String?,
         clipMs: Long,
-        whisperMs: Long
+        whisperMs: Long,
+        model: String = "unknown"
     ) {
         try {
             val file = logFile
@@ -58,6 +59,7 @@ class SpeechLabLogger(
                 put("matched_command", matchedCommandId?.takeIf { it.isNotBlank() } ?: "none")
                 put("clip_ms", clipMs.coerceAtLeast(0L))
                 put("whisper_ms", whisperMs.coerceAtLeast(0L))
+                put("model", model.ifBlank { "unknown" })
             }
             file.appendText(entry.toString() + "\n", Charsets.UTF_8)
         } catch (_: Exception) {

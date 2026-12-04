@@ -32,11 +32,17 @@ sealed interface SpeechBackendEvent {
         val text: String,
         val confidence: Float = 1.0f,
         val clipMs: Long = 0L,
-        val whisperMs: Long = 0L
+        val whisperMs: Long = 0L,
+        val modelId: String = ""
     ) : SpeechBackendEvent
     /** Windows rejected a hypothesis; this is not a recognized utterance. */
     data object NoMatch : SpeechBackendEvent
     data class Diagnostic(val stage: String, val detail: String) : SpeechBackendEvent
+    data class ModelFallback(
+        val fromModel: WhisperModelOption,
+        val toModel: WhisperModelOption,
+        val reason: String
+    ) : SpeechBackendEvent
     data class Error(val message: String) : SpeechBackendEvent
 }
 
@@ -372,6 +378,7 @@ interface WindowsVoiceListener {
     fun onConversationEvent(event: ConversationEvent)
     fun onDiagnostic(stage: String, detail: String) {}
     fun onBackendChanged(backend: SpeechBackendType) {}
+    fun onWhisperModelChanged(model: WhisperModelOption) {}
 }
 
 /**
@@ -401,9 +408,16 @@ class WindowsVoiceSession(
     var activeBackendType: SpeechBackendType = SpeechBackendType.WHISPER
         private set
 
+    @Volatile
+    var activeWhisperModel: WhisperModelOption = WhisperModelOption.SMALL
+        private set
+
     private fun createBackend(type: SpeechBackendType): WindowsSpeechBackend {
         return backendFactory?.invoke(type) ?: when (type) {
-            SpeechBackendType.WHISPER -> WhisperSpeechBackend(speechLabLogger = speechLabLogger)
+            SpeechBackendType.WHISPER -> WhisperSpeechBackend(
+                speechLabLogger = speechLabLogger,
+                initialModel = activeWhisperModel
+            )
             SpeechBackendType.SAPI -> WindowsSapiSpeechBackend()
         }
     }
@@ -444,6 +458,30 @@ class WindowsVoiceSession(
 
     fun setKeepLastClips(enabled: Boolean) {
         speechLabLogger.keepLastClips = enabled
+    }
+
+    fun setWhisperModel(model: WhisperModelOption) {
+        val restartWhisper: Boolean
+        val oldBackend: WindowsSpeechBackend
+        synchronized(transitionLock) {
+            activeWhisperModel = model
+            oldBackend = activeBackend
+            (oldBackend as? WhisperSpeechBackend)?.activeModel = model
+            restartWhisper = activeBackendType == SpeechBackendType.WHISPER &&
+                (backendStarted || handsFreeActive || desiredMode == JarvisState.LISTENING || desiredMode == JarvisState.WAKE_LISTENING)
+            if (restartWhisper) {
+                backendStarted = false
+                backendReady = false
+                pendingConfirmationCommand = null
+                cancelPendingSilenceLocked()
+            }
+        }
+        listener.onWhisperModelChanged(model)
+        listener.onDiagnostic("MODEL", "Selected ${model.label}")
+        if (restartWhisper) {
+            oldBackend.stop()
+            ensureBackendStarted("Loading Whisper (${model.id})...")
+        }
     }
 
     fun switchSpeechBackend(target: SpeechBackendType) {
@@ -592,7 +630,22 @@ class WindowsVoiceSession(
             is SpeechBackendEvent.Diagnostic -> {
                 listener.onDiagnostic(event.stage, event.detail)
             }
-            is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence, event.clipMs, event.whisperMs)
+            is SpeechBackendEvent.ModelFallback -> {
+                synchronized(transitionLock) {
+                    activeWhisperModel = event.toModel
+                }
+                listener.onWhisperModelChanged(event.toModel)
+                listener.onDiagnostic("MODEL", "Fallback -> ${event.toModel.id} (${event.reason})")
+                listener.onConversationEvent(
+                    ConversationEvent(
+                        "P.A.N.D.A",
+                        "Whisper model ${event.fromModel.id} ${event.reason}; falling back to ${event.toModel.id}.",
+                        "MODEL_FALLBACK",
+                        false
+                    )
+                )
+            }
+            is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence, event.clipMs, event.whisperMs, event.modelId)
             is SpeechBackendEvent.Error -> {
                 if (activeBackendType == SpeechBackendType.WHISPER &&
                     event.message.contains("Missing", ignoreCase = true) &&
@@ -649,11 +702,17 @@ class WindowsVoiceSession(
         }
     }
 
+    private fun resolvedModelLabel(eventModelId: String): String {
+        if (eventModelId.isNotBlank()) return eventModelId
+        return if (activeBackendType == SpeechBackendType.WHISPER) activeWhisperModel.id else "sapi"
+    }
+
     private fun onFinalSpeech(
         rawText: String,
         confidence: Float,
         clipMs: Long = 0L,
-        whisperMs: Long = 0L
+        whisperMs: Long = 0L,
+        modelId: String = ""
     ) {
         val trimmed = rawText.trim()
         val isLowConfOrEmpty = trimmed.isBlank() || trimmed == "[unk]" || confidence < minAsrConfidence
@@ -698,14 +757,15 @@ class WindowsVoiceSession(
                         fromVoice = true,
                         resumeHandsFreeAfter = true,
                         clipMs = clipMs,
-                        whisperMs = whisperMs
+                        whisperMs = whisperMs,
+                        modelId = modelId
                     )
                 } else {
-                    speechLabLogger.logTurn(trimmed, "wake", clipMs, whisperMs)
+                    speechLabLogger.logTurn(trimmed, "wake", clipMs, whisperMs, resolvedModelLabel(modelId))
                     speakAndResume("Yes, I'm listening.", resumeHandsFree = true)
                 }
             } else if (trimmed.isNotBlank()) {
-                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs)
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId))
                 listener.onPartialTranscript(trimmed)
                 listener.onDiagnostic("STANDBY", "Heard \"$trimmed\" (waiting for wake phrase)")
             }
@@ -717,7 +777,7 @@ class WindowsVoiceSession(
         listener.onDiagnostic("FINAL", "\"$trimmed\" (conf=$confStr)")
         if (isLowConfOrEmpty) {
             if (trimmed.isNotBlank()) {
-                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs)
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs, resolvedModelLabel(modelId))
                 listener.onPartialTranscript("$trimmed (low conf $confStr)")
             } else {
                 listener.onPartialTranscript("")
@@ -737,7 +797,8 @@ class WindowsVoiceSession(
             fromVoice = true,
             resumeHandsFreeAfter = true,
             clipMs = clipMs,
-            whisperMs = whisperMs
+            whisperMs = whisperMs,
+            modelId = modelId
         )
     }
 
@@ -746,12 +807,13 @@ class WindowsVoiceSession(
         fromVoice: Boolean,
         resumeHandsFreeAfter: Boolean,
         clipMs: Long = 0L,
-        whisperMs: Long = 0L
+        whisperMs: Long = 0L,
+        modelId: String = ""
     ) {
         if (JarvisWakeMatcher.isStopConversation(text)) {
             if (fromVoice) {
                 listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-                speechLabLogger.logTurn(text, "win_stop_session", clipMs, whisperMs)
+                speechLabLogger.logTurn(text, "win_stop_session", clipMs, whisperMs, resolvedModelLabel(modelId))
             } else {
                 listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
             }
@@ -783,7 +845,7 @@ class WindowsVoiceSession(
             if (remainder.isBlank()) {
                 if (fromVoice) {
                     listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-                    speechLabLogger.logTurn(text, "wake", clipMs, whisperMs)
+                    speechLabLogger.logTurn(text, "wake", clipMs, whisperMs, resolvedModelLabel(modelId))
                 } else {
                     listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
                 }
@@ -800,7 +862,7 @@ class WindowsVoiceSession(
 
         // Voice input resolving to Unknown or NonActionable must NOT be spoken or show an error
         if (fromVoice && (cmd is WindowsCommand.Unknown || cmd is WindowsCommand.NonActionable)) {
-            speechLabLogger.logTurn(text, null, clipMs, whisperMs)
+            speechLabLogger.logTurn(text, null, clipMs, whisperMs, resolvedModelLabel(modelId))
             listener.onDiagnostic("VOICE_NOISE", "Ignored ${cmd.commandId}: \"$effectiveText\"")
             resumeAfterTurn(resumeHandsFreeAfter)
             return
@@ -808,7 +870,7 @@ class WindowsVoiceSession(
 
         if (fromVoice) {
             listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-            speechLabLogger.logTurn(text, cmd.commandId, clipMs, whisperMs)
+            speechLabLogger.logTurn(text, cmd.commandId, clipMs, whisperMs, resolvedModelLabel(modelId))
         } else {
             listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
         }

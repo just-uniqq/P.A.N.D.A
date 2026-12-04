@@ -375,6 +375,19 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         }
     }
 
+    var updatingModelBox = false
+    val modelBox = JComboBox(WhisperModelOption.entries.map { it.label }.toTypedArray()).apply {
+        background = EmberPalette.charcoalRaised
+        foreground = EmberPalette.ivoryInk
+        selectedIndex = 0 // small (default)
+        addActionListener {
+            if (!updatingModelBox) {
+                val chosen = WhisperModelOption.entries.getOrNull(selectedIndex) ?: WhisperModelOption.SMALL
+                session.setWhisperModel(chosen)
+            }
+        }
+    }
+
     val voiceListener = object : WindowsVoiceListener {
         override fun onStateChanged(state: JarvisState, statusText: String) {
             SwingUtilities.invokeLater {
@@ -464,6 +477,17 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
                     backendBox.selectedIndex = SpeechBackendType.entries.indexOf(backend).coerceAtLeast(0)
                 } finally {
                     updatingBackendBox = false
+                }
+            }
+        }
+
+        override fun onWhisperModelChanged(model: WhisperModelOption) {
+            SwingUtilities.invokeLater {
+                updatingModelBox = true
+                try {
+                    modelBox.selectedIndex = WhisperModelOption.entries.indexOf(model).coerceAtLeast(0)
+                } finally {
+                    updatingModelBox = false
                 }
             }
         }
@@ -672,6 +696,8 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     }
     settingsRow2.add(JLabel("ASR:").apply { foreground = EmberPalette.mutedInk })
     settingsRow2.add(backendBox)
+    settingsRow2.add(JLabel("Model:").apply { foreground = EmberPalette.mutedInk })
+    settingsRow2.add(modelBox)
     settingsRow2.add(standbyBtn)
 
     val settingsRow3 = JPanel(FlowLayout(FlowLayout.LEFT, 10, 0)).apply { isOpaque = false }

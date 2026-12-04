@@ -10,6 +10,22 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
+enum class WhisperModelOption(
+    val id: String,
+    val fileName: String,
+    val label: String,
+    val useFastGreedyFlags: Boolean
+) {
+    SMALL("small", "ggml-small.bin", "small (default)", true),
+    BASE_EN("base.en", "ggml-base.en.bin", "base.en (fastest)", true),
+    LARGE_V3_TURBO(
+        "large-v3-turbo-q5_0",
+        "ggml-large-v3-turbo-q5_0.bin",
+        "large-v3-turbo-q5_0 (experimental, very slow on CPU)",
+        false
+    )
+}
+
 data class WhisperVadConfig(
     val speechStartRmsThreshold: Float = 0.02f,
     val speechStartHoldMs: Long = 150L,
@@ -61,6 +77,15 @@ interface WhisperCliRunner {
         promptHint: String,
         timeoutMs: Long
     ): WhisperRunResult
+
+    fun run(
+        exeFile: File,
+        modelFile: File,
+        wavFile: File,
+        promptHint: String,
+        timeoutMs: Long,
+        useFastGreedyFlags: Boolean
+    ): WhisperRunResult = run(exeFile, modelFile, wavFile, promptHint, timeoutMs)
 }
 
 class ProcessWhisperCliRunner : WhisperCliRunner {
@@ -68,6 +93,34 @@ class ProcessWhisperCliRunner : WhisperCliRunner {
         const val THREAD_COUNT = "8"
         const val BEAM_SIZE = "1"
         const val BEST_OF = "1"
+
+        fun buildCommandArgs(
+            exeFile: File,
+            modelFile: File,
+            wavFile: File,
+            promptHint: String,
+            useFastGreedyFlags: Boolean = true
+        ): List<String> {
+            val cmd = mutableListOf(
+                exeFile.absolutePath,
+                "-m", modelFile.absolutePath,
+                "-f", wavFile.absolutePath,
+                "-nt",
+                "-l", "en",
+                "-t", THREAD_COUNT
+            )
+            if (useFastGreedyFlags) {
+                cmd.add("-bs")
+                cmd.add(BEAM_SIZE)
+                cmd.add("-bo")
+                cmd.add(BEST_OF)
+            }
+            if (promptHint.isNotBlank()) {
+                cmd.add("--prompt")
+                cmd.add(promptHint)
+            }
+            return cmd
+        }
     }
 
     override fun run(
@@ -76,21 +129,17 @@ class ProcessWhisperCliRunner : WhisperCliRunner {
         wavFile: File,
         promptHint: String,
         timeoutMs: Long
+    ): WhisperRunResult = run(exeFile, modelFile, wavFile, promptHint, timeoutMs, useFastGreedyFlags = true)
+
+    override fun run(
+        exeFile: File,
+        modelFile: File,
+        wavFile: File,
+        promptHint: String,
+        timeoutMs: Long,
+        useFastGreedyFlags: Boolean
     ): WhisperRunResult {
-        val cmd = mutableListOf(
-            exeFile.absolutePath,
-            "-m", modelFile.absolutePath,
-            "-f", wavFile.absolutePath,
-            "-nt",
-            "-l", "en",
-            "-t", THREAD_COUNT,
-            "-bs", BEAM_SIZE,
-            "-bo", BEST_OF
-        )
-        if (promptHint.isNotBlank()) {
-            cmd.add("--prompt")
-            cmd.add(promptHint)
-        }
+        val cmd = buildCommandArgs(exeFile, modelFile, wavFile, promptHint, useFastGreedyFlags)
 
         return try {
             val proc = ProcessBuilder(cmd)
@@ -302,7 +351,17 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
 }
 
 object WhisperToolLocator {
-    fun locate(baseDir: File = File(System.getProperty("user.dir") ?: ".")): Pair<File?, File?> {
+    data class LocatedTools(
+        val exeFile: File?,
+        val modelFile: File?,
+        val resolvedModel: WhisperModelOption,
+        val fallbackReason: String? = null
+    )
+
+    fun locate(
+        baseDir: File = File(System.getProperty("user.dir") ?: "."),
+        modelOption: WhisperModelOption = WhisperModelOption.BASE_EN
+    ): Pair<File?, File?> {
         val candidates = listOf(
             File(baseDir, "desktop-windows/tools/whisper"),
             File(baseDir, "tools/whisper"),
@@ -310,12 +369,35 @@ object WhisperToolLocator {
         )
         for (dir in candidates) {
             val exe = File(dir, "whisper-cli.exe")
-            val model = File(dir, "ggml-base.en.bin")
-            if (exe.isFile || model.isFile) {
+            val model = File(dir, modelOption.fileName)
+            val hasAnyBin = dir.listFiles { f -> f.isFile && f.name.endsWith(".bin") }?.isNotEmpty() == true
+            if (exe.isFile || model.isFile || hasAnyBin) {
                 return exe.takeIf { it.isFile } to model.takeIf { it.isFile }
             }
         }
         return null to null
+    }
+
+    fun locateWithFallback(
+        baseDir: File = File(System.getProperty("user.dir") ?: "."),
+        requestedModel: WhisperModelOption = WhisperModelOption.SMALL
+    ): LocatedTools {
+        val (exe, requestedFile) = locate(baseDir, requestedModel)
+        if (requestedFile != null) {
+            return LocatedTools(exe, requestedFile, requestedModel, null)
+        }
+        if (requestedModel != WhisperModelOption.BASE_EN) {
+            val (fallbackExe, baseEnFile) = locate(baseDir, WhisperModelOption.BASE_EN)
+            if (baseEnFile != null) {
+                return LocatedTools(
+                    exeFile = exe ?: fallbackExe,
+                    modelFile = baseEnFile,
+                    resolvedModel = WhisperModelOption.BASE_EN,
+                    fallbackReason = "Missing ${requestedModel.fileName}"
+                )
+            }
+        }
+        return LocatedTools(exe, null, requestedModel, null)
     }
 }
 
@@ -332,7 +414,8 @@ class WhisperSpeechBackend(
     private val promptHintProvider: (() -> String)? = null,
     private val timeoutMs: Long = DEFAULT_TIMEOUT_MS,
     private val baseDir: File = File(System.getProperty("user.dir") ?: "."),
-    private val speechLabLogger: SpeechLabLogger? = null
+    private val speechLabLogger: SpeechLabLogger? = null,
+    initialModel: WhisperModelOption = WhisperModelOption.SMALL
 ) : WindowsSpeechBackend {
 
     companion object {
@@ -341,6 +424,12 @@ class WhisperSpeechBackend(
 
     @Volatile
     var currentPack: String = "en"
+
+    @Volatile
+    var activeModel: WhisperModelOption = initialModel
+
+    @Volatile
+    private var activeModelFile: File? = null
 
     private val isPaused = AtomicBoolean(false)
     private val isStopped = AtomicBoolean(true)
@@ -351,14 +440,23 @@ class WhisperSpeechBackend(
 
     override fun start(onEvent: (SpeechBackendEvent) -> Unit) {
         stop()
-        val (exeFile, modelFile) = WhisperToolLocator.locate(baseDir)
+        val requested = activeModel
+        val located = WhisperToolLocator.locateWithFallback(baseDir, requested)
+        val exeFile = located.exeFile
+        val modelFile = located.modelFile
         if (exeFile == null) {
             onEvent(SpeechBackendEvent.Error("Missing whisper-cli.exe in desktop-windows/tools/whisper/"))
             return
         }
         if (modelFile == null) {
-            onEvent(SpeechBackendEvent.Error("Missing ggml-base.en.bin in desktop-windows/tools/whisper/"))
+            onEvent(SpeechBackendEvent.Error("Missing ${located.resolvedModel.fileName} in desktop-windows/tools/whisper/"))
             return
+        }
+
+        activeModel = located.resolvedModel
+        activeModelFile = modelFile
+        if (located.fallbackReason != null) {
+            onEvent(SpeechBackendEvent.ModelFallback(requested, located.resolvedModel, located.fallbackReason))
         }
 
         isStopped.set(false)
@@ -374,9 +472,11 @@ class WhisperSpeechBackend(
                 onEvent(SpeechBackendEvent.MicLevel(rms))
                 val clip = segmenter.feedFrame(bytes, rms)
                 if (clip != null) {
-                    onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Transcribing speech clip..."))
+                    val currentOpt = activeModel
+                    val currentFile = activeModelFile ?: modelFile
+                    onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Transcribing clip (${currentOpt.id})..."))
                     worker.execute {
-                        transcribeClip(exeFile, modelFile, clip, onEvent)
+                        transcribeClip(exeFile, currentFile, currentOpt, clip, onEvent)
                     }
                 }
             },
@@ -388,13 +488,14 @@ class WhisperSpeechBackend(
 
         if (!isStopped.get()) {
             onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Loaded ${exeFile.name} (${modelFile.name})"))
-            onEvent(SpeechBackendEvent.Ready("en-whisper"))
+            onEvent(SpeechBackendEvent.Ready("en-${activeModel.id}"))
         }
     }
 
     private fun transcribeClip(
         exeFile: File,
         modelFile: File,
+        modelOption: WhisperModelOption,
         pcmBytes: ByteArray,
         onEvent: (SpeechBackendEvent) -> Unit
     ) {
@@ -410,7 +511,8 @@ class WhisperSpeechBackend(
                 modelFile = modelFile,
                 wavFile = tempWav,
                 promptHint = promptHintProvider?.invoke() ?: hintBuilder.buildHint(currentPack),
-                timeoutMs = timeoutMs
+                timeoutMs = timeoutMs,
+                useFastGreedyFlags = modelOption.useFastGreedyFlags
             )
             val whisperMs = (System.nanoTime() - startNs) / 1_000_000L
             deleteTempFileQuietly(tempWav)
@@ -418,11 +520,13 @@ class WhisperSpeechBackend(
 
             if (result.timedOut) {
                 onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "whisper-cli timed out after ${timeoutMs}ms"))
+                fallbackToBaseEnIfPossible(modelOption, "timed out", onEvent)
                 onEvent(SpeechBackendEvent.NoMatch)
                 return
             }
             if (result.exitCode != 0 && result.stdout.isBlank()) {
                 onEvent(SpeechBackendEvent.Diagnostic("WHISPER", result.errorMessage ?: "whisper-cli failed (exit ${result.exitCode})"))
+                fallbackToBaseEnIfPossible(modelOption, "failed (exit ${result.exitCode})", onEvent)
                 onEvent(SpeechBackendEvent.NoMatch)
                 return
             }
@@ -432,14 +536,37 @@ class WhisperSpeechBackend(
                 onEvent(SpeechBackendEvent.NoMatch)
             } else {
                 val cleaned = hallucinationFilter.cleanTranscript(result.stdout)
-                onEvent(SpeechBackendEvent.Final(cleaned, 1.0f, clipMs = clipMs, whisperMs = whisperMs))
+                onEvent(
+                    SpeechBackendEvent.Final(
+                        text = cleaned,
+                        confidence = 1.0f,
+                        clipMs = clipMs,
+                        whisperMs = whisperMs,
+                        modelId = modelOption.id
+                    )
+                )
             }
         } catch (e: Exception) {
             deleteTempFileQuietly(tempWav)
             onEvent(SpeechBackendEvent.Diagnostic("WHISPER", e.message ?: "Whisper transcription failed"))
+            fallbackToBaseEnIfPossible(modelOption, e.message ?: "error", onEvent)
             onEvent(SpeechBackendEvent.NoMatch)
         } finally {
             deleteTempFileQuietly(tempWav)
+        }
+    }
+
+    private fun fallbackToBaseEnIfPossible(
+        failedModel: WhisperModelOption,
+        reason: String,
+        onEvent: (SpeechBackendEvent) -> Unit
+    ) {
+        if (failedModel == WhisperModelOption.BASE_EN) return
+        val (_, baseEnFile) = WhisperToolLocator.locate(baseDir, WhisperModelOption.BASE_EN)
+        if (baseEnFile != null) {
+            activeModel = WhisperModelOption.BASE_EN
+            activeModelFile = baseEnFile
+            onEvent(SpeechBackendEvent.ModelFallback(failedModel, WhisperModelOption.BASE_EN, reason))
         }
     }
 

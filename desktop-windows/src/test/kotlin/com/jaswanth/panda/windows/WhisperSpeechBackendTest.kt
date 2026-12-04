@@ -204,4 +204,75 @@ class WhisperSpeechBackendTest {
         assertTrue(events.any { it is SpeechBackendEvent.NoMatch })
         assertTrue(events.none { it is SpeechBackendEvent.Final })
     }
+
+    @Test
+    fun `cli args include greedy flags for small and base_en but omit them for large-v3-turbo`() {
+        val exe = File("whisper-cli.exe")
+        val wav = File("clip.wav")
+
+        val smallArgs = ProcessWhisperCliRunner.buildCommandArgs(
+            exe, File("ggml-small.bin"), wav, "open app", useFastGreedyFlags = WhisperModelOption.SMALL.useFastGreedyFlags
+        )
+        assertTrue(smallArgs.containsAll(listOf("-l", "en", "-t", "8", "-bs", "1", "-bo", "1", "--prompt", "open app")))
+
+        val baseArgs = ProcessWhisperCliRunner.buildCommandArgs(
+            exe, File("ggml-base.en.bin"), wav, "open app", useFastGreedyFlags = WhisperModelOption.BASE_EN.useFastGreedyFlags
+        )
+        assertTrue(baseArgs.containsAll(listOf("-l", "en", "-t", "8", "-bs", "1", "-bo", "1")))
+
+        val largeArgs = ProcessWhisperCliRunner.buildCommandArgs(
+            exe, File("ggml-large-v3-turbo-q5_0.bin"), wav, "open app", useFastGreedyFlags = WhisperModelOption.LARGE_V3_TURBO.useFastGreedyFlags
+        )
+        assertTrue(largeArgs.containsAll(listOf("-l", "en", "-t", "8", "--prompt", "open app")))
+        assertFalse(largeArgs.contains("-bs"))
+        assertFalse(largeArgs.contains("-bo"))
+    }
+
+    @Test
+    fun `missing selected model falls back to base_en and cli error falls back to base_en`() {
+        val root = createDummyTools() // has whisper-cli.exe + ggml-base.en.bin only (no ggml-small.bin)
+        val audio = FakeAudioSource()
+        val events = CopyOnWriteArrayList<SpeechBackendEvent>()
+        val backend = WhisperSpeechBackend(
+            audioSource = audio,
+            cliRunner = FakeCliRunner { WhisperRunResult("open notepad", timedOut = false, exitCode = 0) },
+            baseDir = root,
+            initialModel = WhisperModelOption.SMALL
+        )
+        backend.start { events.add(it) }
+
+        assertEquals(WhisperModelOption.BASE_EN, backend.activeModel)
+        assertTrue(events.any {
+            it is SpeechBackendEvent.ModelFallback &&
+                it.fromModel == WhisperModelOption.SMALL &&
+                it.toModel == WhisperModelOption.BASE_EN
+        })
+
+        // Now test CLI error on SMALL when ggml-small.bin IS present -> falls back to BASE_EN
+        File(root, "desktop-windows/tools/whisper/ggml-small.bin").writeText("small")
+        val events2 = CopyOnWriteArrayList<SpeechBackendEvent>()
+        val latch = CountDownLatch(1)
+        val runner2 = FakeCliRunner { WhisperRunResult("", timedOut = false, exitCode = 1, errorMessage = "bad model") }
+        val backend2 = WhisperSpeechBackend(
+            audioSource = audio,
+            cliRunner = runner2,
+            baseDir = root,
+            initialModel = WhisperModelOption.SMALL
+        )
+        backend2.start {
+            events2.add(it)
+            if (it is SpeechBackendEvent.NoMatch) latch.countDown()
+        }
+        assertEquals(WhisperModelOption.SMALL, backend2.activeModel)
+
+        repeat(3) { audio.pushFrame(100, 0.1f) }
+        repeat(5) { audio.pushFrame(100, 0.001f) }
+        assertTrue(latch.await(2, TimeUnit.SECONDS))
+        assertEquals(WhisperModelOption.BASE_EN, backend2.activeModel)
+        assertTrue(events2.any {
+            it is SpeechBackendEvent.ModelFallback &&
+                it.fromModel == WhisperModelOption.SMALL &&
+                it.toModel == WhisperModelOption.BASE_EN
+        })
+    }
 }
