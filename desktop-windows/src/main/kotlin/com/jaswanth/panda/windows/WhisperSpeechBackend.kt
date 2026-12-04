@@ -1,0 +1,438 @@
+package com.jaswanth.panda.windows
+
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+
+data class WhisperVadConfig(
+    val speechStartRmsThreshold: Float = 0.02f,
+    val speechStartHoldMs: Long = 150L,
+    val silenceEndMs: Long = 700L,
+    val minClipMs: Long = 300L,
+    val maxClipMs: Long = 10_000L,
+    val sampleRateHz: Int = 16_000,
+    val bytesPerMs: Int = 32
+)
+
+interface WhisperAudioSource {
+    fun start(
+        onAudioFrame: (bytes: ByteArray, rmsLevel: Float) -> Unit,
+        onError: (String) -> Unit
+    )
+    fun stop()
+}
+
+class DefaultWhisperAudioSource(
+    private val capture: WindowsAudioCapture = WindowsAudioCapture()
+) : WhisperAudioSource {
+    override fun start(onAudioFrame: (bytes: ByteArray, rmsLevel: Float) -> Unit, onError: (String) -> Unit) {
+        capture.start(onAudioFrame, onError)
+    }
+
+    override fun stop() {
+        capture.stop()
+    }
+}
+
+data class WhisperRunResult(
+    val stdout: String,
+    val timedOut: Boolean,
+    val exitCode: Int,
+    val errorMessage: String? = null
+)
+
+interface WhisperCliRunner {
+    fun run(
+        exeFile: File,
+        modelFile: File,
+        wavFile: File,
+        promptHint: String,
+        timeoutMs: Long
+    ): WhisperRunResult
+}
+
+class ProcessWhisperCliRunner : WhisperCliRunner {
+    override fun run(
+        exeFile: File,
+        modelFile: File,
+        wavFile: File,
+        promptHint: String,
+        timeoutMs: Long
+    ): WhisperRunResult {
+        val cmd = mutableListOf(
+            exeFile.absolutePath,
+            "-m", modelFile.absolutePath,
+            "-f", wavFile.absolutePath,
+            "-nt",
+            "-l", "en"
+        )
+        if (promptHint.isNotBlank()) {
+            cmd.add("--prompt")
+            cmd.add(promptHint)
+        }
+
+        return try {
+            val proc = ProcessBuilder(cmd)
+                .directory(exeFile.parentFile)
+                .redirectErrorStream(false)
+                .start()
+
+            val stdoutBuilder = StringBuilder()
+            val readerThread = Thread {
+                try {
+                    proc.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
+                        stdoutBuilder.append(reader.readText())
+                    }
+                } catch (_: Exception) {
+                }
+            }.apply {
+                isDaemon = true
+                start()
+            }
+
+            val finished = proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)
+            if (!finished) {
+                proc.destroyForcibly()
+                readerThread.join(500)
+                return WhisperRunResult(stdout = "", timedOut = true, exitCode = -1)
+            }
+            readerThread.join(1000)
+            val exit = proc.exitValue()
+            val err = if (exit != 0) {
+                try {
+                    proc.errorStream.bufferedReader(Charsets.UTF_8).use { it.readText().trim() }
+                } catch (_: Exception) {
+                    null
+                }
+            } else {
+                null
+            }
+            WhisperRunResult(
+                stdout = stdoutBuilder.toString().trim(),
+                timedOut = false,
+                exitCode = exit,
+                errorMessage = err?.takeIf { it.isNotBlank() }
+            )
+        } catch (e: Exception) {
+            WhisperRunResult(
+                stdout = "",
+                timedOut = false,
+                exitCode = -1,
+                errorMessage = e.message ?: "Failed to execute whisper-cli"
+            )
+        }
+    }
+}
+
+object WhisperWavWriter {
+    fun writePcm16kMonoWav(pcmBytes: ByteArray, outFile: File) {
+        val sampleRate = 16_000
+        val channels = 1
+        val bitsPerSample = 16
+        val byteRate = sampleRate * channels * (bitsPerSample / 8)
+        val blockAlign = channels * (bitsPerSample / 8)
+        val dataSize = pcmBytes.size
+        val chunkSize = 36 + dataSize
+
+        val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN).apply {
+            put("RIFF".toByteArray(Charsets.US_ASCII))
+            putInt(chunkSize)
+            put("WAVE".toByteArray(Charsets.US_ASCII))
+            put("fmt ".toByteArray(Charsets.US_ASCII))
+            putInt(16) // PCM subchunk size
+            putShort(1.toShort()) // AudioFormat = PCM
+            putShort(channels.toShort())
+            putInt(sampleRate)
+            putInt(byteRate)
+            putShort(blockAlign.toShort())
+            putShort(bitsPerSample.toShort())
+            put("data".toByteArray(Charsets.US_ASCII))
+            putInt(dataSize)
+        }.array()
+
+        FileOutputStream(outFile).use { fos ->
+            fos.write(header)
+            fos.write(pcmBytes)
+        }
+    }
+}
+
+class WhisperHallucinationFilter(
+    private val exactIgnore: Set<String> = loadDefaultIgnoreSet()
+) {
+    private val bracketTagRegex = Regex("\\[[^\\]]*\\]|\\([^)]*\\)")
+    private val edgePunctRegex = Regex("^[\\s.,!?;:'\"-]+|[\\s.,!?;:'\"-]+$")
+    private val multiSpaceRegex = Regex("\\s+")
+
+    fun cleanTranscript(rawText: String): String {
+        val withoutTags = rawText.replace(bracketTagRegex, " ")
+        return withoutTags.replace(multiSpaceRegex, " ").trim()
+    }
+
+    fun isHallucinationOrEmpty(rawText: String): Boolean {
+        val trimmed = rawText.trim()
+        if (trimmed.isEmpty()) return true
+        if (trimmed.equals("[BLANK_AUDIO]", ignoreCase = true)) return true
+
+        val cleaned = cleanTranscript(trimmed)
+        if (cleaned.isEmpty()) return true
+
+        val normalized = cleaned.replace(edgePunctRegex, "").lowercase()
+        if (normalized.isEmpty()) return true
+        return exactIgnore.contains(normalized)
+    }
+
+    companion object {
+        fun loadDefaultIgnoreSet(
+            classLoader: ClassLoader = WhisperHallucinationFilter::class.java.classLoader
+        ): Set<String> {
+            val stream = classLoader.getResourceAsStream("whisper_hallucinations.json") ?: return emptySet()
+            return try {
+                val json = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                val arr = JSONObject(json).getJSONArray("exact_ignore")
+                buildSet {
+                    for (i in 0 until arr.length()) {
+                        add(arr.getString(i).trim().lowercase())
+                    }
+                }
+            } catch (_: Exception) {
+                emptySet()
+            }
+        }
+    }
+}
+
+/**
+ * Simple energy-based speech segmenter over 16 kHz mono PCM frames.
+ */
+class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig()) {
+    private val preRollFrames = ArrayDeque<ByteArray>()
+    private var preRollDurationMs = 0L
+    private val activeBuffer = ByteArrayOutputStream()
+    private var inSpeech = false
+    private var activeDurationMs = 0L
+    private var silenceDurationMs = 0L
+
+    fun reset() {
+        preRollFrames.clear()
+        preRollDurationMs = 0L
+        activeBuffer.reset()
+        inSpeech = false
+        activeDurationMs = 0L
+        silenceDurationMs = 0L
+    }
+
+    fun feedFrame(pcmBytes: ByteArray, rmsLevel: Float): ByteArray? {
+        if (pcmBytes.isEmpty()) return null
+        val frameMs = (pcmBytes.size.toLong() / config.bytesPerMs).coerceAtLeast(1L)
+        val isSpeech = rmsLevel >= config.speechStartRmsThreshold
+
+        if (!inSpeech) {
+            if (isSpeech) {
+                preRollFrames.addLast(pcmBytes)
+                preRollDurationMs += frameMs
+                if (preRollDurationMs >= config.speechStartHoldMs) {
+                    inSpeech = true
+                    silenceDurationMs = 0L
+                    activeBuffer.reset()
+                    activeDurationMs = 0L
+                    for (frame in preRollFrames) {
+                        activeBuffer.write(frame)
+                        activeDurationMs += (frame.size.toLong() / config.bytesPerMs).coerceAtLeast(1L)
+                    }
+                    preRollFrames.clear()
+                    preRollDurationMs = 0L
+                }
+            } else {
+                preRollFrames.clear()
+                preRollDurationMs = 0L
+            }
+            return null
+        }
+
+        // Currently in speech clip
+        activeBuffer.write(pcmBytes)
+        activeDurationMs += frameMs
+
+        if (isSpeech) {
+            silenceDurationMs = 0L
+        } else {
+            silenceDurationMs += frameMs
+        }
+
+        val reachedMax = activeDurationMs >= config.maxClipMs
+        val reachedSilenceEnd = silenceDurationMs >= config.silenceEndMs
+        if (reachedMax || reachedSilenceEnd) {
+            val clipBytes = activeBuffer.toByteArray()
+            val clipDurationMs = activeDurationMs
+            reset()
+            return if (clipDurationMs >= config.minClipMs) clipBytes else null
+        }
+        return null
+    }
+}
+
+object WhisperToolLocator {
+    fun locate(baseDir: File = File(System.getProperty("user.dir") ?: ".")): Pair<File?, File?> {
+        val candidates = listOf(
+            File(baseDir, "desktop-windows/tools/whisper"),
+            File(baseDir, "tools/whisper"),
+            File(baseDir.parentFile ?: baseDir, "desktop-windows/tools/whisper")
+        )
+        for (dir in candidates) {
+            val exe = File(dir, "whisper-cli.exe")
+            val model = File(dir, "ggml-base.en.bin")
+            if (exe.isFile || model.isFile) {
+                return exe.takeIf { it.isFile } to model.takeIf { it.isFile }
+            }
+        }
+        return null to null
+    }
+}
+
+/**
+ * Offline whisper.cpp speech backend using WindowsAudioCapture + ProcessBuilder.
+ * Zero network behavior; temporary WAV clips are deleted immediately after inference.
+ */
+class WhisperSpeechBackend(
+    private val vadConfig: WhisperVadConfig = WhisperVadConfig(),
+    private val audioSource: WhisperAudioSource = DefaultWhisperAudioSource(),
+    private val cliRunner: WhisperCliRunner = ProcessWhisperCliRunner(),
+    private val hallucinationFilter: WhisperHallucinationFilter = WhisperHallucinationFilter(),
+    private val promptHintProvider: () -> String = { "" },
+    private val timeoutMs: Long = DEFAULT_TIMEOUT_MS,
+    private val baseDir: File = File(System.getProperty("user.dir") ?: ".")
+) : WindowsSpeechBackend {
+
+    companion object {
+        const val DEFAULT_TIMEOUT_MS = 15_000L
+    }
+
+    private val isPaused = AtomicBoolean(false)
+    private val isStopped = AtomicBoolean(true)
+    private val segmenter = EnergyVadSegmenter(vadConfig)
+    private val worker = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "PandaWhisperWorker").apply { isDaemon = true }
+    }
+
+    override fun start(onEvent: (SpeechBackendEvent) -> Unit) {
+        stop()
+        val (exeFile, modelFile) = WhisperToolLocator.locate(baseDir)
+        if (exeFile == null) {
+            onEvent(SpeechBackendEvent.Error("Missing whisper-cli.exe in desktop-windows/tools/whisper/"))
+            return
+        }
+        if (modelFile == null) {
+            onEvent(SpeechBackendEvent.Error("Missing ggml-base.en.bin in desktop-windows/tools/whisper/"))
+            return
+        }
+
+        isStopped.set(false)
+        isPaused.set(false)
+        segmenter.reset()
+
+        audioSource.start(
+            onAudioFrame = { bytes, rms ->
+                if (isStopped.get() || isPaused.get()) {
+                    segmenter.reset()
+                    return@start
+                }
+                onEvent(SpeechBackendEvent.MicLevel(rms))
+                val clip = segmenter.feedFrame(bytes, rms)
+                if (clip != null) {
+                    onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Transcribing speech clip..."))
+                    worker.execute {
+                        transcribeClip(exeFile, modelFile, clip, onEvent)
+                    }
+                }
+            },
+            onError = { err ->
+                isStopped.set(true)
+                onEvent(SpeechBackendEvent.Error(err))
+            }
+        )
+
+        if (!isStopped.get()) {
+            onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Loaded ${exeFile.name} (${modelFile.name})"))
+            onEvent(SpeechBackendEvent.Ready("en-whisper"))
+        }
+    }
+
+    private fun transcribeClip(
+        exeFile: File,
+        modelFile: File,
+        pcmBytes: ByteArray,
+        onEvent: (SpeechBackendEvent) -> Unit
+    ) {
+        if (isStopped.get()) return
+        val tempWav = File.createTempFile("panda_whisper_", ".wav")
+        try {
+            WhisperWavWriter.writePcm16kMonoWav(pcmBytes, tempWav)
+            val result = cliRunner.run(
+                exeFile = exeFile,
+                modelFile = modelFile,
+                wavFile = tempWav,
+                promptHint = promptHintProvider(),
+                timeoutMs = timeoutMs
+            )
+            deleteTempFileQuietly(tempWav)
+            if (isStopped.get() || isPaused.get()) return
+
+            if (result.timedOut) {
+                onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "whisper-cli timed out after ${timeoutMs}ms"))
+                onEvent(SpeechBackendEvent.NoMatch)
+                return
+            }
+            if (result.exitCode != 0 && result.stdout.isBlank()) {
+                onEvent(SpeechBackendEvent.Diagnostic("WHISPER", result.errorMessage ?: "whisper-cli failed (exit ${result.exitCode})"))
+                onEvent(SpeechBackendEvent.NoMatch)
+                return
+            }
+
+            if (hallucinationFilter.isHallucinationOrEmpty(result.stdout)) {
+                onEvent(SpeechBackendEvent.Diagnostic("WHISPER", "Dropped empty/hallucination"))
+                onEvent(SpeechBackendEvent.NoMatch)
+            } else {
+                val cleaned = hallucinationFilter.cleanTranscript(result.stdout)
+                onEvent(SpeechBackendEvent.Final(cleaned, 1.0f))
+            }
+        } catch (e: Exception) {
+            deleteTempFileQuietly(tempWav)
+            onEvent(SpeechBackendEvent.Diagnostic("WHISPER", e.message ?: "Whisper transcription failed"))
+            onEvent(SpeechBackendEvent.NoMatch)
+        } finally {
+            deleteTempFileQuietly(tempWav)
+        }
+    }
+
+    private fun deleteTempFileQuietly(file: File) {
+        try {
+            if (file.exists()) {
+                file.delete()
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    override fun pause() {
+        isPaused.set(true)
+        segmenter.reset()
+    }
+
+    override fun resume() {
+        segmenter.reset()
+        isPaused.set(false)
+    }
+
+    override fun stop() {
+        isStopped.set(true)
+        segmenter.reset()
+        audioSource.stop()
+    }
+}

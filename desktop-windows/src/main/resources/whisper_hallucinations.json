@@ -1,0 +1,19 @@
+{
+  "exact_ignore": [
+    "[BLANK_AUDIO]",
+    "thank you",
+    "thanks",
+    "thanks for watching",
+    "thank you for watching",
+    "you",
+    "bye",
+    "bye bye",
+    "goodbye",
+    "okay",
+    "ok",
+    "uh",
+    "um",
+    "hmm",
+    "huh"
+  ]
+}

@@ -60,5 +60,9 @@ The following actions cannot be executed directly or silently via third-party ap
 ---
 
 ## 7. Windows Desktop Module (`:desktop-windows`) Boundaries
-- **Offline Audio Capture vs. Desktop Vosk ASR**: `WindowsAudioCapture` captures live 16 kHz 16-bit mono PCM microphone input via standard JDK `javax.sound.sampled` and computes real RMS levels. To avoid adding an unapproved desktop native dependency (`com.alphacephei:vosk` for JVM/Windows), live Windows microphone-to-text transcription is not yet wired; commands are executed via the offline PANDA Ember Swing UI text input or `--cli` mode through `WindowsCommandParser` and `WindowsCommandExecutor`.
+- **Whisper.cpp Local CLI (`WhisperSpeechBackend`, Stage 1A)**:
+  - **English-Only Acoustic Weights**: `ggml-base.en.bin` supports English only (`-l en`); Telugu and Hindi are not supported by the `.en` model.
+  - **Accent & Noise Accuracy**: Accent-specific WER/CER on Indian English (`en-in`) via `ggml-base.en.bin` is **unverified**.
+  - **Clip-Based Latency**: Because `WhisperSpeechBackend` segments speech via energy VAD (700 ms trailing silence) and runs `whisper-cli.exe` per clip, end-to-end turn latency is ~1–3 seconds after speech ends (no streaming partials from `whisper-cli.exe`).
+- **Offline Audio Capture vs. Desktop Vosk ASR**: `WindowsAudioCapture` captures live 16 kHz 16-bit mono PCM microphone input via standard JDK `javax.sound.sampled` and computes real RMS levels. Live desktop Vosk JNI (`com.alphacephei:vosk`) is not added to avoid unapproved dependencies.
 - **Windows Action Execution**: `DefaultWindowsActionRunner` executes Windows operations via `cmd.exe`, `powershell.exe`, and `rundll32.exe` (`LockWorkStation`, `ms-settings:`, `taskmgr`, `ms-screenclip:`, `Shell.Application.MinimizeAll()`, and `WScript.Shell` virtual media/volume keys). Unit tests use `FakeWindowsRunner` to verify command dispatch without mutating the host PC.

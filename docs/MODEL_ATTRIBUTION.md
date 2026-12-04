@@ -9,6 +9,12 @@
 | `app/src/main/assets/model-en-in` | `vosk-model-small-en-in-0.4` | `https://alphacephei.com/vosk/models` | Apache-2.0 (Alpha Cephei Inc.) | Unpacked asset directory in repo |
 | `app/src/main/assets/model-hi` | `vosk-model-small-hi-0.22` | `https://alphacephei.com/vosk/models` | Apache-2.0 (Alpha Cephei Inc.) | Unpacked asset directory in repo |
 
+## 1b. Windows Desktop Offline ASR (`whisper.cpp`)
+| Tool / Weight | Upstream Source | License | Reason & Network Behavior |
+| :--- | :--- | :--- | :--- |
+| `whisper-cli.exe` (`whisper.cpp`) | `https://github.com/ggml-org/whisper.cpp` | MIT | Offline Windows desktop speech-to-text via local `ProcessBuilder`; **no network behavior** |
+| `ggml-base.en.bin` | `https://huggingface.co/ggerganov/whisper.cpp` | MIT | Local English acoustic weights for Windows `WhisperSpeechBackend`; **no network behavior** |
+
 ## 2. Planned PANDA-ASR Candidate Base Models & Runtimes
 - **Runtime**: `sherpa-onnx` / ONNX Runtime (`https://github.com/k2-fsa/sherpa-onnx`, Apache-2.0) + Silero VAD (`https://github.com/snakers4/silero-vad`, MIT) for shared offline Android and Windows execution.
 - **Indic Base Weights**: **AI4Bharat IndicConformer** (`https://huggingface.co/ai4bharat`, MIT License; Hindi & Telugu INT8 ONNX exports ~180–198 MB/language). SHA-256 checksums to be recorded upon verified artifact export.
