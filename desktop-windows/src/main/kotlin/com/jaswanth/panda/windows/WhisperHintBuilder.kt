@@ -33,10 +33,22 @@ class WhisperHintBuilder(
             "te_tenglish" to "windows_packs/te_tenglish/commands_tenglish.json"
         )
 
+        private val GUARANTEED_PHRASES = listOf(
+            "open notepad",
+            "open chrome",
+            "open calculator",
+            "volume up",
+            "volume down",
+            "mute",
+            "lock screen",
+            "screenshot"
+        )
+
         private val PRIORITY_ORDER = listOf(
             "win_open_app",
             "win_volume_up",
             "win_volume_down",
+            "win_set_volume",
             "win_mute",
             "win_unmute",
             "win_lock_screen",
@@ -75,15 +87,6 @@ class WhisperHintBuilder(
 
         if (phrasesById.isEmpty()) return DEFAULT_HINT.take(maxChars)
 
-        val orderedIds = buildList {
-            for (prio in PRIORITY_ORDER) {
-                if (phrasesById.containsKey(prio)) add(prio)
-            }
-            for (id in phrasesById.keys) {
-                if (id !in PRIORITY_ORDER) add(id)
-            }
-        }
-
         val seen = HashSet<String>()
         val result = StringBuilder()
 
@@ -98,23 +101,33 @@ class WhisperHintBuilder(
             return true
         }
 
-        // 1. Primary phrase for each priority command first
+        // 1. Active pack's open-app phrase first (keeps pack language anchor like "open app" / "app kholo" / "app open chey")
+        phrasesById["win_open_app"]?.firstOrNull()?.let { openPhrase ->
+            if (!appendPhrase(openPhrase)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+        }
+
+        // 2. Guaranteed core phrases in explicit, stable order
+        for (phrase in GUARANTEED_PHRASES) {
+            if (!appendPhrase(phrase)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+        }
+
+        // 3. Remaining priority commands + other pack phrases (shortest and most common first, deterministic)
+        val remaining = LinkedHashSet<String>()
         for (id in PRIORITY_ORDER) {
-            val first = phrasesById[id]?.firstOrNull() ?: continue
-            if (!appendPhrase(first)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+            phrasesById[id]?.forEach { remaining.add(it) }
         }
-
-        // 2. Known app names (most used first) so Whisper is biased toward them
+        val otherPhrases = phrasesById
+            .filterKeys { it !in PRIORITY_ORDER }
+            .values
+            .flatten()
+            .sortedWith(compareBy<String> { it.length }.thenBy { it.lowercase() })
+        remaining.addAll(otherPhrases)
         for (app in knownApps) {
-            if (!appendPhrase(app)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
+            remaining.add(app)
         }
 
-        // 3. Remaining pack phrases
-        for (id in orderedIds) {
-            val phrases = phrasesById[id] ?: continue
-            for (phrase in phrases) {
-                if (!appendPhrase(phrase)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
-            }
+        for (phrase in remaining) {
+            if (!appendPhrase(phrase)) return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }
         }
 
         return result.toString().ifBlank { DEFAULT_HINT.take(maxChars) }

@@ -45,6 +45,14 @@ sealed interface WindowsCommand {
     data object StopSession : WindowsCommand {
         override val commandId: String = "win_stop_session"
     }
+    data class OpenPlace(override val commandId: String, val label: String) : WindowsCommand
+    data class OpenSettingsUri(override val commandId: String, val label: String, val uri: String) : WindowsCommand
+    data class SetVolume(val levelText: String) : WindowsCommand {
+        override val commandId: String = "win_set_volume"
+    }
+    data class KeyShortcut(override val commandId: String, val label: String, val sendKeysSequence: String) : WindowsCommand
+    data class BrightnessStep(override val commandId: String, val direction: String) : WindowsCommand
+    data class InfoQuery(override val commandId: String) : WindowsCommand
     data class UnsupportedPlatform(override val commandId: String) : WindowsCommand
     data class NonActionable(val rawText: String) : WindowsCommand {
         override val commandId: String = "non_actionable"

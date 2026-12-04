@@ -126,4 +126,31 @@ class WhisperHintBuilderTest {
         assertTrue(capturedPrompt.length <= 220)
         assertTrue(capturedPrompt.contains("kholo"))
     }
+
+    @Test
+    fun `guaranteed phrases are present in order across en hi_hinglish and te_tenglish within 220 chars`() {
+        val builder = WhisperHintBuilder()
+        val guaranteed = listOf(
+            "open notepad",
+            "open chrome",
+            "open calculator",
+            "volume up",
+            "volume down",
+            "mute",
+            "lock screen",
+            "screenshot"
+        )
+
+        for (pack in listOf("en", "hi_hinglish", "te_tenglish")) {
+            val hint = builder.buildHint(pack)
+            assertTrue("Hint for $pack exceeded 220 chars: ${hint.length}", hint.length <= 220)
+            var prevIdx = -1
+            for (phrase in guaranteed) {
+                val idx = hint.indexOf(phrase)
+                assertTrue("Pack '$pack' missing guaranteed phrase '$phrase' in: $hint", idx >= 0)
+                assertTrue("Pack '$pack' phrase '$phrase' out of order in: $hint", idx > prevIdx)
+                prevIdx = idx
+            }
+        }
+    }
 }

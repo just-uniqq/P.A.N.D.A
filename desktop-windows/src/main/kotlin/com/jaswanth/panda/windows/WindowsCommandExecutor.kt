@@ -9,6 +9,9 @@ interface WindowsActionRunner {
     fun launchApp(appName: String): Boolean
     fun sendVirtualKey(keyCharCode: Int, repeat: Int = 1): Boolean
     fun runCommand(vararg command: String): Boolean
+    fun sendKeysSequence(sequence: String): Boolean = true
+    fun setVolumePercent(level: Int): Boolean = true
+    fun queryBatteryStatus(): String = "Battery status unavailable"
 }
 
 class DefaultWindowsActionRunner : WindowsActionRunner {
@@ -67,6 +70,46 @@ class DefaultWindowsActionRunner : WindowsActionRunner {
             false
         }
     }
+
+    override fun sendKeysSequence(sequence: String): Boolean {
+        val safeSeq = sequence.replace("'", "")
+        val script = "\$ws = New-Object -ComObject WScript.Shell; \$ws.SendKeys('$safeSeq')"
+        return runCommand("powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script)
+    }
+
+    override fun setVolumePercent(level: Int): Boolean {
+        val clamped = level.coerceIn(0, 100)
+        val upSteps = clamped / 2
+        val script = "\$ws = New-Object -ComObject WScript.Shell; " +
+            "1..50 | ForEach-Object { \$ws.SendKeys([char]174) }; " +
+            "if ($upSteps -gt 0) { 1..$upSteps | ForEach-Object { \$ws.SendKeys([char]175) } }"
+        return runCommand("powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script)
+    }
+
+    override fun queryBatteryStatus(): String {
+        return try {
+            val proc = ProcessBuilder(
+                "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                "\$b = Get-CimInstance Win32_Battery | Select-Object -First 1; " +
+                    "if (\$null -eq \$b) { 'AC_ONLY' } else { \"\$(\$b.EstimatedChargeRemaining)|\$(\$b.BatteryStatus)\" }"
+            ).redirectErrorStream(true).start()
+            val out = proc.inputStream.bufferedReader().use { it.readText().trim() }
+            if (out == "AC_ONLY" || out.isBlank()) {
+                "No battery detected (desktop AC power)"
+            } else {
+                val parts = out.split("|")
+                val pct = parts.getOrNull(0)?.toIntOrNull()
+                val charging = parts.getOrNull(1) == "2"
+                if (pct != null) {
+                    "Battery is at $pct% (${if (charging) "charging" else "on battery"})"
+                } else {
+                    "Battery status unavailable"
+                }
+            }
+        } catch (_: Exception) {
+            "Battery status unavailable"
+        }
+    }
 }
 
 class WindowsCommandExecutor(
@@ -80,6 +123,17 @@ class WindowsCommandExecutor(
         private const val VK_MEDIA_NEXT = 176
         private const val VK_MEDIA_PREV = 177
         private const val VK_MEDIA_PLAY_PAUSE = 179
+
+        private val PLACE_COMMANDS: Map<String, Array<String>> = mapOf(
+            "win_open_downloads" to arrayOf("explorer.exe", "shell:Downloads"),
+            "win_open_documents" to arrayOf("explorer.exe", "shell:Personal"),
+            "win_open_desktop_folder" to arrayOf("explorer.exe", "shell:Desktop"),
+            "win_open_pictures" to arrayOf("explorer.exe", "shell:My Pictures"),
+            "win_open_file_explorer" to arrayOf("explorer.exe"),
+            "win_open_control_panel" to arrayOf("cmd.exe", "/c", "start", "", "control"),
+            "win_open_device_manager" to arrayOf("cmd.exe", "/c", "start", "", "devmgmt.msc"),
+            "win_open_recycle_bin" to arrayOf("explorer.exe", "shell:RecycleBinFolder")
+        )
     }
 
     fun execute(command: WindowsCommand): WindowsExecutionResult {
@@ -148,6 +202,42 @@ class WindowsCommandExecutor(
             WindowsCommand.StopSession -> {
                 WindowsExecutionResult(true, "Session stopped")
             }
+            is WindowsCommand.OpenPlace -> {
+                if (command.commandId == "win_open_start_menu") {
+                    val ok = runner.sendKeysSequence("^{ESC}")
+                    WindowsExecutionResult(ok, if (ok) "Opened Start Menu" else "Failed to open Start Menu")
+                } else {
+                    val osCmd = PLACE_COMMANDS[command.commandId]
+                    val ok = osCmd != null && runner.runCommand(*osCmd)
+                    WindowsExecutionResult(ok, if (ok) "Opened ${command.label}" else "Failed to open ${command.label}")
+                }
+            }
+            is WindowsCommand.OpenSettingsUri -> {
+                val ok = runner.runCommand("cmd.exe", "/c", "start", "", command.uri)
+                WindowsExecutionResult(ok, if (ok) "Opened ${command.label}" else "Failed to open ${command.label}")
+            }
+            is WindowsCommand.SetVolume -> {
+                val parsed = parseVolumeLevel(command.levelText)
+                if (parsed == null) {
+                    WindowsExecutionResult(false, "Volume must be a number between 0 and 100")
+                } else {
+                    val ok = runner.setVolumePercent(parsed)
+                    WindowsExecutionResult(ok, if (ok) "Set volume to about $parsed%" else "Failed to set volume")
+                }
+            }
+            is WindowsCommand.KeyShortcut -> {
+                val ok = runner.sendKeysSequence(command.sendKeysSequence)
+                WindowsExecutionResult(ok, if (ok) command.label else "Failed: ${command.label}")
+            }
+            is WindowsCommand.BrightnessStep -> {
+                val ok = runner.runCommand("cmd.exe", "/c", "start", "", "ms-settings:display")
+                WindowsExecutionResult(
+                    ok,
+                    if (ok) "Opened Display settings (direct brightness control is not supported across all desktop monitors)"
+                    else "Failed to open Display settings"
+                )
+            }
+            is WindowsCommand.InfoQuery -> executeInfoQuery(command.commandId)
             is WindowsCommand.UnsupportedPlatform -> {
                 WindowsExecutionResult(false, "${command.commandId} is not supported on Windows")
             }
@@ -157,6 +247,29 @@ class WindowsCommandExecutor(
             is WindowsCommand.Unknown -> {
                 WindowsExecutionResult(false, "Unrecognized Windows command: ${command.rawText}")
             }
+        }
+    }
+
+    private fun parseVolumeLevel(raw: String): Int? {
+        val cleaned = raw.lowercase().replace("%", "").replace("percent", "").trim()
+        val number = cleaned.toIntOrNull() ?: return null
+        return if (number in 0..100) number else null
+    }
+
+    private fun executeInfoQuery(commandId: String): WindowsExecutionResult {
+        return when (commandId) {
+            "win_time" -> {
+                val now = java.time.LocalTime.now()
+                    .format(java.time.format.DateTimeFormatter.ofPattern("h:mm a"))
+                WindowsExecutionResult(true, "It is $now")
+            }
+            "win_date" -> {
+                val today = java.time.LocalDate.now()
+                    .format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy"))
+                WindowsExecutionResult(true, "Today is $today")
+            }
+            "win_battery_status" -> WindowsExecutionResult(true, runner.queryBatteryStatus())
+            else -> WindowsExecutionResult(false, "Unknown info query: $commandId")
         }
     }
 }

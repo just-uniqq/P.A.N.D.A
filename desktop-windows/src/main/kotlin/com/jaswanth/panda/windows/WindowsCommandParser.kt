@@ -98,11 +98,61 @@ class WindowsCommandParser(
         }
     }
 
+    companion object {
+        private val SAFE_INFO_QUERY_PHRASES = setOf(
+            "what time is it", "tell me the time", "current time",
+            "what is the date", "what date is it", "today's date",
+            "kya time hua hai", "aaj kya tareekh hai",
+            "time entha aindi", "ee roju date enti"
+        )
+
+        private val PLACE_LABELS = mapOf(
+            "win_open_downloads" to "Downloads",
+            "win_open_documents" to "Documents",
+            "win_open_desktop_folder" to "Desktop",
+            "win_open_pictures" to "Pictures",
+            "win_open_file_explorer" to "File Explorer",
+            "win_open_control_panel" to "Control Panel",
+            "win_open_device_manager" to "Device Manager",
+            "win_open_start_menu" to "Start Menu",
+            "win_open_recycle_bin" to "Recycle Bin"
+        )
+
+        private val SETTINGS_URIS = mapOf(
+            "win_settings_wifi" to ("Wi-Fi Settings" to "ms-settings:network-wifi"),
+            "win_settings_bluetooth" to ("Bluetooth Settings" to "ms-settings:bluetooth"),
+            "win_settings_display" to ("Display Settings" to "ms-settings:display"),
+            "win_settings_sound" to ("Sound Settings" to "ms-settings:sound"),
+            "win_settings_battery" to ("Battery Settings" to "ms-settings:batterysaver"),
+            "win_settings_night_light" to ("Night Light Settings" to "ms-settings:nightlight"),
+            "win_settings_apps" to ("Apps Settings" to "ms-settings:appsfeatures"),
+            "win_settings_windows_update" to ("Windows Update" to "ms-settings:windowsupdate"),
+            "win_settings_privacy" to ("Privacy Settings" to "ms-settings:privacy")
+        )
+
+        private val KEY_SHORTCUTS = mapOf(
+            "win_maximize_window" to ("Maximized active window" to "% x"),
+            "win_switch_window" to ("Switched window" to "%{TAB}"),
+            "win_close_tab" to ("Closed tab" to "^w"),
+            "win_new_tab" to ("Opened new tab" to "^t"),
+            "win_copy" to ("Copied selection" to "^c"),
+            "win_paste" to ("Pasted from clipboard" to "^v"),
+            "win_cut" to ("Cut selection" to "^x"),
+            "win_select_all" to ("Selected all" to "^a"),
+            "win_undo" to ("Undid last action" to "^z"),
+            "win_redo" to ("Redid action" to "^y"),
+            "win_save" to ("Sent Save shortcut" to "^s"),
+            "win_refresh" to ("Refreshed" to "{F5}"),
+            "win_scroll_up" to ("Scrolled up" to "{PGUP}"),
+            "win_scroll_down" to ("Scrolled down" to "{PGDN}")
+        )
+    }
+
     fun parse(text: String, language: String = "en"): WindowsCommand {
-        if (OperationGuard.isNonActionableUtterance(text)) {
+        val rawLower = text.lowercase().trim()
+        if (!SAFE_INFO_QUERY_PHRASES.contains(rawLower) && OperationGuard.isNonActionableUtterance(text)) {
             return WindowsCommand.NonActionable(text)
         }
-        val rawLower = text.lowercase().trim()
         val stripped = PandaPreprocessor.stripFillers(text)
         val clean = stripped.ifBlank { rawLower }
         if (clean.isBlank()) return WindowsCommand.Unknown(text)
@@ -117,40 +167,56 @@ class WindowsCommandParser(
             }
         }
 
+        // Pass 1: non-argument exact/contains phrases first so "open downloads" doesn't match "open {arg}"
         for (cmd in orderedCommands) {
+            if (cmd.hasArgument) continue
             val phrases = cmd.phrases.values.flatten()
             for (phrase in phrases) {
                 val phrasePhonetic = IndicTransliterator.normalizePhonetics(phrase)
-                if (cmd.hasArgument) {
-                    val parts = phrase.split("{arg}")
-                    val regexPattern = "^" + parts.joinToString("(.+)") { Regex.escape(it) } + "$"
-                    val match = regexPattern.toRegex().matchEntire(clean)
-                    if (match != null && match.groupValues.size > 1) {
-                        val captured = match.groupValues[1].trim()
-                        val resolved = phoneticMatcher.resolveAppName(captured) ?: captured
-                        return mapAction(cmd.action, resolved, text)
-                    }
-                    val phoneticParts = phrasePhonetic.split("{arg}")
-                    val phoneticPattern = "^" + phoneticParts.joinToString("(.+)") { Regex.escape(it) } + "$"
-                    val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
-                    if (pMatch != null && pMatch.groupValues.size > 1) {
-                        val captured = pMatch.groupValues[1].trim()
-                        val resolved = phoneticMatcher.resolveAppName(captured) ?: captured
-                        return mapAction(cmd.action, resolved, text)
-                    }
+                val isMatch = if (phrase.length <= 4) {
+                    clean == phrase || phoneticClean == phrasePhonetic ||
+                        rawLower == phrase || rawPhonetic == phrasePhonetic
                 } else {
-                    val isMatch = if (phrase.length <= 4) {
-                        clean == phrase || phoneticClean == phrasePhonetic ||
-                            rawLower == phrase || rawPhonetic == phrasePhonetic
+                    clean == phrase || clean.contains(phrase) ||
+                        phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic) ||
+                        rawLower == phrase || rawLower.contains(phrase) ||
+                        rawPhonetic == phrasePhonetic || rawPhonetic.contains(phrasePhonetic)
+                }
+                if (isMatch) {
+                    return mapAction(cmd.action, null, text)
+                }
+            }
+        }
+
+        // Pass 2: slot-based commands ("open {arg}", "set volume to {arg}")
+        for (cmd in orderedCommands) {
+            if (!cmd.hasArgument) continue
+            val phrases = cmd.phrases.values.flatten()
+            for (phrase in phrases) {
+                val phrasePhonetic = IndicTransliterator.normalizePhonetics(phrase)
+                val parts = phrase.split("{arg}")
+                val regexPattern = "^" + parts.joinToString("(.+)") { Regex.escape(it) } + "$"
+                val match = regexPattern.toRegex().matchEntire(clean)
+                if (match != null && match.groupValues.size > 1) {
+                    val captured = match.groupValues[1].trim()
+                    val resolved = if (cmd.action == "win_open_app") {
+                        phoneticMatcher.resolveAppName(captured) ?: captured
                     } else {
-                        clean == phrase || clean.contains(phrase) ||
-                            phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic) ||
-                            rawLower == phrase || rawLower.contains(phrase) ||
-                            rawPhonetic == phrasePhonetic || rawPhonetic.contains(phrasePhonetic)
+                        captured
                     }
-                    if (isMatch) {
-                        return mapAction(cmd.action, null, text)
+                    return mapAction(cmd.action, resolved, text)
+                }
+                val phoneticParts = phrasePhonetic.split("{arg}")
+                val phoneticPattern = "^" + phoneticParts.joinToString("(.+)") { Regex.escape(it) } + "$"
+                val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
+                if (pMatch != null && pMatch.groupValues.size > 1) {
+                    val captured = pMatch.groupValues[1].trim()
+                    val resolved = if (cmd.action == "win_open_app") {
+                        phoneticMatcher.resolveAppName(captured) ?: captured
+                    } else {
+                        captured
                     }
+                    return mapAction(cmd.action, resolved, text)
                 }
             }
         }
@@ -181,17 +247,26 @@ class WindowsCommandParser(
             "win_volume_down" -> WindowsCommand.VolumeDown
             "win_mute" -> WindowsCommand.Mute
             "win_unmute" -> WindowsCommand.Unmute
-            "win_media_play_pause" -> WindowsCommand.MediaPlayPause
+            "win_media_play_pause", "win_media_play", "win_media_pause" -> WindowsCommand.MediaPlayPause
             "win_media_next" -> WindowsCommand.MediaNext
             "win_media_prev" -> WindowsCommand.MediaPrevious
             "win_lock_screen" -> WindowsCommand.LockScreen
             "win_open_settings" -> WindowsCommand.OpenSettings
             "win_open_task_manager" -> WindowsCommand.OpenTaskManager
-            "win_minimize_all" -> WindowsCommand.MinimizeAll
+            "win_minimize_all", "win_show_desktop" -> WindowsCommand.MinimizeAll
             "win_screenshot" -> WindowsCommand.TakeScreenshot
             "win_stop_session" -> WindowsCommand.StopSession
+            "win_set_volume" -> if (!arg.isNullOrBlank()) WindowsCommand.SetVolume(arg) else WindowsCommand.Unknown(rawText)
+            "win_brightness_up" -> WindowsCommand.BrightnessStep("win_brightness_up", "up")
+            "win_brightness_down" -> WindowsCommand.BrightnessStep("win_brightness_down", "down")
+            "win_time", "win_date", "win_battery_status" -> WindowsCommand.InfoQuery(actionId)
             "FLASHLIGHT_ON" -> WindowsCommand.UnsupportedPlatform("FLASHLIGHT_ON")
-            else -> WindowsCommand.Unknown(rawText)
+            else -> {
+                PLACE_LABELS[actionId]?.let { return WindowsCommand.OpenPlace(actionId, it) }
+                SETTINGS_URIS[actionId]?.let { (label, uri) -> return WindowsCommand.OpenSettingsUri(actionId, label, uri) }
+                KEY_SHORTCUTS[actionId]?.let { (label, seq) -> return WindowsCommand.KeyShortcut(actionId, label, seq) }
+                WindowsCommand.Unknown(rawText)
+            }
         }
     }
 }
