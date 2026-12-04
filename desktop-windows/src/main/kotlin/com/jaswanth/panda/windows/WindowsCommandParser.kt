@@ -25,7 +25,8 @@ class ClasspathPackSource(
 
 class WindowsCommandParser(
     private val packSource: CommandPackSource = ClasspathPackSource(),
-    modelStorageDir: File? = null
+    modelStorageDir: File? = null,
+    private val phoneticMatcher: PhoneticCommandMatcher = PhoneticCommandMatcher()
 ) {
     private val loadedPacks = mutableMapOf<String, List<CommandDefinition>>()
     val classifier = IntentClassifier(modelStorageDir)
@@ -101,11 +102,13 @@ class WindowsCommandParser(
         if (OperationGuard.isNonActionableUtterance(text)) {
             return WindowsCommand.NonActionable(text)
         }
+        val rawLower = text.lowercase().trim()
         val stripped = PandaPreprocessor.stripFillers(text)
-        val clean = stripped.ifBlank { text.lowercase().trim() }
+        val clean = stripped.ifBlank { rawLower }
         if (clean.isBlank()) return WindowsCommand.Unknown(text)
 
         val phoneticClean = IndicTransliterator.normalizePhonetics(clean)
+        val rawPhonetic = IndicTransliterator.normalizePhonetics(rawLower)
 
         val orderedCommands = buildList {
             loadedPacks[language]?.let { addAll(it) }
@@ -123,20 +126,27 @@ class WindowsCommandParser(
                     val regexPattern = "^" + parts.joinToString("(.+)") { Regex.escape(it) } + "$"
                     val match = regexPattern.toRegex().matchEntire(clean)
                     if (match != null && match.groupValues.size > 1) {
-                        return mapAction(cmd.action, match.groupValues[1].trim(), text)
+                        val captured = match.groupValues[1].trim()
+                        val resolved = phoneticMatcher.resolveAppName(captured) ?: captured
+                        return mapAction(cmd.action, resolved, text)
                     }
                     val phoneticParts = phrasePhonetic.split("{arg}")
                     val phoneticPattern = "^" + phoneticParts.joinToString("(.+)") { Regex.escape(it) } + "$"
                     val pMatch = phoneticPattern.toRegex().matchEntire(phoneticClean)
                     if (pMatch != null && pMatch.groupValues.size > 1) {
-                        return mapAction(cmd.action, pMatch.groupValues[1].trim(), text)
+                        val captured = pMatch.groupValues[1].trim()
+                        val resolved = phoneticMatcher.resolveAppName(captured) ?: captured
+                        return mapAction(cmd.action, resolved, text)
                     }
                 } else {
                     val isMatch = if (phrase.length <= 4) {
-                        clean == phrase || phoneticClean == phrasePhonetic
+                        clean == phrase || phoneticClean == phrasePhonetic ||
+                            rawLower == phrase || rawPhonetic == phrasePhonetic
                     } else {
                         clean == phrase || clean.contains(phrase) ||
-                            phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic)
+                            phoneticClean == phrasePhonetic || phoneticClean.contains(phrasePhonetic) ||
+                            rawLower == phrase || rawLower.contains(phrase) ||
+                            rawPhonetic == phrasePhonetic || rawPhonetic.contains(phrasePhonetic)
                     }
                     if (isMatch) {
                         return mapAction(cmd.action, null, text)
@@ -145,9 +155,19 @@ class WindowsCommandParser(
             }
         }
 
+        // Phonetic matching fallback against the active pack (never auto-accepts risky commands)
+        val activeCommands = loadedPacks[language] ?: orderedCommands
+        val phoneticMatch = phoneticMatcher.match(clean, activeCommands)
+        if (phoneticMatch != null) {
+            return mapAction(phoneticMatch.commandId, phoneticMatch.argument, text)
+        }
+
         // Offline TF-IDF classifier fallback
         val result = classifier.classify(clean)
-        if (result.confidence >= 0.45f && result.commandId != "unknown") {
+        if (result.confidence >= 0.45f &&
+            result.commandId != "unknown" &&
+            !phoneticMatcher.isRiskyCommand(result.commandId)
+        ) {
             return mapAction(result.commandId, result.matchedSlots["app"], text)
         }
 
