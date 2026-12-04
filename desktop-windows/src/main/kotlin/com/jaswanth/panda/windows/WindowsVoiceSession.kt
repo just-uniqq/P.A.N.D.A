@@ -28,7 +28,12 @@ sealed interface SpeechBackendEvent {
     data class Ready(val culture: String) : SpeechBackendEvent
     data class MicLevel(val level: Float) : SpeechBackendEvent
     data class Partial(val text: String) : SpeechBackendEvent
-    data class Final(val text: String, val confidence: Float = 1.0f) : SpeechBackendEvent
+    data class Final(
+        val text: String,
+        val confidence: Float = 1.0f,
+        val clipMs: Long = 0L,
+        val whisperMs: Long = 0L
+    ) : SpeechBackendEvent
     /** Windows rejected a hypothesis; this is not a recognized utterance. */
     data object NoMatch : SpeechBackendEvent
     data class Diagnostic(val stage: String, val detail: String) : SpeechBackendEvent
@@ -354,6 +359,11 @@ class WindowsSapiTtsSpeaker : WindowsTtsSpeaker {
     }
 }
 
+enum class SpeechBackendType(val label: String) {
+    WHISPER("Whisper (Offline)"),
+    SAPI("Windows SAPI")
+}
+
 interface WindowsVoiceListener {
     fun onStateChanged(state: JarvisState, statusText: String)
     fun onMicLevel(rms: Float)
@@ -361,6 +371,7 @@ interface WindowsVoiceListener {
     fun onLastResultChanged(operationId: String, summary: String, isSuccess: Boolean)
     fun onConversationEvent(event: ConversationEvent)
     fun onDiagnostic(stage: String, detail: String) {}
+    fun onBackendChanged(backend: SpeechBackendType) {}
 }
 
 /**
@@ -371,12 +382,19 @@ class WindowsVoiceSession(
     private val parser: WindowsCommandParser,
     private val executor: WindowsCommandExecutor,
     private val listener: WindowsVoiceListener,
-    private val speechBackend: WindowsSpeechBackend = WindowsSapiSpeechBackend(),
+    speechBackend: WindowsSpeechBackend? = null,
     private val ttsSpeaker: WindowsTtsSpeaker = WindowsSapiTtsSpeaker(),
     private val duplicateWindowMs: Long = 1500L,
     private val minAsrConfidence: Float = 0.45f,
     private val silenceCommitMs: Long = 3000L,
-    private val clockMs: () -> Long = { System.currentTimeMillis() }
+    private val clockMs: () -> Long = { System.currentTimeMillis() },
+    private val speechLabLogger: SpeechLabLogger = SpeechLabLogger(),
+    private val backendFactory: (SpeechBackendType) -> WindowsSpeechBackend = { type ->
+        when (type) {
+            SpeechBackendType.WHISPER -> WhisperSpeechBackend()
+            SpeechBackendType.SAPI -> WindowsSapiSpeechBackend()
+        }
+    }
 ) {
     private val transitionLock = Any()
     private val isShuttingDown = AtomicBoolean(false)
@@ -385,11 +403,22 @@ class WindowsVoiceSession(
     }
 
     @Volatile
+    var activeBackendType: SpeechBackendType = SpeechBackendType.WHISPER
+        private set
+
+    private var activeBackend: WindowsSpeechBackend = speechBackend ?: backendFactory(activeBackendType)
+    private var hasFallenBackToSapi = false
+
+    @Volatile
     var currentState: JarvisState = JarvisState.IDLE
         private set
 
     @Volatile
     var currentLanguage: String = "en"
+        set(value) {
+            field = value
+            (activeBackend as? WhisperSpeechBackend)?.currentPack = value
+        }
 
     @Volatile
     var voiceRepliesEnabled: Boolean = true
@@ -406,9 +435,37 @@ class WindowsVoiceSession(
     private var pendingPartialGeneration: Long = 0L
     private var pendingSilenceTask: ScheduledFuture<*>? = null
 
-    fun startAsync(@Suppress("UNUSED_PARAMETER") preferredModelName: String = "windows-sapi") {
+    fun startAsync(@Suppress("UNUSED_PARAMETER") preferredModelName: String = "whisper") {
         desiredMode = JarvisState.WAKE_LISTENING
-        ensureBackendStarted("Starting offline Windows voice engine...")
+        ensureBackendStarted("Starting offline ${activeBackendType.label} voice engine...")
+    }
+
+    fun switchSpeechBackend(target: SpeechBackendType) {
+        val oldBackend: WindowsSpeechBackend
+        val shouldStart: Boolean
+        val targetMode: JarvisState
+        synchronized(transitionLock) {
+            oldBackend = activeBackend
+            backendStarted = false
+            backendReady = false
+            pendingConfirmationCommand = null
+            cancelPendingSilenceLocked()
+            activeBackendType = target
+            activeBackend = backendFactory(target)
+            (activeBackend as? WhisperSpeechBackend)?.currentPack = currentLanguage
+            targetMode = desiredMode
+            shouldStart = targetMode == JarvisState.LISTENING || targetMode == JarvisState.WAKE_LISTENING || handsFreeActive
+        }
+        oldBackend.stop()
+        listener.onPartialTranscript("")
+        listener.onMicLevel(0f)
+        listener.onBackendChanged(target)
+        listener.onDiagnostic("BACKEND", "Switched to ${target.label}")
+        if (shouldStart) {
+            ensureBackendStarted("Starting ${target.label}...")
+        } else {
+            updateState(JarvisState.IDLE, "Backend: ${target.label}")
+        }
     }
 
     fun startHandsFreeSession() {
@@ -420,7 +477,7 @@ class WindowsVoiceSession(
         if (!backendStarted) {
             ensureBackendStarted("Starting hands-free listening...")
         } else if (backendReady) {
-            speechBackend.resume()
+            activeBackend.resume()
             updateState(JarvisState.LISTENING, "Listening hands-free... (say \"stop\" to end)")
         } else {
             updateState(JarvisState.IDLE, "Initializing voice engine...")
@@ -437,7 +494,7 @@ class WindowsVoiceSession(
         if (!backendStarted) {
             ensureBackendStarted("Starting wake-word standby...")
         } else if (backendReady) {
-            speechBackend.resume()
+            activeBackend.resume()
             updateState(JarvisState.WAKE_LISTENING, "Standby: say \"Hey Panda\", \"Oye Panda\", or \"Panda\"")
         }
     }
@@ -451,7 +508,7 @@ class WindowsVoiceSession(
             backendReady = false
             cancelPendingSilenceLocked()
         }
-        speechBackend.stop()
+        activeBackend.stop()
         listener.onMicLevel(0f)
         listener.onPartialTranscript("")
         updateState(JarvisState.IDLE, "Hands-free session stopped. Click Start to begin.")
@@ -494,11 +551,11 @@ class WindowsVoiceSession(
                 backendReady = true
                 when (desiredMode) {
                     JarvisState.LISTENING -> {
-                        speechBackend.resume()
+                        activeBackend.resume()
                         updateState(JarvisState.LISTENING, "Listening hands-free... (say \"stop\" to end)")
                     }
                     JarvisState.WAKE_LISTENING -> {
-                        speechBackend.resume()
+                        activeBackend.resume()
                         updateState(
                             JarvisState.WAKE_LISTENING,
                             "Ready (${event.culture}). Say \"Hey Panda\", \"Oye Panda\", or \"Panda\"."
@@ -529,8 +586,20 @@ class WindowsVoiceSession(
             is SpeechBackendEvent.Diagnostic -> {
                 listener.onDiagnostic(event.stage, event.detail)
             }
-            is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence)
+            is SpeechBackendEvent.Final -> onFinalSpeech(event.text, event.confidence, event.clipMs, event.whisperMs)
             is SpeechBackendEvent.Error -> {
+                if (activeBackendType == SpeechBackendType.WHISPER &&
+                    event.message.contains("Missing", ignoreCase = true) &&
+                    !hasFallenBackToSapi
+                ) {
+                    hasFallenBackToSapi = true
+                    listener.onConversationEvent(
+                        ConversationEvent("P.A.N.D.A", "${event.message} Falling back to Windows SAPI.", "FALLBACK", false)
+                    )
+                    listener.onDiagnostic("BACKEND", "Fallback to SAPI: ${event.message}")
+                    switchSpeechBackend(SpeechBackendType.SAPI)
+                    return
+                }
                 synchronized(transitionLock) {
                     handsFreeActive = false
                     backendStarted = false
@@ -555,24 +624,31 @@ class WindowsVoiceSession(
             cancelPendingSilenceLocked()
         }
         silenceScheduler.shutdownNow()
-        speechBackend.stop()
+        activeBackend.stop()
     }
 
     private fun ensureBackendStarted(statusMsg: String) {
-        synchronized(transitionLock) {
+        val backendToStart = synchronized(transitionLock) {
             if (backendStarted) return
             backendStarted = true
             backendReady = false
+            (activeBackend as? WhisperSpeechBackend)?.currentPack = currentLanguage
+            activeBackend
         }
         updateState(JarvisState.IDLE, statusMsg)
-        speechBackend.start { event ->
+        backendToStart.start { event ->
             if (!isShuttingDown.get()) {
                 handleBackendEvent(event)
             }
         }
     }
 
-    private fun onFinalSpeech(rawText: String, confidence: Float) {
+    private fun onFinalSpeech(
+        rawText: String,
+        confidence: Float,
+        clipMs: Long = 0L,
+        whisperMs: Long = 0L
+    ) {
         val trimmed = rawText.trim()
         val isLowConfOrEmpty = trimmed.isBlank() || trimmed == "[unk]" || confidence < minAsrConfidence
         val stateBefore = synchronized(transitionLock) {
@@ -611,11 +687,19 @@ class WindowsVoiceSession(
                 }
                 listener.onConversationEvent(ConversationEvent("You (Voice)", trimmed, null, true))
                 if (remainder.isNotBlank()) {
-                    executeTextSynchronized(remainder, fromVoice = true, resumeHandsFreeAfter = true)
+                    executeTextSynchronized(
+                        remainder,
+                        fromVoice = true,
+                        resumeHandsFreeAfter = true,
+                        clipMs = clipMs,
+                        whisperMs = whisperMs
+                    )
                 } else {
+                    speechLabLogger.logTurn(trimmed, "wake", clipMs, whisperMs)
                     speakAndResume("Yes, I'm listening.", resumeHandsFree = true)
                 }
             } else if (trimmed.isNotBlank()) {
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs)
                 listener.onPartialTranscript(trimmed)
                 listener.onDiagnostic("STANDBY", "Heard \"$trimmed\" (waiting for wake phrase)")
             }
@@ -627,6 +711,7 @@ class WindowsVoiceSession(
         listener.onDiagnostic("FINAL", "\"$trimmed\" (conf=$confStr)")
         if (isLowConfOrEmpty) {
             if (trimmed.isNotBlank()) {
+                speechLabLogger.logTurn(trimmed, null, clipMs, whisperMs)
                 listener.onPartialTranscript("$trimmed (low conf $confStr)")
             } else {
                 listener.onPartialTranscript("")
@@ -641,17 +726,29 @@ class WindowsVoiceSession(
         }
 
         listener.onPartialTranscript("")
-        executeTextSynchronized(trimmed, fromVoice = true, resumeHandsFreeAfter = true)
+        executeTextSynchronized(
+            trimmed,
+            fromVoice = true,
+            resumeHandsFreeAfter = true,
+            clipMs = clipMs,
+            whisperMs = whisperMs
+        )
     }
 
-    private fun executeTextSynchronized(text: String, fromVoice: Boolean, resumeHandsFreeAfter: Boolean) {
-        if (fromVoice) {
-            listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
-        } else {
-            listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
-        }
-
+    private fun executeTextSynchronized(
+        text: String,
+        fromVoice: Boolean,
+        resumeHandsFreeAfter: Boolean,
+        clipMs: Long = 0L,
+        whisperMs: Long = 0L
+    ) {
         if (JarvisWakeMatcher.isStopConversation(text)) {
+            if (fromVoice) {
+                listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
+                speechLabLogger.logTurn(text, "win_stop_session", clipMs, whisperMs)
+            } else {
+                listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
+            }
             synchronized(transitionLock) {
                 handsFreeActive = false
                 desiredMode = JarvisState.WAKE_LISTENING
@@ -662,9 +759,9 @@ class WindowsVoiceSession(
             )
             listener.onLastResultChanged("STOP", "Hands-free stopped", true)
             if (fromVoice && voiceRepliesEnabled) {
-                speechBackend.pause()
+                activeBackend.pause()
                 ttsSpeaker.speak("Standing by.")
-                speechBackend.resume()
+                activeBackend.resume()
             }
             if (backendReady) {
                 updateState(JarvisState.WAKE_LISTENING, "Standby: say \"Hey Panda\", \"Oye Panda\", or \"Panda\"")
@@ -678,6 +775,12 @@ class WindowsVoiceSession(
         val (woke, remainder) = JarvisWakeMatcher.detectWakeAndRemainder(text)
         val effectiveText = if (woke) {
             if (remainder.isBlank()) {
+                if (fromVoice) {
+                    listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
+                    speechLabLogger.logTurn(text, "wake", clipMs, whisperMs)
+                } else {
+                    listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
+                }
                 speakAndResume("Yes, I'm listening.", resumeHandsFree = resumeHandsFreeAfter)
                 return
             }
@@ -688,11 +791,27 @@ class WindowsVoiceSession(
 
         val cmd = parser.parse(effectiveText, currentLanguage)
         listener.onDiagnostic("PARSER", "Parsed -> ${cmd.commandId}")
+
+        // Voice input resolving to Unknown or NonActionable must NOT be spoken or show an error
+        if (fromVoice && (cmd is WindowsCommand.Unknown || cmd is WindowsCommand.NonActionable)) {
+            speechLabLogger.logTurn(text, null, clipMs, whisperMs)
+            listener.onDiagnostic("VOICE_NOISE", "Ignored ${cmd.commandId}: \"$effectiveText\"")
+            resumeAfterTurn(resumeHandsFreeAfter)
+            return
+        }
+
+        if (fromVoice) {
+            listener.onConversationEvent(ConversationEvent("You (Voice)", text, null, true))
+            speechLabLogger.logTurn(text, cmd.commandId, clipMs, whisperMs)
+        } else {
+            listener.onConversationEvent(ConversationEvent("You (Manual)", text, null, true))
+        }
+
         if (cmd is WindowsCommand.LockScreen) {
             synchronized(transitionLock) {
                 pendingConfirmationCommand = cmd
             }
-            speechBackend.pause()
+            activeBackend.pause()
             updateState(JarvisState.AWAITING_CONFIRMATION, "Confirm: Lock Windows PC? Click Confirm or Cancel.")
             listener.onConversationEvent(
                 ConversationEvent("P.A.N.D.A", "Confirmation required: Lock Windows PC?", cmd.commandId, false)
@@ -705,7 +824,7 @@ class WindowsVoiceSession(
     }
 
     private fun runExecutionAndResume(cmd: WindowsCommand, fromVoice: Boolean, resumeHandsFree: Boolean) {
-        speechBackend.pause()
+        activeBackend.pause()
         updateState(JarvisState.EXECUTING, "Executing ${cmd.commandId}...")
 
         try {
@@ -725,7 +844,7 @@ class WindowsVoiceSession(
     }
 
     private fun speakAndResume(message: String, resumeHandsFree: Boolean) {
-        speechBackend.pause()
+        activeBackend.pause()
         if (voiceRepliesEnabled) {
             ttsSpeaker.speak(message)
         }
@@ -735,10 +854,10 @@ class WindowsVoiceSession(
     private fun resumeAfterTurn(resumeHandsFree: Boolean) {
         if (currentState == JarvisState.ERROR) return
         if (resumeHandsFree && handsFreeActive && backendReady) {
-            speechBackend.resume()
+            activeBackend.resume()
             updateState(JarvisState.LISTENING, "Listening hands-free... (say \"stop\" to end)")
         } else if (desiredMode == JarvisState.WAKE_LISTENING && backendReady) {
-            speechBackend.resume()
+            activeBackend.resume()
             updateState(JarvisState.WAKE_LISTENING, "Standby: say \"Hey Panda\", \"Oye Panda\", or \"Panda\"")
         } else {
             updateState(JarvisState.IDLE, if (backendReady) "Ready." else "Voice engine not ready.")

@@ -377,7 +377,9 @@ class WhisperSpeechBackend(
         if (isStopped.get()) return
         val tempWav = File.createTempFile("panda_whisper_", ".wav")
         try {
+            val clipMs = pcmBytes.size.toLong() / vadConfig.bytesPerMs.coerceAtLeast(1)
             WhisperWavWriter.writePcm16kMonoWav(pcmBytes, tempWav)
+            val startNs = System.nanoTime()
             val result = cliRunner.run(
                 exeFile = exeFile,
                 modelFile = modelFile,
@@ -385,6 +387,7 @@ class WhisperSpeechBackend(
                 promptHint = promptHintProvider?.invoke() ?: hintBuilder.buildHint(currentPack),
                 timeoutMs = timeoutMs
             )
+            val whisperMs = (System.nanoTime() - startNs) / 1_000_000L
             deleteTempFileQuietly(tempWav)
             if (isStopped.get() || isPaused.get()) return
 
@@ -404,7 +407,7 @@ class WhisperSpeechBackend(
                 onEvent(SpeechBackendEvent.NoMatch)
             } else {
                 val cleaned = hallucinationFilter.cleanTranscript(result.stdout)
-                onEvent(SpeechBackendEvent.Final(cleaned, 1.0f))
+                onEvent(SpeechBackendEvent.Final(cleaned, 1.0f, clipMs = clipMs, whisperMs = whisperMs))
             }
         } catch (e: Exception) {
             deleteTempFileQuietly(tempWav)

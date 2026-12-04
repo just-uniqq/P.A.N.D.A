@@ -362,6 +362,19 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     confirmBtn.addActionListener { session.confirmPendingAction() }
     cancelBtn.addActionListener { session.cancelPendingAction() }
 
+    var updatingBackendBox = false
+    val backendBox = JComboBox(SpeechBackendType.entries.map { it.label }.toTypedArray()).apply {
+        background = EmberPalette.charcoalRaised
+        foreground = EmberPalette.ivoryInk
+        selectedIndex = 0 // Whisper (Offline) default
+        addActionListener {
+            if (!updatingBackendBox) {
+                val chosen = SpeechBackendType.entries.getOrNull(selectedIndex) ?: SpeechBackendType.WHISPER
+                session.switchSpeechBackend(chosen)
+            }
+        }
+    }
+
     val voiceListener = object : WindowsVoiceListener {
         override fun onStateChanged(state: JarvisState, statusText: String) {
             SwingUtilities.invokeLater {
@@ -441,6 +454,17 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
                     liveTranscriptLabel.text = "<html><body style='width:380px'>&ldquo;${escapeHtml(event.text)}&rdquo;</body></html>"
                 }
                 appendHistoryItem(event)
+            }
+        }
+
+        override fun onBackendChanged(backend: SpeechBackendType) {
+            SwingUtilities.invokeLater {
+                updatingBackendBox = true
+                try {
+                    backendBox.selectedIndex = SpeechBackendType.entries.indexOf(backend).coerceAtLeast(0)
+                } finally {
+                    updatingBackendBox = false
+                }
             }
         }
     }
@@ -646,6 +670,8 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
         isFocusPainted = false
         addActionListener { session.startWakeStandby() }
     }
+    settingsRow2.add(JLabel("ASR:").apply { foreground = EmberPalette.mutedInk })
+    settingsRow2.add(backendBox)
     settingsRow2.add(standbyBtn)
 
     settingsCard.add(settingsRow1)
@@ -684,7 +710,7 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     frame.pack()
     frame.setLocationRelativeTo(null)
     frame.isVisible = true
-    session.startAsync("windows-sapi")
+    session.startAsync("whisper")
 }
 
 private fun escapeHtml(text: String): String {

@@ -24,3 +24,4 @@ inter_extracted/
 desktop-windows/tools/whisper/*.exe
 desktop-windows/tools/whisper/*.dll
 desktop-windows/tools/whisper/*.bin
+logs/
