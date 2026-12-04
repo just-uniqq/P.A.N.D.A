@@ -389,12 +389,7 @@ class WindowsVoiceSession(
     private val silenceCommitMs: Long = 3000L,
     private val clockMs: () -> Long = { System.currentTimeMillis() },
     private val speechLabLogger: SpeechLabLogger = SpeechLabLogger(),
-    private val backendFactory: (SpeechBackendType) -> WindowsSpeechBackend = { type ->
-        when (type) {
-            SpeechBackendType.WHISPER -> WhisperSpeechBackend()
-            SpeechBackendType.SAPI -> WindowsSapiSpeechBackend()
-        }
-    }
+    private val backendFactory: ((SpeechBackendType) -> WindowsSpeechBackend)? = null
 ) {
     private val transitionLock = Any()
     private val isShuttingDown = AtomicBoolean(false)
@@ -406,7 +401,14 @@ class WindowsVoiceSession(
     var activeBackendType: SpeechBackendType = SpeechBackendType.WHISPER
         private set
 
-    private var activeBackend: WindowsSpeechBackend = speechBackend ?: backendFactory(activeBackendType)
+    private fun createBackend(type: SpeechBackendType): WindowsSpeechBackend {
+        return backendFactory?.invoke(type) ?: when (type) {
+            SpeechBackendType.WHISPER -> WhisperSpeechBackend(speechLabLogger = speechLabLogger)
+            SpeechBackendType.SAPI -> WindowsSapiSpeechBackend()
+        }
+    }
+
+    private var activeBackend: WindowsSpeechBackend = speechBackend ?: createBackend(activeBackendType)
     private var hasFallenBackToSapi = false
 
     @Volatile
@@ -440,6 +442,10 @@ class WindowsVoiceSession(
         ensureBackendStarted("Starting offline ${activeBackendType.label} voice engine...")
     }
 
+    fun setKeepLastClips(enabled: Boolean) {
+        speechLabLogger.keepLastClips = enabled
+    }
+
     fun switchSpeechBackend(target: SpeechBackendType) {
         val oldBackend: WindowsSpeechBackend
         val shouldStart: Boolean
@@ -451,7 +457,7 @@ class WindowsVoiceSession(
             pendingConfirmationCommand = null
             cancelPendingSilenceLocked()
             activeBackendType = target
-            activeBackend = backendFactory(target)
+            activeBackend = createBackend(target)
             (activeBackend as? WhisperSpeechBackend)?.currentPack = currentLanguage
             targetMode = desiredMode
             shouldStart = targetMode == JarvisState.LISTENING || targetMode == JarvisState.WAKE_LISTENING || handsFreeActive

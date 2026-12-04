@@ -21,6 +21,8 @@ class PhoneticCommandMatcher(
 ) {
     companion object {
         const val DEFAULT_SIMILARITY_THRESHOLD = 0.72f
+        const val MIN_FUZZY_CHARS = 6
+        const val MIN_FUZZY_WORDS = 2
 
         val RISKY_COMMAND_IDS = setOf(
             "win_lock_screen",
@@ -60,6 +62,12 @@ class PhoneticCommandMatcher(
     fun match(input: String, commands: List<CommandDefinition>): PhoneticMatchResult? {
         val cleanInput = input.lowercase().trim()
         if (cleanInput.isBlank()) return null
+
+        val normalizedForSafety = cleanInput.replace(Regex("^[\\s.,!?;:'\"-]+|[\\s.,!?;:'\"-]+$"), "")
+        val words = normalizedForSafety.split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (normalizedForSafety.length < MIN_FUZZY_CHARS || words.size < MIN_FUZZY_WORDS) {
+            return null
+        }
 
         var best: PhoneticMatchResult? = null
 

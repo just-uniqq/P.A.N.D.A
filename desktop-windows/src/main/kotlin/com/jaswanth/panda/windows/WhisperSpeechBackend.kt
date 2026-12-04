@@ -13,12 +13,18 @@ import java.util.concurrent.atomic.AtomicBoolean
 data class WhisperVadConfig(
     val speechStartRmsThreshold: Float = 0.02f,
     val speechStartHoldMs: Long = 150L,
-    val silenceEndMs: Long = 700L,
+    val preRollMs: Long = DEFAULT_PRE_ROLL_MS,
+    val silenceEndMs: Long = DEFAULT_SILENCE_END_MS,
     val minClipMs: Long = 300L,
     val maxClipMs: Long = 10_000L,
     val sampleRateHz: Int = 16_000,
     val bytesPerMs: Int = 32
-)
+) {
+    companion object {
+        const val DEFAULT_PRE_ROLL_MS = 400L
+        const val DEFAULT_SILENCE_END_MS = 450L
+    }
+}
 
 interface WhisperAudioSource {
     fun start(
@@ -58,6 +64,12 @@ interface WhisperCliRunner {
 }
 
 class ProcessWhisperCliRunner : WhisperCliRunner {
+    companion object {
+        const val THREAD_COUNT = "8"
+        const val BEAM_SIZE = "1"
+        const val BEST_OF = "1"
+    }
+
     override fun run(
         exeFile: File,
         modelFile: File,
@@ -70,7 +82,10 @@ class ProcessWhisperCliRunner : WhisperCliRunner {
             "-m", modelFile.absolutePath,
             "-f", wavFile.absolutePath,
             "-nt",
-            "-l", "en"
+            "-l", "en",
+            "-t", THREAD_COUNT,
+            "-bs", BEAM_SIZE,
+            "-bo", BEST_OF
         )
         if (promptHint.isNotBlank()) {
             cmd.add("--prompt")
@@ -212,16 +227,18 @@ class WhisperHallucinationFilter(
  * Simple energy-based speech segmenter over 16 kHz mono PCM frames.
  */
 class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig()) {
-    private val preRollFrames = ArrayDeque<ByteArray>()
-    private var preRollDurationMs = 0L
+    private val ringPreRoll = ArrayDeque<ByteArray>()
+    private var ringPreRollMs = 0L
+    private var speechHoldMs = 0L
     private val activeBuffer = ByteArrayOutputStream()
     private var inSpeech = false
     private var activeDurationMs = 0L
     private var silenceDurationMs = 0L
 
     fun reset() {
-        preRollFrames.clear()
-        preRollDurationMs = 0L
+        ringPreRoll.clear()
+        ringPreRollMs = 0L
+        speechHoldMs = 0L
         activeBuffer.reset()
         inSpeech = false
         activeDurationMs = 0L
@@ -234,24 +251,30 @@ class EnergyVadSegmenter(private val config: WhisperVadConfig = WhisperVadConfig
         val isSpeech = rmsLevel >= config.speechStartRmsThreshold
 
         if (!inSpeech) {
+            ringPreRoll.addLast(pcmBytes)
+            ringPreRollMs += frameMs
+            while (ringPreRollMs > config.preRollMs && ringPreRoll.size > 1) {
+                val dropped = ringPreRoll.removeFirst()
+                ringPreRollMs -= (dropped.size.toLong() / config.bytesPerMs).coerceAtLeast(1L)
+            }
+
             if (isSpeech) {
-                preRollFrames.addLast(pcmBytes)
-                preRollDurationMs += frameMs
-                if (preRollDurationMs >= config.speechStartHoldMs) {
+                speechHoldMs += frameMs
+                if (speechHoldMs >= config.speechStartHoldMs) {
                     inSpeech = true
                     silenceDurationMs = 0L
                     activeBuffer.reset()
                     activeDurationMs = 0L
-                    for (frame in preRollFrames) {
+                    for (frame in ringPreRoll) {
                         activeBuffer.write(frame)
                         activeDurationMs += (frame.size.toLong() / config.bytesPerMs).coerceAtLeast(1L)
                     }
-                    preRollFrames.clear()
-                    preRollDurationMs = 0L
+                    ringPreRoll.clear()
+                    ringPreRollMs = 0L
+                    speechHoldMs = 0L
                 }
             } else {
-                preRollFrames.clear()
-                preRollDurationMs = 0L
+                speechHoldMs = 0L
             }
             return null
         }
@@ -308,7 +331,8 @@ class WhisperSpeechBackend(
     private val hintBuilder: WhisperHintBuilder = WhisperHintBuilder(),
     private val promptHintProvider: (() -> String)? = null,
     private val timeoutMs: Long = DEFAULT_TIMEOUT_MS,
-    private val baseDir: File = File(System.getProperty("user.dir") ?: ".")
+    private val baseDir: File = File(System.getProperty("user.dir") ?: "."),
+    private val speechLabLogger: SpeechLabLogger? = null
 ) : WindowsSpeechBackend {
 
     companion object {
@@ -378,6 +402,7 @@ class WhisperSpeechBackend(
         val tempWav = File.createTempFile("panda_whisper_", ".wav")
         try {
             val clipMs = pcmBytes.size.toLong() / vadConfig.bytesPerMs.coerceAtLeast(1)
+            speechLabLogger?.saveClipIfEnabled(pcmBytes)
             WhisperWavWriter.writePcm16kMonoWav(pcmBytes, tempWav)
             val startNs = System.nanoTime()
             val result = cliRunner.run(

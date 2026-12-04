@@ -180,4 +180,30 @@ class WindowsStage1DTest {
         assertEquals(SpeechBackendType.SAPI, listener.backends.last())
         assertTrue(listener.events.any { it.operationId == "FALLBACK" && it.text.contains("Falling back to Windows SAPI") })
     }
+
+    @Test
+    fun `speech lab logger resolves project root and keeps at most last 5 clips only when enabled`() {
+        val fakeProjectRoot = tempFolder.newFolder("root")
+        File(fakeProjectRoot, "settings.gradle.kts").writeText("rootProject.name = \"panda\"")
+        val moduleSubdir = File(fakeProjectRoot, "desktop-windows").apply { mkdirs() }
+
+        val resolved = SpeechLabLogger.resolveProjectRoot(moduleSubdir)
+        assertEquals(fakeProjectRoot.absolutePath, resolved.absolutePath)
+
+        val logger = SpeechLabLogger(resolved)
+        assertFalse(logger.keepLastClips)
+
+        // Default OFF: writes nothing
+        logger.saveClipIfEnabled(ByteArray(3200) { 1 })
+        assertFalse(logger.clipsDir.exists())
+
+        // Enabled: keeps only last 5 clips
+        logger.keepLastClips = true
+        repeat(7) {
+            Thread.sleep(5)
+            logger.saveClipIfEnabled(ByteArray(3200) { 1 })
+        }
+        val saved = logger.clipsDir.listFiles { f -> f.isFile && f.name.endsWith(".wav") } ?: emptyArray()
+        assertEquals(5, saved.size)
+    }
 }

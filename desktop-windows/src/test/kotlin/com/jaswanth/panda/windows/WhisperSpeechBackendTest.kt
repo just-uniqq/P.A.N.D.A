@@ -85,26 +85,28 @@ class WhisperSpeechBackendTest {
     }
 
     @Test
-    fun `energy vad ignores short burst and segments speech clip with 700ms trailing silence`() {
+    fun `energy vad prepends 400ms pre-roll ignores short burst and ends after 450ms silence`() {
         val vad = EnergyVadSegmenter()
-        val frame100ms = ByteArray(3200)
+        val preRollFrame = ByteArray(3200) { 1 }
+        val quietPreRollFrame = ByteArray(3200) { 2 }
+        val loudFrame = ByteArray(3200) { 3 }
+        val silenceFrame = ByteArray(3200) { 4 }
 
-        // 200ms speech then 700ms silence -> total clip 900ms? Wait: 200ms >= 150ms hold,
-        // so it enters speech, plus 700ms silence = 900ms >= 300ms min.
-        // Test < 150ms burst: 100ms loud then silence -> never triggers speech
-        assertNull(vad.feedFrame(frame100ms, 0.1f))
-        assertNull(vad.feedFrame(frame100ms, 0.001f))
+        // Short burst (<150ms) stays in ring pre-roll without triggering
+        assertNull(vad.feedFrame(preRollFrame, 0.1f))
+        assertNull(vad.feedFrame(quietPreRollFrame, 0.001f))
 
-        // Test 150ms hold + 300ms speech + 700ms silence -> produces clip
-        assertNull(vad.feedFrame(frame100ms, 0.1f))
-        assertNull(vad.feedFrame(frame100ms, 0.1f)) // 200ms >= 150ms -> active
-        assertNull(vad.feedFrame(frame100ms, 0.1f))
-        repeat(6) {
-            assertNull(vad.feedFrame(frame100ms, 0.001f)) // 600ms silence
+        // 200ms loud (>=150ms hold) -> activates clip with 400ms pre-roll (incl. onset)
+        assertNull(vad.feedFrame(loudFrame, 0.1f))
+        assertNull(vad.feedFrame(loudFrame, 0.1f))
+        assertNull(vad.feedFrame(loudFrame, 0.1f))
+        repeat(4) {
+            assertNull(vad.feedFrame(silenceFrame, 0.001f)) // 400ms silence (< 450ms)
         }
-        val clip = vad.feedFrame(frame100ms, 0.001f) // 700ms silence -> emits
+        val clip = vad.feedFrame(silenceFrame, 0.001f) // 500ms silence (>= 450ms) -> emits
         assertNotNull(clip)
         assertEquals(10 * 3200, clip!!.size)
+        assertEquals(1.toByte(), clip[0]) // 400ms pre-roll frame preserved at start
     }
 
     @Test

@@ -636,7 +636,7 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     }
     historyHeader.add(clearHistoryBtn, BorderLayout.EAST)
 
-    val settingsCard = JPanel(GridLayout(2, 1, 0, 8)).apply {
+    val settingsCard = JPanel(GridLayout(3, 1, 0, 6)).apply {
         background = EmberPalette.charcoalLow
         border = BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(EmberPalette.outline, 1, true),
@@ -674,8 +674,20 @@ private fun launchEmberDesktopWindow(parser: WindowsCommandParser, executor: Win
     settingsRow2.add(backendBox)
     settingsRow2.add(standbyBtn)
 
+    val settingsRow3 = JPanel(FlowLayout(FlowLayout.LEFT, 10, 0)).apply { isOpaque = false }
+    val keepClipsToggle = JCheckBox("Save last 5 clips (stores audio on disk)", false).apply {
+        isOpaque = false
+        foreground = EmberPalette.mutedInk
+        toolTipText = "Stores last 5 WAV clips in logs/clips/ on disk while checked"
+        addActionListener {
+            session.setKeepLastClips(isSelected)
+        }
+    }
+    settingsRow3.add(keepClipsToggle)
+
     settingsCard.add(settingsRow1)
     settingsCard.add(settingsRow2)
+    settingsCard.add(settingsRow3)
 
     rightPane.add(historyHeader, BorderLayout.NORTH)
     rightPane.add(historyScroll, BorderLayout.CENTER)

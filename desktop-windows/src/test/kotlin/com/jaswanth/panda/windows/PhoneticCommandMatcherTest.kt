@@ -51,4 +51,11 @@ class PhoneticCommandMatcherTest {
         assertEquals(WindowsCommand.LockScreen, parser.parse("pc lock chey", "te_tenglish"))
         assertEquals(WindowsCommand.OpenApp("zzqx"), parser.parse("open zzqx", "en"))
     }
+
+    @Test
+    fun `single word and short fuzzy input never match while exact volume up still matches`() {
+        val later = parser.parse("later.", "en")
+        assertTrue("Expected Unknown for 'later.', got $later", later is WindowsCommand.Unknown)
+        assertEquals(WindowsCommand.VolumeUp, parser.parse("volume up", "en"))
+    }
 }
